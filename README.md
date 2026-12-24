@@ -1,4 +1,36 @@
-# Terminal-Bench V3
+# 跨领域 Terminal-Bench
+
+[构建报告](REPORT.md) · [交互评审页](report/site/index.html) · [两道题的造题流程](report/site/index.html#workflow)
+
+| 默认任务 | 领域 | 交付 |
+|---|---|---|
+| `fsspec-io-contracts` | 软件工程 | 修复真实 fsspec 历史快照中的文件发布链路 |
+| `nicer-crab-timing` | 科学计算 | 从真实 NICER 观测产出质心时间、周期搜索、折叠计数和相位曝光 |
+
+默认 `./run.sh` 在授权的 Linux/amd64 RLE 后端构建两题，分别运行两次 Oracle、白卷和错误解，并把逐次结果及汇总保存在 `runs/paired-*/`。准备 Python 3.12、Harbor 0.31.0、两组离线 wheel 和锁定镜像的拉取授权。宿主设置下列变量，凭据文件留在仓库之外。
+
+```sh
+export FSSPEC_IO_WHEELS=/path/to/fsspec-wheels
+export V3_WHEELS=/path/to/v3-wheels
+export V3_COMPANY_HARBOR=/path/to/company-harbor/src
+export V3_RLE_CREDENTIALS=/path/to/private/runtime.json
+./run.sh
+```
+
+单独复跑可用 `./run.sh --paired --task nicer-crab-timing` 或 `--task fsspec-io-contracts`。接入自己的 Harbor Agent 时，复用同一个任务、独立 verifier 和对应离线后端，并由宿主代理模型网络请求。
+
+```sh
+harbor run -p tasks/fsspec-io-contracts -e harness.fsspec_io:OfflineRLE -a YOUR_AGENT -m YOUR_MODEL -k 2 -r 0
+harbor run -p tasks/nicer-crab-timing -e harness.nicer_offline:ScienceRLE -a YOUR_AGENT -m YOUR_MODEL -k 2 -r 0
+```
+
+给直接调用设置 `NICER_OFFLINE_RECEIPTS`，指向存放 NICER 隔离探针的空目录。fsspec 的 mini-SWE-agent 复跑入口和模型预算见 [软件题验证说明](research/fsspec-io/VALIDATION.md)。
+
+直接调用 Harbor 前，从仓库根目录执行 `export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"`，以加载项目内的离线后端。评审模型的认证和请求由宿主 Agent 管理，RLE 任务环境保持禁网。输出目录的 Harbor 记录保留每次运行的独立判分和分项检查。
+
+宇轩交付的同仓库题作为方法和覆盖规模参考。本项目的 fsspec 题在独立历史基线上合成。多观测 NICER 候选与单观测基线各自保留数据、对照和模型成绩。[fsspec 来源对照](research/v3/references/swe-sweep/FSSPEC-COMPARISON.md) · [NICER 多观测验证](research/nicer-joint/README.md)
+
+## 历史 V3 基线
 
 Two CPU-only Harbor tasks with separate verifier instances. [V3 provenance and baseline history](PROVENANCE-V3.md)
 
@@ -7,7 +39,7 @@ Two CPU-only Harbor tasks with separate verifier instances. [V3 provenance and b
 | `fsspec-cache-recovery` | Software engineering | Repair cache metadata ordering, exclusive creation, batch text options, and reader lifetime in a pinned fsspec checkout. |
 | `nicer-crab-timing` | Scientific computing | Reduce real NICER events to a barycentric frequency search, energy-resolved pulse profile, and phase exposure. |
 
-The task sources, hidden checks, and solution are distinct. The historical `notebook-rebase` and `settlement-desk` folders are retained for provenance. The V3 runner selects the two tasks above explicitly. Use the original repository and [V2 README](README-V2.md) to rerun the old benchmark.
+The task sources, hidden checks, and solution are distinct. The historical `notebook-rebase` and `settlement-desk` folders are retained for provenance. The explicit `./run.sh --mode controls` path keeps the V3 task selection. Use the original repository and [V2 README](README-V2.md) to rerun the old benchmark.
 
 Install Harbor 0.31.0 and Python 3.12. The official Docker path targets Linux/amd64 and uses a digest-pinned Python base image. Stage that image in the local Docker cache before an offline build. Unpack the offline wheel archive and set `V3_WHEELS` to the directory containing `cache/` and `science/`. To fetch the same hash-locked wheels during connected preparation, run `python3 -m harness.v3.prepare --online`. The default wheel directory is `vendor/v3-wheels`.
 

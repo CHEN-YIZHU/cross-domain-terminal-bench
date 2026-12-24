@@ -1,12 +1,13 @@
 # 报告排版
 
-REPORT.md 为任务要求的正式正文。REPORT.tex 由同一正文生成，PDF 用 XeLaTeX 排版。流程图与 Markdown 的 Mermaid 对应，将修复循环用图下注释表达。每次正文修改后重新生成并编译。
+根目录的 `REPORT.md` 是当前评审正文。`site/index.html` 可以直接在本地浏览器打开，用批次选择器查看逐次成绩和检查分组。旧版 `REPORT.tex` 和 `REPORT.pdf` 保留 V3 基线排版。当前评审使用独立的 PDF 文件名。
+
+网页的 [造题流程区域](site/index.html#workflow) 和评审 PDF 首页均收录原始流程图。[2486×2004 PNG](site/workflow.png)
 
 ```bash
-python3 harness/render_report.py REPORT.md report/REPORT.tex --edition V3
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=report report/REPORT.tex
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=report report/REPORT.tex
-python3 harness/finish_report.py report/REPORT.pdf
+python3 harness/render_report.py REPORT.md report/REPORT-REVIEW.tex --edition review
+xelatex -interaction=nonstopmode -halt-on-error -output-directory=report report/REPORT-REVIEW.tex
+python3 harness/finish_report.py report/REPORT-REVIEW.pdf
 ```
 
 TeX Live 需要 ctex、Fandol 中文字体、TikZ、hyperref、booktabs 和 fancyhdr。此步骤只用于报告，不参与 ./run.sh，任务及模型判分没有 TeX 依赖。

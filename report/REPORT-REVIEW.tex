@@ -1,0 +1,62 @@
+\documentclass[UTF8,fontset=fandol,zihao=5,a4paper]{ctexart}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{booktabs,graphicx,hyperref,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,positioning}
+\hypersetup{colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black,pdftitle={跨领域 Terminal-Bench 任务构建报告}}
+\linespread{1.22}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{跨领域 Terminal-Bench · 任务评审}\fancyhead[R]{实验与任务质量报告}\fancyfoot[C]{\thepage}
+\ctexset{section={format=\large\bfseries,beforeskip=12pt,afterskip=5pt}}
+
+\ctexset{
+  subsection={format=\normalsize\bfseries,beforeskip=10pt,afterskip=3pt},
+  subsubsection={format=\small\bfseries,beforeskip=5pt,afterskip=2pt}
+}
+\setlength{\parindent}{0pt}
+\begin{document}
+
+
+\begin{center}{\LARGE\bfseries 跨领域 Terminal-Bench 任务构建报告}\end{center}
+\section*{任务选择与构建流程}
+本项目选择 D1 软件工程和 D4 科学计算，各构建一道原创题。软件工程是我过去的专业工作领域，科学计算是我在本次任务中选择的非专长领域。D1 要求修复真实 fsspec 仓库并保持接口兼容。D4 要求用 NASA NICER 的真实观测完成可复核的脉冲计时分析。\par
+两题均采用 Harbor task format。每题包含 \texttt{task.toml}、公开题面 \texttt{instruction.md}、容器环境 \texttt{environment/}、参考解 \texttt{solution/} 和隐藏测试 \texttt{tests/}。Agent 只获得题面与公开工作区，隐藏测试在独立判分容器运行。软件题从上游 PR 独立构造契约和测试，科学题从真实观测定义分析目标。已按已知同仓库题与公开科学样例核对重叠范围。\par
+\begin{center}\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{report/site/workflow.png}\par\smallskip{\small 图 1　原始造题与验收流程}\end{center}
+从右侧的真实工作流调研开始。原创性审查、独立判分和逐轨迹归因是三处验收关卡，发现设计或判分缺陷时按图回退修订并复测。\par
+\clearpage
+\section*{两道题的设计与判分}
+\subsection*{D1 软件工程 · fsspec 文件发布链路}
+\subsubsection*{造题流程}
+从 fsspec 的合入 PR 抽取 56 个候选，排除已知重叠后，对剩余 44 个用 SZZ 估算缺陷存在区间。挑选能覆盖多项现存缺陷的真实提交，逐项回放修复前后行为，再只合并可共同存在的 18 项修复。用发布链路串起公开契约，独立编写测试，并逐项移除修复确认哪些缺陷能被判分识别。\par
+\subsubsection*{选题与实际价值}
+数据发布服务依赖 fsspec 在不同后端搬运、缓存和归档文件。路径类型、事务提交或句柄清理出错，会导致文件读写失败、陈旧缓存或不完整的发布。宇轩交付的同仓库历史包有 99 个缺陷和 434 个 F2P 节点，作为 Paperpipe 的方法与规模参照。本题另选基线、契约及夹具。对照中另有一道机制迁移题，独立探针在健康、注入和恢复版本分别通过 4、2、4 项。\par
+\subsubsection*{难点与可信判分}
+候选需要同时修复路径、限深遍历、边界读取、异步发布和生命周期，并保住原有行为。官方整题分为 0 或 1，要求 39 项缺陷检查 F2P、7 项隐藏回归与 1,153 项原生回归 P2P 全部通过。基线白卷保住全部 P2P，F2P 为 0/39，整题得 0。18 次逐项移除修复的回放中，17 次触发隐藏失败；另一项与已覆盖行为重叠。\par
+离线 Oracle 两次得 1。缺一项修复且预写满分标记的候选得 0，等价实现通过。GPT 在扩展预算的两次作答中均通过原生回归，却都在缓存淘汰时破坏未落盘索引。最小复现是在同一实例登记两条缓存索引，淘汰其中一条后检查另一条能否在重载后读到。\par
+\subsection*{D4 科学计算 · NICER Crab 脉冲计时}
+\subsubsection*{造题流程}
+从 NASA 归档固定光子事件、轨道与观测窗口。先做单观测质心校正、折叠与曝光验证，再把多次观测的相干拟合和留出预测作为升级候选。实测较早的三次观测外推到 8 月 14 日会偏约 0.47 圈，改用跨期观测共同拟合并独立留出一次观测。用独立时钟、近等价解和无拟合先验校准判分，再验证模型能否完成。\par
+\subsubsection*{选题与实际价值}
+用 NASA HEASARC 观测 1013010101 的真实光子、轨道和有效时间区间，产出质心时间、周期搜索、分能段折叠和相位曝光。这样的分析用于估计脉冲周期及轮廓。难点是微秒级时间精度、不规则观测窗口和正确的曝光归一化。把曝光均匀分配到相位会改变科学结果，即使折叠计数正确。\par
+\subsubsection*{非专长领域如何独立核验}
+按 NICER 时间规范核对 TT、TDB、轨道坐标及原生时间零点。参考解用 Astropy 显式计算改正项，判分用独立 PINT 实现，三组配置的时钟结果约在 21 纳秒内一致。将候选的持续观测时间按实际跨越的相位边界积分，并用短于一圈的真实窗口核对边界。公开配置选中 282,716 条光子事件、575 段有效区间，周期搜索的峰约为 29.6397 Hz。判分从原始数据复算三个配置的 18 项检查。两次 Oracle 均为 18/18，白卷得 0，均摊曝光的对照过 15/18 项，整题仍为 0。\par
+单观测版饱和后，另建候选，用三次真实观测联合拟合频率和漂移，在第四次观测上检验相位。独立 PINT 与 Oracle 时间探针最多相差 13.7 纳秒。两次 Oracle 和另一条科学等价的相干解均过 39 项，白卷与直接采用粗先验均得 0。\par
+\clearpage
+\section*{试做结果与交付}
+在新会话中独立试做，保留模型版本、工具动作、候选产物、token、耗时及独立判分。表中只列有效运行，同模型各次按执行顺序列出。两题均已有至少一个前沿模型完成两次有效试做。\par
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}\toprule
+任务及批次 & 模型 & 整题分 & 诊断结果 \\
+\midrule
+fsspec · mini-SWE & GPT-6.2 Sol & 0、0 & F2P 39/39、38/39；P2P 两次 1159/1160 \\
+fsspec · mini-SWE & DeepSeek 1017 & 0 & F2P 0/39；P2P 1160/1160；第二次进行中 \\
+NICER 单观测 · 同条件 & GPT-6.1 Sol & 1、1 & 两次 18/18 \\
+NICER 单观测 · 同条件 & DeepSeek 1017 & 1、1 & 两次 18/18 \\
+NICER 多观测 · 候选 & GPT-6.2 Sol & 1、1 & 两次 39/39；另有网关异常 \\
+\bottomrule\end{tabular*}\end{center}
+fsspec 的 GPT 两次 F2P 相差一项，均接近做完，DeepSeek 首次 1,000 步用尽而未交补丁。当前分项有模型差异，整题均为 0，样本仍不足以判断差异是否稳定。单观测 NICER 的同条件批次已饱和。多观测题仍在收集对照，两次网关异常单列，暂未替换默认任务。\par
+\subsection*{工具、模型与成本}
+构建使用 Codex、Git、Paperpipe、Python、pytest、Astropy、PINT、Harbor 0.31.0 与 RLE。构建模型的逐步档位、token 和金额未单独归集。单观测同条件试做使用 Messages Terminal、GPT-6.1 Sol 与 DeepSeek 1017，四次作答合计约 72.6 分钟。新版试做使用 mini-SWE-agent 2.4.6、GPT-6.2 Sol 与 \texttt{deepseek-v4.1-flash-1017}。同题预算为 1,000 步、12 小时，每次请求最多 128,000 输出 token，Bash 超时 120 秒。\par
+fsspec 表内三次作答合计约 180.5 分钟，网关记录约 1.063 亿输入 token（含缓存）与 57.3 万输出 token。多观测两条已验收作答另耗时合计 19.8 分钟，约 214 万输入与 3.35 万输出 token。接口未提供账单金额。\par
+\subsection*{评审复跑、已知不足与预估}
+镜像固定 digest，依赖按哈希校验。预置材料和授权后，\texttt{./run.sh} 无人值守构建、验证并汇总，默认一轮已在干净目录完成，两题各得 1、1、0、0，共有 16 条作答与判分的拒绝套接字探针。模型接口由宿主调用，CPU 作答和判分离线。早期 NICER 模型批次的内网镜像隔离不完整，证据按当时条件解释。评审 Agent 接入见 README，逐次证据见 runs 与交互报告。\par
+放弃使用合成金融原料、直接移植公开基准题，以及靠短超时或重复断言提高难度。fsspec 的候选 Python 与测试共用降权解释器，仍有判分隔离边界。预计评审复跑两题 Oracle 均为 1、白卷均为 0，强模型仍可能在单观测 NICER 上并列。题目、运行器、日志和项目级 AI 指令已归档，交付与干净克隆验收状态见仓库验收清单。\par
+\end{document}

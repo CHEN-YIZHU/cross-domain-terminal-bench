@@ -6,7 +6,7 @@ import re
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('source', type=Path)
 parser.add_argument('output', type=Path)
-parser.add_argument('--edition', choices=['V2', 'V3'], default='V2')
+parser.add_argument('--edition', choices=['V2', 'V3', 'review'], default='V2')
 args = parser.parse_args()
 
 def escape(text):
@@ -19,6 +19,9 @@ def inline(text):
         link = re.fullmatch(r'\[([^\]]+)\]\(([^)]+)\)', part)
         if link:
             label,url = link.groups()
+            if args.edition == 'review' and not url.startswith('https://'):
+                out.append(escape(label))
+                continue
             if not url.startswith('https://'):
                 repo = 'terminal-bench-v3' if args.edition == 'V3' else 'cross-domain-harbor'
                 url = f'https://github.com/CHEN-YIZHU/{repo}/blob/main/{url}'
@@ -75,6 +78,16 @@ if args.edition == 'V3':
         '归档与逐快照重放': '保留会话与产物',
     }.items():
         workflow = workflow.replace(old, new)
+elif args.edition == 'review':
+    preamble = preamble.replace('· V2', '· 任务评审')
+    preamble = preamble.replace(r'\begin{document}', r'''
+\ctexset{
+  subsection={format=\normalsize\bfseries,beforeskip=10pt,afterskip=3pt},
+  subsubsection={format=\small\bfseries,beforeskip=5pt,afterskip=2pt}
+}
+\setlength{\parindent}{0pt}
+\begin{document}
+''')
 lines = args.source.read_text().splitlines()
 parts = [preamble]
 i = 0
@@ -87,9 +100,20 @@ while i<len(lines):
     elif line.startswith('# '):
         parts.append(r'\begin{center}{\LARGE\bfseries '+inline(line[2:])+r'}\end{center}')
     elif line.startswith('## '):
-        if line.startswith('## S1 '):
+        title = line[3:]
+        if line.startswith('## S1 ') or (args.edition == 'review'
+                                         and title in ('两道题的设计与判分', '试做结果与交付')):
             parts.append(r'\clearpage')
-        parts.append(r'\section*{'+inline(line[3:])+'}')
+        parts.append(r'\section*{'+inline(title)+'}')
+    elif line.startswith('### '):
+        parts.append(r'\subsection*{'+inline(line[4:])+'}')
+    elif line.startswith('#### '):
+        parts.append(r'\subsubsection*{'+inline(line[5:])+'}')
+    elif (figure := re.fullmatch(r'!\[([^\]]+)\]\(([^)]+)\)', line)):
+        label, path = figure.groups()
+        parts.append(r'\begin{center}'
+                     r'\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{'
+                     + escape(path) + r'}\par\smallskip{\small ' + inline(label) + r'}\end{center}')
     elif line.startswith('|'):
         rows=[]
         while i<len(lines) and lines[i].startswith('|'):
