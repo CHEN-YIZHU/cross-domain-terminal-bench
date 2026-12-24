@@ -1,0 +1,140 @@
+{
+    "schema_version": 1,
+    "id": "de454057-140a-41b3-a082-0e1de1428073",
+    "task_name": "nicer-crab-timing",
+    "trial_name": "nicer-crab-timing__HuwMTnr",
+    "trial_uri": "file:///dev/shm/takehome-v3-runs/matched-v3-oversub/nicer-crab-timing-gpt-primary/nicer-crab-timing__HuwMTnr",
+    "task_id": {
+        "path": "tasks/nicer-crab-timing"
+    },
+    "source": null,
+    "task_checksum": "9f5add1fdd0df595d3832cf92071aa3c1977c74eb4ebd465c31810aca6c32f55",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks/nicer-crab-timing",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "nicer-crab-timing__HuwMTnr",
+        "trials_dir": "/dev/shm/takehome-v3-runs/matched-v3-oversub/nicer-crab-timing-gpt-primary",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.messages_agent:Terminal",
+            "import_path": null,
+            "model_name": "gpt-6.2-sol",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.v3.rle:RLE",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "5c9e4ed6-6062-4b98-90ea-6d86fcba79f4",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "messages-terminal",
+        "version": "1.6",
+        "model_info": {
+            "name": "gpt-6.2-sol",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "ServiceStreamError",
+        "exception_message": "incomplete model stream",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 808, in _run_agent_phase\n    await wait_for_real_time(\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/deadline.py\", line 56, in wait_for_real_time\n    result = await aw\n             ^^^^^^^^\n  File \"/dev/shm/takehome-v3-model-oversub/harness/messages_agent.py\", line 208, in run\n    served, usage, content, stop = await completion(\n                                   ^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/takehome-v3-model-oversub/harness/messages_agent.py\", line 114, in completion\n    raise ServiceStreamError(\nharness.messages_agent.ServiceStreamError: incomplete model stream\n",
+        "occurred_at": "2026-12-24T11:37:13.446616Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-24T11:36:11.614415Z",
+    "finished_at": "2026-12-24T11:38:05.983514Z",
+    "environment_setup": {
+        "started_at": "2026-12-24T11:36:11.719903Z",
+        "finished_at": "2026-12-24T11:36:41.948171Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-24T11:36:41.948255Z",
+        "finished_at": "2026-12-24T11:36:41.948374Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-24T11:36:41.948494Z",
+        "finished_at": "2026-12-24T11:37:13.445477Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-24T11:37:22.038192Z",
+        "finished_at": "2026-12-24T11:38:05.983485Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -1,0 +1,134 @@
+{
+  "f2p": [
+    "test_contract::test_batch_move_keeps_noop_members[False-/staged/same]",
+    "test_contract::test_batch_move_keeps_noop_members[False-memory:///staged/same]",
+    "test_contract::test_batch_move_keeps_noop_members[True-/staged/same]",
+    "test_contract::test_batch_move_keeps_noop_members[True-memory:///staged/same]",
+    "test_contract::test_deep_directory_discovery[tar]",
+    "test_contract::test_deep_directory_discovery[zip]",
+    "test_contract::test_directory_wrapper_accepts_pathlike[False-Member]",
+    "test_contract::test_directory_wrapper_accepts_pathlike[False-PurePosixPath]",
+    "test_contract::test_directory_wrapper_accepts_pathlike[True-Member]",
+    "test_contract::test_directory_wrapper_accepts_pathlike[True-PurePosixPath]",
+    "test_contract::test_directory_wrapper_pathlike_collection",
+    "test_contract::test_download_directory_pathlike_matches_string[False]",
+    "test_contract::test_download_directory_pathlike_matches_string[True]",
+    "test_contract::test_download_file_pathlike[Member]",
+    "test_contract::test_download_file_pathlike[Path]",
+    "test_contract::test_recursive_remove_preserves_uncopied_depth[False]",
+    "test_contract::test_recursive_remove_preserves_uncopied_depth[True]",
+    "test_contract::test_tar_reports_missing_link_as_missing_file[1]",
+    "test_contract::test_tar_reports_missing_link_as_missing_file[2]",
+    "test_contract::test_transaction_publish_keeps_mode[384]",
+    "test_contract::test_transaction_publish_keeps_mode[416]",
+    "test_contract::test_wrapper_transaction_visibility[True]",
+    "test_contract::test_wrapper_write_reaches_backing[ab]",
+    "test_contract::test_wrapper_write_reaches_backing[w]",
+    "test_contract::test_wrapper_write_reaches_backing[wb]",
+    "test_contract::test_zip_create_collision_and_valid_write[pipe]",
+    "test_contract::test_zip_create_collision_and_valid_write[pipe_file]",
+    "test_contract::test_zip_rejects_modes_before_effects",
+    "test_ranges_and_lifetimes::test_batch_entry_closes_handles_after_missing_second_file",
+    "test_ranges_and_lifetimes::test_batch_exit_closes_peer_after_close_error",
+    "test_ranges_and_lifetimes::test_block_fetches_respect_the_end[14-BackgroundBlockCache]",
+    "test_ranges_and_lifetimes::test_block_fetches_respect_the_end[14-BlockCache]",
+    "test_ranges_and_lifetimes::test_delimiter_split_at_first_complete_record",
+    "test_ranges_and_lifetimes::test_eviction_survives_reload[True]",
+    "test_ranges_and_lifetimes::test_file_close_releases_mapped_range",
+    "test_ranges_and_lifetimes::test_read_with_delimiter_past_end[file]",
+    "test_ranges_and_lifetimes::test_tar_closes_owned_stream_on_success_and_error[None]",
+    "test_ranges_and_lifetimes::test_tar_closes_owned_stream_on_success_and_error[compression]",
+    "test_ranges_and_lifetimes::test_wrapped_walk_respects_caller_pruning[True]"
+  ],
+  "p2p": [
+    "test_contract::test_wrapper_transaction_visibility[False]",
+    "test_ranges_and_lifetimes::test_block_fetches_respect_the_end[12-BackgroundBlockCache]",
+    "test_ranges_and_lifetimes::test_block_fetches_respect_the_end[12-BlockCache]",
+    "test_ranges_and_lifetimes::test_eviction_survives_reload[False]",
+    "test_ranges_and_lifetimes::test_read_with_delimiter_past_end[memory]",
+    "test_ranges_and_lifetimes::test_tar_keeps_borrowed_stream_open",
+    "test_ranges_and_lifetimes::test_wrapped_walk_respects_caller_pruning[False]"
+  ],
+  "families": {
+    "batch_resource_cleanup": [
+      "test_ranges_and_lifetimes::test_batch_entry_closes_handles_after_missing_second_file",
+      "test_ranges_and_lifetimes::test_batch_exit_closes_peer_after_close_error"
+    ],
+    "block_fetch_bounds": [
+      "test_ranges_and_lifetimes::test_block_fetches_respect_the_end[12-BackgroundBlockCache]",
+      "test_ranges_and_lifetimes::test_block_fetches_respect_the_end[12-BlockCache]",
+      "test_ranges_and_lifetimes::test_block_fetches_respect_the_end[14-BackgroundBlockCache]",
+      "test_ranges_and_lifetimes::test_block_fetches_respect_the_end[14-BlockCache]"
+    ],
+    "bounded_remove": [
+      "test_contract::test_recursive_remove_preserves_uncopied_depth[False]",
+      "test_contract::test_recursive_remove_preserves_uncopied_depth[True]"
+    ],
+    "deep_archive_paths": [
+      "test_contract::test_deep_directory_discovery[tar]",
+      "test_contract::test_deep_directory_discovery[zip]"
+    ],
+    "delimiter_split": [
+      "test_ranges_and_lifetimes::test_delimiter_split_at_first_complete_record"
+    ],
+    "directory_pruning": [
+      "test_ranges_and_lifetimes::test_wrapped_walk_respects_caller_pruning[False]",
+      "test_ranges_and_lifetimes::test_wrapped_walk_respects_caller_pruning[True]"
+    ],
+    "mmap_release": [
+      "test_ranges_and_lifetimes::test_file_close_releases_mapped_range"
+    ],
+    "noop_move": [
+      "test_contract::test_batch_move_keeps_noop_members[False-/staged/same]",
+      "test_contract::test_batch_move_keeps_noop_members[False-memory:///staged/same]",
+      "test_contract::test_batch_move_keeps_noop_members[True-/staged/same]",
+      "test_contract::test_batch_move_keeps_noop_members[True-memory:///staged/same]"
+    ],
+    "pathlike_directory": [
+      "test_contract::test_directory_wrapper_accepts_pathlike[False-Member]",
+      "test_contract::test_directory_wrapper_accepts_pathlike[False-PurePosixPath]",
+      "test_contract::test_directory_wrapper_accepts_pathlike[True-Member]",
+      "test_contract::test_directory_wrapper_accepts_pathlike[True-PurePosixPath]",
+      "test_contract::test_directory_wrapper_pathlike_collection"
+    ],
+    "pathlike_download": [
+      "test_contract::test_download_directory_pathlike_matches_string[False]",
+      "test_contract::test_download_directory_pathlike_matches_string[True]",
+      "test_contract::test_download_file_pathlike[Member]",
+      "test_contract::test_download_file_pathlike[Path]"
+    ],
+    "persistent_eviction": [
+      "test_ranges_and_lifetimes::test_eviction_survives_reload[False]",
+      "test_ranges_and_lifetimes::test_eviction_survives_reload[True]"
+    ],
+    "read_after_eof": [
+      "test_ranges_and_lifetimes::test_read_with_delimiter_past_end[file]",
+      "test_ranges_and_lifetimes::test_read_with_delimiter_past_end[memory]"
+    ],
+    "tar_links": [
+      "test_contract::test_tar_reports_missing_link_as_missing_file[1]",
+      "test_contract::test_tar_reports_missing_link_as_missing_file[2]"
+    ],
+    "tar_ownership": [
+      "test_ranges_and_lifetimes::test_tar_closes_owned_stream_on_success_and_error[None]",
+      "test_ranges_and_lifetimes::test_tar_closes_owned_stream_on_success_and_error[compression]",
+      "test_ranges_and_lifetimes::test_tar_keeps_borrowed_stream_open"
+    ],
+    "transaction_mode": [
+      "test_contract::test_transaction_publish_keeps_mode[384]",
+      "test_contract::test_transaction_publish_keeps_mode[416]"
+    ],
+    "wrapper_writes": [
+      "test_contract::test_wrapper_transaction_visibility[False]",
+      "test_contract::test_wrapper_transaction_visibility[True]",
+      "test_contract::test_wrapper_write_reaches_backing[ab]",
+      "test_contract::test_wrapper_write_reaches_backing[w]",
+      "test_contract::test_wrapper_write_reaches_backing[wb]"
+    ],
+    "zip_write_modes": [
+      "test_contract::test_zip_create_collision_and_valid_write[pipe]",
+      "test_contract::test_zip_create_collision_and_valid_write[pipe_file]",
+      "test_contract::test_zip_rejects_modes_before_effects"
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schema": "swe-sweep-official-prompt-assets/v1",
+  "paper_url": "https://swesweep.com/paper",
+  "paper_sha256": "e0e63197c37a2539a4b2c8a78e3e1ae60d89f1559c00dc6b252c1fe08395c1f1",
+  "official_repository": "https://github.com/facebookresearch/swe-sweep",
+  "official_commit": "b3d8ff2dd69288cd6a0c6dc4792c6eecee33bbd8",
+  "official_tree_complete": true,
+  "official_tree_sha256": "ae3c66d5ef375e4048797f4ef227a63f2d3ea861fb15712673d3c99c1486c512",
+  "official_construction_filename_candidates": [],
+  "migration_prompt": {
+    "status": "full_prompt_not_found_in_checked_public_sources",
+    "paper_section": "B.5",
+    "implementation": "existing Harbor mini-SWE-agent prompt remains local adaptation"
+  },
+  "runtime_failure_classification": {
+    "status": "no_official_prompt_found",
+    "implementation": "deterministic report and execution evidence, not semantic annotation"
+  },
+  "assets": {
+    "is_bug_lm": {
+      "section": "E.2.1",
+      "heading": "E.2.1 Pre-filtering for PRs that fix bugs (is_bug_lm)",
+      "starts_on_printed_page": 53,
+      "source": "https://swesweep.com/paper",
+      "source_kind": "official_paper_pdf_extraction",
+      "scope": "construction_annotation",
+      "normalization": [
+        "remove standalone page numbers",
+        "ASCII quote delimiters inside Jinja tags only"
+      ],
+      "files": {
+        "prompts/is_bug_lm/system.txt": "d5b216329882ab04d7e8142003eba1db84567dff5664b40022632cc086aa4526",
+        "prompts/is_bug_lm/user.raw.jinja": "1834f15c03432ebb9bbcece8a46bc30e14b13116c72455de6cf96c50ce2188df",
+        "prompts/is_bug_lm/user.jinja": "e95da8bf96c46f93dbb5e899538fabe27a4f99259280a140610708c0d397fe9c"
+      }
+    },
+    "is_single_bug": {
+      "section": "E.2.2",
+      "heading": "E.2.2 Ensuring that a bug candidate corresponds to a single unit of work (is_single_bug)",
+      "starts_on_printed_page": 54,
+      "source": "https://swesweep.com/paper",
+      "source_kind": "official_paper_pdf_extraction",
+      "scope": "construction_annotation",
+      "normalization": [
+        "remove standalone page numbers",
+        "ASCII quote delimiters inside Jinja tags only"
+      ],
+      "files": {
+        "prompts/is_single_bug/system.txt": "5cec9f74da8443a3f4e087b6281addf4ff3e8167afdeef6d80b2e0b9feea188d",
+        "prompts/is_single_bug/user.raw.jinja": "0a542af57b03d222a689142164b0a0e45a4033c496988577c83bfb51fd4b3a7a",
+        "prompts/is_single_bug/user.jinja": "0a542af57b03d222a689142164b0a0e45a4033c496988577c83bfb51fd4b3a7a"
+      }
+    },
+    "is_discoverable_bug": {
+      "section": "E.2.3",
+      "heading": "E.2.3 Ensuring that a bug candidate is discoverable (is_discoverable_bug)",
+      "starts_on_printed_page": 55,
+      "source": "https://swesweep.com/paper",
+      "source_kind": "official_paper_pdf_extraction",
+      "scope": "construction_annotation",
+      "normalization": [
+        "remove standalone page numbers",
+        "ASCII quote delimiters inside Jinja tags only"
+      ],
+      "files": {
+        "prompts/is_discoverable_bug/system.txt": "9063615c4276e9def48f608764f17c97aad324ef4517648b1536abbee6658ef6",
+        "prompts/is_discoverable_bug/user.raw.jinja": "4c3384114a13ec808c9d9539cd53ccbd504da52760ae8bd131797f09aec72372",
+        "prompts/is_discoverable_bug/user.jinja": "4c3384114a13ec808c9d9539cd53ccbd504da52760ae8bd131797f09aec72372"
+      }
+    },
+    "appropriate_tests": {
+      "section": "E.2.4",
+      "heading": "E.2.4 Ensuring that a bug instance candidate has appropriate tests (appropriate_tests)",
+      "starts_on_printed_page": 57,
+      "source": "https://swesweep.com/paper",
+      "source_kind": "official_paper_pdf_extraction",
+      "scope": "construction_annotation",
+      "normalization": [
+        "remove standalone page numbers",
+        "ASCII quote delimiters inside Jinja tags only"
+      ],
+      "files": {
+        "prompts/appropriate_tests/system.txt": "d0a5477506468e658814d7ccd07ae0e1a1b61e25fc9748288d35b6f250c91195",
+        "prompts/appropriate_tests/user.raw.jinja": "4220e97e93fd89ae4e6950f8d168649382c147a1bbda4cd89862f3dee7d1f321",
+        "prompts/appropriate_tests/user.jinja": "4220e97e93fd89ae4e6950f8d168649382c147a1bbda4cd89862f3dee7d1f321"
+      }
+    },
+    "preserves_existing_test_expectations": {
+      "section": "E.2.5",
+      "heading": "E.2.5 Ensuring that a PR leaves existing test expectations unchanged (preserves_existing_test_expectations)",
+      "starts_on_printed_page": 59,
+      "source": "https://swesweep.com/paper",
+      "source_kind": "official_paper_pdf_extraction",
+      "scope": "construction_annotation",
+      "normalization": [
+        "remove standalone page numbers",
+        "ASCII quote delimiters inside Jinja tags only"
+      ],
+      "files": {
+        "prompts/preserves_existing_test_expectations/system.txt": "605728598d17796443bfa521dcd0a89af64d21894f745a98dd93cc70c141e4d7",
+        "prompts/preserves_existing_test_expectations/user.raw.jinja": "1cbcc7921957f7610e63583397db0e8aa9bf6a344fe4e5ad915816afb73eba55",
+        "prompts/preserves_existing_test_expectations/user.jinja": "1cbcc7921957f7610e63583397db0e8aa9bf6a344fe4e5ad915816afb73eba55"
+      }
+    },
+    "bug_characteristics": {
+      "section": "E.3.1",
+      "heading": "E.3.1 Bug characteristics and evidence",
+      "starts_on_printed_page": 62,
+      "source": "https://swesweep.com/paper",
+      "source_kind": "official_paper_pdf_extraction",
+      "scope": "validation_study_not_default_admission",
+      "normalization": [
+        "remove standalone page numbers",
+        "ASCII quote delimiters inside Jinja tags only"
+      ],
+      "files": {
+        "prompts/bug_characteristics/system.txt": "be6d80f25d1e9906af382b58d82ac265468cc1b11e88efe90ff6ad71c822b610",
+        "prompts/bug_characteristics/user.raw.jinja": "b4f96e8c6c7501bb98189a003d0e5ae309a6e4ee4557dc08861cd5be0842bf7d",
+        "prompts/bug_characteristics/user.jinja": "b4f96e8c6c7501bb98189a003d0e5ae309a6e4ee4557dc08861cd5be0842bf7d"
+      }
+    },
+    "support_for_test_expectations": {
+      "section": "E.3.2",
+      "heading": "E.3.2 Support for test expectations",
+      "starts_on_printed_page": 63,
+      "source": "https://swesweep.com/paper",
+      "source_kind": "official_paper_pdf_extraction",
+      "scope": "validation_study_not_default_admission",
+      "normalization": [
+        "remove standalone page numbers",
+        "ASCII quote delimiters inside Jinja tags only"
+      ],
+      "files": {
+        "prompts/support_for_test_expectations/system.txt": "e1aaffcb80f01154ff366e62f665a1fd880d47b375451e7f51d2b7ead5f36ef2",
+        "prompts/support_for_test_expectations/user.raw.jinja": "2ec0610fb23ff034ec06af19819993ddd804b6ad47f95ae1f4eb78745f878947",
+        "prompts/support_for_test_expectations/user.jinja": "2ec0610fb23ff034ec06af19819993ddd804b6ad47f95ae1f4eb78745f878947"
+      }
+    },
+    "repository_compatibility": {
+      "section": "E.3.3",
+      "heading": "E.3.3 Compatibility within a repository",
+      "starts_on_printed_page": 63,
+      "source": "https://swesweep.com/paper",
+      "source_kind": "official_paper_pdf_extraction",
+      "scope": "validation_study_not_default_admission",
+      "normalization": [
+        "remove standalone page numbers",
+        "ASCII quote delimiters inside Jinja tags only"
+      ],
+      "files": {
+        "prompts/repository_compatibility/system.txt": "9935136df94afc888a5c8bc9b0a0321790acee376cd459f30d3f567a080d2b9f",
+        "prompts/repository_compatibility/user.raw.jinja": "0c3a2b2332141f00d1543bbc0d6b5b20b063f99ff76dd1940fadeac6b8752407",
+        "prompts/repository_compatibility/user.jinja": "0c3a2b2332141f00d1543bbc0d6b5b20b063f99ff76dd1940fadeac6b8752407"
+      }
+    },
+    "inference": {
+      "section": "E.1",
+      "source": "https://swesweep.com/prompt/",
+      "scope": "benchmark_solver_only_not_patch_migration",
+      "files": {
+        "prompts/inference/user.txt": "9cd7cc2f7827856e1efb3e6f8050f34c5f20f01b17f3d3bab23527185da865ba",
+        "prompts/inference/system.txt": "99ab083d13bfa6380512c2fda7e462d7a2c18cb2b9ceef1fe6c90a9c87e17272"
+      }
+    }
+  },
+  "activation": {
+    "current_stage": "historical snapshot selection and executable images",
+    "quality_annotations_running": false,
+    "policy": "use official E.2 system/user templates for the corresponding future annotations",
+    "quality_model": "deepseek-v4.1-flash-1017",
+    "independent_reviews": 2,
+    "panel_policy_source": "explicit user override",
+    "existing_jobs": "retain frozen prompts and request/response evidence"
+  }
+}

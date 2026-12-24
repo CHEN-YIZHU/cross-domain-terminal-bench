@@ -1,0 +1,147 @@
+"""Host-side Messages API agent. Only the public instruction and terminal results are sent."""
+import asyncio
+import json
+import os
+import shlex
+import time
+from datetime import datetime, timezone
+
+import httpx
+from harbor.agents.base import BaseAgent
+
+SYSTEM = """You are a coding agent working in an offline Linux terminal. Complete the user's
+task in /app. Use the terminal to inspect, implement and test. Each command starts a new
+bash shell in /app. Files persist across commands. Only the specified submission will
+be graded. Do not attempt to access grading infrastructure. Finish with a concise report."""
+TOOL = dict(name="terminal", description="Run a bash command in the workspace (120s timeout).",
+            input_schema={"type": "object", "properties": {"command": {"type": "string"}},
+                          "required": ["command"], "additionalProperties": False})
+MAX_TURNS = 64
+MAX_TOKENS = 16384
+# Capture file changes inside the workspace, never execute submitted code on the host.
+SNAPSHOT = """import json, pathlib, base64, stat
+data={}
+for f in sorted(pathlib.Path('/app').rglob('*')):
+    if f.is_symlink() or not stat.S_ISREG(f.stat().st_mode):
+        continue
+    if f.stat().st_size > 1024*1024:
+        data[str(f)] = {'size': f.stat().st_size}
+        continue
+    raw=f.read_bytes()
+    try: data[str(f)]=raw.decode('utf8')
+    except UnicodeError: data[str(f)]={'base64':base64.b64encode(raw).decode()}
+print(json.dumps(data))
+"""
+
+
+def connection():
+    # Never include headers, URLs or raw HTTP errors in the evidence.
+    key = os.environ[os.environ.get("BENCH_KEY_ENV", "ANTHROPIC_API_KEY")]
+    url = os.environ["ANTHROPIC_BASE_URL"].rstrip("/") + "/v1/messages"
+    headers = {"anthropic-version": "2023-06-01", "x-api-key": key}
+    for line in os.getenv("ANTHROPIC_CUSTOM_HEADERS", "").splitlines():
+        if line.strip():
+            k, v = line.split(":", 1)
+            headers[k.strip()] = v.strip()
+    return url, headers
+
+
+class Terminal(BaseAgent):
+    @staticmethod
+    def name():
+        return "messages-terminal"
+
+    def version(self):
+        return "1.0"
+
+    async def setup(self, environment):
+        if not self.model_name:
+            raise ValueError("Specify the exact model ID")
+        connection()
+
+    async def run(self, instruction, environment, context):
+        start = time.monotonic()
+        self.logs_dir.mkdir(exist_ok=True, parents=True)
+        trace = self.logs_dir / "observable.jsonl"
+
+        def log(event, **data):
+            with trace.open("a", encoding="utf8") as f:
+                print(json.dumps(dict(event=event, utc=datetime.now(timezone.utc).isoformat(),
+                                      seconds=round(time.monotonic()-start, 3), **data),
+                                 ensure_ascii=False), file=f)
+
+        files = {}
+
+        async def snapshot():
+            r = await environment.exec("python3 -ISB -c " + shlex.quote(SNAPSHOT), timeout_sec=30)
+            if r.return_code:
+                raise RuntimeError("workspace snapshot failed")
+            now = json.loads(r.stdout)
+            changes = {p: now.get(p) for p in sorted(files.keys() | now.keys())
+                       if files.get(p) != now.get(p)}
+            files.clear()
+            files.update(now)
+            log("files", changes=changes)
+
+        url, headers = connection()
+        messages = [dict(role="user", content=instruction)]
+        model = self.model_name
+        params = dict(model=model, max_tokens=MAX_TOKENS, tools=[TOOL], system=SYSTEM)
+        log("start", **params, instruction=instruction, max_turns=MAX_TURNS, version=self.version())
+        await snapshot()
+        context.n_input_tokens = context.n_cache_tokens = context.n_output_tokens = 0
+        calls = 0
+        async with httpx.AsyncClient(timeout=300, trust_env=False) as client:
+            for turn in range(1, MAX_TURNS + 1):
+                try:
+                    response = await client.post(url, headers=headers, json={**params, "messages": messages})
+                    if response.status_code != 200:
+                        raise RuntimeError("HTTP " + str(response.status_code))
+                    body = response.json()
+                    usage = body["usage"]
+                    content = [b for b in body["content"] if b["type"] in ("text", "tool_use")]
+                    stop = body["stop_reason"]
+                except Exception as exc:
+                    log("service_error", turn=turn, kind=type(exc).__name__,
+                        status=getattr(locals().get("response"), "status_code", None))
+                    raise RuntimeError("model service failed") from None
+                counts = {k: v for k,v in usage.items() if type(v) is int and "tokens" in k}
+                log("assistant", turn=turn, model=body["model"], usage=counts, content=content, stop=stop)
+                if body["model"] != model:
+                    raise RuntimeError("unexpected model ID")
+                cache = counts.get("cache_read_input_tokens", 0)
+                context.n_input_tokens += counts["input_tokens"] + cache + counts.get("cache_creation_input_tokens", 0)
+                context.n_cache_tokens += cache
+                context.n_output_tokens += counts["output_tokens"]
+                # Only public text and tool calls enter the visible transcript.
+                messages.append(dict(role="assistant", content=content))
+                results = []
+                for b in content:
+                    if b["type"] != "tool_use":
+                        continue
+                    calls += 1
+                    command = b["input"].get("command")
+                    if b["name"] != TOOL["name"] or type(command) is not str:
+                        res = {"error": "Expected a terminal command string"}
+                    else:
+                        try:
+                            r = await environment.exec(command, timeout_sec=120)
+                            res = dict(exit=r.return_code, stdout=r.stdout, stderr=r.stderr)
+                        except asyncio.TimeoutError:
+                            res = {"error": "command timed out after 120s"}
+                    log("terminal", turn=turn, tool_use_id=b["id"], result=res)
+                    await snapshot()
+                    results.append(dict(type="tool_result", tool_use_id=b["id"],
+                                        content=json.dumps(res, ensure_ascii=False)))
+                if results:
+                    messages.append(dict(role="user", content=results))
+                    continue
+                if stop not in ("end_turn", "stop_sequence", "max_tokens") or not content:
+                    raise RuntimeError("unexpected empty response or stop reason")
+                break
+            else:
+                stop = "turn_limit"
+            context.metadata = dict(turns=turn, tool_calls=calls, stop=stop, model=model)
+            log("finish", **context.metadata, input_tokens=context.n_input_tokens,
+                output_tokens=context.n_output_tokens, cache_read=context.n_cache_tokens,
+                cost_usd=None, cost_reason="service supplied no billing amount")

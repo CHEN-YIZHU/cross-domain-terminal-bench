@@ -1,0 +1,27 @@
+Agent 'messages-terminal' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'messages-terminal' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  2/2 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:51:25 0:00:00
+adhoc • messages-terminal • deepseek-v4.1-flash
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      2 │          0 │ 0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     2 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 51m 25s
+Results written to 
+/dev/shm/takehome-v3-runs/matched-v3-oversub/fsspec-cache-recovery-ds1017-primar
+y/result.json
+Inspect results by running `harbor view 
+/dev/shm/takehome-v3-runs/matched-v3-oversub`
+Share results by running `harbor upload 
+/dev/shm/takehome-v3-runs/matched-v3-oversub/fsspec-cache-recovery-ds1017-primar
+y`
+

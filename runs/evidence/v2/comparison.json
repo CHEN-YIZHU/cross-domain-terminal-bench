@@ -1,0 +1,286 @@
+{
+  "all_attempts": {
+    "agent_seconds": 34620.01,
+    "cache": 46479744,
+    "calls": 1479,
+    "count": 48,
+    "input": 49138427,
+    "output": 5295289,
+    "snapshots": 287
+  },
+  "confirm notebook-rebase": {
+    "fisher_p": 1.0,
+    "groups": {
+      "deepseek-v4.1-flash-1214": {
+        "agent_seconds_median": 1157.857,
+        "calls_median": 56,
+        "first_seconds_median": 368.0935,
+        "input_median": 1848032,
+        "invalid": 0,
+        "n": 5,
+        "output_median": 178579,
+        "passed": 3,
+        "trials": [
+          "notebook-rebase__Py8rG8Q",
+          "notebook-rebase__aK9EuoA",
+          "notebook-rebase__nJ6RCfp",
+          "notebook-rebase__okgY93r",
+          "notebook-rebase__vLDSwhU"
+        ],
+        "wilson95": [
+          0.2307,
+          0.8824
+        ]
+      },
+      "gpt-6.1-sol": {
+        "agent_seconds_median": 83.864,
+        "calls_median": 5,
+        "first_seconds_median": 43.92,
+        "input_median": 48821,
+        "invalid": 0,
+        "n": 5,
+        "output_median": 4206,
+        "passed": 4,
+        "trials": [
+          "notebook-rebase__EyFWM8E",
+          "notebook-rebase__XEYWjne",
+          "notebook-rebase__f253ytw",
+          "notebook-rebase__kQ9x42V",
+          "notebook-rebase__sQhsTk3"
+        ],
+        "wilson95": [
+          0.3755,
+          0.9638
+        ]
+      }
+    }
+  },
+  "confirm settlement-desk": {
+    "fisher_p": 1.0,
+    "groups": {
+      "deepseek-v4.1-flash-1214": {
+        "agent_seconds_median": 1179.5815,
+        "calls_median": 65.5,
+        "first_seconds_median": 631.8615,
+        "input_median": 2723141.0,
+        "invalid": 1,
+        "n": 4,
+        "output_median": 201095.0,
+        "passed": 4,
+        "trials": [
+          "settlement-desk__5LyJprx",
+          "settlement-desk__Lf7RgVZ",
+          "settlement-desk__TyyLwG8",
+          "settlement-desk__o5Bfq8G"
+        ],
+        "wilson95": [
+          0.5101,
+          1
+        ]
+      },
+      "gpt-6.1-sol": {
+        "agent_seconds_median": 90.777,
+        "calls_median": 5,
+        "first_seconds_median": 52.473,
+        "input_median": 57548,
+        "invalid": 0,
+        "n": 5,
+        "output_median": 4693,
+        "passed": 5,
+        "trials": [
+          "settlement-desk__5GuUnxC",
+          "settlement-desk__63uBLRG",
+          "settlement-desk__8fvbU9c",
+          "settlement-desk__WeFRavr",
+          "settlement-desk__k8bgVYw"
+        ],
+        "wilson95": [
+          0.5655,
+          1
+        ]
+      }
+    }
+  },
+  "ds1017 notebook-rebase": {
+    "fisher_p": 1.0,
+    "groups": {
+      "deepseek-v4.1-flash-1017": {
+        "agent_seconds_median": 1566.097,
+        "calls_median": 61.5,
+        "first_seconds_median": 861.76,
+        "input_median": 1679633.5,
+        "invalid": 1,
+        "n": 4,
+        "output_median": 263848.5,
+        "passed": 3,
+        "trials": [
+          "notebook-rebase__2kY93Qv",
+          "notebook-rebase__dGnJr3A",
+          "notebook-rebase__kfi37TR",
+          "notebook-rebase__zgdMtXv"
+        ],
+        "wilson95": [
+          0.3006,
+          0.9544
+        ]
+      },
+      "gpt-6.1-sol": {
+        "agent_seconds_median": 83.15,
+        "calls_median": 5,
+        "first_seconds_median": 79.059,
+        "input_median": 49018,
+        "invalid": 0,
+        "n": 5,
+        "output_median": 3815,
+        "passed": 4,
+        "trials": [
+          "notebook-rebase__MZYCYgA",
+          "notebook-rebase__SsRJgoP",
+          "notebook-rebase__VGcuxss",
+          "notebook-rebase__ykQaaPb",
+          "notebook-rebase__zMNrWXv"
+        ],
+        "wilson95": [
+          0.3755,
+          0.9638
+        ]
+      }
+    }
+  },
+  "ds1017 settlement-desk": {
+    "fisher_p": 1.0,
+    "groups": {
+      "deepseek-v4.1-flash-1017": {
+        "agent_seconds_median": 1446.138,
+        "calls_median": 64,
+        "first_seconds_median": 601.697,
+        "input_median": 2288393,
+        "invalid": 2,
+        "n": 3,
+        "output_median": 252755,
+        "passed": 3,
+        "trials": [
+          "settlement-desk__bVc6hx7",
+          "settlement-desk__i3zZJiM",
+          "settlement-desk__xaP7cwi"
+        ],
+        "wilson95": [
+          0.4385,
+          1
+        ]
+      },
+      "gpt-6.1-sol": {
+        "agent_seconds_median": 96.714,
+        "calls_median": 5,
+        "first_seconds_median": 51.67,
+        "input_median": 61650,
+        "invalid": 0,
+        "n": 5,
+        "output_median": 4892,
+        "passed": 5,
+        "trials": [
+          "settlement-desk__4oZ4haB",
+          "settlement-desk__5f4BSsR",
+          "settlement-desk__N7a2WuG",
+          "settlement-desk__XDN9JkB",
+          "settlement-desk__Xp2f5vC"
+        ],
+        "wilson95": [
+          0.5655,
+          1
+        ]
+      }
+    }
+  },
+  "pilot notebook-rebase": {
+    "fisher_p": 1.0,
+    "groups": {
+      "deepseek-v4.1-flash-1214": {
+        "agent_seconds_median": 897.5184999999999,
+        "calls_median": 34.5,
+        "first_seconds_median": 1051.631,
+        "input_median": 1262432.0,
+        "invalid": 0,
+        "n": 2,
+        "output_median": 134462.0,
+        "passed": 1,
+        "trials": [
+          "notebook-rebase__5gJcSc5",
+          "notebook-rebase__bHhBre8"
+        ],
+        "wilson95": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "gpt-6.1-sol": {
+        "agent_seconds_median": 86.8715,
+        "calls_median": 5.0,
+        "first_seconds_median": 63.98650000000001,
+        "input_median": 53279.0,
+        "invalid": 0,
+        "n": 2,
+        "output_median": 4073.0,
+        "passed": 2,
+        "trials": [
+          "notebook-rebase__kz5gfPW",
+          "notebook-rebase__pQGesPx"
+        ],
+        "wilson95": [
+          0.3424,
+          1
+        ]
+      }
+    }
+  },
+  "pilot settlement-desk": {
+    "fisher_p": 1.0,
+    "groups": {
+      "deepseek-v4.1-flash-1214": {
+        "agent_seconds_median": 1518.929,
+        "calls_median": 55.5,
+        "first_seconds_median": 569.6675,
+        "input_median": 1929691.5,
+        "invalid": 0,
+        "n": 2,
+        "output_median": 248070.0,
+        "passed": 2,
+        "trials": [
+          "settlement-desk__mPBo7g9",
+          "settlement-desk__vjqhZsB"
+        ],
+        "wilson95": [
+          0.3424,
+          1
+        ]
+      },
+      "gpt-6.1-sol": {
+        "agent_seconds_median": 91.322,
+        "calls_median": 5.0,
+        "first_seconds_median": 53.19799999999999,
+        "input_median": 56209.5,
+        "invalid": 0,
+        "n": 2,
+        "output_median": 4906.0,
+        "passed": 2,
+        "trials": [
+          "settlement-desk__B57RmBs",
+          "settlement-desk__ah2RHtL"
+        ],
+        "wilson95": [
+          0.3424,
+          1
+        ]
+      }
+    }
+  },
+  "total": {
+    "agent_seconds": 27419.981,
+    "cache": 38861184,
+    "calls": 1244,
+    "input": 41203216,
+    "invalid": 4,
+    "output": 4210492,
+    "valid": 44
+  }
+}

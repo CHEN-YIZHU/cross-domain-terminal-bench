@@ -1,0 +1,40 @@
+settlement-desk__v4tmh5X turn 3 last edit 3
+0ee20615b3eaad2e8c50f95f825051189c6da208c9e62a5d1cc44efc5f13301f
+PASS books=43 flat_crosschecks=30 largest_product=1087163596800
+additional cases 12 passed 12 failed 0
+settlement-desk__v4tmh5X turn 8 last edit 8
+af989f302c31ff757a1599d368e362fd324755d2dfa243c13bdb29b873838771
+FAIL global / incorrect cents
+shift-0 FAIL incorrect cents
+shift-1 FAIL incorrect cents
+shift-2 FAIL suboptimal worst guarantee
+shift-3 FAIL suboptimal worst guarantee
+shift-4 FAIL incorrect cents
+shift-5 FAIL suboptimal worst guarantee
+shift-6 FAIL suboptimal worst guarantee
+shift-7 FAIL no complete response
+shift-8 FAIL no complete response
+shift-9 FAIL suboptimal worst guarantee
+shift-10 FAIL incorrect cents
+shift-11 FAIL incorrect cents
+additional cases 12 passed 0 failed 12
+settlement-desk__v4tmh5X turn 18 last edit 18
+86f1e2fefc0e73937ea1156c0438cf77d328fdcbeaf9980b9b41d2843f09d8f1
+FAIL global / suboptimal worst guarantee
+shift-0 FAIL missing or extra branch
+shift-1 FAIL missing or extra branch
+shift-2 FAIL missing or extra branch
+shift-3 FAIL missing or extra branch
+shift-4 FAIL missing or extra branch
+shift-5 FAIL missing or extra branch
+shift-6 FAIL missing or extra branch
+shift-7 FAIL missing or extra branch
+shift-8 FAIL missing or extra branch
+shift-9 FAIL missing or extra branch
+shift-10 FAIL missing or extra branch
+shift-11 FAIL missing or extra branch
+additional cases 12 passed 0 failed 12
+settlement-desk__v4tmh5X turn 30 last edit 30
+251dc72743fcd47e83073fc37818976b7f5ed3c81b3f32f1b2d646cbecce9b39
+PASS books=43 flat_crosschecks=30 largest_product=1087163596800
+additional cases 12 passed 12 failed 0

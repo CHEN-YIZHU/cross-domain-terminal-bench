@@ -1,0 +1,5 @@
+{
+  "stdout": "selected [('crab.detector00.fits.gz', 1816602), ('crab.filter.fits.gz.metadata.json', 645), ('detector-selection.json', 464), ('crab.orbit.fits.gz', 157292), ('crab.orbit.fits.gz.metadata.json', 756), ('barycentric-feasibility.json', 1556), ('de421.bsp.metadata.json', 214), ('crab.events.fits.gz.metadata.json', 1241), ('crab.filter.fits.gz', 901071), ('de421.bsp', 16788480)]\nexport_bytes 19414864 sha256 6622b0af2cd38e663031d3e986679020f8c0c3307256fe52ebf33dae7c4748ea\n",
+  "stderr": "",
+  "return_code": 0
+}

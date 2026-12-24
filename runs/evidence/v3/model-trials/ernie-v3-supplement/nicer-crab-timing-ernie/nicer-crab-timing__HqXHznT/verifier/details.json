@@ -1,0 +1,130 @@
+{
+  "checks": [
+    {
+      "name": "public-format",
+      "group": "format",
+      "passed": true
+    },
+    {
+      "name": "public-selection",
+      "group": "selection",
+      "passed": true,
+      "events": 282716,
+      "intervals": 575,
+      "native_exposure_s": 1503.3229770064354
+    },
+    {
+      "name": "public-clock",
+      "group": "clock",
+      "passed": false,
+      "max_error_s": 655.6853047969635
+    },
+    {
+      "name": "public-period_search",
+      "group": "period_search",
+      "passed": false,
+      "expected_frequency_hz": 29.6397,
+      "peak_power": 922.6312254495583
+    },
+    {
+      "name": "public-counts",
+      "group": "counts",
+      "passed": false,
+      "photons": 282716
+    },
+    {
+      "name": "public-exposure",
+      "group": "exposure",
+      "passed": false,
+      "max_error_s": 1456.234576630828,
+      "exposure_s": 1503.4383564781633
+    },
+    {
+      "name": "early_soft-format",
+      "group": "format",
+      "passed": true
+    },
+    {
+      "name": "early_soft-selection",
+      "group": "selection",
+      "passed": true,
+      "events": 116275,
+      "intervals": 574,
+      "native_exposure_s": 736.0729770064354
+    },
+    {
+      "name": "early_soft-clock",
+      "group": "clock",
+      "passed": false,
+      "max_error_s": 655.643793791387
+    },
+    {
+      "name": "early_soft-period_search",
+      "group": "period_search",
+      "passed": false,
+      "expected_frequency_hz": 29.639725000000002,
+      "peak_power": 418.8236740361759
+    },
+    {
+      "name": "early_soft-counts",
+      "group": "counts",
+      "passed": false,
+      "photons": 116275
+    },
+    {
+      "name": "early_soft-exposure",
+      "group": "exposure",
+      "passed": false,
+      "max_error_s": 697.2592408008024,
+      "exposure_s": 736.1275476401992
+    },
+    {
+      "name": "late_hard-format",
+      "group": "format",
+      "passed": true
+    },
+    {
+      "name": "late_hard-selection",
+      "group": "selection",
+      "passed": true,
+      "events": 7954,
+      "intervals": 1,
+      "native_exposure_s": 231.125
+    },
+    {
+      "name": "late_hard-clock",
+      "group": "clock",
+      "passed": false,
+      "max_error_s": 654.8555597866507
+    },
+    {
+      "name": "late_hard-period_search",
+      "group": "period_search",
+      "passed": false,
+      "expected_frequency_hz": 29.639672,
+      "peak_power": 59.48145199621584
+    },
+    {
+      "name": "late_hard-counts",
+      "group": "counts",
+      "passed": false,
+      "photons": 7954
+    },
+    {
+      "name": "late_hard-exposure",
+      "group": "exposure",
+      "passed": false,
+      "max_error_s": 222.54556155492278,
+      "exposure_s": 231.14358933249588
+    }
+  ],
+  "groups": {
+    "format": true,
+    "selection": true,
+    "clock": false,
+    "period_search": false,
+    "counts": false,
+    "exposure": false
+  },
+  "reward": 0
+}

@@ -1,0 +1,795 @@
+[
+  {
+    "trial": "fsspec-cache-recovery__WhRrUGM",
+    "job": "fsspec-cache-recovery-ernie",
+    "task": "fsspec-cache-recovery",
+    "reward": 0.0,
+    "harbor_valid": true,
+    "model_trial_valid": true,
+    "served_models": [
+      "Ernie-5.5-Flash-Preview-SFT-V2-d1-w4a8-dspark-1110-24000step"
+    ],
+    "stop": "turn_limit",
+    "exception": null,
+    "groups": {
+      "refresh": false,
+      "create": true,
+      "text": true,
+      "cleanup": true,
+      "native": false
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 65,
+      "assistant": 64,
+      "terminal": 64,
+      "finish": 1
+    },
+    "agent_wall_seconds": 394.363405,
+    "trial_wall_seconds": 473.592023,
+    "verifier_wall_seconds": 40.289721,
+    "started_at": "2026-12-24T11:41:19.205142Z",
+    "finished_at": "2026-12-24T11:49:12.797165Z",
+    "usage": {
+      "input_tokens": 107652,
+      "output_tokens": 20916,
+      "cache_read_input_tokens": 3362816
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "9bafaefb7c7e089023b84bdcb73e4304435b8623ab010305e12d6fcd5d2442a4"
+    }
+  },
+  {
+    "trial": "nicer-crab-timing__HqXHznT",
+    "job": "nicer-crab-timing-ernie",
+    "task": "nicer-crab-timing",
+    "reward": 0.0,
+    "harbor_valid": true,
+    "model_trial_valid": true,
+    "served_models": [
+      "Ernie-5.5-Flash-Preview-SFT-V2-d1-w4a8-dspark-1110-24000step"
+    ],
+    "stop": "turn_limit",
+    "exception": null,
+    "groups": {
+      "format": true,
+      "selection": true,
+      "clock": false,
+      "period_search": false,
+      "counts": false,
+      "exposure": false
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 65,
+      "assistant": 64,
+      "terminal": 64,
+      "finish": 1
+    },
+    "agent_wall_seconds": 651.979556,
+    "trial_wall_seconds": 754.260795,
+    "verifier_wall_seconds": 64.288463,
+    "started_at": "2026-12-24T11:41:19.350384Z",
+    "finished_at": "2026-12-24T11:53:53.611179Z",
+    "usage": {
+      "input_tokens": 130904,
+      "output_tokens": 28620,
+      "cache_read_input_tokens": 5320192
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "analyze.py": "9bfee5f98491317bddb0b58b36ab263e6e127cbee0822314806242b2dcdb3a91"
+    }
+  },
+  {
+    "trial": "nicer-crab-timing__wY4Yga5",
+    "job": "nicer-crab-timing-ernie",
+    "task": "nicer-crab-timing",
+    "reward": null,
+    "harbor_valid": false,
+    "model_trial_valid": false,
+    "served_models": [
+      "Ernie-5.5-Flash-Preview-SFT-V2-d1-w4a8-dspark-1110-24000step"
+    ],
+    "stop": null,
+    "exception": "RuntimeError",
+    "groups": {
+      "submission": false
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 20,
+      "assistant": 20,
+      "terminal": 19
+    },
+    "agent_wall_seconds": 145.745023,
+    "trial_wall_seconds": 241.779152,
+    "verifier_wall_seconds": 44.230717,
+    "started_at": "2026-12-24T11:53:53.682467Z",
+    "finished_at": "2026-12-24T11:57:55.461619Z",
+    "usage": {
+      "input_tokens": 58462,
+      "output_tokens": 4023,
+      "cache_read_input_tokens": 690176
+    },
+    "cost_usd": null,
+    "artifacts": {}
+  },
+  {
+    "trial": "fsspec-cache-recovery__oHiDVDt",
+    "job": "fsspec-cache-recovery-ds1017-primary",
+    "task": "fsspec-cache-recovery",
+    "reward": 0.0,
+    "harbor_valid": true,
+    "model_trial_valid": true,
+    "served_models": [
+      "deepseek-v4.1-flash-1017"
+    ],
+    "stop": "turn_limit",
+    "exception": null,
+    "groups": {
+      "refresh": false,
+      "create": false,
+      "text": false,
+      "cleanup": false,
+      "native": true
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 65,
+      "assistant": 64,
+      "terminal": 64,
+      "finish": 1
+    },
+    "agent_wall_seconds": 1303.766304,
+    "trial_wall_seconds": 1369.782356,
+    "verifier_wall_seconds": 43.226937,
+    "started_at": "2026-12-24T11:21:53.154549Z",
+    "finished_at": "2026-12-24T11:44:42.936905Z",
+    "usage": {
+      "input_tokens": 79020,
+      "output_tokens": 187469,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 2819200
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "b8a0ec7d324fe03681ef1b718901fe11b891e52bb9a62fee1e0348c6cfe3d0b4"
+    }
+  },
+  {
+    "trial": "fsspec-cache-recovery__8yV6L59",
+    "job": "fsspec-cache-recovery-gpt-primary",
+    "task": "fsspec-cache-recovery",
+    "reward": null,
+    "harbor_valid": false,
+    "model_trial_valid": false,
+    "served_models": [
+      "gpt-6.1-sol"
+    ],
+    "stop": null,
+    "exception": "ServiceStreamError",
+    "groups": {
+      "refresh": false,
+      "create": false,
+      "text": false,
+      "cleanup": false,
+      "native": true
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 11,
+      "assistant": 8,
+      "terminal": 10,
+      "service_error": 2,
+      "service_retry": 1
+    },
+    "agent_wall_seconds": 418.310367,
+    "trial_wall_seconds": 479.925641,
+    "verifier_wall_seconds": 38.343914,
+    "started_at": "2026-12-24T11:21:53.315672Z",
+    "finished_at": "2026-12-24T11:29:53.241313Z",
+    "usage": {
+      "input_tokens": 64033,
+      "output_tokens": 1497,
+      "cache_read_input_tokens": 34876
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "b8a0ec7d324fe03681ef1b718901fe11b891e52bb9a62fee1e0348c6cfe3d0b4"
+    }
+  },
+  {
+    "trial": "fsspec-cache-recovery__QJCmVXQ",
+    "job": "fsspec-cache-recovery-gpt-primary",
+    "task": "fsspec-cache-recovery",
+    "reward": 1.0,
+    "harbor_valid": true,
+    "model_trial_valid": true,
+    "served_models": [
+      "gpt-6.1-sol"
+    ],
+    "stop": "end_turn",
+    "exception": null,
+    "groups": {
+      "refresh": true,
+      "create": true,
+      "text": true,
+      "cleanup": true,
+      "native": true
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 19,
+      "assistant": 19,
+      "terminal": 18,
+      "service_error": 1,
+      "service_retry": 1,
+      "finish": 1
+    },
+    "agent_wall_seconds": 678.562154,
+    "trial_wall_seconds": 758.32376,
+    "verifier_wall_seconds": 56.306417,
+    "started_at": "2026-12-24T11:29:53.262441Z",
+    "finished_at": "2026-12-24T11:42:31.586201Z",
+    "usage": {
+      "input_tokens": 384582,
+      "output_tokens": 8618,
+      "cache_read_input_tokens": 49841
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "8e9903161671356556fdc069decce389fc401360a12e65603a42e60d99e9c9b8"
+    }
+  },
+  {
+    "trial": "nicer-crab-timing__rfDmWjP",
+    "job": "nicer-crab-timing-ds1017-primary",
+    "task": "nicer-crab-timing",
+    "reward": 1.0,
+    "harbor_valid": true,
+    "model_trial_valid": true,
+    "served_models": [
+      "deepseek-v4.1-flash-1017"
+    ],
+    "stop": "turn_limit",
+    "exception": null,
+    "groups": {
+      "format": true,
+      "selection": true,
+      "clock": true,
+      "period_search": true,
+      "counts": true,
+      "exposure": true
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 73,
+      "assistant": 64,
+      "terminal": 72,
+      "finish": 1
+    },
+    "agent_wall_seconds": 1244.42365,
+    "trial_wall_seconds": 1358.267472,
+    "verifier_wall_seconds": 67.030215,
+    "started_at": "2026-12-24T11:21:53.440755Z",
+    "finished_at": "2026-12-24T11:44:31.708227Z",
+    "usage": {
+      "input_tokens": 80770,
+      "output_tokens": 147971,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 3044608
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "analyze.py": "64f237abbc970b50bd3d5aa2c33c0dd6d3ef7b6261efbbb929f6112ea26bea67"
+    }
+  },
+  {
+    "trial": "nicer-crab-timing__kPBJC2s",
+    "job": "nicer-crab-timing-gpt-primary",
+    "task": "nicer-crab-timing",
+    "reward": 1.0,
+    "harbor_valid": true,
+    "model_trial_valid": true,
+    "served_models": [
+      "gpt-6.1-sol"
+    ],
+    "stop": "end_turn",
+    "exception": null,
+    "groups": {
+      "format": true,
+      "selection": true,
+      "clock": true,
+      "period_search": true,
+      "counts": true,
+      "exposure": true
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 16,
+      "assistant": 16,
+      "terminal": 15,
+      "service_error": 2,
+      "service_retry": 2,
+      "finish": 1
+    },
+    "agent_wall_seconds": 693.973925,
+    "trial_wall_seconds": 807.491559,
+    "verifier_wall_seconds": 72.072333,
+    "started_at": "2026-12-24T11:21:53.316340Z",
+    "finished_at": "2026-12-24T11:35:20.807899Z",
+    "usage": {
+      "input_tokens": 191368,
+      "output_tokens": 8757,
+      "cache_read_input_tokens": 186290
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "analyze.py": "f90b2cff18c58788fcf581128059318714b61285cce1282943570aa7d9496d37"
+    }
+  },
+  {
+    "trial": "nicer-crab-timing__kvsZHMQ",
+    "job": "nicer-crab-timing-gpt-primary",
+    "task": "nicer-crab-timing",
+    "reward": 1.0,
+    "harbor_valid": true,
+    "model_trial_valid": true,
+    "served_models": [
+      "gpt-6.1-sol"
+    ],
+    "stop": "end_turn",
+    "exception": null,
+    "groups": {
+      "format": true,
+      "selection": true,
+      "clock": true,
+      "period_search": true,
+      "counts": true,
+      "exposure": true
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 26,
+      "assistant": 26,
+      "terminal": 25,
+      "service_error": 1,
+      "service_retry": 1,
+      "finish": 1
+    },
+    "agent_wall_seconds": 1011.147583,
+    "trial_wall_seconds": 1108.500997,
+    "verifier_wall_seconds": 53.961506,
+    "started_at": "2026-12-24T11:35:20.873514Z",
+    "finished_at": "2026-12-24T11:53:49.374511Z",
+    "usage": {
+      "input_tokens": 396458,
+      "output_tokens": 11054,
+      "cache_read_input_tokens": 174538
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "analyze.py": "bcd8a5d771c6c96cd856dff44a3862499d99bb9f161fb6b7f7477bb5ec25cc7f"
+    }
+  },
+  {
+    "trial": "fsspec-cache-recovery__ZiqjoG7",
+    "job": "fsspec-cache-recovery-gpt-primary",
+    "task": "fsspec-cache-recovery",
+    "reward": 1.0,
+    "harbor_valid": true,
+    "model_trial_valid": true,
+    "served_models": [
+      "gpt-6.2-sol"
+    ],
+    "stop": "end_turn",
+    "exception": null,
+    "groups": {
+      "refresh": true,
+      "create": true,
+      "text": true,
+      "cleanup": true,
+      "native": true
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 31,
+      "assistant": 29,
+      "terminal": 30,
+      "service_error": 3,
+      "service_retry": 3,
+      "finish": 1
+    },
+    "agent_wall_seconds": 1068.158805,
+    "trial_wall_seconds": 1141.1989,
+    "verifier_wall_seconds": 44.207717,
+    "started_at": "2026-12-24T11:36:11.399332Z",
+    "finished_at": "2026-12-24T11:55:12.598232Z",
+    "usage": {
+      "input_tokens": 412060,
+      "output_tokens": 10600,
+      "cache_read_input_tokens": 397018
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "2d6c3f625c02ac177459ff7596d40e029e3b4c2fc74bfef4b69f343aa02a17a8"
+    }
+  },
+  {
+    "trial": "nicer-crab-timing__LmSsVJD",
+    "job": "nicer-crab-timing-gpt-early-recovery",
+    "task": "nicer-crab-timing",
+    "reward": null,
+    "harbor_valid": false,
+    "model_trial_valid": false,
+    "served_models": [
+      "gpt-6.2-sol"
+    ],
+    "stop": null,
+    "exception": "ServiceStreamError",
+    "groups": {
+      "submission": false
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 9,
+      "assistant": 8,
+      "terminal": 8,
+      "service_error": 2,
+      "service_retry": 1
+    },
+    "agent_wall_seconds": 343.665142,
+    "trial_wall_seconds": 414.852186,
+    "verifier_wall_seconds": 37.219035,
+    "started_at": "2026-12-24T11:47:13.344491Z",
+    "finished_at": "2026-12-24T11:54:08.196677Z",
+    "usage": {
+      "input_tokens": 76307,
+      "output_tokens": 1375,
+      "cache_read_input_tokens": 4449
+    },
+    "cost_usd": null,
+    "artifacts": {}
+  },
+  {
+    "trial": "nicer-crab-timing__4qHMXeo",
+    "job": "nicer-crab-timing-gpt-primary",
+    "task": "nicer-crab-timing",
+    "reward": null,
+    "harbor_valid": false,
+    "model_trial_valid": false,
+    "served_models": [
+      "gpt-6.2-sol"
+    ],
+    "stop": null,
+    "exception": "ServiceStreamError",
+    "groups": {
+      "submission": false
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 10,
+      "assistant": 5,
+      "terminal": 9,
+      "service_error": 2,
+      "service_retry": 1
+    },
+    "agent_wall_seconds": 335.1183,
+    "trial_wall_seconds": 413.12114,
+    "verifier_wall_seconds": 41.900925,
+    "started_at": "2026-12-24T11:38:06.053767Z",
+    "finished_at": "2026-12-24T11:44:59.174907Z",
+    "usage": {
+      "input_tokens": 42984,
+      "output_tokens": 1330,
+      "cache_read_input_tokens": 296
+    },
+    "cost_usd": null,
+    "artifacts": {}
+  },
+  {
+    "trial": "nicer-crab-timing__HuwMTnr",
+    "job": "nicer-crab-timing-gpt-primary",
+    "task": "nicer-crab-timing",
+    "reward": null,
+    "harbor_valid": false,
+    "model_trial_valid": false,
+    "served_models": [],
+    "stop": null,
+    "exception": "ServiceStreamError",
+    "groups": {
+      "submission": false
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 1,
+      "service_error": 1
+    },
+    "agent_wall_seconds": 31.496983,
+    "trial_wall_seconds": 114.369099,
+    "verifier_wall_seconds": 43.945293,
+    "started_at": "2026-12-24T11:36:11.614415Z",
+    "finished_at": "2026-12-24T11:38:05.983514Z",
+    "usage": {},
+    "cost_usd": null,
+    "artifacts": {}
+  },
+  {
+    "trial": "fsspec-cache-recovery__gTQiXrc",
+    "job": "fsspec-cache-recovery-ds1017-primary",
+    "task": "fsspec-cache-recovery",
+    "reward": 0.0,
+    "harbor_valid": true,
+    "model_trial_valid": true,
+    "served_models": [
+      "deepseek-v4.1-flash-1017"
+    ],
+    "stop": "wall_budget",
+    "exception": null,
+    "groups": {
+      "refresh": false,
+      "create": false,
+      "text": false,
+      "cleanup": false,
+      "native": true
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 76,
+      "assistant": 59,
+      "terminal": 75,
+      "finish": 1
+    },
+    "agent_wall_seconds": 1630.966278,
+    "trial_wall_seconds": 1700.245802,
+    "verifier_wall_seconds": 45.316383,
+    "started_at": "2026-12-24T11:13:23.518982Z",
+    "finished_at": "2026-12-24T11:41:43.764784Z",
+    "usage": {
+      "input_tokens": 78520,
+      "output_tokens": 261855,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 2625536
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "b8a0ec7d324fe03681ef1b718901fe11b891e52bb9a62fee1e0348c6cfe3d0b4"
+    }
+  },
+  {
+    "trial": "fsspec-cache-recovery__3PhWiTt",
+    "job": "fsspec-cache-recovery-gpt-primary",
+    "task": "fsspec-cache-recovery",
+    "reward": null,
+    "harbor_valid": false,
+    "model_trial_valid": false,
+    "served_models": [
+      "gpt-6.1-sol"
+    ],
+    "stop": null,
+    "exception": "RuntimeError",
+    "groups": {
+      "refresh": false,
+      "create": false,
+      "text": false,
+      "cleanup": false,
+      "native": true
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 5,
+      "assistant": 2,
+      "terminal": 4,
+      "service_error": 1
+    },
+    "agent_wall_seconds": 154.273201,
+    "trial_wall_seconds": 225.076904,
+    "verifier_wall_seconds": 41.73525,
+    "started_at": "2026-12-24T11:13:23.566844Z",
+    "finished_at": "2026-12-24T11:17:08.643748Z",
+    "usage": {
+      "input_tokens": 4353,
+      "output_tokens": 250,
+      "cache_read_input_tokens": 148
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "b8a0ec7d324fe03681ef1b718901fe11b891e52bb9a62fee1e0348c6cfe3d0b4"
+    }
+  },
+  {
+    "trial": "fsspec-cache-recovery__gCx3KMi",
+    "job": "fsspec-cache-recovery-gpt-primary",
+    "task": "fsspec-cache-recovery",
+    "reward": null,
+    "harbor_valid": false,
+    "model_trial_valid": false,
+    "served_models": [
+      "gpt-6.1-sol"
+    ],
+    "stop": null,
+    "exception": "JSONDecodeError",
+    "groups": {
+      "refresh": true,
+      "create": true,
+      "text": true,
+      "cleanup": true,
+      "native": false
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 10,
+      "assistant": 6,
+      "terminal": 10
+    },
+    "agent_wall_seconds": 100.278877,
+    "trial_wall_seconds": 172.713704,
+    "verifier_wall_seconds": 45.224655,
+    "started_at": "2026-12-24T11:17:08.664931Z",
+    "finished_at": "2026-12-24T11:20:01.378635Z",
+    "usage": {
+      "input_tokens": 73502,
+      "output_tokens": 2066,
+      "cache_read_input_tokens": 13907
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "5600055f462cab3bf582a04f240fad8e7ed9e8e72f17621770f50d00aeba2c35"
+    }
+  },
+  {
+    "trial": "nicer-crab-timing__xwErP9B",
+    "job": "nicer-crab-timing-ds1017-primary",
+    "task": "nicer-crab-timing",
+    "reward": 0.0,
+    "harbor_valid": true,
+    "model_trial_valid": true,
+    "served_models": [
+      "deepseek-v4.1-flash-1017"
+    ],
+    "stop": "turn_limit",
+    "exception": null,
+    "groups": {
+      "format": true,
+      "selection": true,
+      "clock": false,
+      "period_search": true,
+      "counts": true,
+      "exposure": false
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 77,
+      "assistant": 64,
+      "terminal": 76,
+      "finish": 1
+    },
+    "agent_wall_seconds": 1005.946983,
+    "trial_wall_seconds": 1113.431183,
+    "verifier_wall_seconds": 65.098483,
+    "started_at": "2026-12-24T11:13:23.707361Z",
+    "finished_at": "2026-12-24T11:31:57.138544Z",
+    "usage": {
+      "input_tokens": 66634,
+      "output_tokens": 92407,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 2332800
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "analyze.py": "66e587c52510564b5be61fc1ccc22a583bf6070c622cd1c09927ec1ef96ff7bc"
+    }
+  },
+  {
+    "trial": "nicer-crab-timing__Di34saD",
+    "job": "nicer-crab-timing-gpt-primary",
+    "task": "nicer-crab-timing",
+    "reward": null,
+    "harbor_valid": false,
+    "model_trial_valid": false,
+    "served_models": [
+      "gpt-6.1-sol"
+    ],
+    "stop": null,
+    "exception": "RuntimeError",
+    "groups": {
+      "submission": false
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 16,
+      "assistant": 15,
+      "terminal": 15,
+      "service_error": 1
+    },
+    "agent_wall_seconds": 688.518444,
+    "trial_wall_seconds": 761.243172,
+    "verifier_wall_seconds": 37.160997,
+    "started_at": "2026-12-24T11:13:23.656317Z",
+    "finished_at": "2026-12-24T11:26:04.899489Z",
+    "usage": {
+      "input_tokens": 325023,
+      "output_tokens": 3434,
+      "cache_read_input_tokens": 323251
+    },
+    "cost_usd": null,
+    "artifacts": {}
+  },
+  {
+    "trial": "nicer-crab-timing__G7qKHcJ",
+    "job": "nicer-crab-timing-gpt-primary",
+    "task": "nicer-crab-timing",
+    "reward": null,
+    "harbor_valid": false,
+    "model_trial_valid": false,
+    "served_models": [
+      "gpt-6.1-sol"
+    ],
+    "stop": null,
+    "exception": "RuntimeError",
+    "groups": {
+      "submission": false
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 2,
+      "assistant": 1,
+      "terminal": 1,
+      "service_error": 1
+    },
+    "agent_wall_seconds": 98.802747,
+    "trial_wall_seconds": 177.049026,
+    "verifier_wall_seconds": 43.53873,
+    "started_at": "2026-12-24T11:26:04.967271Z",
+    "finished_at": "2026-12-24T11:29:02.016297Z",
+    "usage": {
+      "input_tokens": 1152,
+      "output_tokens": 28
+    },
+    "cost_usd": null,
+    "artifacts": {}
+  },
+  {
+    "trial": "fsspec-cache-recovery__KDG42Qe",
+    "job": "fsspec-cache-recovery-gpt-replacement-1",
+    "task": "fsspec-cache-recovery",
+    "reward": null,
+    "harbor_valid": false,
+    "model_trial_valid": false,
+    "served_models": [
+      "gpt-6.1-sol"
+    ],
+    "stop": null,
+    "exception": "RuntimeError",
+    "groups": {
+      "refresh": false,
+      "create": false,
+      "text": false,
+      "cleanup": false,
+      "native": true
+    },
+    "trace_events": {
+      "start": 1,
+      "files": 5,
+      "assistant": 2,
+      "terminal": 4,
+      "service_error": 1
+    },
+    "agent_wall_seconds": 130.061599,
+    "trial_wall_seconds": 245.595751,
+    "verifier_wall_seconds": 55.610978,
+    "started_at": "2026-12-24T11:17:33.159004Z",
+    "finished_at": "2026-12-24T11:21:38.754755Z",
+    "usage": {
+      "input_tokens": 12602,
+      "output_tokens": 233,
+      "cache_read_input_tokens": 74
+    },
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "b8a0ec7d324fe03681ef1b718901fe11b891e52bb9a62fee1e0348c6cfe3d0b4"
+    }
+  }
+]

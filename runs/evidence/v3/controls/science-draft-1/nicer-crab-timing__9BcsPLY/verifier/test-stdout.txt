@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/tests/grade.py", line 199, in <module>
+    result(grade())
+           ^^^^^^^
+  File "/tests/grade.py", line 94, in grade
+    clock = reference_clock(ev.header, float(starts[0]), float(stops[-1]))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tests/grade.py", line 49, in reference_clock
+    spline = CubicSpline(knots, pint_clock(knots) - (knots - lo))
+                                ^^^^^^^^^^^^^^^^^
+  File "/tests/grade.py", line 43, in pint_clock
+    times = get_TOAs_array(tt, obs=name, ephem=str(DATA / "de421.bsp"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.12/site-packages/pint/toa.py", line 3008, in get_TOAs_array
+    t.compute_TDBs(method=tdb_method, ephem=ephem)
+  File "/opt/miniconda3/lib/python3.12/site-packages/pint/toa.py", line 2317, in compute_TDBs
+    tdbs[grp] = site.get_TDBs(grpmjds, method=method, ephem=ephem)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.12/site-packages/pint/observatory/__init__.py", line 491, in get_TDBs
+    return self._get_TDB_default(t, ephem)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.12/site-packages/pint/observatory/satellite_obs.py", line 370, in _get_TDB_default
+    pos = self.get_gcrs(t, ephem=ephem)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.12/site-packages/pint/observatory/satellite_obs.py", line 388, in get_gcrs
+    self._check_bounds(t)
+  File "/opt/miniconda3/lib/python3.12/site-packages/pint/observatory/satellite_obs.py", line 365, in _check_bounds
+    raise ValueError("Bad extrapolation of S/C file.")
+ValueError: Bad extrapolation of S/C file.

@@ -1,0 +1,127 @@
+{
+    "schema_version": 1,
+    "id": "b83a7f76-51cd-4021-bdd8-f9b8fb4dcd5f",
+    "task_name": "notebook-rebase",
+    "trial_name": "notebook-rebase__wzBpbah",
+    "trial_uri": "file:///project/runs/20261223T144111308059Z/isolation/notebook-rebase__wzBpbah",
+    "task_id": {
+        "path": "tasks/notebook-rebase"
+    },
+    "source": "tasks",
+    "task_checksum": "111da715f7059f9641ff4e357639a3bddc1f7a9e4318a3095eaf4167705f54eb",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks/notebook-rebase",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tasks"
+        },
+        "trial_name": "notebook-rebase__wzBpbah",
+        "trials_dir": "runs/20261223T144111308059Z/isolation",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.reviewer:NegativeControl",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.nsbox:Namespace",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "aa2b09a0-d526-42bd-841f-7e84d9807229",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "negative-control",
+        "version": "1",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-23T14:42:22.235549Z",
+    "finished_at": "2026-12-23T14:42:24.959709Z",
+    "environment_setup": {
+        "started_at": "2026-12-23T14:42:22.322275Z",
+        "finished_at": "2026-12-23T14:42:22.661109Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-23T14:42:22.661203Z",
+        "finished_at": "2026-12-23T14:42:22.661304Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-23T14:42:22.661436Z",
+        "finished_at": "2026-12-23T14:42:22.847689Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-23T14:42:23.172076Z",
+        "finished_at": "2026-12-23T14:42:24.959678Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

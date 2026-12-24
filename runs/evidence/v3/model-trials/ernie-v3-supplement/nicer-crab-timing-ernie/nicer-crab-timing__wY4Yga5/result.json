@@ -1,0 +1,140 @@
+{
+    "schema_version": 1,
+    "id": "ce60e555-2b55-48c6-9180-ee1394f85140",
+    "task_name": "nicer-crab-timing",
+    "trial_name": "nicer-crab-timing__wY4Yga5",
+    "trial_uri": "file:///dev/shm/takehome-v3-runs/ernie-v3-supplement/nicer-crab-timing-ernie/nicer-crab-timing__wY4Yga5",
+    "task_id": {
+        "path": "tasks/nicer-crab-timing"
+    },
+    "source": null,
+    "task_checksum": "9f5add1fdd0df595d3832cf92071aa3c1977c74eb4ebd465c31810aca6c32f55",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks/nicer-crab-timing",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "nicer-crab-timing__wY4Yga5",
+        "trials_dir": "/dev/shm/takehome-v3-runs/ernie-v3-supplement/nicer-crab-timing-ernie",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.messages_agent:Terminal",
+            "import_path": null,
+            "model_name": "Ernie-5.5-Flash-Preview-SFT-V2-d1-w4a8-dspark-1110-24000step",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.v3.rle:RLE",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "6047728d-c914-4e5f-8719-fea8c34ede43",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "messages-terminal",
+        "version": "1.6",
+        "model_info": {
+            "name": "Ernie-5.5-Flash-Preview-SFT-V2-d1-w4a8-dspark-1110-24000step",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 748638,
+        "n_cache_tokens": 690176,
+        "n_output_tokens": 4023,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "RuntimeError",
+        "exception_message": "RLE exec failed; inspect local receipt /dev/shm/v3-rle-wibbci9t/state.json",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 808, in _run_agent_phase\n    await wait_for_real_time(\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/deadline.py\", line 56, in wait_for_real_time\n    result = await aw\n             ^^^^^^^^\n  File \"/dev/shm/takehome-v3-model-oversub/harness/messages_agent.py\", line 247, in run\n    r = await environment.exec(command, timeout_sec=120)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/takehome-v3-model-oversub/harness/v3/rle.py\", line 108, in exec\n    await self._call(\"exec\", \"--file\", script, \"--output\", result, \"--timeout\", timeout_sec or 120)\n  File \"/dev/shm/takehome-v3-model-oversub/harness/v3/rle.py\", line 53, in _call\n    raise RuntimeError(f\"RLE {action} failed; inspect local receipt {self.receipt}\")\nRuntimeError: RLE exec failed; inspect local receipt /dev/shm/v3-rle-wibbci9t/state.json\n",
+        "occurred_at": "2026-12-24T11:56:46.747091Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-24T11:53:53.682467Z",
+    "finished_at": "2026-12-24T11:57:55.461619Z",
+    "environment_setup": {
+        "started_at": "2026-12-24T11:53:53.742736Z",
+        "finished_at": "2026-12-24T11:54:21.000183Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-24T11:54:21.000243Z",
+        "finished_at": "2026-12-24T11:54:21.000351Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-24T11:54:21.000475Z",
+        "finished_at": "2026-12-24T11:56:46.745498Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-24T11:57:11.230887Z",
+        "finished_at": "2026-12-24T11:57:55.461604Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

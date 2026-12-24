@@ -1,0 +1,32 @@
+Agent 'messages-terminal' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'messages-terminal' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  2/2 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:15:38 0:00:00
+adhoc • messages-terminal • gpt-6.1-sol
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      2 │          2 │ 0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     2 │
+└────────┴───────┘
+
+┏━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception    ┃ Count ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━┩
+│ RuntimeError │     2 │
+└──────────────┴───────┘
+
+Job Info
+Total runtime: 15m 38s
+Results written to 
+/dev/shm/takehome-v3-runs/matched-v3-primary/nicer-crab-timing-gpt-primary/resul
+t.json
+Inspect results by running `harbor view 
+/dev/shm/takehome-v3-runs/matched-v3-primary`
+Share results by running `harbor upload 
+/dev/shm/takehome-v3-runs/matched-v3-primary/nicer-crab-timing-gpt-primary`
+

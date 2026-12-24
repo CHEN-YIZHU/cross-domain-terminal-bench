@@ -1,0 +1,13 @@
+{
+  "checks": [
+    {
+      "name": "source artifact",
+      "group": "submission",
+      "passed": false
+    }
+  ],
+  "groups": {
+    "submission": false
+  },
+  "reward": 0
+}

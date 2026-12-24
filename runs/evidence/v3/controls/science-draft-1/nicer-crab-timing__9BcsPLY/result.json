@@ -1,0 +1,133 @@
+{
+    "schema_version": 1,
+    "id": "aeaae4f8-fb07-4f6c-b263-190542b94ac7",
+    "task_name": "nicer-crab-timing",
+    "trial_name": "nicer-crab-timing__9BcsPLY",
+    "trial_uri": "file:///dev/shm/takehome-v3-runs/science-draft-1/nicer-crab-timing__9BcsPLY",
+    "task_id": {
+        "path": "tasks/nicer-crab-timing"
+    },
+    "source": null,
+    "task_checksum": "528f322101b919373c46d9ecaf73ee56c201b14fd1153560e1c340667d845d1e",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks/nicer-crab-timing",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "nicer-crab-timing__9BcsPLY",
+        "trials_dir": "/dev/shm/takehome-v3-runs/science-draft-1",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.v3.rle:RLE",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "624ccf7c-4cf1-44c5-9ac0-2e0f19caecb9",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "RewardFileNotFoundError",
+        "exception_message": "No reward file found at /dev/shm/takehome-v3-runs/science-draft-1/nicer-crab-timing__9BcsPLY/verifier/reward.txt or /dev/shm/takehome-v3-runs/science-draft-1/nicer-crab-timing__9BcsPLY/verifier/reward.json",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 624, in run\n    await self._run()\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 52, in _run\n    await self._run_verifier()\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 102, in _run_verifier\n    self.result.verifier_result = await self._run_separate_verifier(\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 1139, in _run_separate_verifier\n    return await self._verify_with_timeout(verifier, timeout_sec)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 1032, in _verify_with_timeout\n    return await wait_for_real_time(verifier.verify(), timeout=timeout_sec)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/deadline.py\", line 56, in wait_for_real_time\n    result = await aw\n             ^^^^^^^^\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/verifier/verifier.py\", line 306, in verify\n    raise RewardFileNotFoundError(\nharbor.verifier.verifier.RewardFileNotFoundError: No reward file found at /dev/shm/takehome-v3-runs/science-draft-1/nicer-crab-timing__9BcsPLY/verifier/reward.txt or /dev/shm/takehome-v3-runs/science-draft-1/nicer-crab-timing__9BcsPLY/verifier/reward.json\n",
+        "occurred_at": "2026-12-24T11:04:45.304809Z",
+        "policy": {
+            "should_retry": false,
+            "should_grade": true,
+            "has_valid_reward": false
+        }
+    },
+    "started_at": "2026-12-24T11:03:13.979288Z",
+    "finished_at": "2026-12-24T11:04:45.305768Z",
+    "environment_setup": {
+        "started_at": "2026-12-24T11:03:14.093017Z",
+        "finished_at": "2026-12-24T11:03:41.845217Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-24T11:03:41.845289Z",
+        "finished_at": "2026-12-24T11:03:41.845379Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-24T11:03:41.845486Z",
+        "finished_at": "2026-12-24T11:03:46.080218Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-24T11:03:54.116212Z",
+        "finished_at": "2026-12-24T11:04:45.279214Z"
+    },
+    "step_results": null,
+    "reward_valid": false
+}

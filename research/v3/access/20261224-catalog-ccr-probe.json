@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-24T08:21:12.277317+00:00",
+  "executor": "remote-agent",
+  "catalog_access": "SQLite mode=ro&immutable=1, indexed lookup only",
+  "catalog": "/root/paddlejob/pfsl3space/catalogs/deepswe_full_v1/catalog.sqlite",
+  "sample": {
+    "id": 24403,
+    "candidate_id": "cat-da4426b0ac75966b5e66dd3b",
+    "repo": "pallets/jinja",
+    "instance_id": "pallets__jinja-1013",
+    "base_commit": "a486b37458f7712b331752ca851f3a333bebaffd"
+  },
+  "registry_access": "Authenticated read-only manifest and config GET via existing CCR helper",
+  "immutable_ref": "ccr-2y3xupwh-pub.cnc.bj.baidubce.com/swe-agent-dev/swe-images-python-rebuild@sha256:a05cf6b290a5b02dd3533e39689bcbd074bcbffa422fc171deb7d63af4128c17",
+  "platform": "linux/amd64",
+  "layers": 23,
+  "rle_pull_tested": false,
+  "public_benchmark_deduplication_complete": false,
+  "admitted_as_task": false,
+  "limitations": [
+    "Successful metadata access does not establish layer pull or RLE launch success.",
+    "The Jinja record is only an access probe; source admission remains subject to public-benchmark exclusion."
+  ],
+  "credential_values_recorded": false
+}

@@ -1,0 +1,10 @@
+{"rejected": "snapshot-only", "reason": "incorrect fields"}
+{"rejected": "rewrite entire SQL line", "reason": "outside authorized span"}
+{"accepted": "split two replacements into four reversed edits"}
+{"rejected": "global replace", "reason": "outside authorized span"}
+{"rejected": "boolean version", "reason": "stale version or response type"}
+{"rejected": "single favorable greedy matching", "reason": "incorrect cents"}
+{"rejected": "future T5 used without asking", "reason": "incorrect cents"}
+{"rejected": "non-binding leaf underpaid by one cent", "reason": "incorrect cents"}
+{"rejected": "two P queries plus one Q query", "reason": "invalid or excessive query"}
+{"rejected": "guarantee only without payment schedule", "reason": "missing or extra ID"}

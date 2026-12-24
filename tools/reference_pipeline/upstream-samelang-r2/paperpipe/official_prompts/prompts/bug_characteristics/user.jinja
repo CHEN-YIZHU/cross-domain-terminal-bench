@@ -1,0 +1,14 @@
+Read the blind packet at {{ packet_path }}, then inspect only
+{{ repository_path }}. The packet contains the exact effective F2P test diff and
+the node IDs confirmed to fail before the fix and pass afterward.
+Group equivalent parameterized nodes, and cover every packet node ID exactly once
+across groups. Within each group, enumerate every distinct caller-visible behavior
+graded by the test and categorize all evidence that makes it discoverable. Classify
+the bug by its primary observable failure, not by the shape of an unseen fix.
+Your final JSON must validate against this schema:
+{{ response_schema }}
+Before submitting, use ‘nl -ba FILE‘ to verify every cited line range and copy its
+exact contiguous text, including punctuation and spacing. Write the JSON object to
+{{ response_path }}. When it is complete, submit with this exact final command by
+itself:
+printf ’COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n’; cat {{ response_path }}

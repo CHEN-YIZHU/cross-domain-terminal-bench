@@ -1,0 +1,22 @@
+<issue_text>
+<note>
+The issue / PR text. Context only; the benchmark agent never sees this, and it
+is not evidence that a bug exists — the proof must be in the repository.
+</note>
+{{ issue_text }}
+</issue_text>
+<test_patch>
+<note>
+The tests ADDED to validate the fix. This is what the benchmark grades, so
+judge against this.
+</note>
+{{ test_patch }}
+</test_patch>
+<gold_patch>
+<note>
+The gold (fix) patch. May include unrelated, untested changes — ignore those.
+</note>
+{{ gold_patch }}
+</gold_patch>
+Decide whether the behavior asserted by the added tests is the fix for a
+discoverable, inherent bug of one of the four kinds.

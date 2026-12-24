@@ -1,0 +1,46 @@
+settlement-desk__bQNcp37 turn 45 last edit 45
+2750570deae254f063acac87baf2993d60156cc228c671ae0783154e7c18a565
+FAIL global / unsolicited output
+shift-0 FAIL unsolicited output
+shift-1 FAIL unsolicited output
+shift-2 FAIL unsolicited output
+shift-3 FAIL unsolicited output
+shift-4 FAIL unsolicited output
+shift-5 FAIL unsolicited output
+shift-6 FAIL unsolicited output
+shift-7 FAIL unsolicited output
+shift-8 FAIL unsolicited output
+shift-9 FAIL unsolicited output
+shift-10 FAIL unsolicited output
+shift-11 FAIL unsolicited output
+additional cases 12 passed 0 failed 12
+settlement-desk__bQNcp37 turn 46 last edit 46
+0311afaca23575a24b3f953011d5175b4431e2872c63f4defd78b0ae6b63b661
+PASS books=43 flat_crosschecks=30 largest_product=1087163596800
+additional cases 12 passed 12 failed 0
+settlement-desk__bQNcp37 turn 48 last edit 48
+8e99f87bcfc3db18901925edf27ef93fc9b3186b6bc113a728d814f7b3fa4ea0
+FAIL global / suboptimal worst guarantee
+shift-0 FAIL suboptimal worst guarantee
+shift-1 FAIL suboptimal worst guarantee
+shift-2 FAIL suboptimal worst guarantee
+shift-3 FAIL suboptimal worst guarantee
+shift-4 FAIL suboptimal worst guarantee
+shift-5 FAIL suboptimal worst guarantee
+shift-6 FAIL suboptimal worst guarantee
+shift-7 FAIL suboptimal worst guarantee
+shift-8 FAIL suboptimal worst guarantee
+shift-10 FAIL suboptimal worst guarantee
+shift-11 FAIL suboptimal worst guarantee
+additional cases 12 passed 1 failed 11
+settlement-desk__bQNcp37 turn 49 last edit 49
+94d5c13b956b516b7ea54cabfcebb2ebf170f8b7cafba37d2f9648702d8b1ed6
+FAIL conditional / suboptimal worst guarantee
+shift-1 FAIL suboptimal worst guarantee
+shift-2 FAIL suboptimal worst guarantee
+shift-4 FAIL suboptimal worst guarantee
+shift-5 FAIL suboptimal worst guarantee
+shift-6 FAIL suboptimal worst guarantee
+shift-7 FAIL suboptimal worst guarantee
+shift-11 FAIL suboptimal worst guarantee
+additional cases 12 passed 5 failed 7

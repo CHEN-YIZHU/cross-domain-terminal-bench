@@ -1,0 +1,127 @@
+{
+    "schema_version": 1,
+    "id": "8d3c8323-9e47-42a7-acc1-539e08b51e55",
+    "task_name": "fsspec-cache-recovery",
+    "trial_name": "fsspec-cache-recovery__EKLpWUk",
+    "trial_uri": "file:///dev/shm/takehome-v3-runs/release-clean-controls/fsspec-cache-recovery-nop/fsspec-cache-recovery__EKLpWUk",
+    "task_id": {
+        "path": "tasks/fsspec-cache-recovery"
+    },
+    "source": null,
+    "task_checksum": "a490b5d4f5584277f871c6f1980adc0a3794fe87f6156ab93397033e453c71a4",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks/fsspec-cache-recovery",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "fsspec-cache-recovery__EKLpWUk",
+        "trials_dir": "/dev/shm/takehome-v3-runs/release-clean-controls/fsspec-cache-recovery-nop",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.v3.rle:RLE",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "4c9c1504-f38c-47d7-8e9c-13e19336c0bf",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-24T12:09:24.166695Z",
+    "finished_at": "2026-12-24T12:10:35.708948Z",
+    "environment_setup": {
+        "started_at": "2026-12-24T12:09:24.216332Z",
+        "finished_at": "2026-12-24T12:09:39.352316Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-24T12:09:39.352385Z",
+        "finished_at": "2026-12-24T12:09:39.352473Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-24T12:09:39.352593Z",
+        "finished_at": "2026-12-24T12:09:39.356013Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-24T12:09:48.302994Z",
+        "finished_at": "2026-12-24T12:10:35.708929Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -1,0 +1,1 @@
+Explore the code, find as many real bugs as you can, and fix them by editing the source files in place.

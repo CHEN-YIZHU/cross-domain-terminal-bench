@@ -1,0 +1,11 @@
+diagnostic only, removing the orphan assignment from a temporary copy 5f91da88ee8e895358596a46f8d89bf370043b8bf11ac7f33abd0c434517ba1c
+bd2bc5a95252e8acaaf24c12a2374c083773a04f4b8350e1ccdf00610f5861e8
+FAIL conditional / suboptimal worst guarantee
+shift-1 FAIL suboptimal worst guarantee
+shift-2 FAIL suboptimal worst guarantee
+shift-4 FAIL suboptimal worst guarantee
+shift-5 FAIL suboptimal worst guarantee
+shift-6 FAIL suboptimal worst guarantee
+shift-7 FAIL suboptimal worst guarantee
+shift-11 FAIL suboptimal worst guarantee
+additional cases 12 passed 5 failed 7

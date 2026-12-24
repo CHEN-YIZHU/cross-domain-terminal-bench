@@ -1,0 +1,364 @@
+{
+  "source_root": "/root/paddlejob/pfsl3-root/sunyuxuan03/sunyuxuan03/swe-seed-mechanism-transfer-20261120-samelang-r2/releases/samelang-r2",
+  "copied_at_utc": "2026-12-24T09:01:06.761838+00:00",
+  "scope": "mtnative and paperpipe source packages only; no credentials, queues, tasks, seeds or runtime state",
+  "remote_operation": "read-only in-memory archive; no writes or source program execution",
+  "files": {
+    "mtnative/__init__.py": {
+      "sha256": "5a033743f55ead6311b90e42b75633faf696c5180ef02cddae5c17c48987d7dc",
+      "bytes": 824
+    },
+    "mtnative/agentrun.py": {
+      "sha256": "ad5a285a5dc1716ce7fa22cabf9fd712d8bfdfb9659862738787b033b245003c",
+      "bytes": 5357
+    },
+    "mtnative/bug.py": {
+      "sha256": "63ad6a97c404558b3dabfe80e2f0159244cd83c30b8f361960ebd9e6f0043171",
+      "bytes": 43584
+    },
+    "mtnative/catalog_retrieval.py": {
+      "sha256": "a1dd45a10a52a8ecd434e783444af3ccc731286c8e9ea739c59ed3c2c22859f1",
+      "bytes": 22769
+    },
+    "mtnative/catalogue.py": {
+      "sha256": "de74c884410796a8a6b8491d3e863c59fe23cb2ea4a7280ce60ef406368d1056",
+      "bytes": 8089
+    },
+    "mtnative/common.py": {
+      "sha256": "c085e2bc23905cd581cb7a6bb9130885d4ed2a1cfcef1bfa9a079169da7d69c8",
+      "bytes": 4604
+    },
+    "mtnative/compose.py": {
+      "sha256": "0a6f856b588834dfe07cf6e7da0bedd1292b17c5a038c57a9c69802b78db83a6",
+      "bytes": 20556
+    },
+    "mtnative/dockerfile.py": {
+      "sha256": "0e36dad7aa55b74b507e28a251fa80b801761ccd8b6abe89f8d52134845328d5",
+      "bytes": 5217
+    },
+    "mtnative/drive.py": {
+      "sha256": "41044072d024431694ad2766737916763443a7e7699d04a3c33da632a1ee925a",
+      "bytes": 27720
+    },
+    "mtnative/env.py": {
+      "sha256": "30cf3945cb8e997bb4c41074e8095922b470460184dd1ab063548926e72f5626",
+      "bytes": 27926
+    },
+    "mtnative/fixture.py": {
+      "sha256": "c2e968c283393a6d3a617b718cc7c4efae012e1c676a3b3be602483cd64d05ec",
+      "bytes": 3069
+    },
+    "mtnative/images.py": {
+      "sha256": "e3d41de18d9adb3cf24670a7b8bc2cb485f7d0a1db5f8ca3e6b229225a43ff0f",
+      "bytes": 3881
+    },
+    "mtnative/langs.py": {
+      "sha256": "8f7d4faf921fbc25c2d42d0e27c1f6d85fdd15fd4b476b73346089ffc07f46ca",
+      "bytes": 20047
+    },
+    "mtnative/llm.py": {
+      "sha256": "33ad169df8df7fb9dc168637384e80245d13691f58d5b72c67953687f772150c",
+      "bytes": 1366
+    },
+    "mtnative/mapping.py": {
+      "sha256": "f7b20248dc0726cb18369ec75aadcd85ed818c9eb865ede8d8a62eea886b809a",
+      "bytes": 11044
+    },
+    "mtnative/mirror.py": {
+      "sha256": "70a796972ef212d13cc1147552ef74121acdf761e338689f5192befb37d17af7",
+      "bytes": 10255
+    },
+    "mtnative/package.py": {
+      "sha256": "293fc7fd5c4f0ceecdd8477b50bca0e05e5c49b5ed695675d1cdc96792774958",
+      "bytes": 19752
+    },
+    "mtnative/publish.py": {
+      "sha256": "17e192bcbae6ed647a455196ca93e56b4da66cca012e868d0d53aeb81e805e8a",
+      "bytes": 107
+    },
+    "mtnative/remote/driver.py": {
+      "sha256": "b94669425e0de68cf36bc1c72f617a34ece4dc0ffd99ef2482e49cfffa0665d6",
+      "bytes": 10660
+    },
+    "mtnative/remote/ftool.py": {
+      "sha256": "c9c040f679aab62cf43725e837fad6f6d80adf6cb96913de105840451a32c657",
+      "bytes": 44471
+    },
+    "mtnative/seedstage.py": {
+      "sha256": "6cdb1e5f612e278099a25369e7e4b2110711246d9cbc2be18b92e2fed580336e",
+      "bytes": 12544
+    },
+    "mtnative/session.py": {
+      "sha256": "ac5dfb6c6c4271253cea6994ee5da1b34121ffbf9d68dfcd996e89931651bd4b",
+      "bytes": 11235
+    },
+    "mtnative/targets.py": {
+      "sha256": "7e97f6141d872706ef62778fc28da6c25433bc5656e1368eb7a6c91de7fc5564",
+      "bytes": 2771
+    },
+    "mtnative/validate.py": {
+      "sha256": "4b76405b855f5b7e94c317a60f99607ee3dc0a44724c502abd94f1aea6056be6",
+      "bytes": 5773
+    },
+    "paperpipe/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "paperpipe/agent.py": {
+      "sha256": "4b1a7cb936c236a3823f2d9d4ad0d964120cbae53fcbec16a302beedb3d8976d",
+      "bytes": 8651
+    },
+    "paperpipe/board.py": {
+      "sha256": "2643db0df4eb3541141192ae08b2ef1a02b5a90c6c82a3ebe972897193ec9fb4",
+      "bytes": 19705
+    },
+    "paperpipe/catalog.py": {
+      "sha256": "26e5ae2452c5d3c441afa90ff7b43f3921b97205bbf24138e92be1b9aa309bba",
+      "bytes": 2862
+    },
+    "paperpipe/cce.py": {
+      "sha256": "5763a6793d3d7548a125a02e2a249ca9ffc3d9eba7f9e4025be8e3438787f450",
+      "bytes": 20536
+    },
+    "paperpipe/cli.py": {
+      "sha256": "077519e4ec61b7059aef970c0f7fe8db1ba65507843ab6ac689eeac483a2d384",
+      "bytes": 18845
+    },
+    "paperpipe/common.py": {
+      "sha256": "451514b41806d870a1bdc39974fd241caee7f39eed43565ffee219c50d776209",
+      "bytes": 7014
+    },
+    "paperpipe/delivery_contract.py": {
+      "sha256": "959db1ae48e47e29cc362409e8caff000f4e487e68696e11a792c431a74a2fb1",
+      "bytes": 4253
+    },
+    "paperpipe/dns_cache.py": {
+      "sha256": "cd6a89229e00e9ada3a95e1ae9b125c4b51c42c5f01211ca32b5b68bcbeaeb71",
+      "bytes": 2633
+    },
+    "paperpipe/dockerfile_run.py": {
+      "sha256": "34fa09fdaf3d458dbb6cba1863f6fe2d00cfe8543750977294e33b588f04450b",
+      "bytes": 9776
+    },
+    "paperpipe/github_html.py": {
+      "sha256": "00c97ddac12db218e50bd68d40b5f11e39553022e17412ac35ffeb4e83edcc3f",
+      "bytes": 3766
+    },
+    "paperpipe/images.py": {
+      "sha256": "8890499700add43c8c7cdbf3215104161ec6ccbf44b62cadc7ca2cdf82ac997e",
+      "bytes": 8427
+    },
+    "paperpipe/limiter.py": {
+      "sha256": "0cc589983af7e88ac1c3c4135ad172dd210097ce0deb83554bffdb0461d434c5",
+      "bytes": 7230
+    },
+    "paperpipe/model.py": {
+      "sha256": "3a46578dec01032eed4044973d149086b0a056c6efe684236be9c4a27247e924",
+      "bytes": 9015
+    },
+    "paperpipe/official_prompts/README.md": {
+      "sha256": "0445309e647c6c1eb32168294a47c08af1517da4bcc76080c9b72b4a062f12b7",
+      "bytes": 2464
+    },
+    "paperpipe/official_prompts/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "paperpipe/official_prompts/manifest.json": {
+      "sha256": "e18b9702083f1138378d1b189a51bab4cf3f9d350d4a7fd1d97b871e606ec116",
+      "bytes": 8569
+    },
+    "paperpipe/official_prompts/official_prompts.py": {
+      "sha256": "81a1b0d2d440c8a20c9c9fe9d134742e35521a80bd608bb87dcddfac2cc7b5ab",
+      "bytes": 1563
+    },
+    "paperpipe/official_prompts/prompts/appropriate_tests/system.txt": {
+      "sha256": "d0a5477506468e658814d7ccd07ae0e1a1b61e25fc9748288d35b6f250c91195",
+      "bytes": 2854
+    },
+    "paperpipe/official_prompts/prompts/appropriate_tests/user.jinja": {
+      "sha256": "4220e97e93fd89ae4e6950f8d168649382c147a1bbda4cd89862f3dee7d1f321",
+      "bytes": 312
+    },
+    "paperpipe/official_prompts/prompts/appropriate_tests/user.raw.jinja": {
+      "sha256": "4220e97e93fd89ae4e6950f8d168649382c147a1bbda4cd89862f3dee7d1f321",
+      "bytes": 312
+    },
+    "paperpipe/official_prompts/prompts/bug_characteristics/system.txt": {
+      "sha256": "be6d80f25d1e9906af382b58d82ac265468cc1b11e88efe90ff6ad71c822b610",
+      "bytes": 2798
+    },
+    "paperpipe/official_prompts/prompts/bug_characteristics/user.jinja": {
+      "sha256": "b4f96e8c6c7501bb98189a003d0e5ae309a6e4ee4557dc08861cd5be0842bf7d",
+      "bytes": 947
+    },
+    "paperpipe/official_prompts/prompts/bug_characteristics/user.raw.jinja": {
+      "sha256": "b4f96e8c6c7501bb98189a003d0e5ae309a6e4ee4557dc08861cd5be0842bf7d",
+      "bytes": 947
+    },
+    "paperpipe/official_prompts/prompts/inference/system.txt": {
+      "sha256": "99ab083d13bfa6380512c2fda7e462d7a2c18cb2b9ceef1fe6c90a9c87e17272",
+      "bytes": 6799
+    },
+    "paperpipe/official_prompts/prompts/inference/user.txt": {
+      "sha256": "9cd7cc2f7827856e1efb3e6f8050f34c5f20f01b17f3d3bab23527185da865ba",
+      "bytes": 104
+    },
+    "paperpipe/official_prompts/prompts/is_bug_lm/system.txt": {
+      "sha256": "d5b216329882ab04d7e8142003eba1db84567dff5664b40022632cc086aa4526",
+      "bytes": 407
+    },
+    "paperpipe/official_prompts/prompts/is_bug_lm/user.jinja": {
+      "sha256": "e95da8bf96c46f93dbb5e899538fabe27a4f99259280a140610708c0d397fe9c",
+      "bytes": 1958
+    },
+    "paperpipe/official_prompts/prompts/is_bug_lm/user.raw.jinja": {
+      "sha256": "1834f15c03432ebb9bbcece8a46bc30e14b13116c72455de6cf96c50ce2188df",
+      "bytes": 2026
+    },
+    "paperpipe/official_prompts/prompts/is_discoverable_bug/system.txt": {
+      "sha256": "9063615c4276e9def48f608764f17c97aad324ef4517648b1536abbee6658ef6",
+      "bytes": 4033
+    },
+    "paperpipe/official_prompts/prompts/is_discoverable_bug/user.jinja": {
+      "sha256": "4c3384114a13ec808c9d9539cd53ccbd504da52760ae8bd131797f09aec72372",
+      "bytes": 632
+    },
+    "paperpipe/official_prompts/prompts/is_discoverable_bug/user.raw.jinja": {
+      "sha256": "4c3384114a13ec808c9d9539cd53ccbd504da52760ae8bd131797f09aec72372",
+      "bytes": 632
+    },
+    "paperpipe/official_prompts/prompts/is_single_bug/system.txt": {
+      "sha256": "5cec9f74da8443a3f4e087b6281addf4ff3e8167afdeef6d80b2e0b9feea188d",
+      "bytes": 3161
+    },
+    "paperpipe/official_prompts/prompts/is_single_bug/user.jinja": {
+      "sha256": "0a542af57b03d222a689142164b0a0e45a4033c496988577c83bfb51fd4b3a7a",
+      "bytes": 662
+    },
+    "paperpipe/official_prompts/prompts/is_single_bug/user.raw.jinja": {
+      "sha256": "0a542af57b03d222a689142164b0a0e45a4033c496988577c83bfb51fd4b3a7a",
+      "bytes": 662
+    },
+    "paperpipe/official_prompts/prompts/preserves_existing_test_expectations/system.txt": {
+      "sha256": "605728598d17796443bfa521dcd0a89af64d21894f745a98dd93cc70c141e4d7",
+      "bytes": 6685
+    },
+    "paperpipe/official_prompts/prompts/preserves_existing_test_expectations/user.jinja": {
+      "sha256": "1cbcc7921957f7610e63583397db0e8aa9bf6a344fe4e5ad915816afb73eba55",
+      "bytes": 427
+    },
+    "paperpipe/official_prompts/prompts/preserves_existing_test_expectations/user.raw.jinja": {
+      "sha256": "1cbcc7921957f7610e63583397db0e8aa9bf6a344fe4e5ad915816afb73eba55",
+      "bytes": 427
+    },
+    "paperpipe/official_prompts/prompts/repository_compatibility/system.txt": {
+      "sha256": "9935136df94afc888a5c8bc9b0a0321790acee376cd459f30d3f567a080d2b9f",
+      "bytes": 1601
+    },
+    "paperpipe/official_prompts/prompts/repository_compatibility/user.jinja": {
+      "sha256": "0c3a2b2332141f00d1543bbc0d6b5b20b063f99ff76dd1940fadeac6b8752407",
+      "bytes": 438
+    },
+    "paperpipe/official_prompts/prompts/repository_compatibility/user.raw.jinja": {
+      "sha256": "0c3a2b2332141f00d1543bbc0d6b5b20b063f99ff76dd1940fadeac6b8752407",
+      "bytes": 438
+    },
+    "paperpipe/official_prompts/prompts/support_for_test_expectations/system.txt": {
+      "sha256": "e1aaffcb80f01154ff366e62f665a1fd880d47b375451e7f51d2b7ead5f36ef2",
+      "bytes": 2080
+    },
+    "paperpipe/official_prompts/prompts/support_for_test_expectations/user.jinja": {
+      "sha256": "2ec0610fb23ff034ec06af19819993ddd804b6ad47f95ae1f4eb78745f878947",
+      "bytes": 979
+    },
+    "paperpipe/official_prompts/prompts/support_for_test_expectations/user.raw.jinja": {
+      "sha256": "2ec0610fb23ff034ec06af19819993ddd804b6ad47f95ae1f4eb78745f878947",
+      "bytes": 979
+    },
+    "paperpipe/prebuilt_delivery.py": {
+      "sha256": "e15fb39c93ddb4fcd55559a36f1e0774ff2c879208f915e7f0ee5dd8a2160747",
+      "bytes": 49689
+    },
+    "paperpipe/remote/driver.py": {
+      "sha256": "489b563f4aa9a096f2e30258384fc6e9b5dc2316c737efe15c99e68b7571e1d7",
+      "bytes": 10037
+    },
+    "paperpipe/remote/envtool.py": {
+      "sha256": "387143b9ffa9c478b92d88aff295a4bf5bc808cd40b0deabd49a936ba99dc213",
+      "bytes": 5354
+    },
+    "paperpipe/remote/scan_remote.py": {
+      "sha256": "6f940f65bca877f51068546120ac15c9623b3b4c26c6de428843e55b3ba21c0f",
+      "bytes": 23265
+    },
+    "paperpipe/remote/web_parse.py": {
+      "sha256": "add3d798b7ca46fc5b221564a1e8bbb1edf1d763842fd2e91e5c989bddaf41aa",
+      "bytes": 1528
+    },
+    "paperpipe/remote/web_remote.py": {
+      "sha256": "eb2f9752e738090559f659af5f06f5b6f78bac4f73f4c9a56268e45a31add1c9",
+      "bytes": 2567
+    },
+    "paperpipe/stages/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "paperpipe/stages/candidates.py": {
+      "sha256": "1742d69ee4109a4293a9dcf51d707e079ff7c684347c79aa3c41930a5deb05c5",
+      "bytes": 11985
+    },
+    "paperpipe/stages/compat.py": {
+      "sha256": "2730937d6606283606e0710da0b5a689dcc716b1133acb49ba5a6d4668d77ceb",
+      "bytes": 9008
+    },
+    "paperpipe/stages/env.py": {
+      "sha256": "d7ee92dce5a85349a636788a1741848628ed4d1679e5a49a92c10f345464499f",
+      "bytes": 26270
+    },
+    "paperpipe/stages/migrate.py": {
+      "sha256": "059ac831756cc8a0045f7562a10b8338ff4ab4dcef1bb7abaf6efcb166ba4897",
+      "bytes": 17528
+    },
+    "paperpipe/stages/package.py": {
+      "sha256": "ac3213e5d73122d50f3cb4f4a66d9f95e552a5d0f65f197602928e47a8cfb5b1",
+      "bytes": 15237
+    },
+    "paperpipe/stages/publish.py": {
+      "sha256": "14235bd0a95954a7b9bd79edad5ddfc866df5428dabeca19b68fc7e8fc1d618d",
+      "bytes": 321
+    },
+    "paperpipe/stages/qc.py": {
+      "sha256": "22b92ed8754edf94ac02c6474dd0b5f394f7b40bb4e77dfc839445a1c028bc56",
+      "bytes": 19683
+    },
+    "paperpipe/stages/reproduce.py": {
+      "sha256": "f56a853ed4706d66a7defff545f85e4a55fa6178ddfedb1c42aa63d8b1f85bba",
+      "bytes": 12696
+    },
+    "paperpipe/stages/scan.py": {
+      "sha256": "bdd4079fc48c762285f3e3ca8893a6e6a314406a8c30222e7c47a52f286b2124",
+      "bytes": 5078
+    },
+    "paperpipe/stages/validate.py": {
+      "sha256": "cd8a954ec1b0df1f0d654f3e0dae27557e8dc40ba535b3c0fc7969a4a93705a9",
+      "bytes": 23568
+    },
+    "paperpipe/templates/README.md": {
+      "sha256": "53b525cfae27686bcdae5003d03443cf960499619e9ac82d2f827871e84cab92",
+      "bytes": 331
+    },
+    "paperpipe/templates/instruction.dateutil.md": {
+      "sha256": "9d0ef085aecf029c6a1c919602dffc4d57e0c88790c219743890cbfa9b673222",
+      "bytes": 4683
+    },
+    "paperpipe/templates/mini_swe_agent.dateutil.yaml": {
+      "sha256": "c1e386b1adeb6fcfcc3eeef2d157746b994f29d84d7882762022800be3fb4f5e",
+      "bytes": 10044
+    },
+    "paperpipe/templates/test.sh": {
+      "sha256": "f22b5df0ed42b064c46d460b30e1426e168bd5beaf49d133d3b722b0b9088b5c",
+      "bytes": 1423
+    }
+  }
+}

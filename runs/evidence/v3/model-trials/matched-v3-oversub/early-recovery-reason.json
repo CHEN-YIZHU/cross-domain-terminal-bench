@@ -1,0 +1,7 @@
+{
+  "replaces_infrastructure_attempts": [
+    "nicer-crab-timing__4qHMXeo",
+    "nicer-crab-timing__HuwMTnr"
+  ],
+  "same_freeze": "v3-eval-3"
+}

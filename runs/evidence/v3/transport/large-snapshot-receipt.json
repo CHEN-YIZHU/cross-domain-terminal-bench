@@ -1,0 +1,10 @@
+{
+  "snapshot_compressed_size": 1213682,
+  "chunk_count": 13,
+  "chunk_max_wire_bytes": 131072,
+  "files_reconstructed_and_verified": 12,
+  "changed_files": [
+    "harness/messages_agent.py",
+    "harness/v3/snapshot.py"
+  ]
+}

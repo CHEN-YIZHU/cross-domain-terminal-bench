@@ -1,0 +1,26 @@
+Agent 'messages-terminal' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'messages-terminal' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  2/2 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:39:45 0:00:00
+adhoc • messages-terminal • gpt-6.2-sol
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      2 │          0 │ 1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     2 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 39m 45s
+Results written to 
+/dev/shm/takehome-v3-runs/matched-v3-oversub/fsspec-cache-recovery-gpt-primary/r
+esult.json
+Inspect results by running `harbor view 
+/dev/shm/takehome-v3-runs/matched-v3-oversub`
+Share results by running `harbor upload 
+/dev/shm/takehome-v3-runs/matched-v3-oversub/fsspec-cache-recovery-gpt-primary`
+

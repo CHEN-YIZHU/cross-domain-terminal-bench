@@ -1,0 +1,5 @@
+{
+  "stdout": "gold {\"metadata_failure_propagated\": true, \"after_retry\": \"new-longer-content\", \"fresh\": true, \"negative_end\": \"012345678\"}\ncandidate {\"metadata_failure_propagated\": true, \"after_retry\": \"old\", \"fresh\": false, \"negative_end\": \"0123456789\"}\n",
+  "stderr": "",
+  "return_code": 0
+}

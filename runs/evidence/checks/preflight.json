@@ -1,0 +1,94 @@
+{
+  "classification": "connectivity only, no task data or benchmark attempts",
+  "observations": [
+    {
+      "client": "Messages API, no key helper",
+      "http": 401
+    },
+    {
+      "client": "Claude Code 2.1.292",
+      "error": "not logged in",
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "client": "codex-cli 0.154.0",
+      "error": "cloud configuration startup timeout before model turn"
+    },
+    {
+      "client": "ducc 2.1.76.46",
+      "exit": 124,
+      "usage": null,
+      "note": "85s timeout, no output"
+    },
+    {
+      "client": "Messages API, configured host credential",
+      "http": 200,
+      "model": "gpt-6.1-sol",
+      "request": "Use the echo tool with text=OK to confirm the terminal service.",
+      "stop_reason": "tool_use",
+      "seconds": 5.15,
+      "input_tokens": 335,
+      "output_tokens": 44,
+      "cache_read_input_tokens": 69,
+      "cost_usd": null
+    },
+    {
+      "client": "Messages SSE, configured host credential",
+      "http": 200,
+      "model": "gpt-6.1-sol",
+      "request": "Use the echo tool with text=OK to confirm the terminal service.",
+      "stop_reason": "tool_use",
+      "seconds": 2.223,
+      "input_tokens": 2,
+      "output_tokens": 42,
+      "cache_read_input_tokens": 402,
+      "cost_usd": null
+    },
+    {
+      "client": "alternate model catalog",
+      "unauthenticated_http": 401,
+      "authenticated_http": 200,
+      "model_count": 97
+    },
+    {
+      "client": "alternate inference gateway, authorized",
+      "http": 429,
+      "attempts": 4,
+      "models": {
+        "deepseek-v4-pro-0813": 2,
+        "deepseek-v4.1-flash-1214": 2
+      },
+      "usage": null
+    },
+    {
+      "client": "host Messages service, echo probe",
+      "http": 200,
+      "model": "deepseek-v4.1-flash-1214",
+      "seconds": 1.052,
+      "input_tokens": 170,
+      "cache_read_input_tokens": 128,
+      "output_tokens": 50,
+      "cost_usd": null
+    },
+    {
+      "client": "host Messages service, echo roundtrip",
+      "model": "deepseek-v4.1-flash-1214",
+      "turns": [
+        {
+          "stop": "tool_use",
+          "input_tokens": 177,
+          "cache_read_input_tokens": 128,
+          "output_tokens": 37
+        },
+        {
+          "stop": "end_turn",
+          "input_tokens": 355,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 2
+        }
+      ],
+      "cost_usd": null
+    }
+  ]
+}

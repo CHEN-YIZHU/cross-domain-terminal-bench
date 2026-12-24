@@ -1,0 +1,52 @@
+{%- set max_comments = 10 -%}
+{%- set body_chars = 4000 -%}
+{%- set comment_chars = 1000 -%}
+{%- macro comment_list(items) -%}
+{% for c in items[:max_comments] %}
+<comment author="{{ c.author or ’unknown’ }}" date="{{ c.created_at or ’unknown’ }}">
+{{ c.body | truncate(comment_chars, True, ’ [... clipped]’) }}
+</comment>
+{%- endfor %}
+{%- if items | length > max_comments %}
+[... {{ items | length - max_comments }} further comments not shown]
+
+{%- endif %}
+{%- if not items %}
+(no comments)
+{%- endif %}
+{%- endmacro -%}
+{% if pr -%}
+############ SECTION 1/2 — THE PULL REQUEST (written by its author) ############
+<pull_request number="{{ pr.number }}">
+<pr_title>{{ pr.title }}</pr_title>
+<pr_labels>{{ pr.labels | join(’, ’) or ’(none)’ }}</pr_labels>
+<pr_body>
+{{ pr.body | truncate(body_chars, True, ’ [... clipped]’) or ’(empty)’ }}
+</pr_body>
+<pr_comments>{{ comment_list(pr.comments) }}
+</pr_comments>
+</pull_request>
+{% endif %}
+{%- if commit -%}
+############ SECTION 1/2 — THE FIX COMMIT (written by its author) ############
+<fix_commit>
+<commit_subject>{{ commit.subject }}</commit_subject>
+<commit_body>
+{{ commit.body | truncate(body_chars, True, ’ [... clipped]’) or ’(empty)’ }}
+</commit_body>
+</fix_commit>
+{% endif %}
+############ SECTION 2/2 — THE {{ ’TICKETS’ if commit else ’ISSUES’ }} IT CLOSES (written by reporters) ############
+{% for issue in issues %}
+<{{ issue.kind }} number="{{ issue.number }}">
+<{{ issue.kind }}_title>{{ issue.title }}</{{ issue.kind }}_title>
+<{{ issue.kind }}_labels>{{ issue.labels | join(’, ’) or ’(none)’ }}</{{ issue.kind }}_labels>
+<{{ issue.kind }}_body>
+{{ issue.body | truncate(body_chars, True, ’ [... clipped]’) or ’(empty)’ }}
+</{{ issue.kind }}_body>
+<{{ issue.kind }}_comments>{{ comment_list(issue.comments) }}
+</{{ issue.kind }}_comments>
+</{{ issue.kind }}>
+{% else %}
+(this change closes no {{ ’ticket’ if commit else ’issue’ }} — section 1 is all the text there is)
+{% endfor %}

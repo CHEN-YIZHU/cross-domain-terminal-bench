@@ -1,0 +1,130 @@
+{
+  "checks": [
+    {
+      "name": "public-format",
+      "group": "format",
+      "passed": true
+    },
+    {
+      "name": "public-selection",
+      "group": "selection",
+      "passed": true,
+      "events": 282716,
+      "intervals": 575,
+      "native_exposure_s": 1503.3229770064354
+    },
+    {
+      "name": "public-clock",
+      "group": "clock",
+      "passed": true,
+      "max_error_s": 2.1158484742045403e-08
+    },
+    {
+      "name": "public-period_search",
+      "group": "period_search",
+      "passed": true,
+      "expected_frequency_hz": 29.6397,
+      "peak_power": 922.6312401670142
+    },
+    {
+      "name": "public-counts",
+      "group": "counts",
+      "passed": true,
+      "photons": 282716
+    },
+    {
+      "name": "public-exposure",
+      "group": "exposure",
+      "passed": true,
+      "max_error_s": 0.0,
+      "exposure_s": 1503.4383565074718
+    },
+    {
+      "name": "early_soft-format",
+      "group": "format",
+      "passed": true
+    },
+    {
+      "name": "early_soft-selection",
+      "group": "selection",
+      "passed": true,
+      "events": 116275,
+      "intervals": 574,
+      "native_exposure_s": 736.0729770064354
+    },
+    {
+      "name": "early_soft-clock",
+      "group": "clock",
+      "passed": true,
+      "max_error_s": 2.102387952618301e-08
+    },
+    {
+      "name": "early_soft-period_search",
+      "group": "period_search",
+      "passed": true,
+      "expected_frequency_hz": 29.639725000000002,
+      "peak_power": 418.8235926503841
+    },
+    {
+      "name": "early_soft-counts",
+      "group": "counts",
+      "passed": true,
+      "photons": 116275
+    },
+    {
+      "name": "early_soft-exposure",
+      "group": "exposure",
+      "passed": true,
+      "max_error_s": 6.622258297284134e-12,
+      "exposure_s": 736.1275476695307
+    },
+    {
+      "name": "late_hard-format",
+      "group": "format",
+      "passed": true
+    },
+    {
+      "name": "late_hard-selection",
+      "group": "selection",
+      "passed": true,
+      "events": 7954,
+      "intervals": 1,
+      "native_exposure_s": 231.125
+    },
+    {
+      "name": "late_hard-clock",
+      "group": "clock",
+      "passed": true,
+      "max_error_s": 2.064689397229813e-08
+    },
+    {
+      "name": "late_hard-period_search",
+      "group": "period_search",
+      "passed": true,
+      "expected_frequency_hz": 29.639672,
+      "peak_power": 59.48150036077173
+    },
+    {
+      "name": "late_hard-counts",
+      "group": "counts",
+      "passed": true,
+      "photons": 7954
+    },
+    {
+      "name": "late_hard-exposure",
+      "group": "exposure",
+      "passed": true,
+      "max_error_s": 1.7763568394002505e-13,
+      "exposure_s": 231.1435893401949
+    }
+  ],
+  "groups": {
+    "format": true,
+    "selection": true,
+    "clock": true,
+    "period_search": true,
+    "counts": true,
+    "exposure": true
+  },
+  "reward": 1
+}

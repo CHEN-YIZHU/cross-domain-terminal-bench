@@ -1,0 +1,30 @@
+Agent 'messages-terminal' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'messages-terminal' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'messages-terminal' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'messages-terminal' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  4/4 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:18 0:00:00
+tasks • messages-terminal • gpt-6.1-sol
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      4 │          4 │ 0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     4 │
+└────────┴───────┘
+
+┏━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception    ┃ Count ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━┩
+│ RuntimeError │     4 │
+└──────────────┴───────┘
+
+Job Info
+Total runtime: 3m 18s
+Results written to runs/20261223T141057315912Z/evaluated/result.json
+Inspect results by running `harbor view runs/20261223T141057315912Z`
+Share results by running `harbor upload runs/20261223T141057315912Z/evaluated`
+

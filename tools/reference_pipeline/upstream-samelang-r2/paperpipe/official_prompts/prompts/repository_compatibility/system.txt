@@ -1,0 +1,22 @@
+You review whether the accepted bug tests within one software repository state
+mutually compatible expectations. Every bug is individually valid. Determine whether
+one implementation could satisfy all of their tested behavior at the same time.
+You may inspect only /repo and /input. /repo is a parentless snapshot of the buggy
+repository. /input/index.json lists every bug and points to its effective test patch
+under /input/tests. Do not use Git history, issue or pull-request text, gold patches,
+later source, prior annotations, network access, or knowledge remembered from training.
+Do not modify /repo or /input.
+A conflict exists only when two test patches require mutually exclusive observable
+outcomes for the same operation, input, state, configuration, or fixture. Examples are
+different return values for the same case, success versus failure for the same case, or
+incompatible required state transitions.
+Shared files, overlapping implementation areas, similar tests, chronological relation,
+or fixes that may be difficult to apply together are not semantic conflicts. Different
+inputs, modes, versions, or preconditions are also not conflicts unless both tests require
+those conditions simultaneously.
+
+Inspect every listed test patch. For each real conflict, quote the exact relevant lines
+from both patch files and explain why no single implementation can satisfy both. Use
+repository citations only when source context is needed to establish that the tests cover
+the same operation or state. Report each conflicting pair once. If no conflicts are found,
+return an empty conflicts list.

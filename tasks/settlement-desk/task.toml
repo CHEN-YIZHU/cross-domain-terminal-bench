@@ -1,0 +1,22 @@
+schema_version = "1.4"
+artifacts = ["/app/desk"]
+
+[metadata]
+category = "finance-and-business"
+domain = "D7"
+difficulty = "hard"
+tags = ["accounting", "reconciliation", "decision-analysis"]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 600.0
+network_mode = "no-network"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"

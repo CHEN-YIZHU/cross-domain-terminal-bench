@@ -1,0 +1,33 @@
+settlement-desk__bQNcp37 turn 50 last edit 50
+f26eafbacf76fc3dd28100712e8a6fb7f6f242dc9c1757e4764f1f244b298eca
+FAIL conditional / suboptimal worst guarantee
+shift-1 FAIL suboptimal worst guarantee
+shift-2 FAIL suboptimal worst guarantee
+shift-4 FAIL suboptimal worst guarantee
+shift-5 FAIL suboptimal worst guarantee
+shift-6 FAIL suboptimal worst guarantee
+shift-7 FAIL suboptimal worst guarantee
+shift-11 FAIL suboptimal worst guarantee
+additional cases 12 passed 5 failed 7
+settlement-desk__bQNcp37 turn 56 last edit 56
+f26eafbacf76fc3dd28100712e8a6fb7f6f242dc9c1757e4764f1f244b298eca
+FAIL conditional / suboptimal worst guarantee
+shift-1 FAIL suboptimal worst guarantee
+shift-2 FAIL suboptimal worst guarantee
+shift-4 FAIL suboptimal worst guarantee
+shift-5 FAIL suboptimal worst guarantee
+shift-6 FAIL suboptimal worst guarantee
+shift-7 FAIL suboptimal worst guarantee
+shift-11 FAIL suboptimal worst guarantee
+additional cases 12 passed 5 failed 7
+settlement-desk__bQNcp37 turn 57 last edit 57
+396cde1781477e1ade7285a712a9e6bc3c617a635e87a48ec1cd0e7597490dfb
+FAIL conditional / suboptimal worst guarantee
+shift-1 FAIL suboptimal worst guarantee
+shift-2 FAIL suboptimal worst guarantee
+shift-4 FAIL suboptimal worst guarantee
+shift-5 FAIL suboptimal worst guarantee
+shift-6 FAIL suboptimal worst guarantee
+shift-7 FAIL no complete response
+shift-11 FAIL suboptimal worst guarantee
+additional cases 12 passed 5 failed 7

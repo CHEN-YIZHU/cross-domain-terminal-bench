@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+runs/*
+!runs/evidence/
+!runs/evidence/**
+!runs/README.md
+/vendor/
+/.ruff_cache/
+
+# A collected artifact may contain generated interpreter caches.
+**/__pycache__/
+*.py[cod]
+
+/report/*.aux
+/report/*.log
+/report/*.out
+
+/private-runtime/
+/authoring-runtime/
+*.private.json
+
+/.venv
+/vendor
+
+# Hash-locked offline inputs staged by harness/v3/prepare.py.
+/tasks/*/environment/wheels/

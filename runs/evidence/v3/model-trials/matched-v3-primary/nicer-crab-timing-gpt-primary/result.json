@@ -1,0 +1,48 @@
+{
+    "schema_version": 1,
+    "id": "0767038b-cd12-400c-9f47-f927d6337d01",
+    "started_at": "2026-12-24T19:13:23.257594",
+    "updated_at": "2026-12-24T19:29:02.020659",
+    "finished_at": "2026-12-24T19:29:02.020659",
+    "n_total_trials": 2,
+    "stats": {
+        "n_completed_trials": 2,
+        "n_errored_trials": 2,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "messages-terminal__gpt-6.1-sol__adhoc": {
+                "n_trials": 2,
+                "n_errors": 2,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {
+                    "2": 0.0
+                },
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "nicer-crab-timing__Di34saD",
+                            "nicer-crab-timing__G7qKHcJ"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "RuntimeError": [
+                        "nicer-crab-timing__Di34saD",
+                        "nicer-crab-timing__G7qKHcJ"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 649426,
+        "n_cache_tokens": 323251,
+        "n_output_tokens": 3462,
+        "cost_usd": null
+    }
+}

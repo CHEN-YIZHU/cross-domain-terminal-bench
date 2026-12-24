@@ -1,0 +1,7 @@
+Read {{ index_path }} and every test patch it lists. Use ‘nl -ba FILE‘ before copying
+citation line ranges. Cover every opaque bug ID exactly once in reviewed_bug_ids.
+Your final JSON must validate against this schema:
+{{ response_schema }}
+Write the JSON object to {{ response_path }}. When it is complete, submit with this exact
+final command by itself:
+printf ’COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n’; cat {{ response_path }}

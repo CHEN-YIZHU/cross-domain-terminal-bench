@@ -1,0 +1,14 @@
+Read the blind packet at {{ packet_path }}, then inspect only
+{{ repository_path }}. The packet contains the exact effective fail-to-pass test diff
+and the node IDs confirmed to fail before the fix and pass afterward.
+Group equivalent parameterized nodes and cover every packet node ID exactly once.
+For each group, enumerate every distinct material behavior asserted by its test. Return
+a binary accept label, a concise summary, and a rationale. The accept label must equal
+the conjunction of the per-expectation supported labels.
+Your final JSON must validate against this schema:
+{{ response_schema }}
+Before submitting, verify every repository citation with ‘nl -ba FILE‘ and copy its
+exact contiguous text. Copy each test_patch_quote exactly from the packet’s
+f2p_test_diff. Write the JSON object to {{ response_path }}. When it is complete,
+submit with this exact final command by itself:
+printf ’COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n’; cat {{ response_path }}

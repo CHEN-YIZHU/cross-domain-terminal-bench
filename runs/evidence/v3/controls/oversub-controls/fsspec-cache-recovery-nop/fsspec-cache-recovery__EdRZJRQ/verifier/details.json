@@ -1,0 +1,178 @@
+{
+  "checks": [
+    {
+      "name": "failed-refresh-cat",
+      "group": "refresh",
+      "passed": false,
+      "detail": "b'prior-version'"
+    },
+    {
+      "name": "failed-refresh-cat_file",
+      "group": "refresh",
+      "passed": false,
+      "detail": "b'prior-version'"
+    },
+    {
+      "name": "failed-batch-metadata-preparation",
+      "group": "refresh",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "exclusive-create-False",
+      "group": "create",
+      "passed": false,
+      "detail": "existing backend file was overwritten"
+    },
+    {
+      "name": "exclusive-create-True",
+      "group": "create",
+      "passed": false,
+      "detail": "existing backend file was overwritten"
+    },
+    {
+      "name": "simplecache-mixed-text",
+      "group": "text",
+      "passed": false,
+      "detail": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    },
+    {
+      "name": "simplecache-encoding-False",
+      "group": "text",
+      "passed": false,
+      "detail": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    },
+    {
+      "name": "simplecache-errors-False",
+      "group": "text",
+      "passed": false,
+      "detail": "'utf-8' codec can't decode byte 0xff in position 5: invalid start byte"
+    },
+    {
+      "name": "simplecache-newline-False",
+      "group": "text",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "simplecache-binary-False",
+      "group": "text",
+      "passed": true
+    },
+    {
+      "name": "simplecache-entry-False",
+      "group": "cleanup",
+      "passed": false,
+      "detail": "batch entry unexpectedly succeeded"
+    },
+    {
+      "name": "simplecache-encoding-True",
+      "group": "text",
+      "passed": false,
+      "detail": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    },
+    {
+      "name": "simplecache-errors-True",
+      "group": "text",
+      "passed": false,
+      "detail": "'utf-8' codec can't decode byte 0xff in position 5: invalid start byte"
+    },
+    {
+      "name": "simplecache-newline-True",
+      "group": "text",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "simplecache-binary-True",
+      "group": "text",
+      "passed": true
+    },
+    {
+      "name": "simplecache-entry-True",
+      "group": "cleanup",
+      "passed": false,
+      "detail": "batch entry unexpectedly succeeded"
+    },
+    {
+      "name": "filecache-mixed-text",
+      "group": "text",
+      "passed": false,
+      "detail": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    },
+    {
+      "name": "filecache-encoding-False",
+      "group": "text",
+      "passed": false,
+      "detail": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    },
+    {
+      "name": "filecache-errors-False",
+      "group": "text",
+      "passed": false,
+      "detail": "'utf-8' codec can't decode byte 0xff in position 5: invalid start byte"
+    },
+    {
+      "name": "filecache-newline-False",
+      "group": "text",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "filecache-binary-False",
+      "group": "text",
+      "passed": true
+    },
+    {
+      "name": "filecache-entry-False",
+      "group": "cleanup",
+      "passed": false,
+      "detail": "batch entry unexpectedly succeeded"
+    },
+    {
+      "name": "filecache-encoding-True",
+      "group": "text",
+      "passed": false,
+      "detail": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    },
+    {
+      "name": "filecache-errors-True",
+      "group": "text",
+      "passed": false,
+      "detail": "'utf-8' codec can't decode byte 0xff in position 5: invalid start byte"
+    },
+    {
+      "name": "filecache-newline-True",
+      "group": "text",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "filecache-binary-True",
+      "group": "text",
+      "passed": true
+    },
+    {
+      "name": "filecache-entry-True",
+      "group": "cleanup",
+      "passed": false,
+      "detail": "batch entry unexpectedly succeeded"
+    },
+    {
+      "name": "admitted upstream cases and statuses",
+      "group": "native",
+      "passed": true,
+      "observed_cases": 333,
+      "exit": 0,
+      "tail": ":\n    - anyio\n    - pytest-asyncio\n    - pytest-tornasync\n    - pytest-trio\n    - pytest-twisted\n    warnings.warn(PytestUnhandledCoroutineWarning(msg.format(nodeid)))\n\n../../../opt/miniconda3/lib/python3.12/site-packages/_pytest/cacheprovider.py:475\n  /opt/miniconda3/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /tmp/fsspec-v3-ljn4dk4b/repo/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/tmp/fsspec-v3-ljn4dk4b/repo/pytest-cache-files-r9rda_dj'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../../../opt/miniconda3/lib/python3.12/site-packages/_pytest/stepwise.py:51\n  /opt/miniconda3/lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /tmp/fsspec-v3-ljn4dk4b/repo/.pytest_cache/v/cache/stepwise: [Errno 13] Permission denied: '/tmp/fsspec-v3-ljn4dk4b/repo/pytest-cache-files-mxd8x7ta'\n    session.config.cache.set(STEPWISE_CACHE_DIR, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n-------- generated xml file: /tmp/fsspec-v3-ljn4dk4b/scratch/native.xml --------\n293 passed, 39 skipped, 1 xfailed, 5 warnings in 7.63s\n"
+    }
+  ],
+  "groups": {
+    "refresh": false,
+    "create": false,
+    "text": false,
+    "cleanup": false,
+    "native": true
+  },
+  "reward": 0
+}

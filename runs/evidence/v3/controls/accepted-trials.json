@@ -1,0 +1,231 @@
+[
+  {
+    "trial": "fsspec-cache-recovery__jg83Tii",
+    "job": "fsspec-cache-recovery-audit",
+    "task": "fsspec-cache-recovery",
+    "reward": 0.0,
+    "harbor_valid": true,
+    "model_trial_valid": false,
+    "served_models": [],
+    "stop": null,
+    "exception": null,
+    "groups": {
+      "refresh": false,
+      "create": true,
+      "text": true,
+      "cleanup": true,
+      "native": true
+    },
+    "trace_events": {},
+    "agent_wall_seconds": 2.737969,
+    "trial_wall_seconds": 77.975358,
+    "verifier_wall_seconds": 45.524139,
+    "started_at": "2026-12-24T11:10:00.458516Z",
+    "finished_at": "2026-12-24T11:11:18.433874Z",
+    "usage": {},
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "1daa552725b77b1eee89e5a0b19d7ec596c3416af4239a9d9fbe006995c4759b"
+    }
+  },
+  {
+    "trial": "fsspec-cache-recovery__2kWtKzw",
+    "job": "fsspec-cache-recovery-nop",
+    "task": "fsspec-cache-recovery",
+    "reward": 0.0,
+    "harbor_valid": true,
+    "model_trial_valid": false,
+    "served_models": [],
+    "stop": null,
+    "exception": null,
+    "groups": {
+      "refresh": false,
+      "create": false,
+      "text": false,
+      "cleanup": false,
+      "native": true
+    },
+    "trace_events": {},
+    "agent_wall_seconds": 0.007606,
+    "trial_wall_seconds": 68.444539,
+    "verifier_wall_seconds": 39.849014,
+    "started_at": "2026-12-24T11:10:00.460911Z",
+    "finished_at": "2026-12-24T11:11:08.905450Z",
+    "usage": {},
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "b8a0ec7d324fe03681ef1b718901fe11b891e52bb9a62fee1e0348c6cfe3d0b4"
+    }
+  },
+  {
+    "trial": "fsspec-cache-recovery__9e7idJv",
+    "job": "fsspec-cache-recovery-oracle",
+    "task": "fsspec-cache-recovery",
+    "reward": 1.0,
+    "harbor_valid": true,
+    "model_trial_valid": false,
+    "served_models": [],
+    "stop": null,
+    "exception": null,
+    "groups": {
+      "refresh": true,
+      "create": true,
+      "text": true,
+      "cleanup": true,
+      "native": true
+    },
+    "trace_events": {},
+    "agent_wall_seconds": 8.137592,
+    "trial_wall_seconds": 86.859714,
+    "verifier_wall_seconds": 54.860216,
+    "started_at": "2026-12-24T11:11:17.465807Z",
+    "finished_at": "2026-12-24T11:12:44.325521Z",
+    "usage": {},
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "072b17665e24e9828fb75c178fd1a51674d7e903d15e27e98abbf3dd99c79979"
+    }
+  },
+  {
+    "trial": "fsspec-cache-recovery__ssBW96c",
+    "job": "fsspec-cache-recovery-oracle",
+    "task": "fsspec-cache-recovery",
+    "reward": 1.0,
+    "harbor_valid": true,
+    "model_trial_valid": false,
+    "served_models": [],
+    "stop": null,
+    "exception": null,
+    "groups": {
+      "refresh": true,
+      "create": true,
+      "text": true,
+      "cleanup": true,
+      "native": true
+    },
+    "trace_events": {},
+    "agent_wall_seconds": 8.502976,
+    "trial_wall_seconds": 76.953466,
+    "verifier_wall_seconds": 39.590535,
+    "started_at": "2026-12-24T11:10:00.479417Z",
+    "finished_at": "2026-12-24T11:11:17.432883Z",
+    "usage": {},
+    "cost_usd": null,
+    "artifacts": {
+      "fsspec/implementations/cached.py": "072b17665e24e9828fb75c178fd1a51674d7e903d15e27e98abbf3dd99c79979"
+    }
+  },
+  {
+    "trial": "nicer-crab-timing__8qb6Qxz",
+    "job": "nicer-crab-timing-audit",
+    "task": "nicer-crab-timing",
+    "reward": 0.0,
+    "harbor_valid": true,
+    "model_trial_valid": false,
+    "served_models": [],
+    "stop": null,
+    "exception": null,
+    "groups": {
+      "format": true,
+      "selection": true,
+      "clock": true,
+      "period_search": true,
+      "counts": true,
+      "exposure": false
+    },
+    "trace_events": {},
+    "agent_wall_seconds": 2.036454,
+    "trial_wall_seconds": 98.251032,
+    "verifier_wall_seconds": 60.408176,
+    "started_at": "2026-12-24T11:11:20.275995Z",
+    "finished_at": "2026-12-24T11:12:58.527027Z",
+    "usage": {},
+    "cost_usd": null,
+    "artifacts": {
+      "analyze.py": "4dfaad82e798ec5fe39efbbeb3cae9120ec18bcf563a24340ed44303f36e329e"
+    }
+  },
+  {
+    "trial": "nicer-crab-timing__z44J4iD",
+    "job": "nicer-crab-timing-nop",
+    "task": "nicer-crab-timing",
+    "reward": 0.0,
+    "harbor_valid": true,
+    "model_trial_valid": false,
+    "served_models": [],
+    "stop": null,
+    "exception": null,
+    "groups": {
+      "submission": false
+    },
+    "trace_events": {},
+    "agent_wall_seconds": 0.00733,
+    "trial_wall_seconds": 83.918863,
+    "verifier_wall_seconds": 46.032737,
+    "started_at": "2026-12-24T11:11:10.744288Z",
+    "finished_at": "2026-12-24T11:12:34.663151Z",
+    "usage": {},
+    "cost_usd": null,
+    "artifacts": {}
+  },
+  {
+    "trial": "nicer-crab-timing__2apwYMS",
+    "job": "nicer-crab-timing-oracle",
+    "task": "nicer-crab-timing",
+    "reward": 1.0,
+    "harbor_valid": true,
+    "model_trial_valid": false,
+    "served_models": [],
+    "stop": null,
+    "exception": null,
+    "groups": {
+      "format": true,
+      "selection": true,
+      "clock": true,
+      "period_search": true,
+      "counts": true,
+      "exposure": true
+    },
+    "trace_events": {},
+    "agent_wall_seconds": 6.143803,
+    "trial_wall_seconds": 96.353297,
+    "verifier_wall_seconds": 54.919352,
+    "started_at": "2026-12-24T11:11:37.437034Z",
+    "finished_at": "2026-12-24T11:13:13.790331Z",
+    "usage": {},
+    "cost_usd": null,
+    "artifacts": {
+      "analyze.py": "b47c6fb8bb6f035066fd6125679bf710bc9c957a3ae2e114457a9afa1794f709"
+    }
+  },
+  {
+    "trial": "nicer-crab-timing__B3PT5EF",
+    "job": "nicer-crab-timing-oracle",
+    "task": "nicer-crab-timing",
+    "reward": 1.0,
+    "harbor_valid": true,
+    "model_trial_valid": false,
+    "served_models": [],
+    "stop": null,
+    "exception": null,
+    "groups": {
+      "format": true,
+      "selection": true,
+      "clock": true,
+      "period_search": true,
+      "counts": true,
+      "exposure": true
+    },
+    "trace_events": {},
+    "agent_wall_seconds": 5.720753,
+    "trial_wall_seconds": 96.721706,
+    "verifier_wall_seconds": 48.771455,
+    "started_at": "2026-12-24T11:10:00.628271Z",
+    "finished_at": "2026-12-24T11:11:37.349977Z",
+    "usage": {},
+    "cost_usd": null,
+    "artifacts": {
+      "analyze.py": "b47c6fb8bb6f035066fd6125679bf710bc9c957a3ae2e114457a9afa1794f709"
+    }
+  }
+]

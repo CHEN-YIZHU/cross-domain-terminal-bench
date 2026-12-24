@@ -1,0 +1,135 @@
+{
+    "schema_version": 1,
+    "id": "5d9bd2b1-4bc7-4494-b369-3e9bbc4af034",
+    "task_name": "settlement-desk",
+    "trial_name": "settlement-desk__XDN9JkB",
+    "trial_uri": "file:///project/runs/20261224T062331605091Z/evaluated/settlement-desk__XDN9JkB",
+    "task_id": {
+        "path": "tasks/settlement-desk"
+    },
+    "source": "tasks",
+    "task_checksum": "ae932e125d4cc58998b859a7bfa3f835fd14934291c466385a0f4dd7da423b4d",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks/settlement-desk",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tasks"
+        },
+        "trial_name": "settlement-desk__XDN9JkB",
+        "trials_dir": "runs/20261224T062331605091Z/evaluated",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.messages_agent:Terminal",
+            "import_path": null,
+            "model_name": "gpt-6.1-sol",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.nsbox:Namespace",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "c59a8a79-c5a9-453d-992a-146c7b34c85f",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "messages-terminal",
+        "version": "1.4",
+        "model_info": {
+            "name": "gpt-6.1-sol",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 74193,
+        "n_cache_tokens": 31360,
+        "n_output_tokens": 4689,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "turns": 7,
+            "tool_calls": 6,
+            "stop": "end_turn",
+            "model": "gpt-6.1-sol"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-24T06:27:46.935231Z",
+    "finished_at": "2026-12-24T06:29:40.225829Z",
+    "environment_setup": {
+        "started_at": "2026-12-24T06:27:46.946583Z",
+        "finished_at": "2026-12-24T06:27:47.251693Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-24T06:27:47.251717Z",
+        "finished_at": "2026-12-24T06:27:47.251770Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-24T06:27:47.251832Z",
+        "finished_at": "2026-12-24T06:29:23.571782Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-24T06:29:23.885607Z",
+        "finished_at": "2026-12-24T06:29:40.225814Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

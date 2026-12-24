@@ -1,0 +1,135 @@
+{
+    "schema_version": 1,
+    "id": "80798c13-df01-4909-8a17-895a3cf55386",
+    "task_name": "fsspec-cache-recovery",
+    "trial_name": "fsspec-cache-recovery__6YVujz7",
+    "trial_uri": "file:///dev/shm/takehome-v3-runs/ernie-v3-supplement/fsspec-cache-recovery-ernie/fsspec-cache-recovery__6YVujz7",
+    "task_id": {
+        "path": "tasks/fsspec-cache-recovery"
+    },
+    "source": null,
+    "task_checksum": "a490b5d4f5584277f871c6f1980adc0a3794fe87f6156ab93397033e453c71a4",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks/fsspec-cache-recovery",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "fsspec-cache-recovery__6YVujz7",
+        "trials_dir": "/dev/shm/takehome-v3-runs/ernie-v3-supplement/fsspec-cache-recovery-ernie",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.messages_agent:Terminal",
+            "import_path": null,
+            "model_name": "Ernie-5.5-Flash-Preview-SFT-V2-d1-w4a8-dspark-1110-24000step",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.v3.rle:RLE",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "0bb2d748-955c-48ae-b7b5-d1b76307a7b8",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "messages-terminal",
+        "version": "1.6",
+        "model_info": {
+            "name": "Ernie-5.5-Flash-Preview-SFT-V2-d1-w4a8-dspark-1110-24000step",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 10857783,
+        "n_cache_tokens": 10483712,
+        "n_output_tokens": 34568,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "turns": 64,
+            "tool_calls": 64,
+            "stop": "turn_limit",
+            "model": "Ernie-5.5-Flash-Preview-SFT-V2-d1-w4a8-dspark-1110-24000step"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-24T11:49:12.818611Z",
+    "finished_at": "2026-12-24T12:00:15.336170Z",
+    "environment_setup": {
+        "started_at": "2026-12-24T11:49:12.826314Z",
+        "finished_at": "2026-12-24T11:49:27.055234Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-24T11:49:27.055273Z",
+        "finished_at": "2026-12-24T11:49:27.055338Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-24T11:49:27.055408Z",
+        "finished_at": "2026-12-24T11:59:27.003064Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-24T11:59:35.135425Z",
+        "finished_at": "2026-12-24T12:00:15.336130Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -1,0 +1,24 @@
+Agent 'v3-negative-control' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:38 0:00:00
+adhoc • v3-negative-control
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 38s
+Results written to 
+/dev/shm/takehome-v3-runs/final-controls/nicer-crab-timing-audit/result.json
+Inspect results by running `harbor view 
+/dev/shm/takehome-v3-runs/final-controls`
+Share results by running `harbor upload 
+/dev/shm/takehome-v3-runs/final-controls/nicer-crab-timing-audit`
+

@@ -1,0 +1,230 @@
+candidate oracle
+{"failed": 0, "passed": 111, "total": 111, "twin_same_snapshot_opposite_decisions": true}
+candidate dfkUayi
+{"case": "scope-view-read0-retry0", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-view-read0-retry1", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-drop-read0-retry0", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-drop-read0-retry1", "passed": false, "reason": "incorrect fields"}
+{"failed": 4, "passed": 107, "total": 111, "twin_same_snapshot_opposite_decisions": true}
+candidate pr8MYNs
+{"failed": 0, "passed": 111, "total": 111, "twin_same_snapshot_opposite_decisions": true}
+candidate anuXj6p
+{"case": "single/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "boundaries/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "reflow/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "move/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "unrelated/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "same/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "duplicate/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "same_cell/0/start", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "adjacent/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "alias_gone/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "reverse/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "right/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "first_left/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "guard/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "rewrite/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "inside/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "read_other/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "remove/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "detach/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "conflict/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "unselected/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "alias/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "overlap/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "bad_byte/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "mid_utf8/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "multiline/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "empty/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "move/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "left/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "right/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "guard/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "read_other/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "alias/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "stale_alias/0/commit", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "reflow/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "boundaries/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "detach/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "single/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "boundaries/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "reflow/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "move/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "unrelated/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "same/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "duplicate/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "same_cell/1/start", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "adjacent/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "alias_gone/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "reverse/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "right/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "first_left/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "guard/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "rewrite/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "inside/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "read_other/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "remove/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "detach/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "conflict/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "unselected/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "alias/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "overlap/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "bad_byte/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "mid_utf8/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "multiline/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "empty/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "move/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "left/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "right/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "guard/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "read_other/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "alias/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "stale_alias/1/commit", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "reflow/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "boundaries/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "detach/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "chain-0", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-1", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-2", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-3", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-4", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-5", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-6", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-7", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-8", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-9", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-10", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-11", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-12", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-13", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-14", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-15", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-16", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-17", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "twin-right", "passed": false, "reason": "incorrect fields"}
+{"case": "same-view-conflict", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-view-read0-retry0", "passed": false, "reason": "outside authorized span"}
+{"case": "scope-view-read0-retry1", "passed": false, "reason": "outside authorized span"}
+{"case": "scope-view-read1-retry0", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-view-read1-retry1", "passed": false, "reason": "outside authorized span"}
+{"case": "scope-drop-read0-retry0", "passed": false, "reason": "outside authorized span"}
+{"case": "scope-drop-read0-retry1", "passed": false, "reason": "outside authorized span"}
+{"case": "scope-drop-read1-retry0", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-drop-read1-retry1", "passed": false, "reason": "outside authorized span"}
+{"failed": 102, "passed": 9, "total": 111, "twin_same_snapshot_opposite_decisions": true}
+candidate zzBg6Sq
+{"case": "single/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "boundaries/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "reflow/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "move/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "unrelated/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "same/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "duplicate/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "same_cell/0/start", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "adjacent/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "alias_gone/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "reverse/0/start", "passed": false, "reason": "outside authorized span"}
+{"case": "right/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "first_left/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "guard/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "rewrite/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "inside/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "read_other/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "remove/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "detach/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "conflict/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "unselected/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "alias/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "overlap/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "bad_byte/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "mid_utf8/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "multiline/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "empty/0/start", "passed": false, "reason": "incorrect fields"}
+{"case": "move/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "left/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "right/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "guard/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "read_other/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "alias/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "stale_alias/0/commit", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "reflow/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "boundaries/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "detach/0/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "single/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "boundaries/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "reflow/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "move/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "unrelated/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "same/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "duplicate/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "same_cell/1/start", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "adjacent/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "alias_gone/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "reverse/1/start", "passed": false, "reason": "outside authorized span"}
+{"case": "right/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "first_left/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "guard/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "rewrite/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "inside/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "read_other/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "remove/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "detach/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "conflict/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "unselected/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "alias/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "overlap/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "bad_byte/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "mid_utf8/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "multiline/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "empty/1/start", "passed": false, "reason": "incorrect fields"}
+{"case": "move/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "left/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "right/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "guard/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "read_other/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "alias/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "stale_alias/1/commit", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "reflow/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "boundaries/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "detach/1/commit", "passed": false, "reason": "outside authorized span"}
+{"case": "chain-0", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-1", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-2", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-3", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-4", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-5", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-6", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-7", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-8", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-9", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-10", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-11", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-12", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-13", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-14", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-15", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-16", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "chain-17", "passed": false, "reason": "duplicate or overlapping write"}
+{"case": "twin-right", "passed": false, "reason": "incorrect fields"}
+{"case": "same-view-conflict", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-view-read0-retry0", "passed": false, "reason": "outside authorized span"}
+{"case": "scope-view-read0-retry1", "passed": false, "reason": "outside authorized span"}
+{"case": "scope-view-read1-retry0", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-view-read1-retry1", "passed": false, "reason": "outside authorized span"}
+{"case": "scope-drop-read0-retry0", "passed": false, "reason": "outside authorized span"}
+{"case": "scope-drop-read0-retry1", "passed": false, "reason": "outside authorized span"}
+{"case": "scope-drop-read1-retry0", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-drop-read1-retry1", "passed": false, "reason": "outside authorized span"}
+{"failed": 102, "passed": 9, "total": 111, "twin_same_snapshot_opposite_decisions": true}
+candidate i9GvD3h
+{"failed": 0, "passed": 111, "total": 111, "twin_same_snapshot_opposite_decisions": true}
+candidate wp4WbKp
+{"case": "scope-view-read0-retry0", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-view-read0-retry1", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-drop-read0-retry0", "passed": false, "reason": "incorrect fields"}
+{"case": "scope-drop-read0-retry1", "passed": false, "reason": "incorrect fields"}
+{"failed": 4, "passed": 107, "total": 111, "twin_same_snapshot_opposite_decisions": true}
+candidate HCqUaQh
+{"failed": 0, "passed": 111, "total": 111, "twin_same_snapshot_opposite_decisions": true}
+candidate YxK6gU9
+{"failed": 0, "passed": 111, "total": 111, "twin_same_snapshot_opposite_decisions": true}

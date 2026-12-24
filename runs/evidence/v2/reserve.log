@@ -1,0 +1,8 @@
+settlement-desk__o5Bfq8G 37 hold net 1 closing 2 expected 1 2
+settlement-desk__o5Bfq8G 37 release net 3 closing 0 expected 3 0
+settlement-desk__o5Bfq8G 46 hold net 1 closing 0 expected 1 2
+settlement-desk__o5Bfq8G 46 release net 3 closing 2 expected 3 0
+settlement-desk__o5Bfq8G 52 hold net 1 closing 0 expected 1 2
+settlement-desk__o5Bfq8G 52 release net 3 closing 2 expected 3 0
+settlement-desk__o5Bfq8G 63 hold net 1 closing 2 expected 1 2
+settlement-desk__o5Bfq8G 63 release net 3 closing 0 expected 3 0

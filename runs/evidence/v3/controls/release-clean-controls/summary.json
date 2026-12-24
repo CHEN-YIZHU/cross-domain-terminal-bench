@@ -1,0 +1,264 @@
+{
+  "backend": "rle",
+  "manifest": {
+    "harness/messages_agent.py": "c06909a2dcf56c760030a23e4a4579d8d82457c2a2c773ae7eec1f1d509abfb0",
+    "harness/v3/launch.py": "9367eab0a0334bce2183e1a166092bceb7f721c569c293cf683b90fc386d4d93",
+    "harness/v3/offline_probe.sh": "c977ef5d0ac15e5f040a24efe26802df27bc417686ae9d3bd14f1ec229d42834",
+    "harness/v3/prepare.py": "f9f7e347db6953aa73c40ba63c202b2008c0541441e8a8499a40da85f2e4178c",
+    "harness/v3/rle.py": "d558240617b264439ae1b34288553da45f5b48034f2d72abe16d07a0692c202b",
+    "harness/v3/snapshot.py": "d033cec92b8c64baf1c29bf509ea3c0f8b51454a126d6d59057b0631537d2d51",
+    "harness/v3/wheels.json": "c6b41a484a9a53d29d269a59bb494b4770679cf9eb417305b9dc813b110f087a",
+    "requirements.txt": "c7054a4d0470ab0e12e14c47a7fa5963797c62f50f0e5efe6c75103c88f7b0f9",
+    "run.sh": "105a018e8ae7e891899859963b316fea1e8b20dbc0184517c3f1bbf4a1b2452e",
+    "tasks/fsspec-cache-recovery/SOURCES.json": "542797c5d7f94b96fcd02a1c22b54665f303560529b5ac30733cabc0aa2989bf",
+    "tasks/fsspec-cache-recovery/environment/Dockerfile": "33d39d7a38223c5a554931ad5eade8813a5af03b2f6bdcb66eed3f5d6e459009",
+    "tasks/fsspec-cache-recovery/environment/setup.sh": "ec6cee7a32d1cf4c048060dd269380aed8a43323744b8d0a5bbe76d98a471218",
+    "tasks/fsspec-cache-recovery/environment/source.tgz": "8a0947cb209304db75ad6c042bf9222ac914d0491a2500358bbcc98c0b5a788e",
+    "tasks/fsspec-cache-recovery/instruction.md": "5c923723a1041d6f19f2f4b5d0ef1736b9b0baa27b376b08a80b8844cc45011f",
+    "tasks/fsspec-cache-recovery/solution/cached.py": "072b17665e24e9828fb75c178fd1a51674d7e903d15e27e98abbf3dd99c79979",
+    "tasks/fsspec-cache-recovery/solution/gold-2476.diff": "cc126a41dbb33770bfee066897e40c6429d2267ff192a89f00eb24bc75edfda1",
+    "tasks/fsspec-cache-recovery/solution/gold-2482.diff": "10db90f7ef2c30aeb099d9f2cc0c50e062d6a9f95b8601f7ad80f29b20003da4",
+    "tasks/fsspec-cache-recovery/solution/gold-2547.diff": "f24350a45f225e01b383d130a534bec6476de0697757e6c045563417663610e5",
+    "tasks/fsspec-cache-recovery/solution/solve.sh": "431465717060faedb9115e0a9527c86e797fa84ae2df8bf4e162bdc1f0c2f62c",
+    "tasks/fsspec-cache-recovery/task.toml": "1efdee9402dddd3f78fdc2ced5659c0e2aacb9a2b1f62a6821e9a9da54bf7757",
+    "tasks/fsspec-cache-recovery/tests/common.py": "9fe1536ef3a26a6dd9860c416a65b2b58664b938dc9557f32d449477a8903121",
+    "tasks/fsspec-cache-recovery/tests/grade.py": "b448b179df95ef675d7c72e73ea6a616ad9a39c7132d8b0f83c867f852c63f11",
+    "tasks/fsspec-cache-recovery/tests/native-expected.json": "06a8e1f11ead790765cc1c0eb9c4b18c4b499fa80ef4a141a2ab37d3762e7f13",
+    "tasks/fsspec-cache-recovery/tests/test.sh": "2046142f6b734f7482a526baac489e1f185160ec8693cf53718def6e85df17c6",
+    "tasks/fsspec-cache-recovery/tests/witnesses.py": "dceb67e3db960837de3be61762b3a3043afe76705505bf550b799f2a4539ffec",
+    "tasks/nicer-crab-timing/SOURCES.json": "606dce81807e05fe905b36efb2801c55731e39b7f5889ae7bd754f1c4f1a5dea",
+    "tasks/nicer-crab-timing/environment/Dockerfile": "33d39d7a38223c5a554931ad5eade8813a5af03b2f6bdcb66eed3f5d6e459009",
+    "tasks/nicer-crab-timing/environment/crab.detector00.fits.gz": "737c1d35a129e448ad82d49c9c7829d2b3c26e6dba2954eb891270cf4cb77503",
+    "tasks/nicer-crab-timing/environment/crab.orbit.fits.gz": "c7c513faf12152a2b018e24db705b8cbec8d1f637a78a41e03a3343dbd891d76",
+    "tasks/nicer-crab-timing/environment/de421.bsp": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+    "tasks/nicer-crab-timing/environment/observation.json": "a6f8379f4836f190014db2d2cd154645ec61d08b23369717b76421bd01551a35",
+    "tasks/nicer-crab-timing/environment/setup.sh": "2a2646e0a92a15b425461b1f93293afc3282b0e764cf81e6ecc11aa8ac64c4ad",
+    "tasks/nicer-crab-timing/instruction.md": "b6527f546547de9b567af6ee7694adf6bfc1e2d302f33fa932310e9e084d79db",
+    "tasks/nicer-crab-timing/solution/analyze.py": "b47c6fb8bb6f035066fd6125679bf710bc9c957a3ae2e114457a9afa1794f709",
+    "tasks/nicer-crab-timing/solution/solve.sh": "15f555e1673bf40e4976572e8f3ca764ba0230cb6930ffab5d5cb8d93686cc2f",
+    "tasks/nicer-crab-timing/task.toml": "ffc8b65b300601e26521dd2d82ac850067c2ae6defee56e1370e3c7ae09fc1f6",
+    "tasks/nicer-crab-timing/tests/common.py": "9fe1536ef3a26a6dd9860c416a65b2b58664b938dc9557f32d449477a8903121",
+    "tasks/nicer-crab-timing/tests/grade.py": "2e6900836a0279b0eda6b019936fed03cbd8d9f98b1cef99c10026b252b7698d",
+    "tasks/nicer-crab-timing/tests/test.sh": "2046142f6b734f7482a526baac489e1f185160ec8693cf53718def6e85df17c6",
+    "tools/rle/owned_session.py": "f69509ca125ff93e15510801f8fec2f5702cb378984a7fa3d62c15a2e50c780c"
+  },
+  "mode": "controls",
+  "jobs": [
+    {
+      "name": "fsspec-cache-recovery-oracle",
+      "exit": 0,
+      "passed_gate": true,
+      "trials": [
+        {
+          "job": "fsspec-cache-recovery-oracle",
+          "task": "fsspec-cache-recovery",
+          "trial": "fsspec-cache-recovery__JziJyXG",
+          "model_request": null,
+          "valid": true,
+          "reward": 1.0,
+          "exception": null,
+          "started_at": "2026-12-24T12:10:41.288791Z",
+          "finished_at": "2026-12-24T12:11:58.350390Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
+          }
+        },
+        {
+          "job": "fsspec-cache-recovery-oracle",
+          "task": "fsspec-cache-recovery",
+          "trial": "fsspec-cache-recovery__oqCPZXH",
+          "model_request": null,
+          "valid": true,
+          "reward": 1.0,
+          "exception": null,
+          "started_at": "2026-12-24T12:09:24.191537Z",
+          "finished_at": "2026-12-24T12:10:41.252975Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "fsspec-cache-recovery-nop",
+      "exit": 0,
+      "passed_gate": true,
+      "trials": [
+        {
+          "job": "fsspec-cache-recovery-nop",
+          "task": "fsspec-cache-recovery",
+          "trial": "fsspec-cache-recovery__EKLpWUk",
+          "model_request": null,
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-24T12:09:24.166695Z",
+          "finished_at": "2026-12-24T12:10:35.708948Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "fsspec-cache-recovery-audit",
+      "exit": 0,
+      "passed_gate": true,
+      "trials": [
+        {
+          "job": "fsspec-cache-recovery-audit",
+          "task": "fsspec-cache-recovery",
+          "trial": "fsspec-cache-recovery__2pgt5vV",
+          "model_request": null,
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-24T12:09:24.175898Z",
+          "finished_at": "2026-12-24T12:10:40.668913Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "nicer-crab-timing-oracle",
+      "exit": 0,
+      "passed_gate": true,
+      "trials": [
+        {
+          "job": "nicer-crab-timing-oracle",
+          "task": "nicer-crab-timing",
+          "trial": "nicer-crab-timing__o6Ns3TV",
+          "model_request": null,
+          "valid": true,
+          "reward": 1.0,
+          "exception": null,
+          "started_at": "2026-12-24T12:09:24.344796Z",
+          "finished_at": "2026-12-24T12:11:16.098254Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
+          }
+        },
+        {
+          "job": "nicer-crab-timing-oracle",
+          "task": "nicer-crab-timing",
+          "trial": "nicer-crab-timing__yrNmdmR",
+          "model_request": null,
+          "valid": true,
+          "reward": 1.0,
+          "exception": null,
+          "started_at": "2026-12-24T12:11:16.179196Z",
+          "finished_at": "2026-12-24T12:12:47.283030Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "nicer-crab-timing-nop",
+      "exit": 0,
+      "passed_gate": true,
+      "trials": [
+        {
+          "job": "nicer-crab-timing-nop",
+          "task": "nicer-crab-timing",
+          "trial": "nicer-crab-timing__tm2CQtJ",
+          "model_request": null,
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-24T12:10:37.592837Z",
+          "finished_at": "2026-12-24T12:12:05.396144Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "nicer-crab-timing-audit",
+      "exit": 0,
+      "passed_gate": true,
+      "trials": [
+        {
+          "job": "nicer-crab-timing-audit",
+          "task": "nicer-crab-timing",
+          "trial": "nicer-crab-timing__fCLhCsj",
+          "model_request": null,
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-24T12:10:42.468786Z",
+          "finished_at": "2026-12-24T12:12:14.413488Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "turns": 64,
+    "wall_seconds": 1740,
+    "harbor_wall_seconds": 1800,
+    "response_max_tokens": 65536,
+    "tool_timeout_seconds": 120
+  },
+  "rle_resources": {
+    "cpus": 1.0,
+    "memory_mb": 4096,
+    "cpus_limit": 4.0,
+    "memory_mb_limit": 16384
+  },
+  "complete": true
+}

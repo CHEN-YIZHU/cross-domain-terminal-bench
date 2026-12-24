@@ -1,0 +1,82 @@
+{
+  "dataset": "R2E-Gym/R2E-Gym-Subset",
+  "revision": "2e8108ff942f24fcb5686badfaf7f9a8808566d5",
+  "shards": [
+    {
+      "file": "data/train-00000-of-00008.parquet",
+      "rows": 573,
+      "metadata_rows": 573,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00001-of-00008.parquet",
+      "rows": 573,
+      "metadata_rows": 573,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00002-of-00008.parquet",
+      "rows": 572,
+      "metadata_rows": 572,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00003-of-00008.parquet",
+      "rows": 572,
+      "metadata_rows": 572,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00004-of-00008.parquet",
+      "rows": 572,
+      "metadata_rows": 572,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00005-of-00008.parquet",
+      "rows": 572,
+      "metadata_rows": 572,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00006-of-00008.parquet",
+      "rows": 572,
+      "metadata_rows": 572,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00007-of-00008.parquet",
+      "rows": 572,
+      "metadata_rows": 572,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    }
+  ],
+  "total_projected_rows_scanned": 4578,
+  "matching_repository_rows": [],
+  "target_commit_matches": [],
+  "scope": "Complete parquet projection of metadata columns only; no benchmark prompts, fixes or test patches copied."
+}

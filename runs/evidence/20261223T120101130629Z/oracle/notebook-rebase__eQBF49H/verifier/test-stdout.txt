@@ -1,0 +1,1 @@
+PASS total=98 apply=43 reject=55 stale=38

@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "fe0889d5-a70f-47b8-9c09-00f16325155f",
+    "started_at": "2026-12-24T19:28:31.216525",
+    "updated_at": "2026-12-24T19:30:08.068479",
+    "finished_at": "2026-12-24T19:30:08.068479",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "nop__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "fsspec-cache-recovery__EdRZJRQ"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

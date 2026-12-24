@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"netns\": {\"exit\": 1, \"stderr\": \"unshare: unshare failed: Operation not permitted\"}, \"user_netns\": {\"exit\": 1, \"stderr\": \"unshare: unshare failed: Operation not permitted\"}, \"pip\": {\"exit\": 0, \"fetched\": true}}\n",
+  "stderr": "",
+  "return_code": 0
+}

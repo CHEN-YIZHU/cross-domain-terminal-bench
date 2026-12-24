@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "id": "20868449-ac1c-434d-a42a-6b7cc95a623a",
+    "started_at": "2026-12-24T13:02:10.733487",
+    "updated_at": "2026-12-24T13:08:01.732622",
+    "finished_at": "2026-12-24T13:08:01.732622",
+    "n_total_trials": 10,
+    "stats": {
+        "n_completed_trials": 10,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "messages-terminal__gpt-6.1-sol__tasks": {
+                "n_trials": 10,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.9
+                    }
+                ],
+                "pass_at_k": {
+                    "2": 1.0,
+                    "4": 1.0,
+                    "5": 1.0
+                },
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "notebook-rebase__sQhsTk3",
+                            "settlement-desk__63uBLRG",
+                            "notebook-rebase__EyFWM8E",
+                            "settlement-desk__5GuUnxC",
+                            "notebook-rebase__kQ9x42V",
+                            "settlement-desk__WeFRavr",
+                            "settlement-desk__k8bgVYw",
+                            "notebook-rebase__XEYWjne",
+                            "settlement-desk__8fvbU9c"
+                        ],
+                        "0.0": [
+                            "notebook-rebase__f253ytw"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 534106,
+        "n_cache_tokens": 247296,
+        "n_output_tokens": 44610,
+        "cost_usd": null
+    }
+}

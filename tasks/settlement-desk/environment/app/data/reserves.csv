@@ -1,0 +1,12 @@
+id,batch,date,kind,cents,revision,received,status
+Bhold,B,2026-06-11,hold,600,10,2026-06-16,posted
+Fhold,F,2026-06-11,hold,600,10,2026-06-16,posted
+Ehold,E,2026-06-11,hold,600,10,2026-06-16,posted
+D2hold,D2,2026-06-11,hold,600,10,2026-06-16,posted
+C2hold,C2,2026-06-11,hold,600,10,2026-06-16,posted
+Ehold,E,2026-06-16,hold,617,2,2026-06-16,posted
+C1hold,C1,2026-06-11,hold,600,11,2026-06-17,void
+D3hold,D3,2026-06-11,hold,600,10,2026-06-16,posted
+D1hold,D1,2026-06-11,hold,600,10,2026-06-16,posted
+D2hold,D2,2026-06-16,hold,617,2,2026-06-16,posted
+C1hold,C1,2026-06-11,hold,600,10,2026-06-16,posted

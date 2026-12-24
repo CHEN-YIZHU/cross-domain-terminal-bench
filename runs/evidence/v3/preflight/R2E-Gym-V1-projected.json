@@ -1,0 +1,127 @@
+{
+  "dataset": "R2E-Gym/R2E-Gym-V1",
+  "revision": "903d405799ac435061c41e72260c81ca5100f964",
+  "shards": [
+    {
+      "file": "data/train-00000-of-00013.parquet",
+      "rows": 624,
+      "metadata_rows": 624,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00001-of-00013.parquet",
+      "rows": 624,
+      "metadata_rows": 624,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00002-of-00013.parquet",
+      "rows": 623,
+      "metadata_rows": 623,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00003-of-00013.parquet",
+      "rows": 623,
+      "metadata_rows": 623,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00004-of-00013.parquet",
+      "rows": 623,
+      "metadata_rows": 623,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00005-of-00013.parquet",
+      "rows": 623,
+      "metadata_rows": 623,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00006-of-00013.parquet",
+      "rows": 623,
+      "metadata_rows": 623,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00007-of-00013.parquet",
+      "rows": 623,
+      "metadata_rows": 623,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00008-of-00013.parquet",
+      "rows": 623,
+      "metadata_rows": 623,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00009-of-00013.parquet",
+      "rows": 623,
+      "metadata_rows": 623,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00010-of-00013.parquet",
+      "rows": 623,
+      "metadata_rows": 623,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00011-of-00013.parquet",
+      "rows": 623,
+      "metadata_rows": 623,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    },
+    {
+      "file": "data/train-00012-of-00013.parquet",
+      "rows": 623,
+      "metadata_rows": 623,
+      "columns": [
+        "repo_name",
+        "commit_hash"
+      ]
+    }
+  ],
+  "total_projected_rows_scanned": 8101,
+  "matching_repository_rows": [],
+  "target_commit_matches": [],
+  "scope": "Complete parquet projection of metadata columns only; no benchmark prompts, fixes or test patches copied."
+}

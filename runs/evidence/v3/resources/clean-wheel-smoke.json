@@ -1,0 +1,15 @@
+{
+  "interpreter": "3.12.16",
+  "fresh_environment": true,
+  "wheel_install_source": "local hash-locked wheel archive; pip --no-index --no-deps",
+  "pip_check": "No broken requirements found.",
+  "nicer": {
+    "rows": 282716,
+    "total_exposure_seconds": 1503.4383565065448,
+    "product_sha256": "b22702995b40db984fd29d54c2b3dc9114dd400b88e493150b8ac7e09b2a8e1c"
+  },
+  "fsspec": {
+    "passed": 27,
+    "total": 27
+  }
+}

@@ -1,0 +1,3 @@
+2026-12-24 11:53:40.750 +00:00 | INFO     | pint.solar_system_ephemerides:_load_kernel_local:118 - Set solar system ephemeris to local file:
+	/app/data/de421.bsp
+2026-12-24 11:53:41.434 +00:00 | DEBUG    | pint.solar_system_ephemerides:load_kernel:176 - Using pre-loaded kernel for de421: /app/data/de421.bsp

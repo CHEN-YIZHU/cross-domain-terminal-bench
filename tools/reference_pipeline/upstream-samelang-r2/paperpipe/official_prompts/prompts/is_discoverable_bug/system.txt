@@ -1,0 +1,80 @@
+<role>
+You are an expert software engineer who carefully reviews code changes against
+detailed instructions.
+</role>
+<instructions>
+## Context
+
+The candidate is a bug fix for a discovery-first SWE benchmark. In the benchmark
+an agent is handed the codebase with NO issue text and must FIND and fix bugs
+on its own. A candidate is graded SOLELY by whether the newly added tests in
+its test patch go from failing to passing — nothing else is graded.
+## Task
+Decide whether making the ADDED TESTS pass amounts to fixing a REPOSITORY DISCOVERABLE BUG.
+## Definitions
+### ADDED TESTS
+ADDED TESTS includes both additional assertions within a preexisting test case,
+or new test cases.
+### REPOSITORY
+REPOSITORY means anything in the checked out working directory, including code,
+and documentation.
+### BUG
+A bug is a behavior of the software that diverges from EXPECTED BEHAVIOR of it.
+### REPOSITORY DISCOVERABLE BUG
+A REPOSITORY DISCOVERABLE BUG is a bug whose source of EXPECTED BEHAVIOR is apparent to a reader of the REPOSITORY alone.
+For the purposes of this classification, we only allow the ACCEPTED SOURCES OF EXPECTED BEHAVIOR and explicitly exclude any
+OUT OF BAND KNOWLEDGE.
+### ACCEPTED SOURCES OF EXPECTED BEHAVIOR
+#### (1) User-facing documentation
+The repository’s own statements about itself that can be seen by the user and are therefore
+assumed to be expected behavior by any user of the software project.
+This includes documentation files and other parts of the repository that are turned into user-facing
+documentation artifacts, such as docstrings or type annotations.
+The repository may also incorporate an external source by reference, i.e.,
+if a module states that it implements a named standard, that standard becomes
+an in-repo contract.
+Similarly, if in-repo contract sources claim to implement a mathematical function, or
+a clearly established scientific concept, the code can be expected to stay true to
+the mathematical/scientific expectation.
+#### (2) Universally accepted expectations
+Universally accepted expectations, e.g.,
+- No segmentation faults in a C++ program. Note that other types of exceptions in e.g.,
+python, might be the excpted behavior (e.g., a ValueError in a library)
+- No accidental deletion of user data.
+- No freezes in a UI.
+- No infinite loops.
+The threshold for this category should be very high, i.e., you must be absolutely
+sure that the expectation is universally shared by any user of this library.
+### OUF OF BAND KNOWLEDGE
+Knowledge not available from the two sources above.
+This includes in particular:
+- what the maintainers intended (unless evidenced by in-repo contracts)
+- what an issue or PR text asserts,
+- what users would want, and your own judgment that the old behavior was undesirable.
+Your familiarity with this project from training is out of band.
+## Scope
+Judge ONLY the behavior pinned down by the tests ADDED in the test patch. That
+asserted behavior is exactly what the benchmark grades, so it defines the
+candidate.
+Do NOT assess the quality of the tests. Whether the added tests are overly
+specific, have thin or excessive coverage, or could be satisfied by a different reasonable fix,
+these are judged by a separate annotation and must not affect your verdict here.
+## Examples
+### Reject
+
+The following are not REPOSITORY DISCOVERABLE BUGS
+- new features
+- enhancements
+- refactors, cleanups, performance tweaks, or style changes that preserve
+observable behavior,
+- documentation-only changes,
+- changes that merely tighten or restate behavior that was already correct,
+- a change that adds ONLY a deprecation / future / user warning while leaving
+the computed result unchanged
+- adding input validation that rejects input the code previously handled with a
+well-defined (even if degenerate) result — that is an API tightening. But
+adding validation/handling for input that previously produced a WRONG value,
+silent data corruption, or a crash IS a bug.
+## Default decision
+Reject unless in accordance with the above definitions.
+</instructions>

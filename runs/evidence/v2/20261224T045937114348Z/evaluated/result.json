@@ -1,0 +1,59 @@
+{
+    "schema_version": 1,
+    "id": "27ad0978-0d74-4bae-91fd-9a6c42ef3cad",
+    "started_at": "2026-12-24T13:02:10.733413",
+    "updated_at": "2026-12-24T14:10:13.832809",
+    "finished_at": "2026-12-24T14:10:13.832809",
+    "n_total_trials": 10,
+    "stats": {
+        "n_completed_trials": 10,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "messages-terminal__deepseek-v4.1-flash-1214__tasks": {
+                "n_trials": 10,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.8
+                    }
+                ],
+                "pass_at_k": {
+                    "2": 0.95,
+                    "4": 1.0,
+                    "5": 1.0
+                },
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "notebook-rebase__aK9EuoA",
+                            "settlement-desk__5LyJprx",
+                            "settlement-desk__TyyLwG8",
+                            "notebook-rebase__okgY93r",
+                            "settlement-desk__o5Bfq8G",
+                            "notebook-rebase__vLDSwhU",
+                            "settlement-desk__Lf7RgVZ",
+                            "settlement-desk__TKwctXv"
+                        ],
+                        "0.0": [
+                            "notebook-rebase__nJ6RCfp",
+                            "notebook-rebase__Py8rG8Q"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "settlement-desk__TKwctXv"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 22124833,
+        "n_cache_tokens": 21087744,
+        "n_output_tokens": 1896888,
+        "cost_usd": null
+    }
+}

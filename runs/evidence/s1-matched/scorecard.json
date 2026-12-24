@@ -1,0 +1,737 @@
+{
+  "attempts": [
+    {
+      "agent_seconds": 961.423,
+      "cache_read_tokens": 792448,
+      "cases": {
+        "pass": 111,
+        "rate": 1.0,
+        "total": 111
+      },
+      "cost_usd": null,
+      "error": null,
+      "failures": {},
+      "finished_at": "2026-12-24T02:28:25.644159Z",
+      "input_tokens": 828763,
+      "max_reported_output_tokens_in_one_response": 40910,
+      "model": "deepseek-v4.1-flash-1214",
+      "official_reward": 1,
+      "output_tokens": 144945,
+      "run": "20261224T021015361668Z",
+      "scorecard": {
+        "coordinate_mapping": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "history_identity": {
+          "pass": 31,
+          "rate": 1.0,
+          "total": 31
+        },
+        "integrated_event_chains": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "invalid_spans": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "read_and_view_dependencies": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "shared_and_atomic_writes": {
+          "pass": 24,
+          "rate": 1.0,
+          "total": 24
+        },
+        "stale_retry_slice": {
+          "pass": 42,
+          "rate": 1.0,
+          "total": 42
+        }
+      },
+      "started_at": "2026-12-24T02:11:49.969003Z",
+      "stop": "end_turn",
+      "tool_calls": 34,
+      "trial": "notebook-rebase__KNrmRcK",
+      "turns": 34,
+      "valid": true
+    },
+    {
+      "agent_seconds": 539.032,
+      "cache_read_tokens": 381440,
+      "cases": {
+        "pass": 111,
+        "rate": 1.0,
+        "total": 111
+      },
+      "cost_usd": null,
+      "error": null,
+      "failures": {},
+      "finished_at": "2026-12-24T02:21:23.077277Z",
+      "input_tokens": 406344,
+      "max_reported_output_tokens_in_one_response": 39353,
+      "model": "deepseek-v4.1-flash-1214",
+      "official_reward": 1,
+      "output_tokens": 85867,
+      "run": "20261224T021015361668Z",
+      "scorecard": {
+        "coordinate_mapping": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "history_identity": {
+          "pass": 31,
+          "rate": 1.0,
+          "total": 31
+        },
+        "integrated_event_chains": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "invalid_spans": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "read_and_view_dependencies": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "shared_and_atomic_writes": {
+          "pass": 24,
+          "rate": 1.0,
+          "total": 24
+        },
+        "stale_retry_slice": {
+          "pass": 42,
+          "rate": 1.0,
+          "total": 42
+        }
+      },
+      "started_at": "2026-12-24T02:11:50.252874Z",
+      "stop": "end_turn",
+      "tool_calls": 20,
+      "trial": "notebook-rebase__3kBeDaM",
+      "turns": 21,
+      "valid": true
+    },
+    {
+      "agent_seconds": 406.01,
+      "cache_read_tokens": 207616,
+      "cases": {
+        "pass": 111,
+        "rate": 1.0,
+        "total": 111
+      },
+      "cost_usd": null,
+      "error": null,
+      "failures": {},
+      "finished_at": "2026-12-24T02:28:42.637960Z",
+      "input_tokens": 233010,
+      "max_reported_output_tokens_in_one_response": 34100,
+      "model": "deepseek-v4.1-flash-1214",
+      "official_reward": 1,
+      "output_tokens": 63485,
+      "run": "20261224T021015361668Z",
+      "scorecard": {
+        "coordinate_mapping": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "history_identity": {
+          "pass": 31,
+          "rate": 1.0,
+          "total": 31
+        },
+        "integrated_event_chains": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "invalid_spans": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "read_and_view_dependencies": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "shared_and_atomic_writes": {
+          "pass": 24,
+          "rate": 1.0,
+          "total": 24
+        },
+        "stale_retry_slice": {
+          "pass": 42,
+          "rate": 1.0,
+          "total": 42
+        }
+      },
+      "started_at": "2026-12-24T02:21:23.107558Z",
+      "stop": "end_turn",
+      "tool_calls": 13,
+      "trial": "notebook-rebase__x9agMu2",
+      "turns": 14,
+      "valid": true
+    },
+    {
+      "agent_seconds": 843.116,
+      "cache_read_tokens": 1321216,
+      "cases": {
+        "pass": 111,
+        "rate": 1.0,
+        "total": 111
+      },
+      "cost_usd": null,
+      "error": null,
+      "failures": {},
+      "finished_at": "2026-12-24T02:43:02.192459Z",
+      "input_tokens": 1369560,
+      "max_reported_output_tokens_in_one_response": 45045,
+      "model": "deepseek-v4.1-flash-1214",
+      "official_reward": 1,
+      "output_tokens": 121251,
+      "run": "20261224T021015361668Z",
+      "scorecard": {
+        "coordinate_mapping": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "history_identity": {
+          "pass": 31,
+          "rate": 1.0,
+          "total": 31
+        },
+        "integrated_event_chains": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "invalid_spans": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "read_and_view_dependencies": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "shared_and_atomic_writes": {
+          "pass": 24,
+          "rate": 1.0,
+          "total": 24
+        },
+        "stale_retry_slice": {
+          "pass": 42,
+          "rate": 1.0,
+          "total": 42
+        }
+      },
+      "started_at": "2026-12-24T02:28:25.689680Z",
+      "stop": "end_turn",
+      "tool_calls": 44,
+      "trial": "notebook-rebase__EbSqjJf",
+      "turns": 45,
+      "valid": true
+    },
+    {
+      "agent_seconds": 125.075,
+      "cache_read_tokens": 17536,
+      "cases": {
+        "pass": 111,
+        "rate": 1.0,
+        "total": 111
+      },
+      "cost_usd": null,
+      "error": null,
+      "failures": {},
+      "finished_at": "2026-12-24T02:14:29.152191Z",
+      "input_tokens": 71462,
+      "max_reported_output_tokens_in_one_response": 2703,
+      "model": "gpt-6.1-sol",
+      "official_reward": 1,
+      "output_tokens": 5895,
+      "run": "20261224T021015361673Z",
+      "scorecard": {
+        "coordinate_mapping": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "history_identity": {
+          "pass": 31,
+          "rate": 1.0,
+          "total": 31
+        },
+        "integrated_event_chains": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "invalid_spans": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "read_and_view_dependencies": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "shared_and_atomic_writes": {
+          "pass": 24,
+          "rate": 1.0,
+          "total": 24
+        },
+        "stale_retry_slice": {
+          "pass": 42,
+          "rate": 1.0,
+          "total": 42
+        }
+      },
+      "started_at": "2026-12-24T02:11:49.969048Z",
+      "stop": "end_turn",
+      "tool_calls": 7,
+      "trial": "notebook-rebase__ihF38rW",
+      "turns": 8,
+      "valid": true
+    },
+    {
+      "agent_seconds": 93.721,
+      "cache_read_tokens": 4096,
+      "cases": {
+        "pass": 111,
+        "rate": 1.0,
+        "total": 111
+      },
+      "cost_usd": null,
+      "error": null,
+      "failures": {},
+      "finished_at": "2026-12-24T02:13:57.443564Z",
+      "input_tokens": 42807,
+      "max_reported_output_tokens_in_one_response": 2682,
+      "model": "gpt-6.1-sol",
+      "official_reward": 1,
+      "output_tokens": 4151,
+      "run": "20261224T021015361673Z",
+      "scorecard": {
+        "coordinate_mapping": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "history_identity": {
+          "pass": 31,
+          "rate": 1.0,
+          "total": 31
+        },
+        "integrated_event_chains": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "invalid_spans": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "read_and_view_dependencies": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "shared_and_atomic_writes": {
+          "pass": 24,
+          "rate": 1.0,
+          "total": 24
+        },
+        "stale_retry_slice": {
+          "pass": 42,
+          "rate": 1.0,
+          "total": 42
+        }
+      },
+      "started_at": "2026-12-24T02:11:50.212060Z",
+      "stop": "end_turn",
+      "tool_calls": 4,
+      "trial": "notebook-rebase__gfXVZJk",
+      "turns": 5,
+      "valid": true
+    },
+    {
+      "agent_seconds": 134.217,
+      "cache_read_tokens": 4096,
+      "cases": {
+        "pass": 111,
+        "rate": 1.0,
+        "total": 111
+      },
+      "cost_usd": null,
+      "error": null,
+      "failures": {},
+      "finished_at": "2026-12-24T02:16:44.940742Z",
+      "input_tokens": 63058,
+      "max_reported_output_tokens_in_one_response": 2333,
+      "model": "gpt-6.1-sol",
+      "official_reward": 1,
+      "output_tokens": 5223,
+      "run": "20261224T021015361673Z",
+      "scorecard": {
+        "coordinate_mapping": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "history_identity": {
+          "pass": 31,
+          "rate": 1.0,
+          "total": 31
+        },
+        "integrated_event_chains": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "invalid_spans": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "read_and_view_dependencies": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "shared_and_atomic_writes": {
+          "pass": 24,
+          "rate": 1.0,
+          "total": 24
+        },
+        "stale_retry_slice": {
+          "pass": 42,
+          "rate": 1.0,
+          "total": 42
+        }
+      },
+      "started_at": "2026-12-24T02:13:57.465865Z",
+      "stop": "end_turn",
+      "tool_calls": 6,
+      "trial": "notebook-rebase__RoyMkUK",
+      "turns": 7,
+      "valid": true
+    },
+    {
+      "agent_seconds": 129.886,
+      "cache_read_tokens": 21888,
+      "cases": {
+        "pass": 111,
+        "rate": 1.0,
+        "total": 111
+      },
+      "cost_usd": null,
+      "error": null,
+      "failures": {},
+      "finished_at": "2026-12-24T02:17:12.662289Z",
+      "input_tokens": 64657,
+      "max_reported_output_tokens_in_one_response": 2145,
+      "model": "gpt-6.1-sol",
+      "official_reward": 1,
+      "output_tokens": 6090,
+      "run": "20261224T021015361673Z",
+      "scorecard": {
+        "coordinate_mapping": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "history_identity": {
+          "pass": 31,
+          "rate": 1.0,
+          "total": 31
+        },
+        "integrated_event_chains": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "invalid_spans": {
+          "pass": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "read_and_view_dependencies": {
+          "pass": 18,
+          "rate": 1.0,
+          "total": 18
+        },
+        "shared_and_atomic_writes": {
+          "pass": 24,
+          "rate": 1.0,
+          "total": 24
+        },
+        "stale_retry_slice": {
+          "pass": 42,
+          "rate": 1.0,
+          "total": 42
+        }
+      },
+      "started_at": "2026-12-24T02:14:29.202506Z",
+      "stop": "end_turn",
+      "tool_calls": 6,
+      "trial": "notebook-rebase__h7c25Tv",
+      "turns": 7,
+      "valid": true
+    }
+  ],
+  "models": {
+    "deepseek-v4.1-flash-1214": {
+      "agent_seconds": {
+        "max": 961.423,
+        "median": 691.0740000000001,
+        "min": 406.01
+      },
+      "attempts": 4,
+      "cache_read_tokens": {
+        "max": 1321216,
+        "median": 586944.0,
+        "min": 207616
+      },
+      "chronological_blocks_of_two": [
+        {
+          "pass": 2,
+          "rate": 1.0,
+          "total": 2
+        },
+        {
+          "pass": 2,
+          "rate": 1.0,
+          "total": 2
+        }
+      ],
+      "excluded_attempts": [],
+      "groups": {
+        "coordinate_mapping": {
+          "cases_per_trial": 10,
+          "per_trial_pass": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "history_identity": {
+          "cases_per_trial": 31,
+          "per_trial_pass": [
+            31,
+            31,
+            31,
+            31
+          ]
+        },
+        "integrated_event_chains": {
+          "cases_per_trial": 18,
+          "per_trial_pass": [
+            18,
+            18,
+            18,
+            18
+          ]
+        },
+        "invalid_spans": {
+          "cases_per_trial": 10,
+          "per_trial_pass": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "read_and_view_dependencies": {
+          "cases_per_trial": 18,
+          "per_trial_pass": [
+            18,
+            18,
+            18,
+            18
+          ]
+        },
+        "shared_and_atomic_writes": {
+          "cases_per_trial": 24,
+          "per_trial_pass": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "stale_retry_slice": {
+          "cases_per_trial": 42,
+          "per_trial_pass": [
+            42,
+            42,
+            42,
+            42
+          ]
+        }
+      },
+      "input_tokens": {
+        "max": 1369560,
+        "median": 617553.5,
+        "min": 233010
+      },
+      "official": {
+        "pass": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "official_wilson_95": [
+        0.510109,
+        1.0
+      ],
+      "output_tokens": {
+        "max": 144945,
+        "median": 103559.0,
+        "min": 63485
+      },
+      "responses_exceeding_request_in_trials": [],
+      "selected_valid": 4,
+      "tool_calls": {
+        "max": 44,
+        "median": 27.0,
+        "min": 13
+      }
+    },
+    "gpt-6.1-sol": {
+      "agent_seconds": {
+        "max": 134.217,
+        "median": 127.4805,
+        "min": 93.721
+      },
+      "attempts": 4,
+      "cache_read_tokens": {
+        "max": 21888,
+        "median": 10816.0,
+        "min": 4096
+      },
+      "chronological_blocks_of_two": [
+        {
+          "pass": 2,
+          "rate": 1.0,
+          "total": 2
+        },
+        {
+          "pass": 2,
+          "rate": 1.0,
+          "total": 2
+        }
+      ],
+      "excluded_attempts": [],
+      "groups": {
+        "coordinate_mapping": {
+          "cases_per_trial": 10,
+          "per_trial_pass": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "history_identity": {
+          "cases_per_trial": 31,
+          "per_trial_pass": [
+            31,
+            31,
+            31,
+            31
+          ]
+        },
+        "integrated_event_chains": {
+          "cases_per_trial": 18,
+          "per_trial_pass": [
+            18,
+            18,
+            18,
+            18
+          ]
+        },
+        "invalid_spans": {
+          "cases_per_trial": 10,
+          "per_trial_pass": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "read_and_view_dependencies": {
+          "cases_per_trial": 18,
+          "per_trial_pass": [
+            18,
+            18,
+            18,
+            18
+          ]
+        },
+        "shared_and_atomic_writes": {
+          "cases_per_trial": 24,
+          "per_trial_pass": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "stale_retry_slice": {
+          "cases_per_trial": 42,
+          "per_trial_pass": [
+            42,
+            42,
+            42,
+            42
+          ]
+        }
+      },
+      "input_tokens": {
+        "max": 71462,
+        "median": 63857.5,
+        "min": 42807
+      },
+      "official": {
+        "pass": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "official_wilson_95": [
+        0.510109,
+        1.0
+      ],
+      "output_tokens": {
+        "max": 6090,
+        "median": 5559.0,
+        "min": 4151
+      },
+      "responses_exceeding_request_in_trials": [],
+      "selected_valid": 4,
+      "tool_calls": {
+        "max": 7,
+        "median": 6.0,
+        "min": 4
+      }
+    }
+  },
+  "official_fisher_two_sided": 1.0
+}

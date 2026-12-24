@@ -1,0 +1,23 @@
+<issue_text>
+<note>
+The issue / PR text. Context only; the benchmark agent never sees this.
+</note>
+{{ issue_text }}
+</issue_text>
+<test_patch>
+<note>
+The tests ADDED to validate the fix. This is what the benchmark grades, so
+judge against this.
+</note>
+{{ test_patch }}
+</test_patch>
+<gold_patch>
+<note>
+The gold (fix) patch. Evidence: read the parts the added tests need, ignore
+the rest, and ask whether they read as one coherent correction.
+</note>
+{{ gold_patch }}
+</gold_patch>
+Decide whether the behavior asserted by the added tests is ONE bug (a single
+defect, or several symptoms of one root cause) rather than several independent,
+self-contained bugs.

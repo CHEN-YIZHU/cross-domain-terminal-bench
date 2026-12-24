@@ -1,0 +1,344 @@
+{
+  "status": "ok",
+  "harbor": "0.31.0",
+  "git": "4fe6abf133d7a58acfde935fb1b6bba30482c3c8",
+  "backend": "namespace",
+  "runtime": "pinned-oci",
+  "host_python": "3.12.16",
+  "samples": [
+    {
+      "task": "notebook-rebase",
+      "job": "oracle",
+      "trial": "notebook-rebase__5njTcRX",
+      "reward": 1.0,
+      "valid": true,
+      "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+      },
+      "cost_usd": null,
+      "input_tokens": null,
+      "cache_read_tokens": null,
+      "output_tokens": null,
+      "started_at": "2026-12-24T02:10:23.511030Z",
+      "finished_at": "2026-12-24T02:11:03.401963Z",
+      "error": null
+    },
+    {
+      "task": "notebook-rebase",
+      "job": "oracle",
+      "trial": "notebook-rebase__Ahow4Gt",
+      "reward": 1.0,
+      "valid": true,
+      "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+      },
+      "cost_usd": null,
+      "input_tokens": null,
+      "cache_read_tokens": null,
+      "output_tokens": null,
+      "started_at": "2026-12-24T02:10:44.319761Z",
+      "finished_at": "2026-12-24T02:11:19.140229Z",
+      "error": null
+    },
+    {
+      "task": "settlement-desk",
+      "job": "oracle",
+      "trial": "settlement-desk__Ub8gUtV",
+      "reward": 1.0,
+      "valid": true,
+      "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+      },
+      "cost_usd": null,
+      "input_tokens": null,
+      "cache_read_tokens": null,
+      "output_tokens": null,
+      "started_at": "2026-12-24T02:10:25.888621Z",
+      "finished_at": "2026-12-24T02:10:44.281848Z",
+      "error": null
+    },
+    {
+      "task": "settlement-desk",
+      "job": "oracle",
+      "trial": "settlement-desk__YGv8pzP",
+      "reward": 1.0,
+      "valid": true,
+      "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+      },
+      "cost_usd": null,
+      "input_tokens": null,
+      "cache_read_tokens": null,
+      "output_tokens": null,
+      "started_at": "2026-12-24T02:11:03.433813Z",
+      "finished_at": "2026-12-24T02:11:19.202534Z",
+      "error": null
+    },
+    {
+      "task": "notebook-rebase",
+      "job": "nop",
+      "trial": "notebook-rebase__q6xUFyA",
+      "reward": 0.0,
+      "valid": true,
+      "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+      },
+      "cost_usd": null,
+      "input_tokens": null,
+      "cache_read_tokens": null,
+      "output_tokens": null,
+      "started_at": "2026-12-24T02:11:20.966091Z",
+      "finished_at": "2026-12-24T02:11:23.882639Z",
+      "error": null
+    },
+    {
+      "task": "settlement-desk",
+      "job": "nop",
+      "trial": "settlement-desk__UsY32VV",
+      "reward": 0.0,
+      "valid": true,
+      "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+      },
+      "cost_usd": null,
+      "input_tokens": null,
+      "cache_read_tokens": null,
+      "output_tokens": null,
+      "started_at": "2026-12-24T02:11:21.158554Z",
+      "finished_at": "2026-12-24T02:11:23.878706Z",
+      "error": null
+    },
+    {
+      "task": "notebook-rebase",
+      "job": "isolation",
+      "trial": "notebook-rebase__i2mQcbj",
+      "reward": 0.0,
+      "valid": true,
+      "agent_info": {
+        "name": "negative-control",
+        "version": "1",
+        "model_info": null
+      },
+      "cost_usd": null,
+      "input_tokens": null,
+      "cache_read_tokens": null,
+      "output_tokens": null,
+      "started_at": "2026-12-24T02:11:25.689778Z",
+      "finished_at": "2026-12-24T02:11:28.843245Z",
+      "error": null
+    },
+    {
+      "task": "settlement-desk",
+      "job": "isolation",
+      "trial": "settlement-desk__AUzq92A",
+      "reward": 0.0,
+      "valid": true,
+      "agent_info": {
+        "name": "negative-control",
+        "version": "1",
+        "model_info": null
+      },
+      "cost_usd": null,
+      "input_tokens": null,
+      "cache_read_tokens": null,
+      "output_tokens": null,
+      "started_at": "2026-12-24T02:11:25.805889Z",
+      "finished_at": "2026-12-24T02:11:28.829216Z",
+      "error": null
+    },
+    {
+      "task": "notebook-rebase",
+      "job": "evaluated",
+      "trial": "notebook-rebase__3kBeDaM",
+      "reward": 1.0,
+      "valid": true,
+      "agent_info": {
+        "name": "messages-terminal",
+        "version": "1.3",
+        "model_info": {
+          "name": "deepseek-v4.1-flash-1214",
+          "provider": null
+        }
+      },
+      "cost_usd": null,
+      "input_tokens": 406344,
+      "cache_read_tokens": 381440,
+      "output_tokens": 85867,
+      "started_at": "2026-12-24T02:11:50.252874Z",
+      "finished_at": "2026-12-24T02:21:23.077277Z",
+      "error": null
+    },
+    {
+      "task": "notebook-rebase",
+      "job": "evaluated",
+      "trial": "notebook-rebase__EbSqjJf",
+      "reward": 1.0,
+      "valid": true,
+      "agent_info": {
+        "name": "messages-terminal",
+        "version": "1.3",
+        "model_info": {
+          "name": "deepseek-v4.1-flash-1214",
+          "provider": null
+        }
+      },
+      "cost_usd": null,
+      "input_tokens": 1369560,
+      "cache_read_tokens": 1321216,
+      "output_tokens": 121251,
+      "started_at": "2026-12-24T02:28:25.689680Z",
+      "finished_at": "2026-12-24T02:43:02.192459Z",
+      "error": null
+    },
+    {
+      "task": "notebook-rebase",
+      "job": "evaluated",
+      "trial": "notebook-rebase__KNrmRcK",
+      "reward": 1.0,
+      "valid": true,
+      "agent_info": {
+        "name": "messages-terminal",
+        "version": "1.3",
+        "model_info": {
+          "name": "deepseek-v4.1-flash-1214",
+          "provider": null
+        }
+      },
+      "cost_usd": null,
+      "input_tokens": 828763,
+      "cache_read_tokens": 792448,
+      "output_tokens": 144945,
+      "started_at": "2026-12-24T02:11:49.969003Z",
+      "finished_at": "2026-12-24T02:28:25.644159Z",
+      "error": null
+    },
+    {
+      "task": "notebook-rebase",
+      "job": "evaluated",
+      "trial": "notebook-rebase__x9agMu2",
+      "reward": 1.0,
+      "valid": true,
+      "agent_info": {
+        "name": "messages-terminal",
+        "version": "1.3",
+        "model_info": {
+          "name": "deepseek-v4.1-flash-1214",
+          "provider": null
+        }
+      },
+      "cost_usd": null,
+      "input_tokens": 233010,
+      "cache_read_tokens": 207616,
+      "output_tokens": 63485,
+      "started_at": "2026-12-24T02:21:23.107558Z",
+      "finished_at": "2026-12-24T02:28:42.637960Z",
+      "error": null
+    }
+  ],
+  "evaluated_tasks": [
+    "notebook-rebase"
+  ],
+  "audits": [
+    {
+      "task": "notebook-rebase",
+      "positive": [
+        "independent child denies file reads, writes, sockets and fork",
+        "reordered independent writes",
+        "insertion instead of replacement"
+      ],
+      "mutants_rejected": [
+        "duplicate keys",
+        "NaN",
+        "infinity",
+        "crash",
+        "silent exit",
+        "extra data",
+        "output cap",
+        "reject everything",
+        "partial batch",
+        "duplicate write",
+        "rewrite outside span",
+        "ignore right/0",
+        "ignore guard/0",
+        "ignore unselected/0",
+        "ignore conflict/0",
+        "ignore read_other/0",
+        "ignore mid_utf8/0",
+        "stale version",
+        "retag stale coordinates",
+        "over-reject left/0/start",
+        "over-reject first_right/0/start",
+        "over-reject move/0/start",
+        "over-reject alias_gone/0"
+      ]
+    },
+    {
+      "task": "settlement-desk",
+      "positive": [
+        "hand ledger: 32 worlds and 55000 vs 50000",
+        "normalized set and branch order",
+        "different optimal follow-up",
+        "guaranteed merchant with no identified row",
+        "date boundary: holiday",
+        "date boundary: weekend"
+      ],
+      "mutants_rejected": [
+        "understate net",
+        "double-count reserve",
+        "missing reachable answer",
+        "duplicate branch",
+        "repeat question",
+        "third question",
+        "self-reported reward",
+        "all held",
+        "merchant swap same total",
+        "overpay non-worst leaf",
+        "boolean for cents",
+        "exact safe leaves but suboptimal policy"
+      ]
+    }
+  ],
+  "frontier_status": "terminal traces and artifacts checked",
+  "task_files": {
+    "tasks/notebook-rebase/environment/.dockerignore": "d730f9a28031dc591036730483b5881179fabe92b6e5c4e5a48eff8cddc8b367",
+    "tasks/notebook-rebase/environment/Dockerfile": "3f522f354c4964038a3d0133c0c5a194c50b9d19851f134924f692b46b69a30b",
+    "tasks/notebook-rebase/environment/app/demo.py": "c570de476cc9681b4bc917c0cedd320f2fe936ec7fb2e9fe3b094abf2d7bf6ad",
+    "tasks/notebook-rebase/environment/app/plugin.py": "00f191f3faba94efaec29804b5f4fb8845f972e4291c11d315778e5e7f60207f",
+    "tasks/notebook-rebase/environment/app/workbench.py": "c21bfd1e560f79cdd1c5e4afd10efa3800edc6269461db75dd17ba0839d4cc8c",
+    "tasks/notebook-rebase/instruction.md": "a9d6148e2299590781abb88836e9968ea9683b23ac62eab5e2e5992d4077a981",
+    "tasks/notebook-rebase/solution/plugin.py": "1a1d22c76e4899136e0bbf09bd89d6db756536e0e320be3d522072684b1e1600",
+    "tasks/notebook-rebase/solution/solve.sh": "43788cb4e13fdcc52e992cc5c79260c5bd94307e2c590cd97fd687dc94b23d98",
+    "tasks/notebook-rebase/task.toml": "96bf65eca05159729c5ca18b023c5064c351f45994e28f0c2fbf04c43c1f3f3b",
+    "tasks/notebook-rebase/tests/cell.py": "401172a1eb1452203ecb0648be00662a3e3e9ed29d32033c28e1beb770d3cd7f",
+    "tasks/notebook-rebase/tests/guard.py": "891b8691e70843fe43a7487904b03dce90a98f4e856ce766b9edea392eb95f69",
+    "tasks/notebook-rebase/tests/judge.py": "0e545ae387f22c7c8e64a8582939b37dc051fb64bbf54994d60387cde22bc85a",
+    "tasks/notebook-rebase/tests/scenarios.py": "559a456c7821f7d39e52a6072b79ef01f08298f32ec3e93b8b2c388d5dd935db",
+    "tasks/notebook-rebase/tests/test.sh": "b7288f71c2fbb0697739be5f69351fd401a548ac899c1296848ef90dd24828c9",
+    "tasks/settlement-desk/environment/.dockerignore": "d730f9a28031dc591036730483b5881179fabe92b6e5c4e5a48eff8cddc8b367",
+    "tasks/settlement-desk/environment/Dockerfile": "3f522f354c4964038a3d0133c0c5a194c50b9d19851f134924f692b46b69a30b",
+    "tasks/settlement-desk/environment/app/demo.py": "806b915575785d62c970e60fd78d24d6b0202185c0f2a7be1e909d7d1c3d29c0",
+    "tasks/settlement-desk/environment/app/sample.json": "9e7a44818848d62151fe6f0a9ee6512428bb17a9cb0acd535cfcdcdc8fa9e7d6",
+    "tasks/settlement-desk/environment/app/settle.py": "3a928a99fb6e5282ee561e3b5dd1119bf88cc76f6726442290fef56f291bce65",
+    "tasks/settlement-desk/instruction.md": "41ecc98ca18ab3e3ae82ad3f0ef73afbb56a435afe4da4a9d98da014cf906a8b",
+    "tasks/settlement-desk/solution/settle.py": "278dfd455fa7d3bc6e337f0da17e32962bec32d399cd1edd6ba521962f335bf6",
+    "tasks/settlement-desk/solution/solve.sh": "ccb8c5db76415fe8ac64d8ea71c732ac79529aaff8bfcf585801599d42b75152",
+    "tasks/settlement-desk/task.toml": "fb54d17fdc21a78e1495e0d7b1c769bfbeb995c1c31be9b81b0d01a5efd3318f",
+    "tasks/settlement-desk/tests/books.py": "5f712d2aa644503b886fa006771fd22b31e12fa3d70032d2ba4414ee05e792b2",
+    "tasks/settlement-desk/tests/cell.py": "401172a1eb1452203ecb0648be00662a3e3e9ed29d32033c28e1beb770d3cd7f",
+    "tasks/settlement-desk/tests/guard.py": "891b8691e70843fe43a7487904b03dce90a98f4e856ce766b9edea392eb95f69",
+    "tasks/settlement-desk/tests/judge.py": "597be52bec60ee5256fd19e06d5c466bb49a0765fe135ff732167791f6802ae9",
+    "tasks/settlement-desk/tests/test.sh": "b7288f71c2fbb0697739be5f69351fd401a548ac899c1296848ef90dd24828c9"
+  }
+}

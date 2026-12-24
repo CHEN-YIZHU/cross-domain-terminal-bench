@@ -1,0 +1,5 @@
+Agent 'oracle' does not declare an options_model; leftover kwargs are ignored
+Agent 'oracle' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Trial nicer-crab-timing__9BcsPLY failed: No reward file found at /dev/shm/takehome-v3-runs/science-draft-1/nicer-crab-timing__9BcsPLY/verifier/reward.txt or /dev/shm/takehome-v3-runs/science-draft-1/nicer-crab-timing__9BcsPLY/verifier/reward.json
+Not retrying trial because an error is excluded by the retry policy

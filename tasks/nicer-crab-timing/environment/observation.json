@@ -1,0 +1,8 @@
+{
+  "tt_window": [113425241, 113431302],
+  "pi_range": [50, 800],
+  "epoch_tdb_mjd": 57970,
+  "frequency_grid": [29.6383, 0.00004, 76],
+  "phase_bins": 32,
+  "band_edges_pi": [50, 180, 400, 800]
+}

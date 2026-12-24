@@ -1,0 +1,128 @@
+{
+  "inspected_at_utc": "2026-12-24T08:35:12.188580+00:00",
+  "source_package": "/root/paddlejob/pfsl3-root/sunyuxuan03/sunyuxuan03/delivery/swe-three-sources-prebuilt-20261117/tasks/q-0009e8e98627bd54382606cc",
+  "repo": "PennyLaneAI/pennylane",
+  "task_id": "q-0009e8e98627bd54382606cc",
+  "upstream_commit": "0082a850356fa1f048896183f15b5e8489a1ed60",
+  "image": "ccr-29e67cht-pub.cnc.bj.baidubce.com/swe-agent-dev/swe-seed-mechanism-transfer-20261114-full100-r1@sha256:4858fcd00a4d9a732eeaa67c48da88ed96bbf2ef99baf30d6bcf304a44cc390f",
+  "issue_origin": "generated defect contract, not an upstream issue",
+  "migration_kind": "prebound_causal_mechanism_transfer",
+  "source_swe_sweep_bug_id": "modelingtoolkit-jl-754c448cc0df",
+  "actual_bugs": 1,
+  "policy_target_bugs": 256,
+  "f2p_count": 2,
+  "p2p_count": 2,
+  "stored_baseline_status_counts": {
+    "passed": 5253,
+    "xfailed": 49,
+    "skipped": 1975
+  },
+  "stored_atomic_counts": {
+    "baseline": {
+      "passed": 4,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "returncode": 0
+    },
+    "mutant": {
+      "passed": 2,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0,
+      "returncode": 1
+    },
+    "mutant-repeat": {
+      "passed": 2,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0,
+      "returncode": 1
+    },
+    "upstream": {
+      "passed": 5253,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 1975,
+      "returncode": 0
+    },
+    "restored": {
+      "passed": 4,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "returncode": 0
+    }
+  },
+  "grading_function_replay": {
+    "final_image_empty": {
+      "reward": 0.0,
+      "n_resolved": 0,
+      "visible_ok": true,
+      "regressions": [],
+      "scope": "current pure-function replay of stored historical nodes"
+    },
+    "final_image_oracle": {
+      "reward": 1.0,
+      "n_resolved": 1,
+      "visible_ok": true,
+      "regressions": [],
+      "scope": "current pure-function replay of stored historical nodes"
+    },
+    "missing_hidden_node": {
+      "reward": 1.0,
+      "n_resolved": 1,
+      "visible_ok": true,
+      "regressions": [],
+      "removed": "test_bug_326217592561e27833de1dbb::test_core_step_and_cost_nums_frequency_precedes_single_spectrum_scalar",
+      "reported_nodes": 3,
+      "expected_nodes": 4,
+      "scope": "synthetic grading-function probe; not an end-to-end exploit"
+    }
+  },
+  "artifact_hash_checks": {
+    "injection_patch_sha256": {
+      "actual": "7777da4eaa275108c579e810c3ca36aea0e82de7e81a552d5b9a75bf7186e9a1",
+      "matches_record": true
+    },
+    "golden_patch_sha256": {
+      "actual": "0472bca89b2b035b0e9dee96082a458897ccb23ddcc4a6991d4dd063957cd8dd",
+      "matches_record": true
+    },
+    "evidence_sha256": {
+      "actual": "21b91aae20408866021f7c73916abae1935cbc2eacc33de8deb2a57956bb1b30",
+      "matches_record": true
+    },
+    "issue_sha256": {
+      "actual": "7d78ab8b9872897cfffdb796c7e595b7e88cc59360b852a434caf31fb1f52e3b",
+      "matches_record": true
+    },
+    "test_sha256": {
+      "actual": "299945ad520b724fe33a36d9249f8a2aca6924bf180c3ce653fae655c5e9edca",
+      "matches_record": true
+    },
+    "reference_sha256": {
+      "actual": "b0419fc574d0c59406ec616fcd7762aa0370c87109b0622995f95b2258edc2dd",
+      "matches_provenance": true
+    }
+  },
+  "source_file_sha256": {
+    "instruction.md": "c7dfea833dddcb912131e61ed019b05dfe674e35fffd899fa03a1eb8c83fb1d6",
+    "task.toml": "e040855780819c36d702d9a80766eca76948f4f78e03170f7d99f9beab03fa4e",
+    "provenance.json": "4e4f5303001c46171b611cfb82ab58df18286789995322e39316edb32bf29b13",
+    "tests/grade.py": "0ab2f81b41cac2ee4e6681dfd5f5739e55aa669f91963770b6d923cbc0598bf5",
+    "tests/grading_policy.py": "943c2c54702e8166246b9780c9d460896b62e57e977ba7ad13945e39d76bbd9c",
+    "tests/grader.json": "6d456127dc37a5cbf11e8b3c3d4e37d6004307684991dbefdb6b3fc1bdd26f59",
+    "private-bug-records/index.json": "70c7975b01b2d7244dd8d71abb8c2b532ae87c023b75a2ac2241e7d8a8321ee8",
+    "private-bug-records/bug-326217592561e27833de1dbb/record.json": "3a3b753f2826bdb392f2cb8dc0ad13f4c1664e80ee5b710049a82caa0485cc8c"
+  },
+  "verifier_mode_declared": null,
+  "separate_verifier_config_declared": false,
+  "agent_network_mode_declared": null,
+  "agent_timeout_sec": 43200,
+  "verifier_timeout_sec": 7200,
+  "independent_container_tests_run": false,
+  "model_trials_run": false,
+  "admitted_as_our_task": false,
+  "exclusion_reason": "Existing delivered task with an explicit SWE-sweep source-bug mechanism transfer; method reference only."
+}
