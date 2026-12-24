@@ -1,0 +1,1101 @@
+{
+  "complete": true,
+  "files": {
+    "tasks/nicer-phase-connect/SOURCES.json": "b8a059754b1db5d7c420c202bf9f1ee405b9d7402e21a5451e83c12e208e1126",
+    "tasks/nicer-phase-connect/environment/1013010101.events.fits.gz": "737c1d35a129e448ad82d49c9c7829d2b3c26e6dba2954eb891270cf4cb77503",
+    "tasks/nicer-phase-connect/environment/1013010101.orb.gz": "c7c513faf12152a2b018e24db705b8cbec8d1f637a78a41e03a3343dbd891d76",
+    "tasks/nicer-phase-connect/environment/1013010102.events.fits.gz": "4a59c827540d3f37e842a7381aef218c6f17ae1e2ad89c2493ca1d7606cc9f8a",
+    "tasks/nicer-phase-connect/environment/1013010102.orb.gz": "e9e6d44428be83b590d6d06c714f00c3c9b34c28b9a9f061d981c51785f3af02",
+    "tasks/nicer-phase-connect/environment/1013010107.events.fits.gz": "6eac0015836a3292c8ef8dc67245b8597fbb0fe762807d364c3c74cef5b9971a",
+    "tasks/nicer-phase-connect/environment/1013010107.orb.gz": "6fd9627c7e99c9693e18e77f67020b95b4fdcdd3ffa46c2915cd1bb8336a992b",
+    "tasks/nicer-phase-connect/environment/Dockerfile": "33d39d7a38223c5a554931ad5eade8813a5af03b2f6bdcb66eed3f5d6e459009",
+    "tasks/nicer-phase-connect/environment/de421.bsp": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+    "tasks/nicer-phase-connect/environment/fit.json": "df50b8e23fabfcfeebc88ca12ae0ba60ae14833fe00ce478c13bf7fc52aa794e",
+    "tasks/nicer-phase-connect/environment/setup.sh": "5ba675d4cea3ff1630ebe7f31943811f1f441c538aa979823ebb46a2977e14ff",
+    "tasks/nicer-phase-connect/instruction.md": "3f469e35f050e781176e07fd32ecc2aa3427e925d66bf3c11ffecd752ef0cdea",
+    "tasks/nicer-phase-connect/solution/analyze.py": "f0769238a651f221435e023701201c62a698ee54e94ecd7449d9865c1bfa990a",
+    "tasks/nicer-phase-connect/solution/solve.sh": "15f555e1673bf40e4976572e8f3ca764ba0230cb6930ffab5d5cb8d93686cc2f",
+    "tasks/nicer-phase-connect/task.toml": "772742d12e42857dfff974cf5c9013040feb9be1becafcf88b0605509080b209",
+    "tasks/nicer-phase-connect/tests/clock.py": "5299ba751e8f96f55a526629c3f5eb72f2ae8830eb462cb1c4226f32bb1ca4f3",
+    "tasks/nicer-phase-connect/tests/common.py": "9fe1536ef3a26a6dd9860c416a65b2b58664b938dc9557f32d449477a8903121",
+    "tasks/nicer-phase-connect/tests/grade.py": "036a4853698681bfaad4d9e3ab698ffba177a9eee0f6f3a36f6c992a21a94864",
+    "tasks/nicer-phase-connect/tests/holdout/1013010103.events.fits.gz": "54895f9fc9b307071f4879e61591ef01ee95dd0852d6d2ed6828563c81988275",
+    "tasks/nicer-phase-connect/tests/holdout/1013010103.orb.gz": "3fcc33a0388213a0faf1f19d2841d79d78af73939dc9f5cccfc75c939c5e24cf",
+    "tasks/nicer-phase-connect/tests/holdout/cases.json": "815612d03df14cb6efa2ec915915f585c122e3133414b4998f08e5df44e33ecd",
+    "tasks/nicer-phase-connect/tests/test.sh": "2046142f6b734f7482a526baac489e1f185160ec8693cf53718def6e85df17c6"
+  },
+  "lint": [],
+  "controls": [
+    {
+      "control": "oracle",
+      "trial": "nicer-phase-connect__9eh6mgf",
+      "reward": 1,
+      "checks": [
+        {
+          "name": "public-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "public-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.1015799827873707e-08
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 1.3727913028560579e-08
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 9.313225746154785e-09
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "public-coherence",
+          "group": "coherence",
+          "passed": true,
+          "observed_power": 1998.520932660186,
+          "reference_power": 1998.5212041675986
+        },
+        {
+          "name": "public-holdout",
+          "group": "holdout",
+          "passed": true,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.020678777991206057
+        },
+        {
+          "name": "soft-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "soft-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.0935764294117689e-08
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 9.47329681366682e-09
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 4.0745362639427185e-09
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "soft-coherence",
+          "group": "coherence",
+          "passed": true,
+          "observed_power": 1767.6142971294348,
+          "reference_power": 1767.6144659757065
+        },
+        {
+          "name": "soft-holdout",
+          "group": "holdout",
+          "passed": true,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.019376217223838067
+        },
+        {
+          "name": "hard-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "hard-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.0935764294117689e-08
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 9.47329681366682e-09
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 3.958120942115784e-09
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "hard-coherence",
+          "group": "coherence",
+          "passed": true,
+          "observed_power": 1369.1329175339577,
+          "reference_power": 1369.133008144679
+        },
+        {
+          "name": "hard-holdout",
+          "group": "holdout",
+          "passed": true,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.02210269124541099
+        }
+      ],
+      "valid": true,
+      "groups": {
+        "format": true,
+        "parameters": true,
+        "selection": true,
+        "clock": true,
+        "diagnostics": true,
+        "coherence": true,
+        "holdout": true
+      },
+      "started_at": "2026-12-24T17:35:03.990844Z",
+      "finished_at": "2026-12-24T17:38:04.890378Z"
+    },
+    {
+      "control": "oracle",
+      "trial": "nicer-phase-connect__DDQ5UFD",
+      "reward": 1,
+      "checks": [
+        {
+          "name": "public-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "public-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.1015799827873707e-08
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 1.3727913028560579e-08
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 9.313225746154785e-09
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "public-coherence",
+          "group": "coherence",
+          "passed": true,
+          "observed_power": 1998.520932660186,
+          "reference_power": 1998.5212041675986
+        },
+        {
+          "name": "public-holdout",
+          "group": "holdout",
+          "passed": true,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.020678777991206057
+        },
+        {
+          "name": "soft-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "soft-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.0935764294117689e-08
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 9.47329681366682e-09
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 4.0745362639427185e-09
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "soft-coherence",
+          "group": "coherence",
+          "passed": true,
+          "observed_power": 1767.6142971294348,
+          "reference_power": 1767.6144659757065
+        },
+        {
+          "name": "soft-holdout",
+          "group": "holdout",
+          "passed": true,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.019376217223838067
+        },
+        {
+          "name": "hard-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "hard-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.0935764294117689e-08
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 9.47329681366682e-09
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 3.958120942115784e-09
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "hard-coherence",
+          "group": "coherence",
+          "passed": true,
+          "observed_power": 1369.1329175339577,
+          "reference_power": 1369.133008144679
+        },
+        {
+          "name": "hard-holdout",
+          "group": "holdout",
+          "passed": true,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.02210269124541099
+        }
+      ],
+      "valid": true,
+      "groups": {
+        "format": true,
+        "parameters": true,
+        "selection": true,
+        "clock": true,
+        "diagnostics": true,
+        "coherence": true,
+        "holdout": true
+      },
+      "started_at": "2026-12-24T17:32:44.055992Z",
+      "finished_at": "2026-12-24T17:35:03.870733Z"
+    },
+    {
+      "control": "nop",
+      "trial": "nicer-phase-connect__4Qny3MZ",
+      "reward": 0,
+      "checks": [
+        {
+          "name": "source artifact",
+          "group": "submission",
+          "passed": false
+        }
+      ],
+      "valid": true,
+      "groups": {
+        "submission": false
+      },
+      "started_at": "2026-12-24T17:38:06.660074Z",
+      "finished_at": "2026-12-24T17:40:21.264631Z"
+    },
+    {
+      "control": "prior-only",
+      "trial": "nicer-phase-connect__ZLkPTGt",
+      "reward": 0,
+      "checks": [
+        {
+          "name": "public-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "public-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.1015799827873707e-08
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 1.3727913028560579e-08
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 9.313225746154785e-09
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "public-coherence",
+          "group": "coherence",
+          "passed": false,
+          "observed_power": 1880.7617815053977,
+          "reference_power": 1998.5212041675986
+        },
+        {
+          "name": "public-holdout",
+          "group": "holdout",
+          "passed": false,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.11985108711125349
+        },
+        {
+          "name": "soft-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "soft-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.0935764294117689e-08
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 9.47329681366682e-09
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 4.0745362639427185e-09
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "soft-coherence",
+          "group": "coherence",
+          "passed": false,
+          "observed_power": 1664.3539380036639,
+          "reference_power": 1767.6144659757065
+        },
+        {
+          "name": "soft-holdout",
+          "group": "holdout",
+          "passed": false,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.11849246225470601
+        },
+        {
+          "name": "hard-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "hard-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.0935764294117689e-08
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 9.47329681366682e-09
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 3.958120942115784e-09
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "hard-coherence",
+          "group": "coherence",
+          "passed": false,
+          "observed_power": 1276.396273511931,
+          "reference_power": 1369.133008144679
+        },
+        {
+          "name": "hard-holdout",
+          "group": "holdout",
+          "passed": false,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.12086987183102928
+        }
+      ],
+      "valid": true,
+      "groups": {
+        "format": true,
+        "parameters": true,
+        "selection": true,
+        "clock": true,
+        "diagnostics": true,
+        "coherence": false,
+        "holdout": false
+      },
+      "started_at": "2026-12-24T17:40:23.260734Z",
+      "finished_at": "2026-12-24T17:44:31.561612Z"
+    },
+    {
+      "control": "equivalent-alias",
+      "trial": "nicer-phase-connect__8bMzZQH",
+      "reward": 1,
+      "checks": [
+        {
+          "name": "public-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "public-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.1015799827873707e-08
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 1.3727913028560579e-08
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "public-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "public-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 9.313225746154785e-09
+        },
+        {
+          "name": "public-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "public-coherence",
+          "group": "coherence",
+          "passed": true,
+          "observed_power": 1996.007485346971,
+          "reference_power": 1998.5212041675986
+        },
+        {
+          "name": "public-holdout",
+          "group": "holdout",
+          "passed": true,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.03355550009779727
+        },
+        {
+          "name": "soft-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "soft-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.0935764294117689e-08
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 9.47329681366682e-09
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "soft-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "soft-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 4.0745362639427185e-09
+        },
+        {
+          "name": "soft-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "soft-coherence",
+          "group": "coherence",
+          "passed": true,
+          "observed_power": 1765.2757636845236,
+          "reference_power": 1767.6144659757065
+        },
+        {
+          "name": "soft-holdout",
+          "group": "holdout",
+          "passed": true,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.03461101456146806
+        },
+        {
+          "name": "hard-format",
+          "group": "format",
+          "passed": true
+        },
+        {
+          "name": "hard-parameters",
+          "group": "parameters",
+          "passed": true
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010101",
+          "max_abs_seconds": 1.0935764294117689e-08
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010101"
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010102",
+          "max_abs_seconds": 9.47329681366682e-09
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010102"
+        },
+        {
+          "name": "hard-selection",
+          "group": "selection",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "hard-clock",
+          "group": "clock",
+          "passed": true,
+          "obsid": "1013010107",
+          "max_abs_seconds": 3.958120942115784e-09
+        },
+        {
+          "name": "hard-diagnostics",
+          "group": "diagnostics",
+          "passed": true,
+          "obsid": "1013010107"
+        },
+        {
+          "name": "hard-coherence",
+          "group": "coherence",
+          "passed": true,
+          "observed_power": 1363.066901674856,
+          "reference_power": 1369.133008144679
+        },
+        {
+          "name": "hard-holdout",
+          "group": "holdout",
+          "passed": true,
+          "obsid": "1013010103",
+          "absolute_phase_cycles": 0.03374390527452326
+        }
+      ],
+      "valid": true,
+      "groups": {
+        "format": true,
+        "parameters": true,
+        "selection": true,
+        "clock": true,
+        "diagnostics": true,
+        "coherence": true,
+        "holdout": true
+      },
+      "started_at": "2026-12-24T17:44:33.362393Z",
+      "finished_at": "2026-12-24T17:46:32.991903Z"
+    }
+  ],
+  "offline_probes": {
+    "total": 10,
+    "separate_verifiers": 5,
+    "sockets_denied": 10
+  }
+}

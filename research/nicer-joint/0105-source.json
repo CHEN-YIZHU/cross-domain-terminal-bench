@@ -1,0 +1,18 @@
+{
+  "obsid": "1013010105",
+  "orbit_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010105/auxil/ni1013010105.orb.gz",
+  "event_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010105/xti/event_cl/ni1013010105_0mpu7_cl.evt.gz",
+  "event_bytes": 1317785677,
+  "orbit_bytes": 619519,
+  "orbit_sha256": "296fa7fe0ed1261ae47ecaed3a3aff70993aff4450cfdc015202f59e01b09bc0",
+  "event_sha256": "4375404a7315d0d984623e664fb7e96bf8f69963bee131a212ccbad34787056c",
+  "source_rows": 59276709,
+  "rows": 1039857,
+  "gtis": 3,
+  "detector": 0,
+  "date_obs": "2017-08-10T00:43:16",
+  "date_end": "2017-08-10T04:31:40",
+  "first_tt_met": 113791915.00854146,
+  "last_tt_met": 113804844.99560261,
+  "derived_sha256": "2350eecd132b17089d5051c76b4ee5c2a2c1bc67fed7865d11ae24382877760e"
+}

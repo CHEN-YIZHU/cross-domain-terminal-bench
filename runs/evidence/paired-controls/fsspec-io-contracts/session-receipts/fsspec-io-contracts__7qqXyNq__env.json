@@ -1,0 +1,6 @@
+{
+  "network_probe": "Unprivileged worker, sockets denied, asyncio operational\n",
+  "role": "agent",
+  "digest": "ccr-2y3xupwh-pub.cnc.bj.baidubce.com/swe-agent-dev/swe-images-python-rebuild@sha256:a05cf6b290a5b02dd3533e39689bcbd074bcbffa422fc171deb7d63af4128c17",
+  "session_sha256": "aef0ffb7b076241fa18021373c2bb69762f8b5912c5be04706d0276866f454bc"
+}

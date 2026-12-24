@@ -1,0 +1,197 @@
+{
+  "grid": {
+    "size": [
+      241,
+      111
+    ],
+    "time_binning_s": 16.0
+  },
+  "best": {
+    "fit_power": 4551.069670386826,
+    "frequency_hz": 29.639680874892477,
+    "derivative_hz_per_s": -3.6877426196584985e-10,
+    "observations": {
+      "1013010101": {
+        "power": 822.6765457520742,
+        "first_harmonic": 0.023478319813450617,
+        "relative_phase_cycles": 0.007585446111054352
+      },
+      "1013010102": {
+        "power": 522.8085204099154,
+        "first_harmonic": 0.021676596138374277,
+        "relative_phase_cycles": -0.019656453022624032
+      },
+      "1013010105": {
+        "power": 2561.9676218172544,
+        "first_harmonic": 0.02270095259367566,
+        "relative_phase_cycles": 0.0008069223945338364
+      },
+      "1013010107": {
+        "power": 657.5454701334619,
+        "first_harmonic": 0.025129406112822644,
+        "relative_phase_cycles": 0.0010209841287180756
+      },
+      "1013010103": {
+        "power": 2279.6162210546986,
+        "first_harmonic": 0.02504382395739495,
+        "relative_phase_cycles": -0.00840611996535542
+      }
+    }
+  },
+  "next_distinct_peak": {
+    "fit_power": 4411.47796151589,
+    "frequency_hz": 29.639680035401778,
+    "derivative_hz_per_s": -3.624542392426656e-10,
+    "observations": {
+      "1013010101": {
+        "power": 822.0136954662462,
+        "first_harmonic": 0.023463107758428126,
+        "relative_phase_cycles": 0.024021359439465654
+      },
+      "1013010102": {
+        "power": 508.01622398771525,
+        "first_harmonic": 0.021511285900152614,
+        "relative_phase_cycles": -0.056708196380348144
+      },
+      "1013010105": {
+        "power": 2560.158588395028,
+        "first_harmonic": 0.02266132851912887,
+        "relative_phase_cycles": 0.0024171074536134853
+      },
+      "1013010107": {
+        "power": 657.5587470270416,
+        "first_harmonic": 0.025129160030205537,
+        "relative_phase_cycles": -0.0010201289412023217
+      },
+      "1013010103": {
+        "power": 2272.586520347617,
+        "first_harmonic": 0.025090797379939488,
+        "relative_phase_cycles": -0.09739895627881809
+      }
+    }
+  },
+  "radio_prior_only": {
+    "fit_power": 1768.555928613081,
+    "frequency_hz": 29.63968,
+    "derivative_hz_per_s": -3.7e-10,
+    "observations": {
+      "1013010101": {
+        "power": 822.4423449922718,
+        "first_harmonic": 0.02346921012097537,
+        "relative_phase_cycles": 0.27204939710624904
+      },
+      "1013010102": {
+        "power": 504.85265699989134,
+        "first_harmonic": 0.021459389821612686,
+        "relative_phase_cycles": 0.20059342252098303
+      },
+      "1013010105": {
+        "power": 2544.6928333699607,
+        "first_harmonic": 0.02271691971633088,
+        "relative_phase_cycles": -0.11665013997309781
+      },
+      "1013010107": {
+        "power": 657.5391622643823,
+        "first_harmonic": 0.02512952220192041,
+        "relative_phase_cycles": 0.2645179471276037
+      },
+      "1013010103": {
+        "power": 2179.584990600896,
+        "first_harmonic": 0.02504769085757873,
+        "relative_phase_cycles": 0.13276101896467274
+      }
+    }
+  },
+  "best_sampled_no_drift": {
+    "fit_power": 1511.042394048668,
+    "frequency_hz": 29.639651999999998,
+    "derivative_hz_per_s": 0.0,
+    "observations": {
+      "1013010101": {
+        "power": 186.85365950299348,
+        "first_harmonic": 0.01587631964325183,
+        "relative_phase_cycles": 0.007211618243878123
+      },
+      "1013010102": {
+        "power": 204.3059717874744,
+        "first_harmonic": 0.016418834647651252,
+        "relative_phase_cycles": -0.11926130236955819
+      },
+      "1013010105": {
+        "power": 1305.3868985599004,
+        "first_harmonic": 0.007718024705428306,
+        "relative_phase_cycles": 0.05626885367892341
+      },
+      "1013010107": {
+        "power": 658.1949143693101,
+        "first_harmonic": 0.025112492379629807,
+        "relative_phase_cycles": -0.028955983537146585
+      },
+      "1013010103": {
+        "power": 815.5294480967901,
+        "first_harmonic": 0.019939063741082463,
+        "relative_phase_cycles": -0.3943278088143257
+      }
+    }
+  },
+  "epoch_tdb_mjd": 57971.5,
+  "selection_pi_half_open": [
+    100,
+    650
+  ],
+  "inputs": [
+    {
+      "obsid": "1013010101",
+      "events": 209369,
+      "gtis": 575,
+      "gtis_native_seconds": 1503.3229770064354,
+      "first_tdb_seconds": -61419.65644305582,
+      "last_tdb_seconds": -55358.20974599243,
+      "pint_sample_max_seconds": null
+    },
+    {
+      "obsid": "1013010102",
+      "events": 129579,
+      "gtis": 22,
+      "gtis_native_seconds": 930.7207002937794,
+      "first_tdb_seconds": -33644.56632631393,
+      "last_tdb_seconds": 38700.87435772929,
+      "pint_sample_max_seconds": null
+    },
+    {
+      "obsid": "1013010105",
+      "events": 752276,
+      "gtis": 3,
+      "gtis_native_seconds": 5433.0,
+      "first_tdb_seconds": 305282.5476794257,
+      "last_tdb_seconds": 318213.5565106609,
+      "pint_sample_max_seconds": null
+    },
+    {
+      "obsid": "1013010107",
+      "events": 156615,
+      "gtis": 3,
+      "gtis_native_seconds": 20.0,
+      "first_tdb_seconds": 722209.4711470623,
+      "last_tdb_seconds": 722234.4732019908,
+      "pint_sample_max_seconds": null
+    },
+    {
+      "obsid": "1013010103",
+      "events": 618502,
+      "gtis": 225,
+      "gtis_native_seconds": 4423.2183239609,
+      "first_tdb_seconds": 44128.32098846617,
+      "last_tdb_seconds": 117393.88923181382,
+      "pint_sample_max_seconds": null
+    }
+  ],
+  "analysis_seconds": 103.85511162504554,
+  "training": [
+    "1013010101",
+    "1013010102",
+    "1013010105",
+    "1013010107"
+  ],
+  "holdout": "1013010103"
+}

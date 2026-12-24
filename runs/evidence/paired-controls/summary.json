@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "tasks": {
+    "fsspec-io-contracts": {
+      "complete": true,
+      "summary": "fsspec-io-contracts/summary.json"
+    },
+    "nicer-crab-timing": {
+      "complete": true,
+      "summary": "nicer-crab-timing/summary.json"
+    }
+  }
+}

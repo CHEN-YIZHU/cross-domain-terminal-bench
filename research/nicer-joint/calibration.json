@@ -1,0 +1,35 @@
+{
+  "public": {
+    "pi_range": [
+      100,
+      650
+    ],
+    "fit_power": 1998.5212041675986,
+    "frequency_hz": 29.639680832228766,
+    "derivative_hz_s": -3.7250118318552376e-10,
+    "held_events": 618502,
+    "holdout_phase_residual_cycles": -0.020678770379028318
+  },
+  "soft": {
+    "pi_range": [
+      120,
+      550
+    ],
+    "fit_power": 1767.6144659757065,
+    "frequency_hz": 29.63968083589814,
+    "derivative_hz_s": -3.7250886591727754e-10,
+    "held_events": 501053,
+    "holdout_phase_residual_cycles": -0.019376207385751885
+  },
+  "hard": {
+    "pi_range": [
+      160,
+      720
+    ],
+    "fit_power": 1369.133008144679,
+    "frequency_hz": 29.639680805354,
+    "derivative_hz_s": -3.724514292949416e-10,
+    "held_events": 324087,
+    "holdout_phase_residual_cycles": -0.022102672720294078
+  }
+}
