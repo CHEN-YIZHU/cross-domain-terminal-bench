@@ -24,6 +24,8 @@
 
 离线 Harbor/RLE 对照在作答与判分两侧共验证了 10 次套接字拒绝。PINT 与 Oracle 的评分时间探针最多相差 13.7 纳秒，三种能段都能判定粗先验与相干拟合的差异。明确输出精度并加严 JSON 解析后的复测得到相同判分。GPT 与 DeepSeek 1017 的同预算 mini-SWE 试做已在通过复测的版本上启动。[首轮判分](../../runs/evidence/nicer-phase-controls/initial-gate.json) · [复测判分](../../runs/evidence/nicer-phase-controls/audited-gate.json) · [模型阶段记录](../../runs/evidence/nicer-phase-controls/model-checkpoint.json)
 
+GPT-6.2 的两条有效轨迹均通过 39 项检查。两条轨迹的留出相位误差范围不同，均落在同一公开容差内。[逐条分析](MODEL-ANALYSIS.md)
+
 | 对照 | 整题分 | 检查 | 留出相位偏差 |
 |---|---:|---:|---|
 | Oracle · 两次 | 1、1 | 39/39、39/39 | 0.019–0.022 圈 |
