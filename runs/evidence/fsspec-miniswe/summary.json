@@ -1,0 +1,268 @@
+{
+  "mode": "model",
+  "profile": "miniswe",
+  "complete": true,
+  "files": {
+    "harness/fsspec_io.py": "fdc61c4d7b213fe2d9acbfaccd775bd0feda580184d467961aeefe9cebe9c82c",
+    "harness/fsspec_io_eval.py": "4512f78f2ec85d8a02c55c20edc963ba3a436bca9e830bb2e2c9c564ec106567",
+    "harness/fsspec_mini_gateway.py": "1d4a176e7a688fc81e325af5d8d48695010c03a663677ba2b4a8a119dd791017",
+    "harness/fsspec_miniswe.py": "50a97d3502b00de84c9a600e470bbc7e61d750fbeaab6ed233c22144824fc1e9",
+    "harness/messages_agent.py": "c06909a2dcf56c760030a23e4a4579d8d82457c2a2c773ae7eec1f1d509abfb0",
+    "harness/v3/rle.py": "d558240617b264439ae1b34288553da45f5b48034f2d72abe16d07a0692c202b",
+    "harness/v3/snapshot.py": "d033cec92b8c64baf1c29bf509ea3c0f8b51454a126d6d59057b0631537d2d51",
+    "tasks/fsspec-io-contracts/environment/Dockerfile": "9fcd237c47f9401b0c48a27a9be3bcfb506f9f986f32e83bda03bfa365f3e5d2",
+    "tasks/fsspec-io-contracts/environment/collect.sh": "28ea1befef7d11e98d0f80cf6a7af9548cbbe60335860773f51d7006a22d15a1",
+    "tasks/fsspec-io-contracts/environment/network_guard.py": "956b3b22c6e1bbcff7dde45b3885633924a4b824e79db9e37112f1bb5791caaa",
+    "tasks/fsspec-io-contracts/environment/setup.sh": "d2d5bf9c02f8a357de794f5f5965ce001be17990eb71b6dab511cb73abfaaf97",
+    "tasks/fsspec-io-contracts/environment/source.tar.gz": "42a8c23112570deb62522c8f6e2941588979192b238fdb115de1d69d5440cad6",
+    "tasks/fsspec-io-contracts/environment/wheels.sha256": "aa0728b5f59377b25b7c60c7e2783de58a1edc4f5dfb83be4fc4bd3840b7b98c",
+    "tasks/fsspec-io-contracts/instruction.md": "46fadb4d05d8af716aadce60e98ed0b0e44994c4355f9136ab355524d47d5c81",
+    "tasks/fsspec-io-contracts/solution/reference.patch": "8ce189ed48a2500f5f67e4cd5091e34a1b21915ca25aee8f08d8610daf8a90a6",
+    "tasks/fsspec-io-contracts/solution/solve.sh": "bca83a656f18de1136dc566737c5786247ff0e8e128a00361a12059d448ece90",
+    "tasks/fsspec-io-contracts/task.toml": "322567db4c18005d70e7773c8b7985b64d96fca887fa9949b2351f2d6ec14e4e",
+    "tasks/fsspec-io-contracts/tests/._test_ranges_and_lifetimes.py": "e7194ff139a074e7ba2ae3cb1fbd8d06fd6f180c4c6133b22968a4b51a9dc97a",
+    "tasks/fsspec-io-contracts/tests/grade.py": "2fa63fcffe3bf19c57f98fdb648348f2623c78484f644099782a7b1e12b0327b",
+    "tasks/fsspec-io-contracts/tests/native-scope.json": "c6542d8f3aee9c074db805bf4ff5696aa65d2d8f00b62406b5fea94f363f0f3e",
+    "tasks/fsspec-io-contracts/tests/test.sh": "f940b00cd33cf7433dd269d0bbc36c5ea57f834dd577262fefae96cd601ccd6b",
+    "tasks/fsspec-io-contracts/tests/test_contract.py": "819ed3874f20403185b6515cec835a03f96eb21d35f1ddab4f30fae5ca5c1c52",
+    "tasks/fsspec-io-contracts/tests/test_ranges_and_lifetimes.py": "cc78f5b9064de414f91cbf36954692c663176a95849914f4559304fd19860c29",
+    "tasks/fsspec-io-contracts/tests/witnesses.json": "3b7af933706e868953e4cf81d1048aced4761a59409f61511726183f7fe8bc3a",
+    "tools/rle/owned_session.py": "f69509ca125ff93e15510801f8fec2f5702cb378984a7fa3d62c15a2e50c780c"
+  },
+  "jobs": [
+    {
+      "name": "gpt-6.2-sol-wave-0",
+      "exit": 0,
+      "model": "gpt-6.2-sol",
+      "trials": [
+        {
+          "trial": "fsspec-io-contracts__s4AEhoC",
+          "valid": true,
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-24T17:15:44.032409Z",
+          "finished_at": "2026-12-24T17:45:56.167376Z",
+          "agent_result": {
+            "n_input_tokens": 6520379,
+            "n_cache_tokens": 584212,
+            "n_output_tokens": 43605,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": {
+              "turns": 129,
+              "tool_calls": 129,
+              "stop": "Submitted"
+            }
+          },
+          "details": {
+            "f2p_expected": 39,
+            "f2p_passed": 38,
+            "groups": {
+              "batch_resource_cleanup": true,
+              "block_fetch_bounds": true,
+              "bounded_remove": true,
+              "deep_archive_paths": true,
+              "delimiter_split": true,
+              "directory_pruning": true,
+              "mmap_release": true,
+              "noop_move": true,
+              "pathlike_directory": true,
+              "pathlike_download": true,
+              "persistent_eviction": false,
+              "read_after_eof": false,
+              "tar_links": true,
+              "tar_ownership": true,
+              "transaction_mode": true,
+              "wrapper_writes": true,
+              "zip_write_modes": true
+            },
+            "hidden_p2p_expected": 7,
+            "hidden_p2p_passed": 6,
+            "native_p2p_expected": 1153,
+            "native_p2p_passed": 1153,
+            "reward": 0
+          },
+          "agent_wall_seconds": 1706.817
+        },
+        {
+          "trial": "fsspec-io-contracts__sWFfmDy",
+          "valid": true,
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-24T16:09:15.968527Z",
+          "finished_at": "2026-12-24T17:15:44.009135Z",
+          "agent_result": {
+            "n_input_tokens": 16440736,
+            "n_cache_tokens": 648965,
+            "n_output_tokens": 104594,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": {
+              "turns": 288,
+              "tool_calls": 288,
+              "stop": "Submitted"
+            }
+          },
+          "details": {
+            "f2p_expected": 39,
+            "f2p_passed": 39,
+            "groups": {
+              "batch_resource_cleanup": true,
+              "block_fetch_bounds": true,
+              "bounded_remove": true,
+              "deep_archive_paths": true,
+              "delimiter_split": true,
+              "directory_pruning": true,
+              "mmap_release": true,
+              "noop_move": true,
+              "pathlike_directory": true,
+              "pathlike_download": true,
+              "persistent_eviction": false,
+              "read_after_eof": true,
+              "tar_links": true,
+              "tar_ownership": true,
+              "transaction_mode": true,
+              "wrapper_writes": true,
+              "zip_write_modes": true
+            },
+            "hidden_p2p_expected": 7,
+            "hidden_p2p_passed": 6,
+            "native_p2p_expected": 1153,
+            "native_p2p_passed": 1153,
+            "reward": 0
+          },
+          "agent_wall_seconds": 3880.636
+        }
+      ]
+    },
+    {
+      "name": "deepseek-v4.1-flash-wave-0",
+      "exit": 0,
+      "model": "deepseek-v4.1-flash",
+      "trials": [
+        {
+          "trial": "fsspec-io-contracts__NZjkQyT",
+          "valid": true,
+          "served_models": [
+            "deepseek-v4.1-flash-1017"
+          ],
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-24T16:09:15.965690Z",
+          "finished_at": "2026-12-24T17:38:56.575879Z",
+          "agent_result": {
+            "n_input_tokens": 83339926,
+            "n_cache_tokens": 20225792,
+            "n_output_tokens": 425242,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": {
+              "turns": 1000,
+              "tool_calls": 1000,
+              "stop": "LimitsExceeded"
+            }
+          },
+          "details": {
+            "f2p_expected": 39,
+            "f2p_passed": 0,
+            "groups": {
+              "batch_resource_cleanup": false,
+              "block_fetch_bounds": false,
+              "bounded_remove": false,
+              "deep_archive_paths": false,
+              "delimiter_split": false,
+              "directory_pruning": false,
+              "mmap_release": false,
+              "noop_move": false,
+              "pathlike_directory": false,
+              "pathlike_download": false,
+              "persistent_eviction": false,
+              "read_after_eof": false,
+              "tar_links": false,
+              "tar_ownership": false,
+              "transaction_mode": false,
+              "wrapper_writes": false,
+              "zip_write_modes": false
+            },
+            "hidden_p2p_expected": 7,
+            "hidden_p2p_passed": 7,
+            "native_p2p_expected": 1153,
+            "native_p2p_passed": 1153,
+            "reward": 0
+          },
+          "agent_wall_seconds": 5242.366
+        },
+        {
+          "trial": "fsspec-io-contracts__pUmews4",
+          "valid": true,
+          "served_models": [
+            "deepseek-v4.1-flash-1017"
+          ],
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-24T17:38:56.598545Z",
+          "finished_at": "2026-12-24T18:59:29.655920Z",
+          "agent_result": {
+            "n_input_tokens": 83175630,
+            "n_cache_tokens": 17842048,
+            "n_output_tokens": 359478,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": {
+              "turns": 1000,
+              "tool_calls": 1000,
+              "stop": "LimitsExceeded"
+            }
+          },
+          "details": {
+            "f2p_expected": 39,
+            "f2p_passed": 0,
+            "groups": {
+              "batch_resource_cleanup": false,
+              "block_fetch_bounds": false,
+              "bounded_remove": false,
+              "deep_archive_paths": false,
+              "delimiter_split": false,
+              "directory_pruning": false,
+              "mmap_release": false,
+              "noop_move": false,
+              "pathlike_directory": false,
+              "pathlike_download": false,
+              "persistent_eviction": false,
+              "read_after_eof": false,
+              "tar_links": false,
+              "tar_ownership": false,
+              "transaction_mode": false,
+              "wrapper_writes": false,
+              "zip_write_modes": false
+            },
+            "hidden_p2p_expected": 7,
+            "hidden_p2p_passed": 7,
+            "native_p2p_expected": 1153,
+            "native_p2p_passed": 1153,
+            "reward": 0
+          },
+          "agent_wall_seconds": 4728.278
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "turns": 1000,
+    "agent_wall_seconds": 43200,
+    "response_max_tokens": 128000,
+    "tool_timeout_seconds": 120,
+    "sdk_retries": 0
+  },
+  "evidence_archive_sha256": "b3f23c62afac16a7f58ea38ffba98dc5098a4ad8d9767cbc4f98dc22801e356e"
+}
