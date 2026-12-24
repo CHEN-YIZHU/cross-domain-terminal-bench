@@ -1,0 +1,65 @@
+{
+  "revision": "99baf5192da324c976c73ed307c270edcdaecd9d",
+  "command": "./run.sh",
+  "backend": "docker",
+  "registry_base": "docker.io/library/python:3.12.12-bookworm@sha256:c0abd0758831ad99b7a29e0c1a875da9c4abb9a2e3f21e2eeb585dbcadfb6cd0",
+  "clean_checkout": true,
+  "complete": true,
+  "run": "paired-20261224T185554Z",
+  "network_probes": 16,
+  "separate_verifier_probes": 8,
+  "trials": {
+    "fsspec-io-contracts": [
+      {
+        "control": "oracle",
+        "valid": true,
+        "reward": 1.0,
+        "trial": "fsspec-io-contracts__3SXq2YD"
+      },
+      {
+        "control": "oracle",
+        "valid": true,
+        "reward": 1.0,
+        "trial": "fsspec-io-contracts__yLjsxoU"
+      },
+      {
+        "control": "nop",
+        "valid": true,
+        "reward": 0.0,
+        "trial": "fsspec-io-contracts__pWjx8qk"
+      },
+      {
+        "control": "partial",
+        "valid": true,
+        "reward": 0.0,
+        "trial": "fsspec-io-contracts__T94ECKa"
+      }
+    ],
+    "nicer-crab-timing": [
+      {
+        "control": "oracle",
+        "valid": true,
+        "reward": 1.0,
+        "trial": "nicer-crab-timing__4WgaYoy"
+      },
+      {
+        "control": "oracle",
+        "valid": true,
+        "reward": 1.0,
+        "trial": "nicer-crab-timing__mXp4fvX"
+      },
+      {
+        "control": "nop",
+        "valid": true,
+        "reward": 0.0,
+        "trial": "nicer-crab-timing__XUEnDus"
+      },
+      {
+        "control": "audit",
+        "valid": true,
+        "reward": 0.0,
+        "trial": "nicer-crab-timing__uzcLemK"
+      }
+    ]
+  }
+}

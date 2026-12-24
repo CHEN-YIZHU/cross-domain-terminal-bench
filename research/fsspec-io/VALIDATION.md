@@ -39,6 +39,8 @@ Harbor 0.31.0 使用最终配置在 Linux RLE 验证了两次 Oracle、白卷和
 
 正式 reward 由 verifier 的外层进程生成。候选 Python 和 pytest 在同一个低权限解释器内运行，因此这里的隔离和负对照只覆盖作答侧拿测试、直接写 reward 和正常候选的行为判分。将任意恶意 Python 与断言执行完全隔开仍需另一层测试协议。
 
+独立 Docker 复跑使原生 `test_cached.py::test_expiry` 偶发在参考基线上超期。该测试的 100 毫秒期限与真实 I/O 调度相互干扰。交付版仅为该测试提供受控时钟，保留上游节点、原断言、原期限及原来的两次时间推进，基线与候选共用该时钟。其余原生回归和隐藏用例规则保持原口径。
+
 ## 运行和复现
 
 安装 Harbor 0.31.0 和 Python 3.12。将依赖文件解到独立目录并把该目录设为 `FSSPEC_IO_WHEELS`。构建和会话启动时按 `environment/wheels.sha256` 核对全部依赖。复用之前获得授权的 `V3_COMPANY_HARBOR`、`V3_RLE_CREDENTIALS`。新 RLE 会话使用 1 CPU、4096 MiB 请求与 4 CPU、16384 MiB 上限。Agent 工具与产物收集使用白名单环境和独立用户，额外限制创建网络 socket。收集以环境保存的原始提交为准并排除测试文件。模型服务只从宿主调用。

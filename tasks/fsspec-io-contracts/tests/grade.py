@@ -91,13 +91,15 @@ def run_suite(worktree, scratch, logs, label, targets, *, local=False, hidden=Fa
     argv = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
             "-o", "asyncio_default_fixture_loop_scope=function",
             "--junitxml", str(run_dir / "result.xml"), *targets]
+    if not hidden:
+        argv[3:3] = ["-p", "stable_time"]
     if local:
         prefix = ["/usr/bin/sandbox-exec", "-p", "(version 1)(allow default)(deny network*)"]
     else:
         os.chown(run_dir, WORKER_UID, WORKER_UID)
         prefix = [sys.executable, "-I", str(ASSETS / "network_guard.py"),
                   "--worker-uid", str(WORKER_UID), "--"]
-    env = {"HOME": str(run_dir), "TMPDIR": str(run_dir), "PYTHONPATH": str(worktree),
+    env = {"HOME": str(run_dir), "TMPDIR": str(run_dir), "PYTHONPATH": os.pathsep.join((str(worktree), str(TESTS))),
            "PYTHONDONTWRITEBYTECODE": "1", "PATH": os.environ.get("PATH", os.defpath),
            "PIP_NO_INDEX": "1", "LANG": "C.UTF-8", "OMP_NUM_THREADS": "1",
            "OPENBLAS_NUM_THREADS": "1"}
