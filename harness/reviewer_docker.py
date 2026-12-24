@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import shlex
 
-from harbor.environments.capabilities import EnvironmentCapabilities
 from harbor.environments.docker.docker import DockerEnvironment
 from harbor.models.task.config import NetworkMode
 
@@ -31,7 +30,7 @@ class OfflineDocker(DockerEnvironment):
 
     @property
     def capabilities(self):
-        return EnvironmentCapabilities(disable_internet=True)
+        return super().capabilities.model_copy(update={"disable_internet": True})
 
     async def _apply_network_policy(self, network_policy):
         if network_policy.network_mode != NetworkMode.NO_NETWORK:

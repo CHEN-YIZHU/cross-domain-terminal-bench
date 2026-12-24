@@ -25,7 +25,7 @@ tar -xzf /path/to/terminal-bench-offline-inputs-linux-amd64.tgz -C .
 ./run.sh
 ```
 
-入口构建两题，依序对每题运行两次参考解、一次白卷和一次错误解，保存逐次判分、检查和合并汇总到 `runs/paired-*/`。构建步骤和容器运行使用无网络配置。可指定 `./run.sh --task nicer-crab-timing` 或 `./run.sh --task fsspec-io-contracts`。初始离线材料缺失时入口会报出所需镜像或文件。
+入口构建两题，依序对每题运行两次参考解、一次白卷和一次错误解，保存逐次判分、检查和合并汇总到 `runs/paired-*/`。默认用 Docker 本地镜像缓存构建，构建步骤和容器运行使用无网络配置。可指定 `./run.sh --task nicer-crab-timing` 或 `./run.sh --task fsspec-io-contracts`。初始离线材料缺失时入口会报出所需镜像或文件。
 
 冻结运行时的完整实测记录存于 [runs/evidence/release-validation](runs/evidence/release-validation/)，包括逐次判分、日志、隔离探针及 Git 提交号。正常门禁顺序为 1、1、0、0。
 

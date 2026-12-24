@@ -97,6 +97,8 @@ def main():
     args = parser.parse_args()
     tasks = list(dict.fromkeys(args.task or (FSSPEC, NICER)))
     if args.backend == "docker":
+        # Use the preloaded image without a BuildKit registry resolution step.
+        os.environ.setdefault("DOCKER_BUILDKIT", "0")
         stage_docker(tasks)
     out = (args.out or ROOT / "runs" / datetime.now(timezone.utc).strftime("paired-%Y%m%dT%H%M%SZ")).resolve()
     out.mkdir(parents=True, exist_ok=False)
