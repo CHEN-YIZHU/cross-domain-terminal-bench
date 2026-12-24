@@ -1,4 +1,6 @@
 # Unified diff context lines intentionally include a leading space.
 tasks/fsspec-cache-recovery/solution/*.diff whitespace=-blank-at-eol,-blank-at-eof
+tasks/fsspec-io-contracts/solution/*.patch whitespace=-blank-at-eol,-blank-at-eof
+authoring/fsspec/patches/*.diff whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 # Raw Harbour/RLE receipts retain line endings and terminal output exactly.
 runs/evidence/v3/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

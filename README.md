@@ -1,68 +1,48 @@
 # 跨领域 Terminal-Bench
 
-[构建报告](REPORT.md) · [交互评审页](report/site/index.html) · [两道题的造题流程](report/site/index.html#workflow)
+[构建报告](REPORT.md) · [造题源码](authoring/README.md) · [交互评审页](report/site/index.html)
 
-| 默认任务 | 领域 | 交付 |
+| 正式任务 | 领域 | 交付物 |
 |---|---|---|
-| `fsspec-io-contracts` | 软件工程 | 修复真实 fsspec 历史快照中的文件发布链路 |
-| `nicer-crab-timing` | 科学计算 | 从真实 NICER 观测产出质心时间、周期搜索、折叠计数和相位曝光 |
+| `fsspec-io-contracts` | 软件工程 | 修复真实 fsspec 历史版本的文件发布链路 |
+| `nicer-crab-timing` | 科学计算 | 从真实 NICER 观测计算质心时间、周期、折叠计数与相位曝光 |
 
-默认 `./run.sh` 在授权的 Linux/amd64 RLE 后端构建两题，分别运行两次 Oracle、白卷和错误解，并把逐次结果及汇总保存在 `runs/paired-*/`。准备 Python 3.12、Harbor 0.31.0、两组离线 wheel 和锁定镜像的拉取授权。宿主设置下列变量，凭据文件留在仓库之外。
+每题在 `tasks/` 中提供 Harbor 配置、题面、环境、参考解和隐藏测试。两题均使用独立 verifier。默认入口使用 CPU-only Docker，不需要内部 RLE 权限或模型账号。
+
+## 独立环境复跑
+
+需要 Linux/amd64、Python 3.12、Docker Engine 和 Docker Compose v2。以下是可联网的准备步骤。镜像按发布的 digest 拉取，离线 wheel 归档在交付物中单独提供。
 
 ```sh
-export FSSPEC_IO_WHEELS=/path/to/fsspec-wheels
-export V3_WHEELS=/path/to/v3-wheels
-export V3_COMPANY_HARBOR=/path/to/company-harbor/src
-export V3_RLE_CREDENTIALS=/path/to/private/runtime.json
+python3 -m pip install -r requirements.txt
+docker pull --platform linux/amd64 docker.io/library/python:3.12.12-bookworm@sha256:c0abd0758831ad99b7a29e0c1a875da9c4abb9a2e3f21e2eeb585dbcadfb6cd0
+tar -xzf /path/to/terminal-bench-offline-inputs-linux-amd64.tgz -C .
+```
+
+完全隔离的宿主可以在一台联网机器先准备上述镜像与宿主 Python 依赖，再通过 `docker save` 和 `docker load` 导入同一镜像。任务 wheel 存在 `vendor/`，运行时校验所有已锁定的散列。
+
+```sh
 ./run.sh
 ```
 
-单独复跑可用 `./run.sh --paired --task nicer-crab-timing` 或 `--task fsspec-io-contracts`。接入自己的 Harbor Agent 时，复用同一个任务、独立 verifier 和对应离线后端，并由宿主代理模型网络请求。
+入口构建两题，依序对每题运行两次参考解、一次白卷和一次错误解，保存逐次判分、检查和合并汇总到 `runs/paired-*/`。构建步骤和容器运行使用无网络配置。可指定 `./run.sh --task nicer-crab-timing` 或 `./run.sh --task fsspec-io-contracts`。初始离线材料缺失时入口会报出所需镜像或文件。
+
+冻结运行时的完整实测记录存于 [runs/evidence/release-validation](runs/evidence/release-validation/)，包括逐次判分、日志、隔离探针及 Git 提交号。正常门禁顺序为 1、1、0、0。
+
+## 接入评审 Agent
+
+先运行一次 `./run.sh` 以核验依赖并准备构建上下文。从仓库根目录使用同一离线后端，换成评审 Agent 注册名和模型名。Agent 的模型请求需要由宿主执行。
 
 ```sh
-harbor run -p tasks/fsspec-io-contracts -e harness.fsspec_io:OfflineRLE -a YOUR_AGENT -m YOUR_MODEL -k 2 -r 0
-harbor run -p tasks/nicer-crab-timing -e harness.nicer_offline:ScienceRLE -a YOUR_AGENT -m YOUR_MODEL -k 2 -r 0
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+harbor run -p tasks/fsspec-io-contracts -e harness.reviewer_docker:OfflineDocker -a YOUR_AGENT -m YOUR_MODEL -k 2 -n 1 -r 0
+harbor run -p tasks/nicer-crab-timing -e harness.reviewer_docker:OfflineDocker -a YOUR_AGENT -m YOUR_MODEL -k 2 -n 1 -r 0
 ```
 
-给直接调用设置 `NICER_OFFLINE_RECEIPTS`，指向存放 NICER 隔离探针的空目录。fsspec 的 mini-SWE-agent 复跑入口和模型预算见 [软件题验证说明](research/fsspec-io/VALIDATION.md)。
+模型鉴权留在宿主。评价正式整题分 0/1，软件题另报 F2P 和 P2P，科学题另报 18 项数值检查。网络或启动异常应与正常作答失败分开。
 
-直接调用 Harbor 前，从仓库根目录执行 `export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"`，以加载项目内的离线后端。评审模型的认证和请求由宿主 Agent 管理，RLE 任务环境保持禁网。输出目录的 Harbor 记录保留每次运行的独立判分和分项检查。
+## 已存历史与内部复跑
 
-宇轩交付的同仓库题作为方法和覆盖规模参考。本项目的 fsspec 题在独立历史基线上合成。多观测 NICER 候选与单观测基线各自保留数据、对照和模型成绩。[fsspec 来源对照](research/v3/references/swe-sweep/FSSPEC-COMPARISON.md) · [NICER 多观测验证](research/nicer-joint/README.md)
+另可在已获授权的环境使用 `./run.sh --backend rle`。宿主按需设置 `V3_COMPANY_HARBOR`、`V3_RLE_CREDENTIALS`、`V3_WHEELS` 及 `FSSPEC_IO_WHEELS`。这些设置与任何凭据均在仓库之外。
 
-## 历史 V3 基线
-
-Two CPU-only Harbor tasks with separate verifier instances. [V3 provenance and baseline history](PROVENANCE-V3.md)
-
-| Task | Domain | Work |
-| --- | --- | --- |
-| `fsspec-cache-recovery` | Software engineering | Repair cache metadata ordering, exclusive creation, batch text options, and reader lifetime in a pinned fsspec checkout. |
-| `nicer-crab-timing` | Scientific computing | Reduce real NICER events to a barycentric frequency search, energy-resolved pulse profile, and phase exposure. |
-
-The task sources, hidden checks, and solution are distinct. The historical `notebook-rebase` and `settlement-desk` folders are retained for provenance. The explicit `./run.sh --mode controls` path keeps the V3 task selection. Use the original repository and [V2 README](README-V2.md) to rerun the old benchmark.
-
-Install Harbor 0.31.0 and Python 3.12. The official Docker path targets Linux/amd64 and uses a digest-pinned Python base image. Stage that image in the local Docker cache before an offline build. Unpack the offline wheel archive and set `V3_WHEELS` to the directory containing `cache/` and `science/`. To fetch the same hash-locked wheels during connected preparation, run `python3 -m harness.v3.prepare --online`. The default wheel directory is `vendor/v3-wheels`.
-
-```sh
-./run.sh --mode controls
-```
-
-The runner verifies wheel hashes, lints the task definitions, and runs Oracle twice, NOP once, and a negative control once for each task. It saves individual Harbor trials, score details, and a summary under `runs/`. `--task` restricts execution to one task. Set `BENCH_BACKEND=rle`, `V3_RLE_CREDENTIALS` and `V3_COMPANY_HARBOR` to reproduce on the authorized company RLE installation. The last variable points to its compatible `src` directory. RLE credentials remain outside the repository. [Devcpu entry point](harness/v3/devcpu.sh)
-
-New RLE sessions request **1 CPU / 4096 MiB** with limits of **4 CPU / 16384 MiB**. This is a per-session submission setting scoped to this project. The resource selection is recorded for new runs. To replay a recorded model comparison, check out its recorded freeze tag; the earlier comparison tags use their original 2 CPU / 8192 MiB limits. [RLE resource profile and verification](research/v3/RLE-RESOURCES.md)
-
-Use the same task files with your own Harbor agent and its documented host-side authentication. For Docker, first run `python3 -m harness.v3.prepare --for-docker`. Then invoke Harbor directly:
-
-```sh
-harbor run -p tasks/fsspec-cache-recovery -a YOUR_AGENT -m YOUR_MODEL -k 2 -r 0
-```
-
-The matched API comparison uses the Harbor Messages Terminal agent. Supply `ANTHROPIC_BASE_URL`, the authorized key referenced by `BENCH_KEY_ENV` (default `ANTHROPIC_API_KEY`), and any required `ANTHROPIC_CUSTOM_HEADERS` in the host environment. Once the freeze is recorded, run `./run.sh --mode model`. The serving endpoint must report `deepseek-v4.1-flash-1017` for the DeepSeek alias and the exact GPT identifier for GPT. Model calls happen on the host. The recorded RLE jobs requested no-network mode. A trial successfully fetched a package from the configured PyPI mirror, so this execution profile has not established complete network isolation. Hidden tests are transferred to a separate verifier session.
-
-The official reward is binary. Report each trial reward and whole-task success rate with F2P/P2P for software or scientific checks per configuration. An unchanged fsspec checkout passes 297 P2P checks and zero of 23 F2P checks. Recompute the archived trial breakdown by supplying the fsspec NOP verifier's `details.json` as `--cache-nop` to `python3 harness/v3/summarize.py runs/evidence/v3/model-trials`. [Report](REPORT.md) · [Structured scores](runs/evidence/v3/model-summary.json)
-
-The NICER input is a detector subset of observation 1013010101 and uses the JPL DE421 ephemeris. This work uses data and software from NASA/GSFC HEASARC. [NICER source manifest](tasks/nicer-crab-timing/SOURCES.json) · [HEASARC data policy](https://heasarc.gsfc.nasa.gov/docs/heasarc/data_policy.html)
-
-The SWE-sweep method reference is retained as an independent copy. The RLE adapter uses a new owned session per environment and never starts any reference production pipeline. [Pipeline reference](tools/reference_pipeline/README.md)
-
-For another endpoint that implements Messages streaming and native tool calls, use `python3 -m harness.v3.supplement --model EXACT_SERVED_ID --out runs/new-supplement` inside the configured RLE host environment. Use `--anonymous-base-url BASE_URL` for an authorized anonymous service. The probe checks the model identity and tool protocol before starting trials. Supplemental results use the same tasks, Agent and budget and remain separate from the frozen matched matrix.
+单观测 NICER 是此交付快照的正式科学题。多观测候选及旧任务在 Git 祖先 `b557aef` 中保留，候选五项离线对照和模型阶段证据仍可查阅。[多观测证据](research/nicer-joint/README.md) · [宇轩历史 Paperpipe 对照](research/v3/references/swe-sweep/FSSPEC-COMPARISON.md)

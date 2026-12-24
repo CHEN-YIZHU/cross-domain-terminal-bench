@@ -1,0 +1,354 @@
+{
+  "base_candidates": [
+    {
+      "sha": "12078a279eea7b8be45a01bce4ca462c4a7be3b9",
+      "time": 1791392502
+    },
+    {
+      "sha": "0f76baaae4a227b085b18e8469e6cc1792a95ade",
+      "time": 1789753166
+    },
+    {
+      "sha": "49825f3d13835e8316017c06e48c5aa21a6827dc",
+      "time": 1790604178
+    },
+    {
+      "sha": "685f62eaf4baa00a974e1f7865746a1879816d9b",
+      "time": 1792177679
+    },
+    {
+      "sha": "35354a5a9fd68a6b83f4dc60f6f4baeee1aa0483",
+      "time": 1788886815
+    },
+    {
+      "sha": "13b0bce86a52b7c9a393753fc0381f3c5a955622",
+      "time": 1788293842
+    },
+    {
+      "sha": "9b7cd481e5d1c4395752e69653443e6b05ac9a3e",
+      "time": 1787668297
+    },
+    {
+      "sha": "9e22b60ea6e96fbe8635e88cc71909bdd2850e60",
+      "time": 1785256133
+    },
+    {
+      "sha": "be1845bfd6dd5add44e57bdeb89b356afe52773c",
+      "time": 1793027297
+    },
+    {
+      "sha": "1724d540ee917f926f93b32b6580e637b3777adc",
+      "time": 1786999111
+    }
+  ],
+  "candidates": [
+    {
+      "pr": 2207,
+      "szz": {
+        "introduced_time": 1781728650,
+        "fixed_time": 1791300516
+      }
+    },
+    {
+      "pr": 2244,
+      "szz": {
+        "introduced_time": 1789398079,
+        "fixed_time": 1791468728
+      }
+    },
+    {
+      "pr": 2278,
+      "szz": {
+        "introduced_time": 1693654015,
+        "fixed_time": 1791920600
+      }
+    },
+    {
+      "pr": 2257,
+      "szz": {
+        "introduced_time": 1573595441,
+        "fixed_time": 1791987616
+      }
+    },
+    {
+      "pr": 2261,
+      "szz": {
+        "introduced_time": 1524515186,
+        "fixed_time": 1791988818
+      }
+    },
+    {
+      "pr": 2301,
+      "szz": {
+        "introduced_time": 1743336421,
+        "fixed_time": 1792159071
+      }
+    },
+    {
+      "pr": 2302,
+      "szz": {
+        "introduced_time": 1784812603,
+        "fixed_time": 1792177679
+      }
+    },
+    {
+      "pr": 2329,
+      "szz": {
+        "introduced_time": 1790881303,
+        "fixed_time": 1792416845
+      }
+    },
+    {
+      "pr": 2319,
+      "szz": {
+        "introduced_time": 1676663532,
+        "fixed_time": 1792430292
+      }
+    },
+    {
+      "pr": 2335,
+      "szz": {
+        "introduced_time": 1660216332,
+        "fixed_time": 1792432771
+      }
+    },
+    {
+      "pr": 2316,
+      "szz": {
+        "introduced_time": 1789661615,
+        "fixed_time": 1792508913
+      }
+    },
+    {
+      "pr": 2372,
+      "szz": {
+        "introduced_time": 1658956268,
+        "fixed_time": 1793027781
+      }
+    },
+    {
+      "pr": 2376,
+      "szz": {
+        "introduced_time": 1599576792,
+        "fixed_time": 1793109244
+      }
+    },
+    {
+      "pr": 2318,
+      "szz": {
+        "introduced_time": 1785160503,
+        "fixed_time": 1793283775
+      }
+    },
+    {
+      "pr": 2392,
+      "szz": {
+        "introduced_time": 1789661354,
+        "fixed_time": 1793284007
+      }
+    },
+    {
+      "pr": 2406,
+      "szz": {
+        "introduced_time": 1776188381,
+        "fixed_time": 1793369368
+      }
+    },
+    {
+      "pr": 2441,
+      "szz": {
+        "introduced_time": 1791310183,
+        "fixed_time": 1794853303
+      }
+    },
+    {
+      "pr": 2414,
+      "szz": {
+        "introduced_time": 1729721093,
+        "fixed_time": 1794864690
+      }
+    },
+    {
+      "pr": 2407,
+      "szz": {
+        "introduced_time": 1712860822,
+        "fixed_time": 1794865273
+      }
+    },
+    {
+      "pr": 2256,
+      "szz": {
+        "introduced_time": 1649096180,
+        "fixed_time": 1794866075
+      }
+    },
+    {
+      "pr": 2473,
+      "szz": {
+        "introduced_time": 1755637010,
+        "fixed_time": 1794937996
+      }
+    },
+    {
+      "pr": 2461,
+      "szz": {
+        "introduced_time": 1784812603,
+        "fixed_time": 1794938632
+      }
+    },
+    {
+      "pr": 2469,
+      "szz": {
+        "introduced_time": 1789398092,
+        "fixed_time": 1794940513
+      }
+    },
+    {
+      "pr": 2477,
+      "szz": {
+        "introduced_time": 1788960401,
+        "fixed_time": 1795017652
+      }
+    },
+    {
+      "pr": 2495,
+      "szz": {
+        "introduced_time": 1787950264,
+        "fixed_time": 1795625709
+      }
+    },
+    {
+      "pr": 2500,
+      "szz": {
+        "introduced_time": 1794940513,
+        "fixed_time": 1795628013
+      }
+    },
+    {
+      "pr": 2507,
+      "szz": {
+        "introduced_time": 1789416371,
+        "fixed_time": 1795637538
+      }
+    },
+    {
+      "pr": 2249,
+      "szz": {
+        "introduced_time": 1676663532,
+        "fixed_time": 1795641187
+      }
+    },
+    {
+      "pr": 2326,
+      "szz": {
+        "introduced_time": 1786999278,
+        "fixed_time": 1795641846
+      }
+    },
+    {
+      "pr": 2205,
+      "szz": {
+        "introduced_time": 1679082592,
+        "fixed_time": 1795642859
+      }
+    },
+    {
+      "pr": 2240,
+      "szz": {
+        "introduced_time": 1692901485,
+        "fixed_time": 1795708587
+      }
+    },
+    {
+      "pr": 2435,
+      "szz": {
+        "introduced_time": 1617204149,
+        "fixed_time": 1795709366
+      }
+    },
+    {
+      "pr": 2520,
+      "szz": {
+        "introduced_time": 1795637538,
+        "fixed_time": 1795709770
+      }
+    },
+    {
+      "pr": 2519,
+      "szz": {
+        "introduced_time": 1768926236,
+        "fixed_time": 1795710237
+      }
+    },
+    {
+      "pr": 2409,
+      "szz": {
+        "introduced_time": 1667575335,
+        "fixed_time": 1795710347
+      }
+    },
+    {
+      "pr": 2151,
+      "szz": {
+        "introduced_time": 1778523641,
+        "fixed_time": 1795723219
+      }
+    },
+    {
+      "pr": 2504,
+      "szz": {
+        "introduced_time": 1758908420,
+        "fixed_time": 1796055569
+      }
+    },
+    {
+      "pr": 2219,
+      "szz": {
+        "introduced_time": 1591736736,
+        "fixed_time": 1796068841
+      }
+    },
+    {
+      "pr": 2527,
+      "szz": {
+        "introduced_time": 1794940513,
+        "fixed_time": 1796075197
+      }
+    },
+    {
+      "pr": 2573,
+      "szz": {
+        "introduced_time": 1792004286,
+        "fixed_time": 1796662431
+      }
+    },
+    {
+      "pr": 2190,
+      "szz": {
+        "introduced_time": 1709755745,
+        "fixed_time": 1796742476
+      }
+    },
+    {
+      "pr": 2553,
+      "szz": {
+        "introduced_time": 1746203107,
+        "fixed_time": 1796743972
+      }
+    },
+    {
+      "pr": 2510,
+      "szz": {
+        "introduced_time": 1670610424,
+        "fixed_time": 1796746377
+      }
+    },
+    {
+      "pr": 2605,
+      "szz": {
+        "introduced_time": 1619277658,
+        "fixed_time": 1796916587
+      }
+    }
+  ]
+}

@@ -26,3 +26,5 @@ runs/*
 
 # Hash-locked offline inputs staged by harness/v3/prepare.py.
 /tasks/*/environment/wheels/
+/authoring/fsspec/repo.git/
+/authoring/fsspec/systems-trials/

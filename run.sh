@@ -15,4 +15,4 @@ if [[ "${1:-}" == "--fsspec-io" ]]; then
   shift
   exec python3 -B -m harness.fsspec_io_eval "$@"
 fi
-exec python3 -B -m harness.v3.launch "$@"
+exec python3 -B -m harness.paired "$@"

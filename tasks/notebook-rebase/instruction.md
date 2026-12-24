@@ -1,9 +1,0 @@
-# Inkbook incident · stale quick fixes
-
-We ship an editor that lints SQL projected from reusable Markdown cells. Users report a quick fix hitting the wrong namesake, and changes leaking into an unselected query. Linters now return results for different document revisions in one batch. Repair the existing inkbook package in /app so safe edits still land and no invalid batch can change user work. Preserve the legacy start and stale callbacks via inkbook.plugin.handle(message).
-
-Read INCIDENT.md and docs/editor-protocol.md (normative). workbench.py defines the trusted editor API and is restored during grading. Run python3 demo.py and python3 -m unittest discover -s tests for local checks. Only behavior through handle is required.
-
-## Delivery
-
-Submit /app/inkbook/ including __init__.py and plugin.py. You can replace any package logic and add sibling Python modules (import with relative or package-qualified imports). One flat package of up to 24 regular UTF-8 .py files with ASCII identifier stems, 128 KiB per file, 512 KiB total. Non-Python files are ignored. The driver imports inkbook.plugin from memory after lockdown. It runs offline as a pure CPU callback in a fresh interpreter per case. No filesystem, network, clocks for decisions, spawning, or printing. Only the documented package is collected. Standard imports available during judging include csv, io, collections, collections.abc, copy, dataclasses, datetime, calendar, decimal, fractions, math, itertools, functools, operator, bisect, heapq, re, json, string, statistics, typing, enum, sys, random, unicodedata and __future__. Use date.fromisoformat for dates. The driver handles JSON. Return plain JSON data, no duplicate keys or extra fields. Integers exclude booleans and floats. Limit one response to 4 MiB, use under 512 MiB and 10 CPU seconds per case. Evaluation is binary across all cases.

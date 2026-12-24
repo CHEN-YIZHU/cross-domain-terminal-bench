@@ -1,0 +1,13 @@
+diff --git a/fsspec/spec.py b/fsspec/spec.py
+index 14e2d702..a02bd132 100644
+--- a/fsspec/spec.py
++++ b/fsspec/spec.py
+@@ -1113,7 +1113,7 @@ class AbstractFileSystem(metaclass=_Cached):
+                 if not rpaths:
+                     return
+ 
+-            if isinstance(lpath, str):
++            if isinstance(lpath, (str, os.PathLike)):
+                 lpath = make_path_posix(lpath)
+ 
+             source_is_file = len(rpaths) == 1

@@ -1,7 +1,0 @@
-id,batch,date,kind,cents,revision,received,status
-correction-0,B,2026-06-16,refund,27,1,2026-06-16,posted
-correction-1,B,2026-06-16,refund,27,1,2026-06-16,posted
-correction-2,B,2026-06-16,refund,27,2,2026-06-17,posted
-later,B,2026-06-17,refund,1,10,2026-06-16,posted
-correction-1,B,2026-06-17,refund,27,2,2026-06-16,posted
-correction-0,B,2026-06-16,refund,27,2,2026-06-16,void

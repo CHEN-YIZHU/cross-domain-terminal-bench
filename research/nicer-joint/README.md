@@ -43,7 +43,7 @@ GPT-6.2 的两条有效轨迹均通过 39 项检查。两条轨迹的留出相�
 4. 评估固定零漂移、直接使用粗先验、逐观测各自调相和选择次优混叠峰等对照。给出训练统计量及真实留出相位残差。
 5. 基于实测训练和留出表现冻结新题，再运行离线 Harbor 门禁和同预算真实试做。届时才将新版列入正式成绩。
 
-开发脚本 `prepare_dataset.py` 会从完整事件文件产生小型、可校验的观察包；`feasibility.py` 计算相干峰、参考对照和留出残差。大体积原始档案留在独立准备目录。[相干计时候选](../../tasks/nicer-phase-connect/instruction.md) · [能段校准](calibration.json)
+开发脚本 [prepare_dataset.py](../../authoring/nicer/prepare_dataset.py) 会从完整事件文件产生小型、可校验的观察包；[feasibility.py](../../authoring/nicer/feasibility.py) 计算相干峰、参考对照和留出残差。大体积原始档案留在独立准备目录。相干计时候选的完整 Harbor 包保留在 Git 祖先 `b557aef`。[能段校准](calibration.json)
 
 授权的 Harbor/RLE 环境配置完成后，以下入口依次验证对照和同预算模型。模型入口读取控制证据，并核对其任务文件哈希。原版单观测成绩单独保留。
 

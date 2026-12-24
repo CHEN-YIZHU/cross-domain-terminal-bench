@@ -1,0 +1,6 @@
+services:
+  main:
+    platform: linux/amd64
+    network_mode: none
+    build:
+      network: none

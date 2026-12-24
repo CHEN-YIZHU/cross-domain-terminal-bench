@@ -1,7 +1,0 @@
-{
-  "visits": ["1013010101", "1013010102", "1013010107"],
-  "pi_range": [100, 650],
-  "epoch_tdb_mjd": 57971.5,
-  "frequency_range_hz": [29.639656, 29.639704],
-  "derivative_range_hz_per_s": [-4.25e-10, -3.15e-10]
-}

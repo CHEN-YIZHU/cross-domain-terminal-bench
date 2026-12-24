@@ -1,0 +1,15 @@
+diff --git a/fsspec/caching.py b/fsspec/caching.py
+index 2ee795d2..9ad3eea4 100644
+--- a/fsspec/caching.py
++++ b/fsspec/caching.py
+@@ -226,6 +226,10 @@ class MMapCache(BaseCache):
+ 
+         return self.cache[start:end]
+ 
++    def close(self) -> None:
++        if hasattr(self.cache, "close"):
++            self.cache.close()
++
+     def __getstate__(self) -> dict[str, Any]:
+         state = self.__dict__.copy()
+         # Remove the unpicklable entries.

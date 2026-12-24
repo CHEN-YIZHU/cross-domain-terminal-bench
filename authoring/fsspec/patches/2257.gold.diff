@@ -1,0 +1,15 @@
+diff --git a/fsspec/caching.py b/fsspec/caching.py
+index 9a863f61..305177a5 100644
+--- a/fsspec/caching.py
++++ b/fsspec/caching.py
+@@ -150,9 +150,9 @@ class MMapCache(BaseCache):
+ 
+         # posix version
+         if self.location is None or not os.path.exists(self.location):
++            self.blocks.clear()
+             if self.location is None:
+                 fd = tempfile.TemporaryFile()
+-                self.blocks = set()
+             else:
+                 fd = open(self.location, "wb+")
+             fd.seek(self.size - 1)
