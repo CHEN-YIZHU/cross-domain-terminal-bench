@@ -6,6 +6,7 @@ from jinja2 import Template, StrictUndefined
 
 from minisweagent.exceptions import FormatError
 from minisweagent.models.utils.actions_toolcall import BASH_TOOL, format_toolcall_observation_messages
+from harness.gateway_retry import GatewayHTTPError, StreamProtocolError, GPT_RETRIES, receive_with_retries
 
 STEPS = 1000
 WALL = 12 * 60 * 60
@@ -52,7 +53,7 @@ def bound_history(wire):
     return wire[:1] + wire[cut:], cut - 1
 
 
-async def receive(client, url, headers, request):
+async def receive(client, url, headers, request, on_event=None):
     blocks = []
     active = {}
     usage = {}
@@ -60,11 +61,18 @@ async def receive(client, url, headers, request):
     finished = False
     async with client.stream("POST", url, headers=headers, json=request) as response:
         if response.status_code != 200:
-            raise RuntimeError(f"Model gateway returned HTTP {response.status_code}")
+            raise GatewayHTTPError(response.status_code)
         async for line in response.aiter_lines():
             if not line.startswith("data:") or line.endswith("[DONE]"):
                 continue
-            event = json.loads(line[5:])
+            try:
+                event = json.loads(line[5:])
+            except json.JSONDecodeError as error:
+                if on_event: on_event({'raw_data': line[5:]})
+                raise StreamProtocolError('Invalid JSON in model stream') from error
+            if not isinstance(event, dict) or not isinstance(event.get('type'), str):
+                raise StreamProtocolError('Model stream event has no type')
+            if on_event: on_event(event)
             kind = event["type"]
             index = event.get("index")
             if kind == "message_start":
@@ -72,9 +80,13 @@ async def receive(client, url, headers, request):
                 usage.update(event["message"].get("usage", {}))
             elif kind == "content_block_start":
                 block = event["content_block"]
+                if index in active:
+                    raise StreamProtocolError('Repeated model block start')
                 active[index] = (block, [])
                 blocks.append(block)
             elif kind == "content_block_delta":
+                if index not in active:
+                    raise StreamProtocolError('Model block delta without active block')
                 block, arguments = active[index]
                 delta = event["delta"]
                 for key, value in delta.items():
@@ -85,23 +97,28 @@ async def receive(client, url, headers, request):
                     elif key != "type":
                         block[key] = value
             elif kind == "content_block_stop":
+                if index not in active:
+                    raise StreamProtocolError('Model block stop without active block')
                 block, arguments = active.pop(index)
                 if arguments:
-                    block["input"] = json.loads("".join(arguments))
+                    try:
+                        block["input"] = json.loads("".join(arguments))
+                    except json.JSONDecodeError as error:
+                        raise StreamProtocolError('Incomplete tool JSON in model stream') from error
             elif kind == "message_delta":
                 stop = event["delta"].get("stop_reason") or stop
                 usage.update(event.get("usage", {}))
             elif kind == "message_stop":
                 finished = True
             elif kind == "error":
-                raise RuntimeError("Model gateway returned a stream error")
+                raise StreamProtocolError("Model gateway returned a stream error")
     if not finished or not stop or not served or active:
-        raise RuntimeError("Incomplete model stream")
+        raise StreamProtocolError("Incomplete model stream")
     return served, blocks, stop, {key: value for key, value in usage.items() if type(value) is int}
 
 
 class GatewayModel:
-    def __init__(self, model, client, bridge, log, signature_log, settings, url, headers):
+    def __init__(self, model, client, bridge, log, signature_log, settings, url, headers, transport_log=None):
         self.model = model
         self.client = client
         self.bridge = bridge
@@ -109,6 +126,7 @@ class GatewayModel:
         self.signature_log = signature_log
         self.settings = settings
         self.url, self.headers = url, headers
+        self.transport_log = transport_log or (lambda *args: None)
         self.wire_blocks = []
         self.usage = {"input": 0, "cache": 0, "output": 0}
 
@@ -120,7 +138,14 @@ class GatewayModel:
 
     def serialize(self):
         return {"info": {"config": {"model": {"name": self.model, "max_tokens": MAX_TOKENS,
-                                             "sdk_retries": 0, "transport": "Messages API"}}}}
+                                             "sdk_retries": 0, "request_retries": GPT_RETRIES if self.model == 'gpt-6.2-sol' else 0,
+                                             "transport": "Messages API"}}}}
+
+    def charge_usage(self, usage):
+        cache = usage.get('cache_read_input_tokens', 0)
+        self.usage['input'] += usage.get('input_tokens', 0) + cache + usage.get('cache_creation_input_tokens', 0)
+        self.usage['cache'] += cache
+        self.usage['output'] += usage.get('output_tokens', 0)
 
     def query(self, messages):
         system = messages[0]["content"]
@@ -138,6 +163,7 @@ class GatewayModel:
         index = len(self.wire_blocks)
         wire, dropped = bound_history(wire)
         self.log("request", request=index + 1, max_tokens=MAX_TOKENS, sdk_retries=0,
+                 request_retries=GPT_RETRIES if self.model == 'gpt-6.2-sol' else 0,
                  signature_count=sum(1 for _ in signatures(wire)), history_messages_dropped=dropped,
                  system_sha256=hashlib.sha256(system.encode()).hexdigest(), system_chars=len(system),
                  first_user_sha256=hashlib.sha256(json.dumps(wire[0],ensure_ascii=False).encode()).hexdigest(),
@@ -149,15 +175,15 @@ class GatewayModel:
                               "input_schema": spec["parameters"]}]}
         if self.model.startswith("deepseek-"):
             request.update(thinking={"type": "adaptive"}, output_config={"effort": "max"})
-        served, blocks, stop, usage = self.bridge(receive(self.client, self.url, self.headers, request))
+        served, blocks, stop, usage = self.bridge(receive_with_retries(
+            receive, self.client, self.url, self.headers, request,
+            lambda event, **data: self.log(event, request=index + 1, **data),
+            lambda attempt, event: self.transport_log(index + 1, attempt, event), self.charge_usage))
         if served != EXPECTED[self.model]:
             self.log("model_identity_mismatch",requested=self.model,served=served,usage=usage)
             raise RuntimeError("Unexpected served model ID")
         self.wire_blocks.append(blocks)
-        cache = usage.get("cache_read_input_tokens", 0)
-        self.usage["input"] += usage.get("input_tokens", 0) + cache + usage.get("cache_creation_input_tokens", 0)
-        self.usage["cache"] += cache
-        self.usage["output"] += usage.get("output_tokens", 0)
+        self.charge_usage(usage)
         self.signature_log(index + 1, list(signatures(blocks)))
         public = [{k: v for k, v in block.items() if k not in {"signature", "thoughtSignature", "thought_signature"}}
                   for block in blocks if block["type"] in {"text", "tool_use"}]

@@ -19,6 +19,7 @@ from harness.workers import SoftwareWorker as GuardedEnvironment
 from harness.connection import connection
 
 from harness.model_gateway import BASH_TIMEOUT, EXPECTED, GatewayModel, MAX_TOKENS, STEPS, SUBMIT, SYSTEM, WALL
+from harness.gateway_retry import GPT_RETRIES
 
 
 class MiniEnvironment:
@@ -95,6 +96,10 @@ class MiniSWE(BaseAgent):
                 with (self.logs_dir / "thought-signatures.jsonl").open("a", encoding="utf-8") as stream:
                     print(json.dumps({"request": request, "signatures": found}), file=stream)
 
+        def transport_log(request, attempt, event):
+            with (self.logs_dir / 'transport-events.jsonl').open('a', encoding='utf-8') as stream:
+                print(json.dumps({'request': request, 'attempt': attempt, 'event': event}), file=stream)
+
         async def until_deadline(operation):
             async with asyncio.timeout_at(deadline):
                 return await operation
@@ -119,10 +124,12 @@ class MiniSWE(BaseAgent):
                 agent_fields=list(agent_settings), model_fields=list(settings['model']),
                 environment=settings['environment'])
         log("start", harness="mini-swe-agent", version=self.version(), max_turns=STEPS, wall_budget_sec=WALL,
-            max_tokens=MAX_TOKENS, tool_timeout_seconds=BASH_TIMEOUT, sdk_retries=0)
+            max_tokens=MAX_TOKENS, tool_timeout_seconds=BASH_TIMEOUT, sdk_retries=0,
+            request_retries=GPT_RETRIES if self.model_name == 'gpt-6.2-sol' else 0)
         async with httpx.AsyncClient(transport=httpx.AsyncHTTPTransport(retries=0), trust_env=False,
                                      timeout=httpx.Timeout(1800, connect=30)) as client:
-            model = GatewayModel(self.model_name, client, bridge, log, signature_log, settings["model"], *connection())
+            model = GatewayModel(self.model_name, client, bridge, log, signature_log, settings["model"], *connection(),
+                                 transport_log=transport_log)
             executor = MiniEnvironment(self.make_worker(environment), bridge, log)
             agent = DefaultAgent(
                 model, executor, **agent_settings,

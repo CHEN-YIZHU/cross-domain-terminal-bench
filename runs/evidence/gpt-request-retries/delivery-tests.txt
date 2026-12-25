@@ -1,0 +1,31 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/home/users/chenyizhu/.config/mini-swe-agent/.env'
+test_all_source_sections_retained (test_complete_profile.CompleteProfileTests.test_all_source_sections_retained) ... ok
+test_complete_observation_and_format_error_templates (test_complete_profile.CompleteProfileTests.test_complete_observation_and_format_error_templates) ... ok
+test_native_agent_receives_full_system_and_instance (test_complete_profile.CompleteProfileTests.test_native_agent_receives_full_system_and_instance) ... ok
+test_public_environment_is_applied_inside_worker (test_complete_profile.CompleteProfileTests.test_public_environment_is_applied_inside_worker) ... ok
+test_failed_attempt_usage_and_final_action_are_recorded_once (test_gateway_retries.GatewayAccountingTests.test_failed_attempt_usage_and_final_action_are_recorded_once) ... ok
+test_unexpected_model_identity_is_not_retried (test_gateway_retries.GatewayAccountingTests.test_unexpected_model_identity_is_not_retried) ... ok
+test_authentication_error_is_not_retried (test_gateway_retries.RetryTests.test_authentication_error_is_not_retried) ... ok
+test_caller_deadline_includes_backoff (test_gateway_retries.RetryTests.test_caller_deadline_includes_backoff) ... ok
+test_complete_answer_is_not_retried (test_gateway_retries.RetryTests.test_complete_answer_is_not_retried) ... ok
+test_deepseek_has_no_added_retries (test_gateway_retries.RetryTests.test_deepseek_has_no_added_retries) ... ok
+test_disconnect_is_retried (test_gateway_retries.RetryTests.test_disconnect_is_retried) ... ok
+test_duplicate_block_stop_replays_same_request_without_partial_tool (test_gateway_retries.RetryTests.test_duplicate_block_stop_replays_same_request_without_partial_tool) ... ok
+test_retry_limit_three_total_attempts (test_gateway_retries.RetryTests.test_retry_limit_three_total_attempts) ... ok
+test_transient_http_503_then_success (test_gateway_retries.RetryTests.test_transient_http_503_then_success) ... ok
+test_key_stays_out_of_command_and_summary (test_reviewer_entry.ReviewerConnectionTests.test_key_stays_out_of_command_and_summary) ... ok
+test_messages_url_normalization (test_reviewer_entry.ReviewerConnectionTests.test_messages_url_normalization) ... ok
+test_neutral_configuration_aliases (test_reviewer_entry.ReviewerConnectionTests.test_neutral_configuration_aliases) ... ok
+test_openai_url_and_credential_fields (test_reviewer_entry.ReviewerConnectionTests.test_openai_url_and_credential_fields) ... ok
+test_rejects_credentials_in_url (test_reviewer_entry.ReviewerConnectionTests.test_rejects_credentials_in_url) ... ok
+test_configured_model_ensures_controls (test_unified_entry.UnifiedEntryTests.test_configured_model_ensures_controls) ... ok
+test_controls_only_overrides_model_environment (test_unified_entry.UnifiedEntryTests.test_controls_only_overrides_model_environment) ... ok
+test_default_runs_controls_without_model (test_unified_entry.UnifiedEntryTests.test_default_runs_controls_without_model) ... ok
+test_failed_controls_prevent_model_process (test_unified_entry.UnifiedEntryTests.test_failed_controls_prevent_model_process) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.091s
+
+OK

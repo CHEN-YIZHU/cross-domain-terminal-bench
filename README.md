@@ -134,6 +134,8 @@ export BENCH_MODEL=deepseek-v4.1-flash
 
 该配置固定实际试做的两个模型标识，DeepSeek 服务返回值需为 `deepseek-v4.1-flash-1017`；GPT 使用 `gpt-6.2-sol`。其他模型可通过评审自己的 Harbor Agent 接入。用量、轨迹、分项成绩与异常写入 `runs/review-*/`；API key 留在宿主环境，命令参数和汇总文件使用模型标识及运行配置。
 
+GPT 的当前请求重试策略为最多 2 次额外尝试，间隔 2 秒、8 秒；仅重试临时传输故障。SDK 重试仍为 0，DeepSeek 请求层重试为 0。请求重试包含在原作答时间预算内，逐次原始响应和签名写入 `transport-events.jsonl`；每条记录注明实际策略，已归档成绩沿用原冻结配置。
+
 ## 接入评审 Agent
 
 评审可换用自己的 Harbor Agent，按相同输入和隔离后端运行。模型认证保留在宿主。
@@ -149,4 +151,3 @@ harbor run -p tasks/nicer-archive-timing -e harness.science_environment:ScienceR
 Docker 环境将 `-e` 改为 `harness.reviewer_docker:OfflineDocker`。复用本项目 Mini-SWE 适配器时，安装 `requirements-agent.txt`，分别使用 `harness.agents:SoftwareMiniSWE` 与 `harness.agents:ScienceMiniSWE`。预算与实际使用过的适配代码见 [Agent 配置](harness/agent-config/README.md)。
 
 软件题按完整修复缺陷比例计分，新增原生回归触发零分；科学题全部成果检查通过时得 1。API 和环境异常单列。当前两题的完整验收、逐次模型成绩及原始日志索引见 [runs/evidence](runs/evidence/README.md)。
-

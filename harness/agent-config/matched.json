@@ -29,5 +29,18 @@
     "model",
     "environment"
   ],
-  "science_prompt_profile": "Frozen science profile retained for the ongoing canonical cohort"
+  "science_prompt_profile": "Frozen science profile retained for the ongoing canonical cohort",
+  "transport_policy": {
+    "version": "gpt-request-retry-1",
+    "application_request_retries": {
+      "gpt-6.2-sol": 2,
+      "deepseek-v4.1-flash-1017": 0
+    },
+    "backoff_seconds": [
+      2,
+      8
+    ],
+    "scope": "Transient transport failures only; SDK retries remain zero; original trial deadline applies",
+    "historical_runs": "Use the frozen adapter and transport policy recorded for each trial"
+  }
 }

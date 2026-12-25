@@ -4,6 +4,7 @@
 
 | 位置 | 内容 |
 |---|---|
+| [GPT 请求重试验证与部署](gpt-request-retries/README.md) | 有限重试、故障注入测试、冻结代码和部署回执 |
 | [两题逐模型、逐次记录](model-runs/README.md) | 每题两个模型各两次；已完成记录完整展开，进行中记录保留快照 |
 | [一次完整运行，展开记录](complete-run/README.md) | 全新 clone 中默认 ./run.sh 的 10 组、12 次执行及全部日志 |
 | [软件题Agent 配置 轨迹](full-yaml/README.md) | 正式配置、有效完成记录、候选补丁与独立判分 |

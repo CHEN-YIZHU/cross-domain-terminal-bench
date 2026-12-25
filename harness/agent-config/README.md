@@ -20,3 +20,5 @@ export PYTHONPATH="$PWD:$PWD/vendor/mini-swe-runtime"
 [fsspec-mini-swe.yaml](fsspec-mini-swe.yaml) 是本轮正式重跑使用的Agent 配置，含 Agent、模型观察/格式错误模板和环境参数。来源与适配清单见 [fsspec-mini-swe.source.json](fsspec-mini-swe.source.json)。系统路径替换为 /filesystem_spec，并保留已公开的离线环境说明；1000 步、12 小时、Bash 120 秒预算保持固定。
 
 [software-full-yaml-runtime-source.tgz](software-full-yaml-runtime-source.tgz) 固定本轮正式软件题试做实际使用的完整运行器源码；对应结果见 [正式试做记录](../../runs/evidence/full-yaml/README.md)。
+
+GPT 当前请求层允许最多 2 次额外尝试，等待 2 秒、8 秒，覆盖 408、429、5xx、网络断连和不完整响应流；DeepSeek 请求层重试为 0，SDK 重试仍为 0。每次请求沿用相同上下文和 128000 输出预算，重试耗时计入原始 12 小时期限。正常作答、鉴权及模型身份错误均不重试。`transport-events.jsonl` 保留逐次原始响应事件和签名，已报告的失败请求用量累计，未报告部分不估算。历史轨迹按原冻结配置解释。
