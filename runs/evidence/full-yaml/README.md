@@ -10,4 +10,4 @@
 | fsspec-repository-repair__4CiAZQC | GPT-6.2 Sol | 0.0909 | 536.016 | 44 |
 | fsspec-repository-repair__5XehryG | deepseek-v4.1-flash-1017 | 0 | 5584.922 | 1047 |
 
-[按模型与次序展开的记录](../model-runs/README.md)。DeepSeek 第一次正常达到 1000 轮限制并判为 0 分；第二次仍在采样，当前耗时与轮数见逐次状态。API 异常和调度取消的重复项分别记录，不计入有效成绩。
+[按模型与次序展开的记录](../model-runs/README.md)。DeepSeek 第一次正常达到 1000 轮限制并判为 0 分；第二次已完成 1000 轮、作答 95.98 分钟，正在独立判分。API 异常和调度取消的重复项分别记录，不计入有效成绩。
