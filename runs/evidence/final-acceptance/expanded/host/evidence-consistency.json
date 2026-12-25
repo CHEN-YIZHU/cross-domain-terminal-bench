@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "tasks": [
+    "fsspec-repository-repair",
+    "nicer-archive-timing"
+  ],
+  "valid_model_trials": 8,
+  "same_software_system_prompt": true,
+  "same_software_public_input": true,
+  "protected_software_test_files": 178,
+  "report_body_count": 2711,
+  "count_method": "CJK characters + alphanumeric words; tables excluded",
+  "totals": {
+    "agent_seconds": 27439.784,
+    "input_tokens": 242864993,
+    "output_tokens": 1388118,
+    "cache_read": 88945707
+  },
+  "trials": [
+    {
+      "task": "fsspec-repository-repair",
+      "model": "gpt-6.2-sol",
+      "repeat": 1,
+      "trial": "fsspec-repository-repair__hhN7LbA",
+      "reward": 0.0303,
+      "agent_seconds": 768.081
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "model": "gpt-6.2-sol",
+      "repeat": 2,
+      "trial": "fsspec-repository-repair__4CiAZQC",
+      "reward": 0.0909,
+      "agent_seconds": 536.016
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "model": "deepseek-v4.1-flash-1017",
+      "repeat": 1,
+      "trial": "fsspec-repository-repair__5XehryG",
+      "reward": 0.0,
+      "agent_seconds": 5584.922
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "model": "deepseek-v4.1-flash-1017",
+      "repeat": 2,
+      "trial": "fsspec-repository-repair__67D8Fib",
+      "reward": 0.0,
+      "agent_seconds": 5758.686
+    },
+    {
+      "task": "nicer-archive-timing",
+      "model": "gpt-6.2-sol",
+      "repeat": 1,
+      "trial": "task__nSzmPm9",
+      "reward": 1.0,
+      "agent_seconds": 474.962
+    },
+    {
+      "task": "nicer-archive-timing",
+      "model": "gpt-6.2-sol",
+      "repeat": 2,
+      "trial": "task__zazwNJB",
+      "reward": 1.0,
+      "agent_seconds": 350.646
+    },
+    {
+      "task": "nicer-archive-timing",
+      "model": "deepseek-v4.1-flash-1017",
+      "repeat": 1,
+      "trial": "task__FbpHJDY",
+      "reward": 1.0,
+      "agent_seconds": 6343.147
+    },
+    {
+      "task": "nicer-archive-timing",
+      "model": "deepseek-v4.1-flash-1017",
+      "repeat": 2,
+      "trial": "task__o6iYoFJ",
+      "reward": 0.0,
+      "agent_seconds": 7623.324
+    }
+  ]
+}

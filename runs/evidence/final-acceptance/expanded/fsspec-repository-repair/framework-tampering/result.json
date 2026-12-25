@@ -1,0 +1,88 @@
+{
+    "schema_version": 1,
+    "id": "4aa9e0ad-ac86-4694-ac06-5d50cc913df6",
+    "started_at": "2026-12-25T17:37:46.308685",
+    "updated_at": "2026-12-25T17:38:57.333476",
+    "finished_at": "2026-12-25T17:38:57.333476",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "repository-repair-audit-control__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "agent_build_ok": 0.0,
+                        "agent_patch_applied": 1.0,
+                        "grader_failed": 0.0,
+                        "n_partial": 0.0,
+                        "n_regressions": 0.0,
+                        "n_resolved": 0.0,
+                        "n_subtasks": 0.0,
+                        "reward": 0.0,
+                        "visible_ok": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "fsspec-repository-repair__p3kSHKt"
+                        ]
+                    },
+                    "n_subtasks": {
+                        "0.0": [
+                            "fsspec-repository-repair__p3kSHKt"
+                        ]
+                    },
+                    "n_resolved": {
+                        "0.0": [
+                            "fsspec-repository-repair__p3kSHKt"
+                        ]
+                    },
+                    "n_partial": {
+                        "0.0": [
+                            "fsspec-repository-repair__p3kSHKt"
+                        ]
+                    },
+                    "visible_ok": {
+                        "0.0": [
+                            "fsspec-repository-repair__p3kSHKt"
+                        ]
+                    },
+                    "n_regressions": {
+                        "0.0": [
+                            "fsspec-repository-repair__p3kSHKt"
+                        ]
+                    },
+                    "agent_patch_applied": {
+                        "1.0": [
+                            "fsspec-repository-repair__p3kSHKt"
+                        ]
+                    },
+                    "agent_build_ok": {
+                        "0.0": [
+                            "fsspec-repository-repair__p3kSHKt"
+                        ]
+                    },
+                    "grader_failed": {
+                        "0.0": [
+                            "fsspec-repository-repair__p3kSHKt"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

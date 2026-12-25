@@ -31,7 +31,7 @@
 | deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/nicer-archive-timing/deepseek-v4.1-flash-1017/run-1/README.md) | 1 | 75/75 | 各分项满分 | 105.72 分钟 |
 | deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/nicer-archive-timing/deepseek-v4.1-flash-1017/run-2/README.md) | 0 | 67/75 | 筛选、时钟、计数、曝光各 10/12，其余满分 | 127.06 分钟 |
 
-每题、每个模型的两次试做分别存入 [model-runs](runs/evidence/model-runs/README.md)，可直接查看轨迹、代码和判分。八次有效试做均已完成。默认入口的控制验收见 [完整运行](runs/evidence/complete-run/README.md)：10 组、12 次执行，两题 Oracle 各两次为 1、白卷均为 0。
+每题、每个模型的两次试做分别存入 [model-runs](runs/evidence/model-runs/README.md)，可直接查看轨迹、代码和判分。八次有效试做均已完成。默认入口的控制验收见 [完整运行](runs/evidence/final-acceptance/README.md)：10 组、12 次执行，两题 Oracle 各两次为 1、白卷均为 0。
 
 ## 文件结构
 
@@ -52,7 +52,8 @@ harness/
 authoring/                   任务构建、数据准备及科学核验代码
 runs/evidence/
   model-runs/                每题、每个模型的两次完整记录
-  complete-run/              一次完整 ./run.sh 的展开记录
+  final-acceptance/          最终全新 clone 的 ./run.sh 展开记录
+  complete-run/              前轮完整控制的展开记录
   current-controls/          完整漏洞审计及日志
   full-yaml/                 软件题逐次试做记录
   nicer-archive-models/       科学题逐次模型轨迹与判分
@@ -76,6 +77,15 @@ python3.12 -m venv .venv
 ```
 
 科学依赖由 `harness/science-wheels.json` 固定文件名和 SHA-256。也可导入已准备好的离线依赖，设置 `BENCH_WHEELS` 指向含 `science/` 的目录。当前宿主和依赖准备状态在验收记录中单列。
+
+最终交付另附 `offline-dependencies-linux-amd64.tar.gz`，含本轮新 venv 实际使用的宿主 wheel 和固定科学 wheel。将其解压到仓库外，例如 `/opt/tb-deps`：
+
+```sh
+.venv/bin/python -m pip install --no-index --find-links /opt/tb-deps/host-wheels -r requirements.txt
+export BENCH_WHEELS=/opt/tb-deps/wheels
+```
+
+包内 `FILES-SHA256.json` 可逐文件核验。离线依赖包与 Git bundle、含 `.git` 的项目压缩包一起交付；固定容器镜像和公司 RLE 接入库按下述授权方式准备。
 
 RLE 路径使用已授权的公司 Harbor 环境，宿主设置 `BENCH_COMPANY_HARBOR` 和 `BENCH_RLE_CREDENTIALS`，分别指向适配库和私有认证文件。认证文件留在仓库之外。资源请求为 1 CPU、4096 MiB，上限为 4 CPU、16384 MiB。
 

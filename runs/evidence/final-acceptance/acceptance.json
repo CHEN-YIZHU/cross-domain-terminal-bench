@@ -1,0 +1,39 @@
+{
+  "source_commit": "ccfce935d28cece08fcd0a555d99b245f0d8600f",
+  "bundle_sha256": "1317b84ece1936c8163d5ade8f13dbadf929b6ef6672e3094ef8ad354fd448be",
+  "started_at_utc": "2026-12-25T09:10:14.029852+00:00",
+  "directory": "/home/disk3/chenyizhu/tb-final-acceptance-d2hxru0k/repo",
+  "backend": "rle",
+  "fresh_clone": true,
+  "fresh_venv": true,
+  "command": [
+    "./run.sh"
+  ],
+  "model_requests_expected": 0,
+  "bundle-verify_exit": 0,
+  "clone_exit": 0,
+  "venv_exit": 0,
+  "dependencies_exit": 0,
+  "host_configuration": {
+    "BENCH_RLE_CREDENTIALS": "/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/runtime.private.json",
+    "BENCH_COMPANY_HARBOR": "/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/private-runtime/company-harbor/src",
+    "BENCH_WHEELS": "/dev/shm/takehome-v3-wheels"
+  },
+  "evidence-check_exit": 0,
+  "run-sh_exit": 0,
+  "summary": "/home/disk3/chenyizhu/tb-final-acceptance-d2hxru0k/repo/runs/current-20261225T091059726252Z/summary.json",
+  "jobs": 10,
+  "trials": 12,
+  "complete": true,
+  "finished_at_utc": "2026-12-25T09:49:14.969703+00:00",
+  "evidence-check-after_exit": 0,
+  "archive": "controls-evidence.tgz",
+  "sha256": "39a94a35387ab34189d936677f189df2fa32b5520e2c15a6010a5c89e8992f31",
+  "bytes": 725819,
+  "files": 214,
+  "secret_scan": "passed",
+  "runtime_matches_delivery": true,
+  "tasks_match_delivery": true,
+  "delivery_changes": "After this tested source, only authoring/provenance documentation and acceptance evidence were added; task and harness file hashes are identical.",
+  "manifest_verified_files": 214
+}

@@ -1,0 +1,127 @@
+{
+    "schema_version": 1,
+    "id": "92f0afbb-404f-46eb-9e58-51f9bcb2d02d",
+    "task_name": "nicer-archive-timing",
+    "trial_name": "nicer-archive-timing__pWVFoTz",
+    "trial_uri": "file:///home/disk3/chenyizhu/tb-final-acceptance-d2hxru0k/repo/runs/current-20261225T091059726252Z/nicer-archive-timing/nop/nicer-archive-timing__pWVFoTz",
+    "task_id": {
+        "path": "/home/disk3/chenyizhu/tb-final-acceptance-d2hxru0k/repo/tasks/nicer-archive-timing"
+    },
+    "source": null,
+    "task_checksum": "d49bb770e0417983037effe7a983fbabfcfa4e24abb963b818a7911f75921776",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/home/disk3/chenyizhu/tb-final-acceptance-d2hxru0k/repo/tasks/nicer-archive-timing",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "nicer-archive-timing__pWVFoTz",
+        "trials_dir": "/home/disk3/chenyizhu/tb-final-acceptance-d2hxru0k/repo/runs/current-20261225T091059726252Z/nicer-archive-timing/nop",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.science_environment:ScienceRLE",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "218b88ff-0d93-4cd9-89d0-f8ef58526ff0",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-25T09:44:29.445268Z",
+    "finished_at": "2026-12-25T09:46:52.339969Z",
+    "environment_setup": {
+        "started_at": "2026-12-25T09:44:29.581396Z",
+        "finished_at": "2026-12-25T09:45:54.514475Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-25T09:45:54.514533Z",
+        "finished_at": "2026-12-25T09:45:54.514609Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-25T09:45:54.514701Z",
+        "finished_at": "2026-12-25T09:45:54.517752Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-25T09:46:05.115793Z",
+        "finished_at": "2026-12-25T09:46:52.339933Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

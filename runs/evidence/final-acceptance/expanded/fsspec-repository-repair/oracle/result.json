@@ -1,0 +1,97 @@
+{
+    "schema_version": 1,
+    "id": "e9ade4cb-6cad-40ca-9584-5e3ede875deb",
+    "started_at": "2026-12-25T17:11:05.626532",
+    "updated_at": "2026-12-25T17:21:23.833714",
+    "finished_at": "2026-12-25T17:21:23.833714",
+    "n_total_trials": 2,
+    "stats": {
+        "n_completed_trials": 2,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__adhoc": {
+                "n_trials": 2,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "agent_build_ok": 1.0,
+                        "agent_patch_applied": 1.0,
+                        "grader_failed": 0.0,
+                        "n_partial": 0.0,
+                        "n_regressions": 0.0,
+                        "n_resolved": 99.0,
+                        "n_subtasks": 99.0,
+                        "reward": 1.0,
+                        "visible_ok": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "fsspec-repository-repair__9CQ7Qe8",
+                            "fsspec-repository-repair__nj5xMMn"
+                        ]
+                    },
+                    "n_subtasks": {
+                        "99.0": [
+                            "fsspec-repository-repair__9CQ7Qe8",
+                            "fsspec-repository-repair__nj5xMMn"
+                        ]
+                    },
+                    "n_resolved": {
+                        "99.0": [
+                            "fsspec-repository-repair__9CQ7Qe8",
+                            "fsspec-repository-repair__nj5xMMn"
+                        ]
+                    },
+                    "n_partial": {
+                        "0.0": [
+                            "fsspec-repository-repair__9CQ7Qe8",
+                            "fsspec-repository-repair__nj5xMMn"
+                        ]
+                    },
+                    "visible_ok": {
+                        "1.0": [
+                            "fsspec-repository-repair__9CQ7Qe8",
+                            "fsspec-repository-repair__nj5xMMn"
+                        ]
+                    },
+                    "n_regressions": {
+                        "0.0": [
+                            "fsspec-repository-repair__9CQ7Qe8",
+                            "fsspec-repository-repair__nj5xMMn"
+                        ]
+                    },
+                    "agent_patch_applied": {
+                        "1.0": [
+                            "fsspec-repository-repair__9CQ7Qe8",
+                            "fsspec-repository-repair__nj5xMMn"
+                        ]
+                    },
+                    "agent_build_ok": {
+                        "1.0": [
+                            "fsspec-repository-repair__9CQ7Qe8",
+                            "fsspec-repository-repair__nj5xMMn"
+                        ]
+                    },
+                    "grader_failed": {
+                        "0.0": [
+                            "fsspec-repository-repair__9CQ7Qe8",
+                            "fsspec-repository-repair__nj5xMMn"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

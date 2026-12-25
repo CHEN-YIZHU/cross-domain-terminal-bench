@@ -1,0 +1,2280 @@
+diff --git a/fsspec/asyn.py b/fsspec/asyn.py
+index 360758a..73d14d1 100644
+--- a/fsspec/asyn.py
++++ b/fsspec/asyn.py
+@@ -335,10 +335,12 @@ class AsyncFileSystem(AbstractFileSystem):
+             return await self._rm(path, recursive=False, batch_size=1, **kwargs)
+         raise NotImplementedError
+ 
+-    async def _rm(self, path, recursive=False, batch_size=None, **kwargs):
++    async def _rm(
++        self, path, recursive=False, batch_size=None, maxdepth=None, **kwargs
++    ):
+         # TODO: implement on_error
+         batch_size = batch_size or self.batch_size
+-        path = await self._expand_path(path, recursive=recursive)
++        path = await self._expand_path(path, recursive=recursive, maxdepth=maxdepth)
+         return await _run_coros_in_chunks(
+             [self._rm_file(p, **kwargs) for p in reversed(path)],
+             batch_size=batch_size,
+@@ -499,8 +501,11 @@ class AsyncFileSystem(AbstractFileSystem):
+         starts, ends: int or list
+             Bytes limits of the read. If using a single int, the same value will be
+             used to read all the specified files.
++        on_error: "return" or "raise"
++            If "return" (default), any per-range exception is placed in the output
++            list at the corresponding position. Otherwise the first such exception
++            is raised. Matches ``AbstractFileSystem.cat_ranges``.
+         """
+-        # TODO: on_error
+         if max_gap is not None:
+             # use utils.merge_offset_ranges
+             raise NotImplementedError
+@@ -517,9 +522,14 @@ class AsyncFileSystem(AbstractFileSystem):
+             for p, s, e in zip(paths, starts, ends)
+         ]
+         batch_size = batch_size or self.batch_size
+-        return await _run_coros_in_chunks(
++        out = await _run_coros_in_chunks(
+             coros, batch_size=batch_size, nofiles=True, return_exceptions=True
+         )
++        if on_error != "return":
++            ex = next(filter(is_exception, out), None)
++            if ex is not None:
++                raise ex
++        return out
+ 
+     async def _put_file(self, lpath, rpath, mode="overwrite", **kwargs):
+         raise NotImplementedError
+@@ -868,7 +878,9 @@ class AsyncFileSystem(AbstractFileSystem):
+         else:
+             return {name: out[name] for name in names}
+ 
+-    async def _expand_path(self, path, recursive=False, maxdepth=None):
++    async def _expand_path(
++        self, path, recursive=False, maxdepth=None, assume_literal=False
++    ):
+         if maxdepth is not None and maxdepth < 1:
+             raise ValueError("maxdepth must be at least 1")
+ 
+@@ -878,7 +890,7 @@ class AsyncFileSystem(AbstractFileSystem):
+             out = set()
+             path = [self._strip_protocol(p) for p in path]
+             for p in path:  # can gather here
+-                if has_magic(p):
++                if not assume_literal and has_magic(p):
+                     bit = set(await self._glob(p, maxdepth=maxdepth))
+                     out |= bit
+                     if recursive:
+@@ -892,6 +904,7 @@ class AsyncFileSystem(AbstractFileSystem):
+                                 list(bit),
+                                 recursive=recursive,
+                                 maxdepth=maxdepth - 1 if maxdepth is not None else None,
++                                assume_literal=True,
+                             )
+                         )
+                     continue
+diff --git a/fsspec/caching.py b/fsspec/caching.py
+index 3499b4d..e827bdd 100644
+--- a/fsspec/caching.py
++++ b/fsspec/caching.py
+@@ -179,6 +179,7 @@ class MMapCache(BaseCache):
+         self.hit_count += sum(1 for i in block_range if i in self.blocks)
+ 
+         ranges = []
++        block_groups = []
+ 
+         # Consolidate needed blocks.
+         # Algorithm adapted from Python 2.x itertools documentation.
+@@ -202,9 +203,7 @@ class MMapCache(BaseCache):
+                 f"MMap get blocks {_blocks[0]}-{_blocks[-1]} ({sstart}-{send})"
+             )
+             ranges.append((sstart, send))
+-
+-            # Update set of cached blocks
+-            self.blocks.update(_blocks)
++            block_groups.append(_blocks)
+             # Update cache statistics with number of blocks we had to cache
+             self.miss_count += len(_blocks)
+ 
+@@ -217,10 +216,12 @@ class MMapCache(BaseCache):
+                 sstart, send = ranges[idx]
+                 logger.debug(f"MMap copy block ({sstart}-{send}")
+                 self.cache[sstart:send] = r
++                self.blocks.update(block_groups[idx])
+         else:
+-            for sstart, send in ranges:
++            for idx, (sstart, send) in enumerate(ranges):
+                 logger.debug(f"MMap get block ({sstart}-{send}")
+                 self.cache[sstart:send] = self.fetcher(sstart, send)
++                self.blocks.update(block_groups[idx])
+ 
+         return self.cache[start:end]
+ 
+@@ -304,6 +305,8 @@ class FirstChunkCache(BaseCache):
+             logger.debug("FirstChunkCache: requested start > file size")
+             return b""
+ 
++        if end is None:
++            end = self.size
+         end = min(end, self.size)
+ 
+         if start < self.blocksize:
+@@ -373,7 +376,7 @@ class BlockCache(BaseCache):
+         return self._fetch_block_cached.cache_info()
+ 
+     def __getstate__(self) -> dict[str, Any]:
+-        state = self.__dict__
++        state = self.__dict__.copy()
+         del state["_fetch_block_cached"]
+         return state
+ 
+@@ -386,7 +389,7 @@ class BlockCache(BaseCache):
+     def _fetch(self, start: int | None, end: int | None) -> bytes:
+         if start is None:
+             start = 0
+-        if end is None:
++        if end is None or end > self.size:
+             end = self.size
+         if start >= self.size or start >= end:
+             return b""
+@@ -493,7 +496,7 @@ class BytesCache(BaseCache):
+             self.start is not None
+             and start >= self.start
+             and self.end is not None
+-            and end < self.end
++            and end <= self.end
+         ):
+             # cache hit: we have all the required data
+             offset = start - self.start
+@@ -686,7 +689,7 @@ class KnownPartsOfAFile(BaseCache):
+                 # the whole block
+                 self.hit_count += 1
+                 out += self.data[(loc0, loc1)]
+-            elif loc0 <= stop <= loc1:
++            elif started and loc0 <= stop <= loc1:
+                 # end block
+                 self.hit_count += 1
+                 out = out + self.data[(loc0, loc1)][: stop - loc0]
+@@ -812,7 +815,7 @@ class BackgroundBlockCache(BaseCache):
+         return self._fetch_block_cached.cache_info()
+ 
+     def __getstate__(self) -> dict[str, Any]:
+-        state = self.__dict__
++        state = self.__dict__.copy()
+         del state["_fetch_block_cached"]
+         del state["_thread_executor"]
+         del state["_fetch_future_block_number"]
+@@ -831,7 +834,7 @@ class BackgroundBlockCache(BaseCache):
+     def _fetch(self, start: int | None, end: int | None) -> bytes:
+         if start is None:
+             start = 0
+-        if end is None:
++        if end is None or end > self.size:
+             end = self.size
+         if start >= self.size or start >= end:
+             return b""
+diff --git a/fsspec/core.py b/fsspec/core.py
+index 5876bfc..86413dd 100644
+--- a/fsspec/core.py
++++ b/fsspec/core.py
+@@ -106,11 +106,11 @@ class OpenFile:
+         except FileNotFoundError as e:
+             if has_magic(self.path):
+                 raise FileNotFoundError(
+-                    "%s not found. The URL contains glob characters: you maybe needed\n"
++                    f"{self.path} not found. "
++                    "The URL contains glob characters: you maybe needed\n"
+                     "to pass expand=True in fsspec.open() or the storage_options of \n"
+                     "your library. You can also set the config value 'open_expand'\n"
+-                    "before import, or fsspec.core.DEFAULT_EXPAND at runtime, to True.",
+-                    self.path,
++                    "before import, or fsspec.core.DEFAULT_EXPAND at runtime, to True."
+                 ) from e
+             raise
+ 
+@@ -192,7 +192,11 @@ class OpenFiles(list):
+     def __exit__(self, *args):
+         fs = self.fs
+         [s.__exit__(*args) for s in self]
+-        if "r" not in self.mode:
++        if "r" in self.mode:
++            # open_many() returns files without populating the OpenFile objects.
++            for f in self.files:
++                f.close()
++        else:
+             while True:
+                 if hasattr(fs, "open_many"):
+                     # check for concurrent cache upload
+@@ -357,7 +361,7 @@ def _un_chain(path, kwargs):
+         protocol = kwargs.pop("protocol", None) or split_protocol(bit)[0] or "file"
+         cls = get_filesystem_class(protocol)
+         extra_kwargs = cls._get_kwargs_from_urls(bit)
+-        kws = kwargs.pop(protocol, {})
++        kws = kwargs.pop(protocol, {}).copy()
+ 
+         if bit is bits[0]:
+             kws.update(kwargs)
+@@ -601,7 +605,7 @@ def expand_paths_if_needed(paths, mode, num, fs, name_function):
+     expanded_paths = []
+     paths = list(paths)
+ 
+-    if "w" in mode:  # read mode
++    if "w" in mode or "x" in mode:  # write mode
+         if sum(1 for p in paths if "*" in p) > 1:
+             raise ValueError(
+                 "When writing data, only one filename mask can be specified."
+@@ -687,7 +691,7 @@ def get_fs_token_paths(
+             _un_chain(stringify_path(u), storage_options or {})[0] for u in urlpath
+         ]
+         if len({pc[1] for pc in pchains}) > 1:
+-            raise ValueError("Protocol mismatch getting fs from %s", urlpath)
++            raise ValueError(f"Protocol mismatch getting fs from {urlpath}")
+         paths = [pc[0] for pc in pchains]
+     else:
+         paths = fs._strip_protocol(paths)
+diff --git a/fsspec/dircache.py b/fsspec/dircache.py
+index eca1956..825af1e 100644
+--- a/fsspec/dircache.py
++++ b/fsspec/dircache.py
+@@ -1,6 +1,6 @@
+ import time
++from collections import OrderedDict
+ from collections.abc import MutableMapping
+-from functools import lru_cache
+ 
+ 
+ class DirCache(MutableMapping):
+@@ -21,7 +21,7 @@ class DirCache(MutableMapping):
+         }
+ 
+     Parameters to this class control listing expiry or indeed turn
+-    caching off
++    caching off.
+     """
+ 
+     def __init__(
+@@ -32,64 +32,91 @@ class DirCache(MutableMapping):
+         **kwargs,
+     ):
+         """
+-
+         Parameters
+         ----------
+         use_listings_cache: bool
+             If False, this cache never returns items, but always reports KeyError,
+-            and setting items has no effect
++            and setting items has no effect.
+         listings_expiry_time: int or float (optional)
+             Time in seconds that a listing is considered valid. If None,
+-            listings do not expire.
++            listings do not expire. Time is measured from when the entry was set.
+         max_paths: int (optional)
+-            The number of most recent listings that are considered valid; 'recent'
+-            refers to when the entry was set.
++            The maximum number of directory listings to retain in the cache.
++            When the cache exceeds this limit, the least recently used
++            (set or accessed) listings are evicted. If None, 0, or negative,
++            there is no limit.
+         """
+-        self._cache = {}
++        # max_paths is normalized to be either positive or None.
++        self.max_paths = max_paths if max_paths and max_paths > 0 else None
++        self._cache = OrderedDict() if self.max_paths else {}
+         self._times = {}
+-        if max_paths:
+-            self._q = lru_cache(max_paths + 1)(lambda key: self._cache.pop(key, None))
+         self.use_listings_cache = use_listings_cache
+         self.listings_expiry_time = listings_expiry_time
+-        self.max_paths = max_paths
+ 
+     def __getitem__(self, item):
+-        if self.listings_expiry_time is not None:
+-            if self._times.get(item, 0) - time.time() < -self.listings_expiry_time:
+-                del self._cache[item]
++        if not self.use_listings_cache:
++            raise KeyError(item)
++
++        if self.listings_expiry_time is not None and item in self._cache:
++            if time.time() - self._times.get(item, 0) > self.listings_expiry_time:
++                del self[item]
++                raise KeyError(item)
++
++        val = self._cache[item]
+         if self.max_paths:
+-            self._q(item)
+-        return self._cache[item]  # maybe raises KeyError
++            self._cache.move_to_end(item)
++        return val
+ 
+     def clear(self):
+         self._cache.clear()
++        self._times.clear()
+ 
+     def __len__(self):
+         return len(self._cache)
+ 
+     def __contains__(self, item):
+-        try:
+-            self[item]
+-            return True
+-        except KeyError:
++        if not self.use_listings_cache or item not in self._cache:
+             return False
+ 
++        if self.listings_expiry_time is not None:
++            if time.time() - self._times.get(item, 0) > self.listings_expiry_time:
++                del self[item]
++                return False
++
++        return True
++
+     def __setitem__(self, key, value):
+         if not self.use_listings_cache:
+             return
+-        if self.max_paths:
+-            self._q(key)
++
+         self._cache[key] = value
+         if self.listings_expiry_time is not None:
+             self._times[key] = time.time()
+ 
++        if self.max_paths:
++            self._cache.move_to_end(key)
++            if len(self._cache) > self.max_paths:
++                oldest, _ = self._cache.popitem(last=False)
++                self._times.pop(oldest, None)
++
+     def __delitem__(self, key):
+         del self._cache[key]
++        self._times.pop(key, None)
+ 
+     def __iter__(self):
+-        entries = list(self._cache)
++        if not self.use_listings_cache:
++            return
++
++        if self.listings_expiry_time is None:
++            yield from self._cache
++            return
+ 
+-        return (k for k in entries if k in self)
++        now = time.time()
++        for key in list(self._cache):
++            if now - self._times.get(key, 0) > self.listings_expiry_time:
++                del self[key]
++            else:
++                yield key
+ 
+     def __reduce__(self):
+         return (
+diff --git a/fsspec/generic.py b/fsspec/generic.py
+index 0a641b0..7ac01e7 100644
+--- a/fsspec/generic.py
++++ b/fsspec/generic.py
+@@ -3,7 +3,6 @@ from __future__ import annotations
+ import inspect
+ import logging
+ import os
+-import shutil
+ import uuid
+ 
+ from .asyn import AsyncFileSystem, _run_coros_in_chunks, sync_wrapper
+@@ -208,7 +207,7 @@ class GenericFileSystem(AsyncFileSystem):
+         return list(result)
+ 
+     async def _info(self, url, **kwargs):
+-        fs = _resolve_fs(url, self.method)
++        fs = _resolve_fs(url, self.method, storage_options=self.st_opts)
+         if fs.async_impl:
+             out = await fs._info(url, **kwargs)
+         else:
+@@ -223,7 +222,7 @@ class GenericFileSystem(AsyncFileSystem):
+         detail=True,
+         **kwargs,
+     ):
+-        fs = _resolve_fs(url, self.method)
++        fs = _resolve_fs(url, self.method, storage_options=self.st_opts)
+         if fs.async_impl:
+             out = await fs._ls(url, detail=True, **kwargs)
+         else:
+@@ -241,7 +240,7 @@ class GenericFileSystem(AsyncFileSystem):
+         url,
+         **kwargs,
+     ):
+-        fs = _resolve_fs(url, self.method)
++        fs = _resolve_fs(url, self.method, storage_options=self.st_opts)
+         if fs.async_impl:
+             return await fs._cat_file(url, **kwargs)
+         else:
+@@ -263,7 +262,7 @@ class GenericFileSystem(AsyncFileSystem):
+         urls = url
+         if isinstance(urls, str):
+             urls = [urls]
+-        fs = _resolve_fs(urls[0], self.method)
++        fs = _resolve_fs(urls[0], self.method, storage_options=self.st_opts)
+         if fs.async_impl:
+             await fs._rm(urls, **kwargs)
+         else:
+@@ -293,8 +292,8 @@ class GenericFileSystem(AsyncFileSystem):
+         tempdir: str | None = None,
+         **kwargs,
+     ):
+-        fs = _resolve_fs(url, self.method)
+-        fs2 = _resolve_fs(url2, self.method)
++        fs = _resolve_fs(url, self.method, storage_options=self.st_opts)
++        fs2 = _resolve_fs(url2, self.method, storage_options=self.st_opts)
+         if fs is fs2:
+             # pure remote
+             if fs.async_impl:
+@@ -304,7 +303,7 @@ class GenericFileSystem(AsyncFileSystem):
+         await copy_file_op(fs, [url], fs2, [url2], tempdir, 1, on_error="raise")
+ 
+     async def _make_many_dirs(self, urls, exist_ok=True):
+-        fs = _resolve_fs(urls[0], self.method)
++        fs = _resolve_fs(urls[0], self.method, storage_options=self.st_opts)
+         if fs.async_impl:
+             coros = [fs._makedirs(u, exist_ok=exist_ok) for u in urls]
+             await _run_coros_in_chunks(coros)
+@@ -332,8 +331,8 @@ class GenericFileSystem(AsyncFileSystem):
+         path1 = [path1] if isinstance(path1, str) else path1
+         path2 = [path2] if isinstance(path2, str) else path2
+ 
+-        fs = _resolve_fs(path1, self.method)
+-        fs2 = _resolve_fs(path2, self.method)
++        fs = _resolve_fs(path1, self.method, storage_options=self.st_opts)
++        fs2 = _resolve_fs(path2, self.method, storage_options=self.st_opts)
+ 
+         if fs is fs2:
+             if fs.async_impl:
+@@ -351,8 +350,7 @@ async def copy_file_op(
+ ):
+     import tempfile
+ 
+-    tempdir = tempdir or tempfile.mkdtemp()
+-    try:
++    with tempfile.TemporaryDirectory(dir=tempdir) as tempdir:
+         coros = [
+             _copy_file_op(
+                 fs1,
+@@ -366,8 +364,6 @@ async def copy_file_op(
+         out = await _run_coros_in_chunks(
+             coros, batch_size=batch_size, return_exceptions=True
+         )
+-    finally:
+-        shutil.rmtree(tempdir)
+     if on_error == "return":
+         return out
+     elif on_error == "raise":
+diff --git a/fsspec/implementations/arrow.py b/fsspec/implementations/arrow.py
+index 227d509..6033e43 100644
+--- a/fsspec/implementations/arrow.py
++++ b/fsspec/implementations/arrow.py
+@@ -217,9 +217,11 @@ class ArrowFSWrapper(AbstractFileSystem):
+     "stream",
+     [
+         "read",
++        "readinto",
+         "seek",
+         "tell",
+         "write",
++        "flush",
+         "readable",
+         "writable",
+         "close",
+@@ -240,6 +242,10 @@ class ArrowFile(io.IOBase):
+     def __enter__(self):
+         return self
+ 
++    @property
++    def closed(self):
++        return self.stream.closed
++
+     @property
+     def size(self):
+         if self.stream.seekable():
+@@ -294,6 +300,11 @@ class HadoopFileSystem(ArrowFSWrapper):
+             extra_conf=extra_conf,
+         )
+         super().__init__(fs=fs, **kwargs)
++        self._fsid = "hdfs_" + tokenize(host, port)
++
++    @property
++    def fsid(self):
++        return self._fsid
+ 
+     @staticmethod
+     def _get_kwargs_from_urls(path):
+diff --git a/fsspec/implementations/asyn_wrapper.py b/fsspec/implementations/asyn_wrapper.py
+index 91db5eb..0b17227 100644
+--- a/fsspec/implementations/asyn_wrapper.py
++++ b/fsspec/implementations/asyn_wrapper.py
+@@ -71,6 +71,10 @@ class AsyncFileSystemWrapper(AsyncFileSystem, ChainedFileSystem):
+         else:
+             self.sync_fs = fsspec.filesystem(target_protocol, **target_options)
+         self.protocol = self.sync_fs.protocol
++        # paths must be normalized the way the wrapped filesystem does it
++        self.root_marker = self.sync_fs.root_marker
++        self._strip_protocol = self.sync_fs._strip_protocol
++        self._parent = self.sync_fs._parent
+         self.semaphore = semaphore
+         self._wrap_all_sync_methods()
+ 
+diff --git a/fsspec/implementations/cached.py b/fsspec/implementations/cached.py
+index 3f4fc0f..dd66baf 100644
+--- a/fsspec/implementations/cached.py
++++ b/fsspec/implementations/cached.py
+@@ -252,7 +252,11 @@ class CachingFileSystem(ChainedFileSystem):
+             file caching instantiation.
+         """
+ 
+-        if not expiry_time:
++        if expiry_time is None:
++            if not self.expiry:
++                # "Set to falsy to prevent expiry" (see __init__): nothing
++                # ever goes stale, so there is nothing to clear.
++                return
+             expiry_time = self.expiry
+ 
+         self._check_cache()
+@@ -474,9 +478,12 @@ class CachingFileSystem(ChainedFileSystem):
+         }:
+             # all the methods defined in this class. Note `open` here, since
+             # it calls `_open`, but is actually in superclass
+-            return lambda *args, **kw: getattr(type(self), item).__get__(self)(
+-                *args, **kw
+-            )
++            if hasattr(type(self), item):
++                return lambda *args, **kw: getattr(type(self), item).__get__(self)(
++                    *args, **kw
++                )
++            # method is in the whitelist but not defined on this subclass;
++            # fall through to delegate to the wrapped filesystem below
+         if item in ["__reduce_ex__"]:
+             raise AttributeError
+         if item in ["transaction"]:
+@@ -713,15 +720,18 @@ class WholeFileCacheFileSystem(CachingFileSystem):
+                 elif "r" in mode:
+                     raise FileNotFoundError(path)
+ 
+-            detail, fn = self._check_file(path)
+-            _, blocks = detail["fn"], detail["blocks"]
+-            if blocks is True:
+-                logger.debug("Opening local copy of %s", path)
+-            else:
+-                raise ValueError(
+-                    f"Attempt to open partially cached file {path}"
+-                    f" as a wholly cached file"
+-                )
++            # 2026-10-09: New append targets do not have cached metadata yet.
++            cached = self._check_file(path)
++            if cached:
++                detail, fn = cached
++                _, blocks = detail["fn"], detail["blocks"]
++                if blocks is True:
++                    logger.debug("Opening local copy of %s", path)
++                else:
++                    raise ValueError(
++                        f"Attempt to open partially cached file {path}"
++                        f" as a wholly cached file"
++                    )
+ 
+         # Just reading does not need special file handling
+         if "r" in mode and "+" not in mode:
+@@ -744,6 +754,46 @@ class WholeFileCacheFileSystem(CachingFileSystem):
+         }
+         return LocalTempFile(self, path, mode=mode, fn=fn, **user_specified_kwargs)
+ 
++    async def _cat_file(self, path, start=None, end=None, **kwargs):
++        logger.debug("async cat_file %s", path)
++        path = self._strip_protocol(path)
++        sha = self._mapper(path)
++        fn = self._check_file(path)
++
++        if not fn:
++            fn = os.path.join(self.storage[-1], sha)
++            await self.fs._get_file(path, fn, **kwargs)
++
++        with open(fn, "rb") as f:  # noqa ASYNC230
++            if start:
++                f.seek(start)
++            size = -1 if end is None else end - f.tell()
++            return f.read(size)
++
++    async def _cat_ranges(
++        self, paths, starts, ends, max_gap=None, on_error="return", **kwargs
++    ):
++        logger.debug("async cat ranges %s", paths)
++        lpaths = []
++        rset = set()
++        download = []
++        rpaths = []
++        for p in paths:
++            fn = self._check_file(p)
++            if fn is None and p not in rset:
++                sha = self._mapper(p)
++                fn = os.path.join(self.storage[-1], sha)
++                download.append(fn)
++                rset.add(p)
++                rpaths.append(p)
++            lpaths.append(fn)
++        if download:
++            await self.fs._get(rpaths, download, on_error=on_error)
++
++        return LocalFileSystem().cat_ranges(
++            lpaths, starts, ends, max_gap=max_gap, on_error=on_error, **kwargs
++        )
++
+ 
+ class SimpleCacheFileSystem(WholeFileCacheFileSystem):
+     """Caches whole remote files on first access
+@@ -848,46 +898,6 @@ class SimpleCacheFileSystem(WholeFileCacheFileSystem):
+         else:
+             raise ValueError("path must be str or dict")
+ 
+-    async def _cat_file(self, path, start=None, end=None, **kwargs):
+-        logger.debug("async cat_file %s", path)
+-        path = self._strip_protocol(path)
+-        sha = self._mapper(path)
+-        fn = self._check_file(path)
+-
+-        if not fn:
+-            fn = os.path.join(self.storage[-1], sha)
+-            await self.fs._get_file(path, fn, **kwargs)
+-
+-        with open(fn, "rb") as f:  # noqa ASYNC230
+-            if start:
+-                f.seek(start)
+-            size = -1 if end is None else end - f.tell()
+-            return f.read(size)
+-
+-    async def _cat_ranges(
+-        self, paths, starts, ends, max_gap=None, on_error="return", **kwargs
+-    ):
+-        logger.debug("async cat ranges %s", paths)
+-        lpaths = []
+-        rset = set()
+-        download = []
+-        rpaths = []
+-        for p in paths:
+-            fn = self._check_file(p)
+-            if fn is None and p not in rset:
+-                sha = self._mapper(p)
+-                fn = os.path.join(self.storage[-1], sha)
+-                download.append(fn)
+-                rset.add(p)
+-                rpaths.append(p)
+-            lpaths.append(fn)
+-        if download:
+-            await self.fs._get(rpaths, download, on_error=on_error)
+-
+-        return LocalFileSystem().cat_ranges(
+-            lpaths, starts, ends, max_gap=max_gap, on_error=on_error, **kwargs
+-        )
+-
+     def cat_ranges(
+         self, paths, starts, ends, max_gap=None, on_error="return", **kwargs
+     ):
+diff --git a/fsspec/implementations/data.py b/fsspec/implementations/data.py
+index f11542b..2ec0587 100644
+--- a/fsspec/implementations/data.py
++++ b/fsspec/implementations/data.py
+@@ -1,8 +1,9 @@
+ import base64
+ import io
+-from urllib.parse import unquote
++from urllib.parse import unquote_to_bytes
+ 
+ from fsspec import AbstractFileSystem
++from fsspec.utils import stringify_path
+ 
+ 
+ class DataFileSystem(AbstractFileSystem):
+@@ -23,16 +24,29 @@ class DataFileSystem(AbstractFileSystem):
+         """No parameters for this filesystem"""
+         super().__init__(**kwargs)
+ 
++    @classmethod
++    def _strip_protocol(cls, path):
++        if isinstance(path, list):
++            return [cls._strip_protocol(p) for p in path]
++        path = stringify_path(path)
++        if path.startswith("data://"):
++            path = path[7:]
++        elif path.startswith("data:"):
++            path = path[5:]
++        # Do NOT strip trailing slashes, as they may be meaningful base64 characters
++        # or percent-encoded data content
++        return path
++
+     def cat_file(self, path, start=None, end=None, **kwargs):
+         pref, data = path.split(",", 1)
+         if pref.endswith("base64"):
+             return base64.b64decode(data)[start:end]
+-        return unquote(data).encode()[start:end]
++        return unquote_to_bytes(data)[start:end]
+ 
+     def info(self, path, **kwargs):
+         pref, name = path.split(",", 1)
+         data = self.cat_file(path)
+-        mime = pref.split(":", 1)[1].split(";", 1)[0]
++        mime = pref.removeprefix("data:").split(";", 1)[0]
+         return {"name": name, "size": len(data), "type": "file", "mimetype": mime}
+ 
+     def _open(
+diff --git a/fsspec/implementations/dbfs.py b/fsspec/implementations/dbfs.py
+index 1a7fc93..78d4557 100644
+--- a/fsspec/implementations/dbfs.py
++++ b/fsspec/implementations/dbfs.py
+@@ -145,8 +145,8 @@ class DatabricksFileSystem(AbstractFileSystem):
+                 )
+                 raise FileExistsError(f"Path {path} already exists")
+             except DatabricksException as e:
+-                if e.error_code == "RESOURCE_DOES_NOT_EXIST":
+-                    pass
++                if e.error_code != "RESOURCE_DOES_NOT_EXIST":
++                    raise
+ 
+         try:
+             self._send_to_api(method="post", endpoint="mkdirs", json={"path": path})
+@@ -185,22 +185,23 @@ class DatabricksFileSystem(AbstractFileSystem):
+         recursive: bool
+             Recursively delete all files in a folder.
+         """
+-        try:
+-            self._send_to_api(
+-                method="post",
+-                endpoint="delete",
+-                json={"path": path, "recursive": recursive},
+-            )
+-        except DatabricksException as e:
+-            # This is not really an exception, it just means
+-            # not everything was deleted so far
+-            if e.error_code == "PARTIAL_DELETE":
+-                self.rm(path=path, recursive=recursive)
+-            elif e.error_code == "IO_ERROR":
+-                # Using the same exception as the os module would use here
+-                raise OSError(e.message) from e
++        while True:
++            try:
++                self._send_to_api(
++                    method="post",
++                    endpoint="delete",
++                    json={"path": path, "recursive": recursive},
++                )
++            except DatabricksException as e:
++                # Not everything was deleted so far; retry without recursion.
++                if e.error_code == "PARTIAL_DELETE":
++                    continue
++                elif e.error_code == "IO_ERROR":
++                    # Using the same exception as the os module would use here
++                    raise OSError(e.message) from e
+ 
+-            raise
++                raise
++            break
+         self.invalidate_cache(self._parent(path))
+ 
+     def mv(
+@@ -458,7 +459,7 @@ class DatabricksFile(AbstractBufferedFile):
+ 
+     def _initiate_upload(self):
+         """Internal function to start a file upload"""
+-        self.handle = self.fs._create_handle(self.path)
++        self.handle = self.fs._create_handle(self.path, overwrite="x" not in self.mode)
+ 
+     def _upload_chunk(self, final=False):
+         """Internal function to add a chunk of data to a started upload"""
+diff --git a/fsspec/implementations/dirfs.py b/fsspec/implementations/dirfs.py
+index 0f3dd3c..c82aa51 100644
+--- a/fsspec/implementations/dirfs.py
++++ b/fsspec/implementations/dirfs.py
+@@ -1,6 +1,20 @@
+ from .. import filesystem
+ from ..asyn import AsyncFileSystem
+ from .chained import ChainedFileSystem
++from .local import LocalFileSystem
++
++
++def _escapes_root(path):
++    """Whether a relative path would resolve above its root via ".." segments."""
++    depth = 0
++    for part in path.split("/"):
++        if part == "..":
++            depth -= 1
++            if depth < 0:
++                return True
++        elif part and part != ".":
++            depth += 1
++    return False
+ 
+ 
+ class DirFileSystem(AsyncFileSystem, ChainedFileSystem):
+@@ -54,7 +68,15 @@ class DirFileSystem(AsyncFileSystem, ChainedFileSystem):
+                 return path
+             if not path:
+                 return self.path
+-            return self.fs.sep.join((self.path, self._strip_protocol(path)))
++            path = self._strip_protocol(path)
++            # ".." only navigates above the root on filesystems that resolve it
++            # against a real directory tree; on object stores it is a literal
++            # path part, so only guard the local case here.
++            if isinstance(self.fs, LocalFileSystem) and _escapes_root(path):
++                raise ValueError(
++                    f"path {path!r} escapes the {self.path!r} root of the filesystem"
++                )
++            return self.fs.sep.join((self.path, path))
+         if isinstance(path, dict):
+             return {self._join(_path): value for _path, value in path.items()}
+         return [self._join(_path) for _path in path]
+@@ -267,13 +289,31 @@ class DirFileSystem(AsyncFileSystem, ChainedFileSystem):
+ 
+         return self._relpath(ret)
+ 
++    def _relpath_walk_entries(self, entries):
++        # with detail=True, walk gives dicts keyed by basename whose infos
++        # still carry the full name in the wrapped filesystem
++        if not isinstance(entries, dict):
++            return entries
++        return {
++            name: {**info, "name": self._relpath(info["name"])}
++            for name, info in entries.items()
++        }
++
+     async def _walk(self, path, *args, **kwargs):
+         async for root, dirs, files in self.fs._walk(self._join(path), *args, **kwargs):
+-            yield self._relpath(root), dirs, files
++            yield (
++                self._relpath(root),
++                self._relpath_walk_entries(dirs),
++                self._relpath_walk_entries(files),
++            )
+ 
+     def walk(self, path, *args, **kwargs):
+         for root, dirs, files in self.fs.walk(self._join(path), *args, **kwargs):
+-            yield self._relpath(root), dirs, files
++            yield (
++                self._relpath(root),
++                self._relpath_walk_entries(dirs),
++                self._relpath_walk_entries(files),
++            )
+ 
+     async def _glob(self, path, **kwargs):
+         detail = kwargs.get("detail", False)
+diff --git a/fsspec/implementations/ftp.py b/fsspec/implementations/ftp.py
+index ca151c6..9c5d683 100644
+--- a/fsspec/implementations/ftp.py
++++ b/fsspec/implementations/ftp.py
+@@ -109,8 +109,6 @@ class FTPFileSystem(AbstractFileSystem):
+             self.blocksize = 2**16
+         self.tls = tls
+         self._connect()
+-        if isinstance(self.tls, bool) and self.tls:
+-            self.ftp.prot_p()
+ 
+     def _connect(self):
+         security = None
+@@ -132,6 +130,9 @@ class FTPFileSystem(AbstractFileSystem):
+             self.ftp.ssl_version = security
+         self.ftp.connect(self.host, self.port)
+         self.ftp.login(*self.cred)
++        if isinstance(self.tls, bool) and self.tls:
++            # also on a reconnect, which would otherwise send data in clear
++            self.ftp.prot_p()
+ 
+     @classmethod
+     def _strip_protocol(cls, path):
+@@ -216,7 +217,7 @@ class FTPFileSystem(AbstractFileSystem):
+             outfile.close()
+ 
+     def cat_file(self, path, start=None, end=None, **kwargs):
+-        if end is not None:
++        if end is not None or (start is not None and start < 0):
+             return super().cat_file(path, start, end, **kwargs)
+         out = []
+ 
+@@ -241,6 +242,7 @@ class FTPFileSystem(AbstractFileSystem):
+         block_size=None,
+         cache_options=None,
+         autocommit=True,
++        cache_type="readahead",
+         **kwargs,
+     ):
+         path = self._strip_protocol(path)
+@@ -252,6 +254,7 @@ class FTPFileSystem(AbstractFileSystem):
+             block_size=block_size,
+             tempdir=self.tempdir,
+             autocommit=autocommit,
++            cache_type=cache_type,
+             cache_options=cache_options,
+         )
+ 
+@@ -416,16 +419,21 @@ def _mlsd2(ftp, path="."):
+     minfo = []
+     ftp.dir(path, lines.append)
+     for line in lines:
+-        split_line = line.split()
++        split_line = line.split(maxsplit=8)
+         if len(split_line) < 9:
+             continue
++        name = split_line[8]
++        unix_mode = split_line[0]
++        if unix_mode[0] == "l" and " -> " in name:
++            # Symbolic link: "<name> -> <target>"; keep only the link name.
++            name = name.split(" -> ", 1)[0]
+         this = (
+-            split_line[-1],
++            name,
+             {
+                 "modify": " ".join(split_line[5:8]),
+                 "unix.owner": split_line[2],
+                 "unix.group": split_line[3],
+-                "unix.mode": split_line[0],
++                "unix.mode": unix_mode,
+                 "size": split_line[4],
+             },
+         )
+diff --git a/fsspec/implementations/git.py b/fsspec/implementations/git.py
+index 808d293..5c338eb 100644
+--- a/fsspec/implementations/git.py
++++ b/fsspec/implementations/git.py
+@@ -27,6 +27,8 @@ class GitFileSystem(AbstractFileSystem):
+             level function such as fsspec.open(), may be of the form
+             "git://[path-to-repo[:]][ref@]path/to/file" (but the actual
+             file path should not contain "@" or ":").
++            For example, "git://C:/repo:master@file" selects a branch in
++            a Windows repository, and "git://C:/repo:file" uses the default ref.
+         fo: str (optional)
+             Same as ``path``, but passed as part of a chained URL. This one
+             takes precedence if both are given.
+@@ -44,7 +46,7 @@ class GitFileSystem(AbstractFileSystem):
+     def _strip_protocol(cls, path):
+         path = super()._strip_protocol(path).lstrip("/")
+         if ":" in path:
+-            path = path.split(":", 1)[1]
++            path = path.rsplit(":", 1)[1]
+         if "@" in path:
+             path = path.split("@", 1)[1]
+         return path.lstrip("/")
+@@ -65,7 +67,7 @@ class GitFileSystem(AbstractFileSystem):
+         path = path.removeprefix("git://")
+         out = {}
+         if ":" in path:
+-            out["path"], path = path.split(":", 1)
++            out["path"], path = path.rsplit(":", 1)
+         if "@" in path:
+             out["ref"], path = path.split("@", 1)
+         return out
+diff --git a/fsspec/implementations/github.py b/fsspec/implementations/github.py
+index 3630f6d..31f051c 100644
+--- a/fsspec/implementations/github.py
++++ b/fsspec/implementations/github.py
+@@ -1,5 +1,6 @@
+ import base64
+ import re
++from urllib.parse import quote
+ 
+ import requests
+ 
+@@ -8,6 +9,16 @@ from ..utils import infer_storage_options
+ from .memory import MemoryFile
+ 
+ 
++def _github_names(url, timeout, **kwargs):
++    names = []
++    while url:
++        response = requests.get(url, timeout=timeout, **kwargs)
++        response.raise_for_status()
++        names.extend(item["name"] for item in response.json())
++        url = response.links.get("next", {}).get("url")
++    return names
++
++
+ class GithubFileSystem(AbstractFileSystem):
+     """Interface to files in github
+ 
+@@ -94,34 +105,28 @@ class GithubFileSystem(AbstractFileSystem):
+         -------
+         List of string
+         """
+-        r = requests.get(
++        return _github_names(
+             f"https://api.github.com/{['users', 'orgs'][is_org]}/{org_or_user}/repos",
+             timeout=cls.timeout,
+         )
+-        r.raise_for_status()
+-        return [repo["name"] for repo in r.json()]
+ 
+     @property
+     def tags(self):
+         """Names of tags in the repo"""
+-        r = requests.get(
++        return _github_names(
+             f"https://api.github.com/repos/{self.org}/{self.repo}/tags",
+             timeout=self.timeout,
+             **self.kw,
+         )
+-        r.raise_for_status()
+-        return [t["name"] for t in r.json()]
+ 
+     @property
+     def branches(self):
+         """Names of branches in the repo"""
+-        r = requests.get(
++        return _github_names(
+             f"https://api.github.com/repos/{self.org}/{self.repo}/branches",
+             timeout=self.timeout,
+             **self.kw,
+         )
+-        r.raise_for_status()
+-        return [t["name"] for t in r.json()]
+ 
+     @property
+     def refs(self):
+@@ -162,7 +167,7 @@ class GithubFileSystem(AbstractFileSystem):
+                     if detail:
+                         return [out]
+                     else:
+-                        return path
++                        return [out["name"]]
+                 _sha = out["sha"]
+         if path not in self.dircache or sha not in [self.root, None]:
+             r = requests.get(
+@@ -228,7 +233,7 @@ class GithubFileSystem(AbstractFileSystem):
+ 
+         # construct a url to hit the GitHub API's repo contents API
+         url = self.content_url.format(
+-            org=self.org, repo=self.repo, path=path, sha=sha or self.root
++            org=self.org, repo=self.repo, path=quote(path), sha=sha or self.root
+         )
+ 
+         # make a request to this API, and parse the response as JSON
+@@ -238,8 +243,9 @@ class GithubFileSystem(AbstractFileSystem):
+         r.raise_for_status()
+         content_json = r.json()
+ 
+-        # if the response's content key is not empty, try to parse it as base64
+-        if content_json["content"]:
++        # Inline base64 content may be empty for a zero-byte file. Large files
++        # report encoding="none" and need the download fallback below.
++        if content_json.get("encoding") == "base64":
+             content = base64.b64decode(content_json["content"])
+ 
+             # as long as the content does not start with the string
+@@ -296,7 +302,10 @@ class GithubFileSystem(AbstractFileSystem):
+         sha = self._get_sha_from_cache(path)
+         if not sha:
+             url = self.content_url.format(
+-                org=self.org, repo=self.repo, path=path.lstrip("/"), sha=self.root
++                org=self.org,
++                repo=self.repo,
++                path=quote(path.lstrip("/")),
++                sha=self.root,
+             )
+             r = requests.get(url, timeout=self.timeout, **self.kw)
+             if r.status_code == 404:
+@@ -306,7 +315,7 @@ class GithubFileSystem(AbstractFileSystem):
+ 
+         # Delete the file
+         delete_url = self.content_url.format(
+-            org=self.org, repo=self.repo, path=path, sha=self.root
++            org=self.org, repo=self.repo, path=quote(path), sha=self.root
+         )
+         branch = self.root
+         data = {
+diff --git a/fsspec/implementations/http.py b/fsspec/implementations/http.py
+index dfb1bc3..1df5604 100644
+--- a/fsspec/implementations/http.py
++++ b/fsspec/implementations/http.py
+@@ -24,7 +24,11 @@ from fsspec.utils import (
+ from ..caching import AllBytes
+ 
+ # https://stackoverflow.com/a/15926317/3821154
+-ex = re.compile(r"""<(a|A)\s+(?:[^>]*?\s+)?(href|HREF)=["'](?P<url>[^"']+)""")
++# The attribute scan must stay linear: it stops at the next "<" or ">" and the
++# whitespace before href is a lookbehind rather than a second quantifier, so a
++# page cannot make it backtrack cubically (1 KB of whitespace after "<a"
++# used to stall ls() for seconds, 10 KB for hours).
++ex = re.compile(r"""<(a|A)\s[^<>]*?(?<=\s)(href|HREF)=["'](?P<url>[^"']+)""")
+ ex2 = re.compile(r"""(?P<url>http[s]?://[-a-zA-Z0-9@:%_+.~#?&/=]+)""")
+ logger = logging.getLogger("fsspec.http")
+ 
+@@ -157,7 +161,7 @@ class HTTPFileSystem(AsyncFileSystem):
+         kw.update(kwargs)
+         logger.debug(url)
+         session = await self.set_session()
+-        async with session.get(self.encode_url(url), **self.kwargs) as r:
++        async with session.get(self.encode_url(url), **kw) as r:
+             self._raise_not_found_for_status(r, url)
+ 
+             if "Content-Type" in r.headers:
+@@ -198,7 +202,7 @@ class HTTPFileSystem(AsyncFileSystem):
+                     # Ignore FTP-like "parent"
+                     out.add("/".join([url.rstrip("/"), l.lstrip("/")]))
+         if not out and url.endswith("/"):
+-            out = await self._ls_real(url.rstrip("/"), detail=False)
++            out = await self._ls_real(url.rstrip("/"), detail=False, **kwargs)
+         if detail:
+             return [
+                 {
+@@ -215,9 +219,11 @@ class HTTPFileSystem(AsyncFileSystem):
+         if self.use_listings_cache and url in self.dircache:
+             out = self.dircache[url]
+         else:
+-            out = await self._ls_real(url, detail=detail, **kwargs)
++            out = await self._ls_real(url, detail=True, **kwargs)
+             self.dircache[url] = out
+-        return out
++        if detail:
++            return out
++        return sorted(entry["name"] for entry in out)
+ 
+     ls = sync_wrapper(_ls)
+ 
+@@ -235,7 +241,7 @@ class HTTPFileSystem(AsyncFileSystem):
+         logger.debug(url)
+ 
+         if start is not None or end is not None:
+-            if start == end:
++            if start == end or (start is None and end == 0):
+                 return b""
+             headers = kw.pop("headers", {}).copy()
+ 
+@@ -688,6 +694,11 @@ class HTTPFile(AbstractBufferedFile):
+         kwargs = self.kwargs.copy()
+         headers = kwargs.pop("headers", {}).copy()
+         headers["Range"] = f"bytes={start}-{end - 1}"
++        if not any(k.lower() == "accept-encoding" for k in headers) and not any(
++            k.lower() == "accept-encoding" for k in self.session.headers
++        ):
++            # Match the unencoded size from _file_info unless explicitly overridden.
++            headers["Accept-Encoding"] = "identity"
+         logger.debug(f"{self.url} : {headers['Range']}")
+         r = await self.session.get(
+             self.fs.encode_url(self.url), headers=headers, **kwargs
+diff --git a/fsspec/implementations/http_sync.py b/fsspec/implementations/http_sync.py
+index a67ea3e..f79ae77 100644
+--- a/fsspec/implementations/http_sync.py
++++ b/fsspec/implementations/http_sync.py
+@@ -22,7 +22,11 @@ from fsspec.utils import DEFAULT_BLOCK_SIZE, isfilelike, nullcontext, tokenize
+ from ..caching import AllBytes
+ 
+ # https://stackoverflow.com/a/15926317/3821154
+-ex = re.compile(r"""<(a|A)\s+(?:[^>]*?\s+)?(href|HREF)=["'](?P<url>[^"']+)""")
++# The attribute scan must stay linear: it stops at the next "<" or ">" and the
++# whitespace before href is a lookbehind rather than a second quantifier, so a
++# page cannot make it backtrack cubically (1 KB of whitespace after "<a"
++# used to stall ls() for seconds, 10 KB for hours).
++ex = re.compile(r"""<(a|A)\s[^<>]*?(?<=\s)(href|HREF)=["'](?P<url>[^"']+)""")
+ ex2 = re.compile(r"""(?P<url>http[s]?://[-a-zA-Z0-9@:%_+.~#?&/=]+)""")
+ logger = logging.getLogger("fsspec.http")
+ 
+@@ -177,7 +181,7 @@ class RequestsSessionShim:
+         return self.request("HEAD", url, **kwargs)
+ 
+     def post(self, url, **kwargs):
+-        return self.request("POST}", url, **kwargs)
++        return self.request("POST", url, **kwargs)
+ 
+     def put(self, url, **kwargs):
+         return self.request("PUT", url, **kwargs)
+@@ -296,7 +300,7 @@ class HTTPFileSystem(AbstractFileSystem):
+         kw = self.kwargs.copy()
+         kw.update(kwargs)
+         logger.debug(url)
+-        r = self.session.get(self.encode_url(url), **self.kwargs)
++        r = self.session.get(self.encode_url(url), **kw)
+         self._raise_not_found_for_status(r, url)
+         text = r.text
+         if self.simple_links:
+@@ -324,7 +328,7 @@ class HTTPFileSystem(AbstractFileSystem):
+                     # Ignore FTP-like "parent"
+                     out.add("/".join([url.rstrip("/"), l.lstrip("/")]))
+         if not out and url.endswith("/"):
+-            out = self._ls_real(url.rstrip("/"), detail=False)
++            out = self._ls_real(url.rstrip("/"), detail=False, **kwargs)
+         if detail:
+             return [
+                 {
+@@ -341,9 +345,11 @@ class HTTPFileSystem(AbstractFileSystem):
+         if self.use_listings_cache and url in self.dircache:
+             out = self.dircache[url]
+         else:
+-            out = self._ls_real(url, detail=detail, **kwargs)
++            out = self._ls_real(url, detail=True, **kwargs)
+             self.dircache[url] = out
+-        return out
++        if detail:
++            return out
++        return sorted(entry["name"] for entry in out)
+ 
+     def _raise_not_found_for_status(self, response, url):
+         """
+@@ -359,7 +365,7 @@ class HTTPFileSystem(AbstractFileSystem):
+         logger.debug(url)
+ 
+         if start is not None or end is not None:
+-            if start == end:
++            if start == end or (start is None and end == 0):
+                 return b""
+             headers = kw.pop("headers", {}).copy()
+ 
+@@ -386,11 +392,11 @@ class HTTPFileSystem(AbstractFileSystem):
+ 
+         callback.set_size(size)
+         self._raise_not_found_for_status(r, rpath)
+-        if not isfilelike(lpath):
+-            lpath = open(lpath, "wb")
+-        for chunk in r.iter_content(chunk_size, decode_unicode=False):
+-            lpath.write(chunk)
+-            callback.relative_update(len(chunk))
++        context = nullcontext(lpath) if isfilelike(lpath) else open(lpath, "wb")
++        with context as outfile:
++            for chunk in r.iter_content(chunk_size, decode_unicode=False):
++                outfile.write(chunk)
++                callback.relative_update(len(chunk))
+ 
+     def put_file(
+         self,
+diff --git a/fsspec/implementations/libarchive.py b/fsspec/implementations/libarchive.py
+index 6f8e750..c37c00b 100644
+--- a/fsspec/implementations/libarchive.py
++++ b/fsspec/implementations/libarchive.py
+@@ -162,25 +162,19 @@ class LibArchiveFileSystem(AbstractArchiveFileSystem):
+                 if not entry.isdir and not entry.isfile:
+                     # Skip symbolic links, fifo entries, etc.
+                     continue
+-                self.dir_cache.update(
+-                    {
+-                        dirname: {"name": dirname, "size": 0, "type": "directory"}
+-                        for dirname in self._all_dirnames(set(entry.name))
+-                    }
+-                )
+                 f = {key: getattr(entry, fields[key]) for key in fields}
+                 f["type"] = "directory" if entry.isdir else "file"
++                if entry.isdir:
++                    f["name"] = f["name"].rstrip("/")
+                 list_names.append(entry.name)
+ 
+                 self.dir_cache[f["name"]] = f
+         # libarchive does not seem to return an entry for the directories (at least
+         # not in all formats), so get the directories names from the files names
+-        self.dir_cache.update(
+-            {
+-                dirname: {"name": dirname, "size": 0, "type": "directory"}
+-                for dirname in self._all_dirnames(list_names)
+-            }
+-        )
++        for dirname in self._all_dirnames(list_names):
++            self.dir_cache.setdefault(
++                dirname, {"name": dirname, "size": 0, "type": "directory"}
++            )
+ 
+     def _open(
+         self,
+@@ -203,7 +197,8 @@ class LibArchiveFileSystem(AbstractArchiveFileSystem):
+ 
+                 if entry.size == 0:
+                     # empty file, so there are no blocks
+-                    break
++                    data = b""
++                    continue
+ 
+                 for block in entry.get_blocks(entry.size):
+                     data = block
+diff --git a/fsspec/implementations/local.py b/fsspec/implementations/local.py
+index 417447e..e488fec 100644
+--- a/fsspec/implementations/local.py
++++ b/fsspec/implementations/local.py
+@@ -127,7 +127,7 @@ class LocalFileSystem(AbstractFileSystem):
+         return result
+ 
+     def lexists(self, path, **kwargs):
+-        return osp.lexists(path)
++        return osp.lexists(self._strip_protocol(path))
+ 
+     def cp_file(self, path1, path2, **kwargs):
+         path1 = self._strip_protocol(path1)
+@@ -151,12 +151,14 @@ class LocalFileSystem(AbstractFileSystem):
+ 
+     def get_file(self, path1, path2, callback=None, **kwargs):
+         if isfilelike(path2):
+-            with open(path1, "rb") as f:
++            with open(self._strip_protocol(path1), "rb") as f:
+                 shutil.copyfileobj(f, path2)
+         else:
+             return self.cp_file(path1, path2, **kwargs)
+ 
+-    def put_file(self, path1, path2, callback=None, **kwargs):
++    def put_file(self, path1, path2, callback=None, mode="overwrite", **kwargs):
++        if mode == "create" and self.exists(path2):
++            raise FileExistsError(path2)
+         return self.cp_file(path1, path2, **kwargs)
+ 
+     def mv(self, path1, path2, recursive: bool = True, **kwargs):
+@@ -194,12 +196,22 @@ class LocalFileSystem(AbstractFileSystem):
+ 
+         for p in path:
+             p = self._strip_protocol(p)
+-            if self.isdir(p):
++            if self.isdir(p) and not self.islink(p):
+                 if not recursive:
+                     raise ValueError("Cannot delete directory, set recursive=True")
+                 if osp.abspath(p) == os.getcwd():
+                     raise ValueError("Cannot delete current working directory")
+-                shutil.rmtree(p)
++                if maxdepth is None:
++                    shutil.rmtree(p)
++                else:
++                    # only delete down to maxdepth; a directory still holding
++                    # deeper files is kept
++                    paths = self.expand_path(p, recursive=True, maxdepth=maxdepth)
++                    for sub in reversed(paths):
++                        if not self.isdir(sub) or self.islink(sub):
++                            os.remove(sub)
++                        elif not os.listdir(sub):
++                            os.rmdir(sub)
+             else:
+                 os.remove(p)
+ 
+@@ -209,7 +221,7 @@ class LocalFileSystem(AbstractFileSystem):
+ 
+     def _open(self, path, mode="rb", block_size=None, **kwargs):
+         path = self._strip_protocol(path)
+-        if self.auto_mkdir and "w" in mode:
++        if self.auto_mkdir and ("w" in mode or "x" in mode or "a" in mode):
+             self.makedirs(self._parent(path), exist_ok=True)
+         return LocalFileOpener(path, mode, fs=self, **kwargs)
+ 
+@@ -296,7 +308,7 @@ class LocalFileSystem(AbstractFileSystem):
+         return True
+ 
+     def chmod(self, path, mode):
+-        path = stringify_path(path)
++        path = self._strip_protocol(path)
+         return os.chmod(path, mode)
+ 
+ 
+@@ -403,7 +415,7 @@ class LocalFileOpener(io.IOBase):
+                 os.close(i)  # we want normal open and normal buffered file
+                 self.temp = name
+                 self.f = open(name, mode=self.mode)
+-            if "w" not in self.mode:
++            if "r" in self.mode:
+                 self.size = self.f.seek(0, 2)
+                 self.f.seek(0)
+                 self.f.size = self.size
+@@ -438,6 +450,11 @@ class LocalFileOpener(io.IOBase):
+     def commit(self):
+         if self.autocommit:
+             raise RuntimeError("Can only commit if not already set to autocommit")
++        if not self.f.closed:
++            # a compression wrapper (e.g., GzipFile) does not close the file
++            # object it was given, so buffered bytes and any trailer may still
++            # be pending here. Windows also refuses to rename an open file.
++            self.f.close()
+         try:
+             shutil.move(self.temp, self.path)
+         except PermissionError as e:
+@@ -458,6 +475,8 @@ class LocalFileOpener(io.IOBase):
+     def discard(self):
+         if self.autocommit:
+             raise RuntimeError("Cannot discard if set to autocommit")
++        if not self.f.closed:
++            self.f.close()
+         os.remove(self.temp)
+ 
+     def readable(self) -> bool:
+diff --git a/fsspec/implementations/memory.py b/fsspec/implementations/memory.py
+index f6b67bb..5308534 100644
+--- a/fsspec/implementations/memory.py
++++ b/fsspec/implementations/memory.py
+@@ -122,7 +122,7 @@ class MemoryFileSystem(AbstractFileSystem):
+         try:
+             self.mkdir(path, create_parents=True)
+         except FileExistsError:
+-            if not exist_ok:
++            if not exist_ok or self.isfile(path):
+                 raise
+ 
+     def pipe_file(self, path, value, mode="overwrite", **kwargs):
+@@ -163,7 +163,7 @@ class MemoryFileSystem(AbstractFileSystem):
+                 "name": path,
+                 "size": filelike.size,
+                 "type": "file",
+-                "created": getattr(filelike, "created", None),
++                "created": filelike.created.timestamp(),
+             }
+         else:
+             raise FileNotFoundError(path)
+@@ -180,7 +180,9 @@ class MemoryFileSystem(AbstractFileSystem):
+         path = self._strip_protocol(path)
+         if "x" in mode and self.exists(path):
+             raise FileExistsError
+-        if path in self.pseudo_dirs:
++        if path in self.pseudo_dirs or (
++            path not in self.store and any(p.startswith(path + "/") for p in self.store)
++        ):
+             raise IsADirectoryError(path)
+         parent = path
+         while len(parent) > 1:
+@@ -190,6 +192,10 @@ class MemoryFileSystem(AbstractFileSystem):
+         if mode in ["rb", "ab", "r+b", "a+b"]:
+             if path in self.store:
+                 f = self.store[path]
++                if self._intrans and "a" in mode:
++                    # append to a copy so the store is unchanged until commit
++                    f = MemoryFile(self, path, f.getvalue())
++                    f.created = self.store[path].created
+                 if "a" in mode:
+                     # position at the end of file
+                     f.seek(0, 2)
+@@ -197,6 +203,15 @@ class MemoryFileSystem(AbstractFileSystem):
+                     # position at the beginning of file
+                     f.seek(0)
+                 return f
++            elif "a" in mode:
++                # append modes create the file if it does not exist, matching
++                # builtin open() and LocalFileSystem
++                m = MemoryFile(self, path, kwargs.get("data"))
++                if not self._intrans:
++                    m.commit()
++                # position at the end of file, like the existing-file path above
++                m.seek(0, 2)
++                return m
+             else:
+                 raise FileNotFoundError(path)
+         elif mode in {"wb", "w+b", "xb", "x+b"}:
+@@ -213,15 +228,25 @@ class MemoryFileSystem(AbstractFileSystem):
+     def cp_file(self, path1, path2, **kwargs):
+         path1 = self._strip_protocol(path1)
+         path2 = self._strip_protocol(path2)
+-        if self.isfile(path1):
++        source_is_file = self.isfile(path1)
++        if not source_is_file and not self.isdir(path1):
++            raise FileNotFoundError(path1)
++        parent = path2
++        while len(parent) > 1:
++            parent = self._parent(parent)
++            if self.isfile(parent):
++                raise FileExistsError(parent)
++        if source_is_file:
++            if self.isdir(path2):
++                raise IsADirectoryError(path2)
+             self.store[path2] = MemoryFile(
+                 self, path2, self.store[path1].getvalue()
+             )  # implicit copy
+-        elif self.isdir(path1):
++        else:
++            if self.isfile(path2):
++                raise FileExistsError(path2)
+             if path2 not in self.pseudo_dirs:
+                 self.pseudo_dirs.append(path2)
+-        else:
+-            raise FileNotFoundError(path1)
+ 
+     def cat_file(self, path, start=None, end=None, **kwargs):
+         logger.debug("cat: %s", path)
+@@ -262,14 +287,19 @@ class MemoryFileSystem(AbstractFileSystem):
+         else:
+             path = [self._strip_protocol(p) for p in path]
+         paths = self.expand_path(path, recursive=recursive, maxdepth=maxdepth)
++        # A non-recursive expand keeps a literal path whether or not it exists,
++        # so record what exists before anything is deleted.
++        existed = {p for p in paths if self.exists(p)}
+         for p in reversed(paths):
+             if self.isfile(p):
+                 self.rm_file(p)
+-            # If the expanded path doesn't exist, it is only because the expanded
+-            # path was a directory that does not exist in self.pseudo_dirs. This
+-            # is possible if you directly create files without making the
+-            # directories first.
+             elif not self.exists(p):
++                # A directory that is not in self.pseudo_dirs only exists while it
++                # has files under it, so deleting those files earlier in this loop
++                # makes it vanish. That is expected; a path that never existed is
++                # not, and raises like rm_file and the other filesystems do.
++                if p not in existed:
++                    raise FileNotFoundError(p)
+                 continue
+             else:
+                 self.rmdir(p)
+@@ -297,6 +327,21 @@ class MemoryFile(BytesIO):
+     def size(self):
+         return self.getbuffer().nbytes
+ 
++    def write(self, data):
++        written = super().write(data)
++        if written:
++            self.modified = datetime.now(tz=timezone.utc)
++        return written
++
++    def writelines(self, lines):
++        for line in lines:
++            self.write(line)
++
++    def truncate(self, size=None):
++        size = super().truncate(size)
++        self.modified = datetime.now(tz=timezone.utc)
++        return size
++
+     def __enter__(self):
+         return self
+ 
+diff --git a/fsspec/implementations/reference.py b/fsspec/implementations/reference.py
+index 562e761..1aa0643 100644
+--- a/fsspec/implementations/reference.py
++++ b/fsspec/implementations/reference.py
+@@ -45,6 +45,36 @@ def _first(d):
+     return next(iter(d.values()))
+ 
+ 
++def _inline_data(part):
++    """The bytes an inline (in-memory) reference delivers to a reader.
++
++    A ``base64:`` prefix marks base64-encoded content; other text is encoded
++    as UTF-8. ``info`` and ``ls`` measure the result of this rather than the
++    stored form, so that a size always matches what ``cat`` returns.
++    """
++    if isinstance(part, (str, bytes)):
++        return _decode_inline(part)
++    if hasattr(part, "to_bytes"):
++        part = part.to_bytes()
++    return _decode_inline(part)
++
++
++@lru_cache(maxsize=1024)
++def _decode_inline(part):
++    """Decode a stored inline part once and stash the result.
++
++    The same inline value is decoded for ``cat`` and again for the length
++    check in ``info``/``ls``; caching avoids repeating the work for every
++    listing. Inline references are small and few, so a bounded cache is
++    enough.
++    """
++    if isinstance(part, str):
++        part = part.encode()
++    if part.startswith(b"base64:"):
++        return base64.b64decode(part[7:])
++    return part
++
++
+ def _prot_in_references(path, references):
+     ref = references.get(path)
+     if isinstance(ref, (list, tuple)) and isinstance(ref[0], str):
+@@ -796,9 +826,7 @@ class ReferenceFileSystem(AsyncFileSystem):
+             part = part.to_bytes()
+         if isinstance(part, bytes):
+             logger.debug(f"Reference: {path}, type bytes")
+-            if part.startswith(b"base64:"):
+-                part = base64.b64decode(part[7:])
+-            return part, None, None
++            return _inline_data(part), None, None
+ 
+         if len(part) == 1:
+             logger.debug(f"Reference: {path}, whole file => {part}")
+@@ -809,18 +837,20 @@ class ReferenceFileSystem(AsyncFileSystem):
+             logger.debug(f"Reference: {path} => {url}, offset {start0}, size {size}")
+             end0 = start0 + size
+ 
++            # Resolve offsets like slicing the part, so they never reach target
++            # bytes outside the referenced range.
+             if start is not None:
+                 if start >= 0:
+-                    start1 = start0 + start
++                    start1 = min(start0 + start, end0)
+                 else:
+-                    start1 = end0 + start
++                    start1 = max(end0 + start, start0)
+             else:
+                 start1 = start0
+             if end is not None:
+                 if end >= 0:
+-                    end1 = start0 + end
++                    end1 = min(start0 + end, end0)
+                 else:
+-                    end1 = end0 + end
++                    end1 = max(end0 + end, start0)
+             else:
+                 end1 = end0
+         if url is None:
+@@ -872,11 +902,11 @@ class ReferenceFileSystem(AsyncFileSystem):
+                 f.write(data)
+         callback.absolute_update(len(data))
+ 
+-    def get(self, rpath, lpath, recursive=False, **kwargs):
++    def get(self, rpath, lpath, recursive=False, maxdepth=None, **kwargs):
+         if recursive:
+             # trigger directory build
+             self.ls("")
+-        rpath = self.expand_path(rpath, recursive=recursive)
++        rpath = self.expand_path(rpath, recursive=recursive, maxdepth=maxdepth)
+         fs = fsspec.filesystem("file", auto_mkdir=True)
+         targets = other_paths(rpath, lpath)
+         if recursive:
+@@ -980,6 +1010,8 @@ class ReferenceFileSystem(AsyncFileSystem):
+                     raise new_ex
+                 elif on_error != "omit":
+                     out[k] = new_ex
++                else:
++                    del out[k]
+ 
+         if len(out) == 1 and isinstance(path, str) and "*" not in path:
+             return _first(out)
+@@ -1096,7 +1128,7 @@ class ReferenceFileSystem(AsyncFileSystem):
+         it = self.references.items()
+         for path, part in it:
+             if isinstance(part, (bytes, str)) or hasattr(part, "to_bytes"):
+-                size = len(part)
++                size = len(_inline_data(part))
+             elif len(part) == 1:
+                 size = None
+             else:
+@@ -1205,8 +1237,7 @@ class ReferenceFileSystem(AsyncFileSystem):
+         out = self.references.get(path)
+         if out is not None:
+             if isinstance(out, (str, bytes)):
+-                # decode base64 here
+-                return {"name": path, "type": "file", "size": len(out)}
++                return {"name": path, "type": "file", "size": len(_inline_data(out))}
+             elif len(out) > 1:
+                 return {"name": path, "type": "file", "size": out[2]}
+             else:
+@@ -1222,8 +1253,19 @@ class ReferenceFileSystem(AsyncFileSystem):
+             out0[0]["size"] = self.fss[prot].size(self.references[path][0])
+         return out0[0]
+ 
+-    async def _info(self, path, **kwargs):  # calls fast sync code
+-        return self.info(path)
++    async def _info(self, path, **kwargs):
++        out = self.references.get(path)
++        if isinstance(out, (list, tuple)) and len(out) == 1:
++            # whole remote file: the size must come from the remote FS, which
++            # cannot be called synchronously from inside the event loop
++            prot, _ = split_protocol(out[0])
++            fs = self.fss[prot]
++            if fs.async_impl:
++                size = await fs._size(out[0])
++            else:
++                size = fs.size(out[0])
++            return {"name": path, "type": "file", "size": size}
++        return self.info(path)  # calls fast sync code
+ 
+     async def _rm_file(self, path, **kwargs):
+         self.references.pop(
+diff --git a/fsspec/implementations/sftp.py b/fsspec/implementations/sftp.py
+index 7c34796..607435e 100644
+--- a/fsspec/implementations/sftp.py
++++ b/fsspec/implementations/sftp.py
+@@ -72,11 +72,12 @@ class SFTPFileSystem(AbstractFileSystem):
+             raise FileExistsError(f"File exists: {path}")
+ 
+         if create_parents:
+-            self.makedirs(path)
++            self.makedirs(path, mode=mode)
+         else:
+             self.ftp.mkdir(path, mode)
+ 
+     def makedirs(self, path, exist_ok=False, mode=511):
++        path = self._strip_protocol(path)
+         if self.exists(path) and not exist_ok:
+             raise FileExistsError(f"File exists: {path}")
+ 
+diff --git a/fsspec/implementations/smb.py b/fsspec/implementations/smb.py
+index db6b3f5..6958a33 100644
+--- a/fsspec/implementations/smb.py
++++ b/fsspec/implementations/smb.py
+@@ -12,7 +12,7 @@ import smbclient
+ import smbprotocol.exceptions
+ 
+ from .. import AbstractFileSystem
+-from ..utils import infer_storage_options
++from ..utils import infer_storage_options, stringify_path
+ 
+ # ! pylint: disable=bad-continuation
+ 
+@@ -217,7 +217,7 @@ class SMBFileSystem(AbstractFileSystem):
+ 
+     @classmethod
+     def _strip_protocol(cls, path):
+-        return infer_storage_options(path)["path"]
++        return infer_storage_options(stringify_path(path))["path"]
+ 
+     @staticmethod
+     def _get_kwargs_from_urls(path):
+diff --git a/fsspec/implementations/tar.py b/fsspec/implementations/tar.py
+index 412e5ba..17095f2 100644
+--- a/fsspec/implementations/tar.py
++++ b/fsspec/implementations/tar.py
+@@ -1,4 +1,5 @@
+ import logging
++import re
+ import tarfile
+ 
+ import fsspec
+@@ -22,6 +23,11 @@ class TarFileSystem(AbstractArchiveFileSystem):
+     protocol = "tar"
+     cachable = False
+ 
++    @classmethod
++    def _strip_protocol(cls, path):
++        # file paths are always relative to the archive root
++        return super()._strip_protocol(path).lstrip("/")
++
+     def __init__(
+         self,
+         fo="",
+@@ -94,8 +100,11 @@ class TarFileSystem(AbstractArchiveFileSystem):
+         for ti in self.tar:
+             info = ti.get_info()
+             info["type"] = typemap.get(info["type"], "file")
+-            name = ti.get_info()["name"].rstrip("/")
+-            out[name] = (info, ti.offset_data)
++            orig_name = info["name"].rstrip("/")
++            # Collapse duplicate slashes in the filesystem-facing name.
++            name = re.sub("/+", "/", orig_name)
++            info["name"] = name
++            out[name] = (info, ti.offset_data, orig_name)
+ 
+         self.index = out
+         # TODO: save index to self.index_store here, if set
+@@ -107,18 +116,18 @@ class TarFileSystem(AbstractArchiveFileSystem):
+         # This enables ls to get directories as children as well as files
+         self.dir_cache = {
+             dirname: {"name": dirname, "size": 0, "type": "directory"}
+-            for dirname in self._all_dirnames(self.tar.getnames())
++            for dirname in self._all_dirnames(self.index)
+         }
+-        for member in self.tar.getmembers():
+-            info = member.get_info()
+-            info["name"] = info["name"].rstrip("/")
+-            info["type"] = typemap.get(info["type"], "file")
+-            self.dir_cache[info["name"]] = info
++        self.dir_cache.update(
++            {info["name"]: info for info, _, _ in self.index.values()}
++        )
+ 
+     def _open(self, path, mode="rb", **kwargs):
+         if mode != "rb":
+             raise ValueError("Read-only filesystem implementation")
+-        details, offset = self.index[path]
++        # Accept paths containing the archive's duplicate slashes too.
++        path = re.sub("/+", "/", path)
++        details, _, orig_name = self.index[path]
+         if details["type"] != "file":
+             raise ValueError("Can only handle regular files")
+-        return self.tar.extractfile(path)
++        return self.tar.extractfile(orig_name)
+diff --git a/fsspec/implementations/webhdfs.py b/fsspec/implementations/webhdfs.py
+index e3048b6..5e1fcff 100644
+--- a/fsspec/implementations/webhdfs.py
++++ b/fsspec/implementations/webhdfs.py
+@@ -356,6 +356,8 @@ class WebHDFS(AbstractFileSystem):
+             posix epresentation or permission, give as oct string, e.g, '777'
+             or 0o777
+         """
++        if isinstance(mod, int):
++            mod = format(mod, "o")
+         self._call("SETPERMISSION", method="put", path=path, permission=mod)
+ 
+     def chown(self, path, owner=None, group=None):
+diff --git a/fsspec/implementations/zip.py b/fsspec/implementations/zip.py
+index d55d546..ba165bb 100644
+--- a/fsspec/implementations/zip.py
++++ b/fsspec/implementations/zip.py
+@@ -82,6 +82,8 @@ class ZipFileSystem(AbstractArchiveFileSystem):
+     def close(self):
+         """Commits any write changes to the file. Done on ``del`` too."""
+         self.zip.close()
++        if isinstance(self.of, fsspec.core.OpenFile):
++            self.of.close()
+ 
+     def _get_dirs(self):
+         if self.dir_cache is None or self.mode in set("wa"):
+@@ -109,6 +111,7 @@ class ZipFileSystem(AbstractArchiveFileSystem):
+ 
+     def pipe_file(self, path, value, **kwargs):
+         # override upstream, because we know the exact file size in this case
++        path = self._strip_protocol(path)
+         self.zip.writestr(path, value, **kwargs)
+ 
+     def _open(
+@@ -144,9 +147,7 @@ class ZipFileSystem(AbstractArchiveFileSystem):
+         if not isinstance(path, str):
+             path = str(path)
+ 
+-        # Remove the leading slash, as the zip file paths are always
+-        # given without a leading slash
+-        path = path.lstrip("/")
++        path = self._strip_protocol(path)
+         path_parts = to_parts(path)
+         path_depth = len(path_parts)
+ 
+diff --git a/fsspec/json.py b/fsspec/json.py
+index 5c53a24..2cd534e 100644
+--- a/fsspec/json.py
++++ b/fsspec/json.py
+@@ -26,7 +26,7 @@ class FilesystemJSONEncoder(json.JSONEncoder):
+         :func:`json.dumps` and :func:`json.dump`, without actually calling
+         said functions.
+         """
+-        if isinstance(obj, (str, int, float, bool)):
++        if obj is None or isinstance(obj, (str, int, float, bool)):
+             return obj
+         if isinstance(obj, Mapping):
+             return {k: self.make_serializable(v) for k, v in obj.items()}
+diff --git a/fsspec/mapping.py b/fsspec/mapping.py
+index 752eef3..b04c6d8 100644
+--- a/fsspec/mapping.py
++++ b/fsspec/mapping.py
+@@ -1,6 +1,7 @@
+ import array
+ import logging
+ import posixpath
++import uuid
+ import warnings
+ from collections.abc import MutableMapping
+ from functools import cached_property
+@@ -8,6 +9,7 @@ from functools import cached_property
+ from fsspec.core import url_to_fs
+ 
+ logger = logging.getLogger("fsspec.mapping")
++_MISSING = object()
+ 
+ 
+ class FSMap(MutableMapping):
+@@ -60,8 +62,9 @@ class FSMap(MutableMapping):
+                     f"Path {root} does not exist. Create "
+                     f" with the ``create=True`` keyword"
+                 )
+-            self.fs.touch(root + "/a")
+-            self.fs.rm(root + "/a")
++            check_path = f"{root}/{uuid.uuid4().hex}"
++            self.fs.touch(check_path)
++            self.fs.rm(check_path)
+ 
+     @cached_property
+     def dirfs(self):
+@@ -75,9 +78,13 @@ class FSMap(MutableMapping):
+         logger.info("Clear mapping at %s", self.root)
+         try:
+             self.fs.rm(self.root, True)
++        except self.missing_exceptions:
++            return
++        try:
+             self.fs.mkdir(self.root)
+-        except:  # noqa: E722
+-            pass
++        except FileExistsError:
++            if not self.fs.isdir(self.root):
++                raise
+ 
+     def getitems(self, keys, on_error="raise"):
+         """Fetch multiple items from the store
+@@ -159,9 +166,14 @@ class FSMap(MutableMapping):
+             raise KeyError(key) from exc
+         return result
+ 
+-    def pop(self, key, default=None):
++    def pop(self, key, default=_MISSING):
+         """Pop data"""
+-        result = self.__getitem__(key, default)
++        try:
++            result = self[key]
++        except KeyError:
++            if default is _MISSING:
++                raise
++            return default
+         try:
+             del self[key]
+         except KeyError:
+@@ -182,10 +194,20 @@ class FSMap(MutableMapping):
+ 
+     def __delitem__(self, key):
+         """Remove key"""
++        path = self._key_to_str(key)
+         try:
+-            self.fs.rm(self._key_to_str(key))
++            self.fs.rm(path)
++        except self.missing_exceptions as exc:
++            raise KeyError(key) from exc
+         except Exception as exc:
+-            raise KeyError from exc
++            try:
++                is_directory = self.fs.info(path)["type"] == "directory"
++            except Exception:
++                # Keep the removal error if classifying the path also fails.
++                is_directory = False
++            if is_directory:
++                raise KeyError(key) from exc
++            raise
+ 
+     def __contains__(self, key):
+         """Does key exist in mapping?"""
+diff --git a/fsspec/spec.py b/fsspec/spec.py
+index 237391e..fb5258a 100644
+--- a/fsspec/spec.py
++++ b/fsspec/spec.py
+@@ -803,14 +803,34 @@ class AbstractFileSystem(metaclass=_Cached):
+         """
+         # explicitly set buffering off?
+         with self.open(path, "rb", **kwargs) as f:
++            # A negative start or end counts back from the file length. Only
++            # fsspec's own file classes expose `.size`; a plain file (e.g. from
++            # the caching filesystems) does not, so measure with a seek instead.
++            needs_size = (start is not None and start < 0) or (
++                end is not None and end < 0
++            )
++            size = None
++            seeked_for_size = False
++            if needs_size:
++                size = getattr(f, "size", None)
++                if size is None:
++                    size = f.seek(0, 2)
++                    seeked_for_size = True
+             if start is not None:
+                 if start >= 0:
+                     f.seek(start)
+                 else:
+-                    f.seek(max(0, f.size + start))
++                    f.seek(max(0, size + start))
++            elif seeked_for_size:
++                # measuring the size above moved the cursor to the end; with no
++                # start given, put it back so the read begins at the start. When
++                # .size was used instead, or nothing was measured, the cursor
++                # is untouched, as before, so a plain full read still works
++                # on non-seekable files.
++                f.seek(0)
+             if end is not None:
+                 if end < 0:
+-                    end = f.size + end
++                    end = size + end
+                 return f.read(end - f.tell())
+             return f.read()
+ 
+@@ -871,7 +891,7 @@ class AbstractFileSystem(metaclass=_Cached):
+         out = []
+         for p, s, e in zip(paths, starts, ends):
+             try:
+-                out.append(self.cat_file(p, s, e))
++                out.append(self.cat_file(p, s, e, **kwargs))
+             except Exception as e:
+                 if on_error == "return":
+                     out.append(e)
+@@ -979,6 +999,7 @@ class AbstractFileSystem(metaclass=_Cached):
+                 trailing_sep,
+             )
+ 
++            rpath = stringify_path(rpath)
+             source_is_str = isinstance(rpath, str)
+             rpaths = self.expand_path(
+                 rpath, recursive=recursive, maxdepth=maxdepth, **kwargs
+@@ -1066,6 +1087,7 @@ class AbstractFileSystem(metaclass=_Cached):
+                 trailing_sep,
+             )
+ 
++            lpath = stringify_path(lpath)
+             source_is_str = isinstance(lpath, str)
+             if source_is_str:
+                 lpath = make_path_posix(lpath)
+@@ -1113,7 +1135,8 @@ class AbstractFileSystem(metaclass=_Cached):
+     def tail(self, path, size=1024):
+         """Get the last ``size`` bytes from file"""
+         with self.open(path, "rb") as f:
+-            f.seek(max(-size, -f.size), 2)
++            f.seek(0, 2)
++            f.seek(max(f.tell() - size, 0))
+             return f.read()
+ 
+     def cp_file(self, path1, path2, **kwargs):
+@@ -1142,6 +1165,7 @@ class AbstractFileSystem(metaclass=_Cached):
+         else:
+             from .implementations.local import trailing_sep
+ 
++            path1 = stringify_path(path1)
+             source_is_str = isinstance(path1, str)
+             paths1 = self.expand_path(
+                 path1, recursive=recursive, maxdepth=maxdepth, **kwargs
+@@ -1175,7 +1199,9 @@ class AbstractFileSystem(metaclass=_Cached):
+                 if on_error == "raise":
+                     raise
+ 
+-    def expand_path(self, path, recursive=False, maxdepth=None, **kwargs):
++    def expand_path(
++        self, path, recursive=False, maxdepth=None, assume_literal=False, **kwargs
++    ):
+         """Turn one or more globs or directories into a list of all matching paths
+         to files or directories.
+ 
+@@ -1191,7 +1217,7 @@ class AbstractFileSystem(metaclass=_Cached):
+             out = set()
+             path = [self._strip_protocol(p) for p in path]
+             for p in path:
+-                if has_magic(p):
++                if not assume_literal and has_magic(p):
+                     bit = set(self.glob(p, maxdepth=maxdepth, **kwargs))
+                     out |= bit
+                     if recursive:
+@@ -1205,6 +1231,7 @@ class AbstractFileSystem(metaclass=_Cached):
+                                 list(bit),
+                                 recursive=recursive,
+                                 maxdepth=maxdepth - 1 if maxdepth is not None else None,
++                                assume_literal=True,
+                                 **kwargs,
+                             )
+                         )
+@@ -1228,11 +1255,24 @@ class AbstractFileSystem(metaclass=_Cached):
+         if path1 == path2:
+             logger.debug("%s mv: The paths are the same, so no files were moved.", self)
+         else:
++            if recursive and maxdepth is not None:
++                # copy only reaches maxdepth, so only remove what it copied
++                paths = self.expand_path(path1, recursive=True, maxdepth=maxdepth)
++                dirs = [p for p in paths if self.isdir(p)]
++                files = [p for p in paths if p not in dirs]
+             # explicitly raise exception to prevent data corruption
+             self.copy(
+-                path1, path2, recursive=recursive, maxdepth=maxdepth, onerror="raise"
++                path1, path2, recursive=recursive, maxdepth=maxdepth, on_error="raise"
+             )
+-            self.rm(path1, recursive=recursive)
++            if recursive and maxdepth is not None:
++                if files:
++                    self.rm(files)
++                # a directory still holding files deeper than maxdepth is kept
++                for p in reversed(dirs):
++                    if self.exists(p) and not self.ls(p, detail=False):
++                        self.rmdir(p)
++            else:
++                self.rm(path1, recursive=recursive)
+ 
+     def rm_file(self, path):
+         """Delete a file"""
+@@ -1357,6 +1397,8 @@ class AbstractFileSystem(metaclass=_Cached):
+                 cache_options=cache_options,
+                 **kwargs,
+             )
++            if not ac and "r" not in mode:
++                self.transaction.files.append(f)
+             if compression is not None:
+                 from fsspec.compression import compr
+                 from fsspec.core import get_compression
+@@ -1364,9 +1406,6 @@ class AbstractFileSystem(metaclass=_Cached):
+                 compression = get_compression(path, compression)
+                 compress = compr[compression]
+                 f = compress(f, mode=mode[0])
+-
+-            if not ac and "r" not in mode:
+-                self.transaction.files.append(f)
+             return f
+ 
+     def touch(self, path, truncate=True, **kwargs):
+@@ -1428,7 +1467,12 @@ class AbstractFileSystem(metaclass=_Cached):
+         :func:`fsspec.utils.read_block`
+         """
+         with self.open(fn, "rb") as f:
+-            size = f.size
++            # Only fsspec's own file classes expose `.size`; a plain file (e.g.
++            # from the caching filesystems) does not, so fall back to a seek.
++            size = getattr(f, "size", None)
++            if size is None:
++                size = f.seek(0, 2)
++                f.seek(0)
+             if length is None:
+                 length = size
+             if size is not None and offset + length > size:
+@@ -1517,7 +1561,11 @@ class AbstractFileSystem(metaclass=_Cached):
+         """
+         from .json import FilesystemJSONEncoder
+ 
+-        json_encoder = FilesystemJSONEncoder()
++        json_encoder = type(
++            "_FilesystemJSONEncoder",
++            (FilesystemJSONEncoder,),
++            {"include_password": include_password},
++        )()
+ 
+         cls = type(self)
+         proto = self.protocol
+@@ -2140,6 +2188,9 @@ class AbstractBufferedFile(io.IOBase):
+         https://docs.python.org/3/library/io.html#io.RawIOBase.readinto
+         """
+         out = memoryview(b).cast("B")
++        if out.readonly:
++            self.read(0)
++            raise TypeError("readinto() argument must be read-write bytes-like object")
+         data = self.read(out.nbytes)
+         out[: len(data)] = data
+         return len(data)
+@@ -2159,17 +2210,22 @@ class AbstractBufferedFile(io.IOBase):
+             mean a new read on every call.
+         """
+         out = []
++        tail = b""
++        overlap = max(len(char) - 1, 0)
+         while True:
+             start = self.tell()
+             part = self.read(blocks or self.blocksize)
+             if len(part) == 0:
+                 break
+-            found = part.find(char)
++            data = tail + part
++            found = data.find(char)
+             if found > -1:
+-                out.append(part[: found + len(char)])
+-                self.seek(start + found + len(char))
++                consumed = found + len(char) - len(tail)
++                out.append(part[:consumed])
++                self.seek(start + consumed)
+                 break
+             out.append(part)
++            tail = data[-overlap:] if overlap else b""
+         return b"".join(out)
+ 
+     def readline(self):
+@@ -2192,6 +2248,8 @@ class AbstractBufferedFile(io.IOBase):
+     def readlines(self):
+         """Return all data, split by the newline character, including the newline character"""
+         data = self.read()
++        if not data:
++            return []
+         lines = data.split(b"\n")
+         out = [l + b"\n" for l in lines[:-1]]
+         if data.endswith(b"\n"):
+diff --git a/fsspec/transaction.py b/fsspec/transaction.py
+index 77293f6..70c5c0c 100644
+--- a/fsspec/transaction.py
++++ b/fsspec/transaction.py
+@@ -1,5 +1,8 @@
++import logging
+ from collections import deque
+ 
++logger = logging.getLogger("fsspec")
++
+ 
+ class Transaction:
+     """Filesystem transaction write context
+@@ -38,15 +41,32 @@ class Transaction:
+ 
+     def complete(self, commit=True):
+         """Finish transaction: commit or discard all deferred files"""
+-        while self.files:
+-            f = self.files.popleft()
+-            if commit:
+-                f.commit()
+-            else:
+-                f.discard()
+-        self.fs._intrans = False
+-        self.fs._transaction = None
+-        self.fs = None
++        f = None
++        try:
++            while self.files:
++                f = self.files.popleft()
++                if commit:
++                    f.commit()
++                else:
++                    f.discard()
++                f = None
++        finally:
++            # the file being processed when the error was raised is already
++            # off the queue; put it back so its temporary file is cleaned up
++            if f is not None:
++                self.files.appendleft(f)
++            # A failed commit or discard must still end the transaction.
++            # Leaving _intrans set would defer every later write on this
++            # filesystem into a temporary file that nothing ever commits,
++            # and instances are cached, so that would persist process-wide.
++            while self.files:
++                try:
++                    self.files.popleft().discard()
++                except Exception:
++                    logger.debug("Discarding deferred file failed", exc_info=True)
++            self.fs._intrans = False
++            self.fs._transaction = None
++            self.fs = None
+ 
+ 
+ class FileActor:
+@@ -82,9 +102,12 @@ class DaskTransaction(Transaction):
+ 
+     def complete(self, commit=True):
+         """Finish transaction: commit or discard all deferred files"""
+-        if commit:
+-            self.files.commit().result()
+-        else:
+-            self.files.discard().result()
+-        self.fs._intrans = False
+-        self.fs = None
++        try:
++            if commit:
++                self.files.commit().result()
++            else:
++                self.files.discard().result()
++        finally:
++            self.fs._intrans = False
++            self.fs._transaction = None
++            self.fs = None
+diff --git a/fsspec/utils.py b/fsspec/utils.py
+index 7b06dd5..e4b4472 100644
+--- a/fsspec/utils.py
++++ b/fsspec/utils.py
+@@ -87,7 +87,13 @@ def infer_storage_options(
+         # Parse `hostname` from netloc manually because `parsed_path.hostname`
+         # lowercases the hostname which is not always desirable (e.g. in S3):
+         # https://github.com/dask/dask/issues/1417
+-        options["host"] = parsed_path.netloc.rsplit("@", 1)[-1].rsplit(":", 1)[0]
++        host = parsed_path.netloc.rsplit("@", 1)[-1]
++        if host.startswith("[") and "]" in host:
++            # An IPv6 literal carries colons of its own, so only a colon after
++            # the closing bracket separates the port.
++            options["host"] = host[: host.index("]") + 1]
++        else:
++            options["host"] = host.rsplit(":", 1)[0]
+ 
+         if protocol in ("s3", "s3a", "gcs", "gs"):
+             options["path"] = options["host"] + options["path"]
+@@ -162,10 +168,9 @@ def build_name_function(max_int: float) -> Callable[[int], str]:
+     >>> build_name_function(0)(0)
+     '0'
+     """
+-    # handle corner cases max_int is 0 or exact power of 10
+-    max_int += 1e-8
+-
+-    pad_length = int(math.ceil(math.log10(max_int)))
++    if max_int < 0:
++        raise ValueError("max_int must be non-negative")
++    pad_length = len(str(int(max_int)))
+ 
+     def name_function(i: int) -> str:
+         return str(i).zfill(pad_length)
+@@ -237,7 +242,7 @@ def read_block(
+         Open file
+     offset: int
+         Byte offset to start read
+-    length: int
++    length: int or None
+         Number of bytes to read, read through end of file if None
+     delimiter: bytes (optional)
+         Ensure reading starts and stops at delimiter bytestring
+@@ -290,10 +295,7 @@ def read_block(
+ 
+     f.seek(offset)
+ 
+-    # TODO: allow length to be None and read to the end of the file?
+-    assert length is not None
+-    b = f.read(length)
+-    return b
++    return f.read(length)
+ 
+ 
+ def tokenize(*args: Any, **kwargs: Any) -> str:
+@@ -405,7 +407,7 @@ def other_paths(
+         else:
+             cp = common_prefix(paths)
+             if exists:
+-                cp = cp.rsplit("/", 1)[0]
++                cp = cp.rpartition("/")[0]
+             if not cp and all(not s.startswith("/") for s in paths):
+                 path2 = ["/".join([path2, p]) for p in paths]
+             else:

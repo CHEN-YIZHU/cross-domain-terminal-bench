@@ -1,0 +1,422 @@
+2026-12-25 09:12:59,639 INFO agent patch: /logs/artifacts/model.patch (89594 bytes)
+2026-12-25 09:12:59,639 INFO SWE-sweep eval: task=fsspec__filesystem_spec version=49e6189b2cd8 subtasks=99
+pytest rc=0
+ng: Use Group.create_array instead.
+    arr = g.create_dataset(
+
+fsspec/implementations/tests/test_reference.py::test_parquet_no_references
+  /filesystem_spec/fsspec/implementations/tests/test_reference.py:953: ZarrDeprecationWarning: Use Group.create_array instead.
+    arr = g.create_dataset(
+
+fsspec/tests/test_async.py::test_async_streamed_file_write
+  /usr/local/lib/python3.13/functools.py:59: RuntimeWarning: coroutine 'test_run_coros_in_chunks.<locals>.runner' was never awaited
+    getattr(wrapper, attr).update(getattr(wrapped, attr, {}))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+fsspec/tests/test_downstream.py::test_xarray_zarr
+  /usr/local/lib/python3.13/site-packages/zarr/api/asynchronous.py:247: ZarrUserWarning: Consolidated metadata is currently not part in the Zarr format 3 specification. It may not be supported by other zarr implementations and may change in the future.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1809 passed, 63 skipped, 7 deselected, 2 xfailed, 17 warnings in 120.70s (0:02:00)
+
+pytest rc=0
+.........                                                                [100%]
+9 passed in 0.97s
+
+pytest rc=0
+...                                                                      [100%]
+3 passed, 108 deselected in 1.60s
+
+pytest rc=0
+................                                                         [100%]
+16 passed, 16 deselected in 1.00s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 1 deselected in 0.99s
+
+pytest rc=0
+..........                                                               [100%]
+10 passed, 19 deselected in 11.13s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 107 deselected in 1.31s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 233 deselected in 1.24s
+
+pytest rc=0
+........................................................................ [ 65%]
+......................................                                   [100%]
+110 passed, 39 deselected in 1.27s
+
+pytest rc=0
+.                                                                        [100%]
+1 passed, 1 deselected in 0.92s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 1.21s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 138 deselected in 1.01s
+
+pytest rc=0
+ss..                                                                     [100%]
+2 passed, 2 skipped, 11 deselected in 1.00s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 138 deselected in 0.98s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed in 0.98s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 53 deselected in 0.92s
+
+pytest rc=0
+....                                                                     [100%]
+4 passed, 133 deselected in 1.05s
+
+pytest rc=0
+........................                                                 [100%]
+24 passed, 231 deselected in 1.83s
+
+pytest rc=0
+...........................................                              [100%]
+43 passed, 286 deselected in 1.42s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 33 deselected in 1.83s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 1.26s
+
+pytest rc=0
+........                                                                 [100%]
+8 passed, 19 deselected in 9.01s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 72 deselected in 0.95s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 19 deselected in 2.02s
+
+pytest rc=0
+...                                                                      [100%]
+3 passed, 41 deselected in 0.96s
+
+pytest rc=0
+.................                                                        [100%]
+17 passed, 159 deselected in 1.16s
+
+pytest rc=0
+................................................................         [100%]
+64 passed, 159 deselected in 1.41s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 29 deselected in 1.01s
+
+pytest rc=0
+s..                                                                      [100%]
+2 passed, 1 skipped, 15 deselected in 0.96s
+
+pytest rc=0
+..................                                                       [100%]
+18 passed, 84 deselected in 3.28s
+
+pytest rc=0
+ss......                                                                 [100%]
+6 passed, 2 skipped, 11 deselected in 0.98s
+
+pytest rc=0
+.                                                                        [100%]
+1 passed, 159 deselected in 1.24s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 33 deselected in 1.84s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 143 deselected in 0.96s
+
+pytest rc=0
+...................................................                      [100%]
+51 passed, 233 deselected in 1.35s
+
+pytest rc=0
+.......                                                                  [100%]
+7 passed, 6 deselected in 1.61s
+
+pytest rc=0
+..................                                                       [100%]
+18 passed, 138 deselected in 1.17s
+
+pytest rc=0
+........                                                                 [100%]
+8 passed in 0.99s
+
+pytest rc=0
+...........                                                              [100%]
+11 passed in 1.14s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 38 deselected in 1.90s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 1.17s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 30 deselected in 1.14s
+
+pytest rc=0
+...............                                                          [100%]
+15 passed, 16 deselected in 0.96s
+
+pytest rc=0
+..............                                                           [100%]
+14 passed, 29 deselected in 1.21s
+
+pytest rc=0
+................                                                         [100%]
+16 passed, 18 deselected in 1.02s
+
+pytest rc=0
+.                                                                        [100%]
+1 passed, 33 deselected in 1.18s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 247 deselected in 1.41s
+
+pytest rc=0
+..............                                                           [100%]
+14 passed in 1.12s
+
+pytest rc=0
+........                                                                 [100%]
+8 passed, 21 deselected in 0.97s
+
+pytest rc=0
+.......                                                                  [100%]
+7 passed, 32 deselected in 1.23s
+
+pytest rc=0
+.............                                                            [100%]
+13 passed, 29 deselected in 1.02s
+
+pytest rc=0
+....                                                                     [100%]
+4 passed, 41 deselected in 1.06s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 102 deselected in 1.06s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 1 deselected in 1.12s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 233 deselected in 1.48s
+
+pytest rc=0
+...                                                                      [100%]
+3 passed, 14 deselected in 0.97s
+
+pytest rc=0
+................                                                         [100%]
+16 passed, 60 deselected in 9.49s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 29 deselected in 0.97s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 29 deselected in 1.10s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 1.42s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 16 deselected in 1.01s
+
+pytest rc=0
+........                                                                 [100%]
+8 passed, 1 deselected in 0.97s
+
+pytest rc=0
+.......                                                                  [100%]
+7 passed, 33 deselected in 1.13s
+
+pytest rc=0
+sss.                                                                     [100%]
+1 passed, 3 skipped, 15 deselected in 1.00s
+
+pytest rc=0
+..........................                                               [100%]
+26 passed, 71 deselected in 1.14s
+
+pytest rc=0
+....                                                                     [100%]
+4 passed, 29 deselected in 0.95s
+
+pytest rc=0
+.....................                                                    [100%]
+21 passed, 2 deselected in 1.21s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 1.31s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 146 deselected in 1.01s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 22 deselected in 1.03s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 19 deselected in 3.01s
+
+pytest rc=0
+...................                                                      [100%]
+19 passed, 130 deselected in 1.06s
+
+pytest rc=0
+.............                                                            [100%]
+13 passed, 73 deselected in 1.01s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 146 deselected in 1.08s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 1.17s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 159 deselected in 1.24s
+
+pytest rc=0
+..........                                                               [100%]
+10 passed, 107 deselected in 1.34s
+
+pytest rc=0
+..............                                                           [100%]
+14 passed, 35 deselected in 1.07s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 40 deselected in 1.18s
+
+pytest rc=0
+...                                                                      [100%]
+3 passed, 6 deselected in 0.99s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 108 deselected in 1.51s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 29 deselected in 1.00s
+
+pytest rc=0
+...                                                                      [100%]
+3 passed, 108 deselected in 1.49s
+
+pytest rc=0
+....                                                                     [100%]
+4 passed, 29 deselected in 0.99s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 29 deselected in 0.97s
+
+pytest rc=0
+.............                                                            [100%]
+13 passed in 1.29s
+
+pytest rc=0
+.......                                                                  [100%]
+7 passed in 1.19s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 14 deselected in 0.96s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 53 deselected in 1.08s
+
+pytest rc=0
+....                                                                     [100%]
+4 passed, 159 deselected in 1.39s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 10 deselected in 1.17s
+
+pytest rc=0
+.......                                                                  [100%]
+7 passed, 57 deselected in 1.10s
+
+pytest rc=0
+........................................................................ [ 66%]
+....................................                                     [100%]
+108 passed, 231 deselected in 2.21s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 98 deselected in 2.42s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 158 deselected in 1.40s
+
+pytest rc=0
+...........                                                              [100%]
+11 passed, 97 deselected in 2.38s
+
+pytest rc=0
+.............                                                            [100%]
+13 passed, 230 deselected in 1.25s
+
+pytest rc=0
+..................                                                       [100%]
+18 passed, 88 deselected in 3.17s
+
+pytest rc=0
+...                                                                      [100%]
+3 passed, 108 deselected in 1.51s
+
+pytest rc=0
+.................                                                        [100%]
+17 passed in 1.20s
+
+2026-12-25 09:21:21,235 INFO SWE-sweep eval: score=1.0000 resolved=99/99 partial=0 visible_ok=True patch_applied=True build_ok=True

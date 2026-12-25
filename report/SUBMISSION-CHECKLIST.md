@@ -1,15 +1,19 @@
-# 当前两题交付验收
+# 交付验收清单
 
-| 要求 | 当前证据与后续步骤 |
+| 要求 | 已核验证据 |
 |---|---|
-| 两个领域，至少一个非专长 | 软件工程为作者专业领域；NICER 科学计算为非专长领域 |
-| 真实来源与公开基准排重 | 软件题固定上游 commit、生成快照和题包哈希；逐项来源映射与完整排重待验收。科学题固定 NASA 产品、哈希和筛选规则 |
-| Harbor task format | 两题已有题面、环境、参考解和隐藏测试包；默认 tasks 与 run.sh 已替换，独立运行验收进行中 |
-| CPU、离线、独立 verifier | 当前 RLE 控制已保留独立判分和网络探针证据；面向评审环境的构建与运行材料待最终复跑 |
-| Oracle、白卷及审计 | 软件题联合参考补丁普通提交达到 99/99；加固判分完整门禁复跑中；科学题两次 Oracle 均为 75/75，白卷及六类错误解为 0，两类等价解为 1 |
-| 每题重复真实试做 | 软件题旧终端批次归入环境异常，修正后重新试做；科学题 GPT 两次与 DS 第一次有效且均为 75/75，DS 第二次运行中 |
-| ./run.sh 构建、验证与汇总 | 当前入口为 harness.current；独立工作目录执行完整控制中；Git 提交冻结后进行全新 clone 验收 |
-| 报告与工具声明 | REPORT.md 约 3000 字内，列明工具、预算、当前得分、token 和耗时；金额按实际账单核对 |
-| 项目指令及完整 Git 历史 | AGENTS.md、Agent 配置与作者代码保留；当前修改待冻结后提交 |
+| 两个不同领域，至少一个非专长 | 软件工程为作者专业领域，NICER 科学计算为非专长领域；两题分别要求仓库修复和真实观测分析 |
+| 真实来源与原创性审查 | fsspec 固定上游锚点、生成快照、镜像与题包哈希；NASA 产品逐文件固定来源与哈希。公开重叠核对覆盖三个官方目录及相近旧题，范围和生成归属在来源附录披露 |
+| Harbor task format | tasks 恰有两题，每题提供 instruction.md、task.toml、environment、solution 和 tests |
+| CPU、离线、独立 verifier | RLE 实测及网络探针归档；候选和 verifier 独立 session，模型认证在宿主 |
+| Oracle、白卷及刷分审计 | 默认入口 10 组、12 次执行全部通过；两题 Oracle 各两次为 1、白卷为 0。扩展审计 17 组、19 次执行，包含科学等价解 |
+| 前沿 Agent 重复试做 | GPT-6.2 Sol 与 deepseek-v4.1-flash-1017 每题各两次有效记录，共八次；API 异常另列 |
+| 无人值守 ./run.sh | 全新 clone、新 venv，离线安装宿主依赖，根目录原命令退出码 0；任务与运行器哈希一致，工作树干净 |
+| README 和评审接入 | 说明文件结构、RLE/Docker 前提、固定镜像、API URL/key、模型、Agent 及统一运行入口 |
+| 报告和工具声明 | REPORT.md 正文约 3000 字以内；列明工具、模型、任务价值、难点、判分依据、非专长独立核验、耗时、token、取舍与边界 |
+| 日志及结果一致 | 八次原始 Harbor Trial、候选产物、分项判分和用量逐项核对 README、REPORT 与 runs；逐文件哈希验证通过 |
+| Git 与构建材料 | 保留本轮仓库全部增量提交、AGENTS.md、Agent 配置、authoring 代码及方法参考；交付 Git bundle 和含 .git 的压缩包 |
 
-[主报告](../REPORT.md) · [当前证据](../runs/evidence/README.md) · [软件题来源](../research/peer-reference/SELECTION.md) · [科学独立验证](../research/nicer-joint/ARCHIVE-VALIDATION.md)
+[最终验收回执](../runs/evidence/final-acceptance/acceptance.json) · [逐次模型记录](../runs/evidence/model-runs/README.md) · [公开重叠核对](../research/provenance-audit/README.md) · [科学独立核验](../research/nicer-joint/ARCHIVE-VALIDATION.md)
+
+复跑环境须具备 README 中声明的授权 RLE 接入，或导入固定 Docker 镜像。fsspec 的候选 Python 和 pytest 共享低权限解释器，安全结论以隔离边界和归档攻击对照为范围。科学正确性由交叉实现、手算及新增观测审计支持；领域专家仍可按公开规则复核。

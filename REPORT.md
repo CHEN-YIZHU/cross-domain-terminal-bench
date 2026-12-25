@@ -56,7 +56,7 @@ fsspec 为数据工作流统一文件系统接口。路径、缓存、异步读�
 
 ## 试做结果与交付
 
-当前任务目录为 `tasks/fsspec-repository-repair` 与 `tasks/nicer-archive-timing`。默认入口统一执行这两题的构建、验证和汇总。模型试做保留版本、工具动作、候选产物、token、耗时和独立判分。下表分别列出两题每个模型的两次试做，次序链接对应原始记录；[完整运行记录](runs/evidence/complete-run/README.md) 与 [逐次模型轨迹](runs/evidence/README.md) 保存在 runs 中。
+当前任务目录为 `tasks/fsspec-repository-repair` 与 `tasks/nicer-archive-timing`。默认入口统一执行这两题的构建、验证和汇总。模型试做保留版本、工具动作、候选产物、token、耗时和独立判分。下表分别列出两题每个模型的两次试做，次序链接对应原始记录；[完整运行记录](runs/evidence/final-acceptance/README.md) 与 [逐次模型轨迹](runs/evidence/README.md) 保存在 runs 中。
 
 ### fsspec 仓库级缺陷修复
 

@@ -4,9 +4,10 @@
 
 | 位置 | 内容 |
 |---|---|
+| [最终全新克隆验收](final-acceptance/README.md) | 新 clone、新 venv 中默认 ./run.sh 全部通过，10 组、12 次执行及展开日志 |
 | [GPT 请求重试验证与部署](gpt-request-retries/README.md) | 有限重试、故障注入测试、冻结代码和部署回执 |
 | [两题逐模型、逐次记录](model-runs/README.md) | 每题两个模型各两次，八次有效记录完整展开 |
-| [一次完整运行，展开记录](complete-run/README.md) | 全新 clone 中默认 ./run.sh 的 10 组、12 次执行及全部日志 |
+| [一次完整运行，展开记录](complete-run/README.md) | 前轮冻结提交的默认 ./run.sh 控制及全部日志 |
 | [软件题逐次记录](full-yaml/README.md) | 正式配置、有效完成记录、候选补丁与独立判分 |
 | [当前完整控制](current-controls/summary.json) | 两题完整审计 17 组、19 次执行的汇总与日志归档 |
 | [干净克隆验收](clean-clone/acceptance.json) | 全新 clone 的默认 ./run.sh 回执与完整记录 |

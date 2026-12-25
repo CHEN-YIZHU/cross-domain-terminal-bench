@@ -1,0 +1,2446 @@
+2026-12-25 09:26:20,285 INFO agent patch: /logs/artifacts/model.patch (0 bytes)
+2026-12-25 09:26:20,285 INFO SWE-sweep eval: task=fsspec__filesystem_spec version=49e6189b2cd8 subtasks=99
+pytest rc=0
+ationWarning: Use Group.create_array instead.
+    arr = g.create_dataset(
+
+fsspec/implementations/tests/test_reference.py::test_parquet_no_references
+  /filesystem_spec/fsspec/implementations/tests/test_reference.py:953: ZarrDeprecationWarning: Use Group.create_array instead.
+    arr = g.create_dataset(
+
+fsspec/tests/test_async.py::test_async_streamed_file_write
+  /usr/local/lib/python3.13/functools.py:77: RuntimeWarning: coroutine 'test_run_coros_in_chunks.<locals>.runner' was never awaited
+    return partial(update_wrapper, wrapped=wrapped,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+fsspec/tests/test_downstream.py::test_xarray_zarr
+  /usr/local/lib/python3.13/site-packages/zarr/api/asynchronous.py:247: ZarrUserWarning: Consolidated metadata is currently not part in the Zarr format 3 specification. It may not be supported by other zarr implementations and may change in the future.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1809 passed, 63 skipped, 7 deselected, 2 xfailed, 17 warnings in 123.88s (0:02:03)
+
+pytest rc=1
+    return result
+    
+        post = Mock(side_effect=create)
+        monkeypatch.setattr(fs.session, "post", post)
+    
+>       with pytest.raises(FileExistsError, match="RESOURCE_ALREADY_EXISTS"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'FileExistsError'>
+
+fsspec/implementations/tests/test_dbfs_unit.py:83: Failed
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_open_write_mode_controls_overwrite[empty-xb-False]
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_open_write_mode_controls_overwrite[small-xb-False]
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_open_write_mode_controls_overwrite[multi-block-xb-False]
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_exclusive_create_existing_file_stops_before_upload[empty]
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_exclusive_create_existing_file_stops_before_upload[small]
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_exclusive_create_existing_file_stops_before_upload[multi-block]
+6 failed, 3 passed in 1.14s
+
+pytest rc=1
+     instances, so that external code inspecting ``type(fs)`` (e.g.
+        universal_pathlib, zarr) can discover these capabilities.
+    
+        Regression test for https://github.com/fsspec/filesystem_spec/issues/2009
+        """
+        fs = fsspec.filesystem(
+            protocol, target_protocol="memory", cache_storage=str(tmp_path)
+        )
+        for attr in ("_cat_file", "_cat_ranges"):
+            assert hasattr(fs, attr), f"instance missing {attr}"
+>           assert hasattr(type(fs), attr), f"class missing {attr}"
+E           AssertionError: class missing _cat_file
+E           assert False
+E            +  where False = hasattr(<class 'fsspec.implementations.cached.WholeFileCacheFileSystem'>, '_cat_file')
+E            +    where <class 'fsspec.implementations.cached.WholeFileCacheFileSystem'> = type(<fsspec.implementations.cached.WholeFileCacheFileSystem object at 0x7a85db52e510>)
+
+fsspec/implementations/tests/test_cached.py:1458: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_cached.py::test_class_has_cat_file_and_cat_ranges[filecache]
+1 failed, 2 passed, 108 deselected in 1.63s
+
+pytest rc=1
+.py:188: KeyError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_mapping.py::test_removal_propagates_backend_failures[PermissionError-delete]
+FAILED fsspec/tests/test_mapping.py::test_removal_propagates_backend_failures[PermissionError-clear]
+FAILED fsspec/tests/test_mapping.py::test_removal_propagates_backend_failures[PermissionError-pop]
+FAILED fsspec/tests/test_mapping.py::test_removal_propagates_backend_failures[OSError-delete]
+FAILED fsspec/tests/test_mapping.py::test_removal_propagates_backend_failures[OSError-clear]
+FAILED fsspec/tests/test_mapping.py::test_removal_propagates_backend_failures[OSError-pop]
+FAILED fsspec/tests/test_mapping.py::test_clear_propagates_recreation_failure[PermissionError]
+FAILED fsspec/tests/test_mapping.py::test_clear_propagates_recreation_failure[OSError]
+FAILED fsspec/tests/test_mapping.py::test_clear_propagates_recreation_failure[FileExistsError]
+FAILED fsspec/tests/test_mapping.py::test_delete_preserves_removal_error_when_directory_check_fails
+FAILED fsspec/tests/test_mapping.py::test_delete_preserves_file_error_when_path_is_also_a_directory
+11 failed, 5 passed, 16 deselected in 1.15s
+
+pytest rc=1
+rfile.DIRTYPE
+        directory.mode = 0o711
+        directory.uid = 123
+        directory.gid = 456
+        directory.mtime = 123456789
+        child = tarfile.TarInfo("directory/file")
+        child.size = len(b"payload")
+        with tarfile.open(fileobj=archive_data, mode="w") as archive:
+            if directory_first:
+                archive.addfile(directory)
+            archive.addfile(child, BytesIO(b"payload"))
+            if not directory_first:
+                archive.addfile(directory)
+        archive_data.seek(0)
+        fs = fsspec.filesystem("libarchive", fo=archive_data)
+        info = fs.info("directory")
+        assert info["name"] == "directory"
+        assert info["type"] == "directory"
+>       assert stat.S_IMODE(info["mode"]) == 0o711
+                            ^^^^^^^^^^^^
+E       KeyError: 'mode'
+
+fsspec/implementations/tests/test_libarchive.py:36: KeyError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_libarchive.py::test_explicit_directory_metadata[True]
+FAILED fsspec/implementations/tests/test_libarchive.py::test_explicit_directory_metadata[False]
+2 failed, 1 deselected in 1.01s
+
+pytest rc=1
+ations/ftp.py:234: FileNotFoundError
+---------------------------- Captured stderr setup -----------------------------
+[I 2026-12-25 09:28:53] concurrency model: async
+[I 2026-12-25 09:28:53] masquerade (NAT) address: None
+[I 2026-12-25 09:28:53] passive ports: None
+[I 2026-12-25 09:28:53] >>> starting FTP server on 0.0.0.0:2121, pid=769 <<<
+----------------------------- Captured stderr call -----------------------------
+[I 2026-12-25 09:28:53] 127.0.0.1:52526-[] FTP session opened (connect)
+[I 2026-12-25 09:28:53] 127.0.0.1:52526-[user] USER 'user' logged in.
+[I 2026-12-25 09:28:53] 127.0.0.1:52526-[user] STOR /tmp/tb-candidate-home/pytest-of-nobody/pytest-3/test_cat_file_negative_start_e0/empty completed=1 bytes=0 seconds=0.0
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_ftp.py::test_cat_file_start[-3] - Fi...
+FAILED fsspec/implementations/tests/test_ftp.py::test_cat_file_start[-10] - F...
+FAILED fsspec/implementations/tests/test_ftp.py::test_cat_file_start[-100] - ...
+FAILED fsspec/implementations/tests/test_ftp.py::test_cat_file_negative_start_empty_or_missing
+4 failed, 6 passed, 19 deselected in 11.41s
+
+pytest rc=1
+"first", b"second"]
+                    assert all(not f.closed for f in files)
+                    if raise_in_context:
+                        raise RuntimeError("consumer failed")
+            except RuntimeError as exc:
+                assert raise_in_context
+                assert str(exc) == "consumer failed"
+            else:
+                assert not raise_in_context
+            try:
+>               assert all(f.closed for f in files)
+E               assert False
+E                +  where False = all(<generator object test_multi_cache_closes_readers.<locals>.<genexpr> at 0x78b0b7573d00>)
+
+fsspec/implementations/tests/test_cached.py:1023: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_cached.py::test_multi_cache_closes_readers[False-simplecache]
+FAILED fsspec/implementations/tests/test_cached.py::test_multi_cache_closes_readers[False-filecache]
+FAILED fsspec/implementations/tests/test_cached.py::test_multi_cache_closes_readers[True-simplecache]
+FAILED fsspec/implementations/tests/test_cached.py::test_multi_cache_closes_readers[True-filecache]
+4 failed, 2 passed, 107 deselected in 1.53s
+
+pytest rc=1
+%]
+=================================== FAILURES ===================================
+_______________________ test_cat_ranges_forwards_kwargs ________________________
+
+    def test_cat_ranges_forwards_kwargs():
+        # See GH#2016: cat_ranges must forward **kwargs to cat_file, otherwise
+        # parameters such as a cache's block_size are silently dropped.
+        received = []
+    
+        class RecordingFS(AbstractFileSystem):
+            cachable = False
+    
+            def cat_file(self, path, start=None, end=None, **kwargs):
+                received.append(kwargs)
+                return b""
+    
+        fs = RecordingFS()
+        fs.cat_ranges(["a", "b"], [0, 0], [1, 1], block_size=42)
+    
+>       assert received == [{"block_size": 42}, {"block_size": 42}]
+E       AssertionError: assert [{}, {}] == [{'block_size...ck_size': 42}]
+E         
+E         At index 0 diff: {} != {'block_size': 42}
+E         Use -v to get more diff
+
+fsspec/tests/test_spec.py:1442: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_spec.py::test_cat_ranges_forwards_kwargs - Assertion...
+1 failed, 1 passed, 233 deselected in 1.39s
+
+pytest rc=1
+ mode
+        with pytest.raises(ValueError):
+            c._fetch(20, 30)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+fsspec/tests/test_caches.py:246: Failed
+________________ test_known_read_starting_outside_a_part[False] ________________
+
+strict = False
+
+    @pytest.mark.parametrize("strict", [True, False])
+    def test_known_read_starting_outside_a_part(strict):
+        parts = {(0, 10): b"0" * 10, (40, 50): b"3" * 10}
+        c = caches["parts"](None, None, 100, parts, strict=strict)
+    
+        # a read that starts in the gap has no first byte to return, in either mode
+        with pytest.raises(ValueError):
+            c._fetch(20, 30)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+fsspec/tests/test_caches.py:246: Failed
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_caches.py::test_known_read_starting_outside_a_part[True]
+FAILED fsspec/tests/test_caches.py::test_known_read_starting_outside_a_part[False]
+2 failed, 108 passed, 39 deselected in 1.34s
+
+pytest rc=1
+is returned as a bytes object.  A binascii.Error is raised if
+        s is incorrectly padded.
+    
+        If validate is False (the default), characters that are neither in the
+        normal base-64 alphabet nor the alternative alphabet are discarded prior
+        to the padding check.  If validate is True, these non-alphabet characters
+        in the input result in a binascii.Error.
+        For more information about the strict base64 check, see:
+    
+        https://docs.python.org/3.11/library/binascii.html#binascii.a2b_base64
+        """
+        s = _bytes_from_decode_data(s)
+        if altchars is not None:
+            altchars = _bytes_from_decode_data(altchars)
+            assert len(altchars) == 2, repr(altchars)
+            s = s.translate(bytes.maketrans(altchars, b'+/'))
+>       return binascii.a2b_base64(s, strict_mode=validate)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       binascii.Error: Incorrect padding
+
+/usr/local/lib/python3.13/base64.py:88: Error
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_data.py::test_1 - binascii.Error: In...
+1 failed, 1 deselected in 1.13s
+
+pytest rc=1
+-home/pytest-of-nobody/pytest-6/test_transaction_with_compress0')
+
+    def test_transaction_with_compression(tmpdir):
+        path = str(tmpdir / "afile.gz")
+        fs = LocalFileSystem()
+    
+>       with fs.transaction:
+             ^^^^^^^^^^^^^^
+
+fsspec/implementations/tests/test_local.py:516: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fsspec/transaction.py:28: in __exit__
+    self.complete(commit=exc_type is None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fsspec.transaction.Transaction object at 0x7aca262aa490>, commit = True
+
+    def complete(self, commit=True):
+        """Finish transaction: commit or discard all deferred files"""
+        while self.files:
+            f = self.files.popleft()
+            if commit:
+>               f.commit()
+                ^^^^^^^^
+E               AttributeError: 'GzipFile' object has no attribute 'commit'
+
+fsspec/transaction.py:44: AttributeError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_local.py::test_transaction_with_compression
+1 failed, 1 passed, 159 deselected in 1.33s
+
+pytest rc=1
+ 4) == b"abcd"
+        assert cacher._fetch(None, 4) == b"abcd"
+        assert cacher._fetch(2, 4) == b"cd"
+>       assert cacher._fetch(0, None) == string.ascii_letters.encode()
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+fsspec/tests/test_caches.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = 
+        <FirstChunkCache:
+            block size  :   4
+            block count :   0
+            file size   :   52
+            cache hits  :   3
+            cache misses:   1
+            total requested bytes: 4>
+        
+start = 0, end = None
+
+    def _fetch(self, start: int | None, end: int | None) -> bytes:
+        start = start or 0
+        if start > self.size:
+            logger.debug("FirstChunkCache: requested start > file size")
+            return b""
+    
+>       end = min(end, self.size)
+              ^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'int' and 'NoneType'
+
+fsspec/caching.py:307: TypeError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_caches.py::test_cache_getitem[first] - TypeError: '<...
+1 failed, 8 passed, 138 deselected in 1.15s
+
+pytest rc=1
+akedirs_with_url_ssh_0')
+protocol = 'ssh'
+
+    @pytest.mark.parametrize("protocol", ["sftp", "ssh"])
+    def test_makedirs_with_url(fake_client, tmp_path, protocol):
+        class LocalSFTP:
+            def stat(self, path):
+                return (tmp_path / path.lstrip("/")).stat()
+    
+            def mkdir(self, path, mode=0o777):
+                (tmp_path / path.lstrip("/")).mkdir(mode=mode)
+    
+        fs = fsspec.filesystem("sftp", host="host", skip_instance_cache=True)
+        fs.ftp = LocalSFTP()
+        url = f"{protocol}://host/parent/child"
+        fs.makedirs(url)
+>       assert (tmp_path / "parent/child").is_dir()
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = (PosixPath('/tmp/tb-candidate-home/pytest-of-nobody/pytest-7/test_makedirs_with_url_ssh_0') / 'parent/child').is_dir
+
+fsspec/implementations/tests/test_sftp.py:297: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_sftp.py::test_makedirs_with_url[sftp]
+FAILED fsspec/implementations/tests/test_sftp.py::test_makedirs_with_url[ssh]
+2 failed, 2 skipped, 11 deselected in 1.16s
+
+pytest rc=1
+   <BackgroundBlockCache:
+            block size  :   5
+            block count :   20
+            file size   :   100
+            cache hits  :   1
+            cache misses:   3
+            total requested bytes: 15>
+        
+start = 0, end = 10
+
+    def _fetch(self, start: int | None, end: int | None) -> bytes:
+        if start is None:
+            start = 0
+        if end is None:
+            end = self.size
+        if start >= self.size or start >= end:
+            return b""
+    
+        # byte position -> block numbers
+        start_block_number = start // self.blocksize
+        end_block_number = end // self.blocksize
+    
+        fetch_future_block_number = None
+        fetch_future = None
+>       with self._fetch_future_lock:
+             ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'BackgroundBlockCache' object has no attribute '_fetch_future_lock'
+
+fsspec/caching.py:845: AttributeError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_caches.py::test_cache_pickleable[blockcache] - Attri...
+FAILED fsspec/tests/test_caches.py::test_cache_pickleable[background] - Attri...
+2 failed, 7 passed, 138 deselected in 1.24s
+
+pytest rc=1
+ object at 0x7eda90f6d130>
+error_code = 'IO_ERROR'
+
+    @pytest.mark.parametrize(
+        "error_code", ["PERMISSION_DENIED", "INTERNAL_ERROR", "IO_ERROR"]
+    )
+    def test_makedirs_preserves_status_error(fs, monkeypatch, error_code):
+        get = Mock(return_value=response(error_code))
+        post = Mock(return_value=response())
+        monkeypatch.setattr(fs.session, "get", get)
+        monkeypatch.setattr(fs.session, "post", post)
+        fs.dircache["/parent"] = []
+    
+>       with pytest.raises(DatabricksException, match=error_code) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'fsspec.implementations.dbfs.DatabricksException'>
+
+fsspec/implementations/tests/test_dbfs_unit.py:44: Failed
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_makedirs_preserves_status_error[PERMISSION_DENIED]
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_makedirs_preserves_status_error[INTERNAL_ERROR]
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_makedirs_preserves_status_error[IO_ERROR]
+3 failed, 3 passed in 1.07s
+
+pytest rc=1
+)
+        if isinstance(urlpath, (list, tuple, set)):
+            pchains = [
+                _un_chain(stringify_path(u), storage_options or {})[0] for u in urlpath
+            ]
+            if len({pc[1] for pc in pchains}) > 1:
+>               raise ValueError("Protocol mismatch getting fs from %s", urlpath)
+E               ValueError: ('Protocol mismatch getting fs from %s', ['memory://a', 'file:///b'])
+
+fsspec/core.py:690: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_get_fs_token_paths_protocol_mismatch():
+>       with pytest.raises(ValueError, match=r"from \['memory://a', 'file:///b'\]$"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: "from \\['memory://a', 'file:///b'\\]$"
+E         Actual message: "('Protocol mismatch getting fs from %s', ['memory://a', 'file:///b'])"
+
+fsspec/tests/test_core.py:86: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_core.py::test_get_fs_token_paths_protocol_mismatch
+1 failed, 5 passed, 53 deselected in 1.05s
+
+pytest rc=1
+     {"foo": {"name": f"{PATH}/root/foo", "type": "directory"}},
+                    {"baz": {"name": f"{PATH}/root/baz", "type": "file"}},
+                )
+            ]
+        )
+    
+>       assert list(dirfs.walk("root", detail=True)) == [
+            (
+                "root",
+                {"foo": {"name": "root/foo", "type": "directory"}},
+                {"baz": {"name": "root/baz", "type": "file"}},
+            )
+        ]
+E       AssertionError: assert [('root', {'f...e': 'file'}})] == [('root', {'f...e': 'file'}})]
+E         
+E         At index 0 diff: ('root', {'foo': {'name': 'path/to/dir/root/foo', 'type': 'directory'}}, {'baz': {'name': 'path/to/dir/root/baz', 'type': 'file'}}) != ('root', {'foo': {'name': 'root/foo', 'type': 'directory'}}, {'baz': {'name': 'root/baz', 'type': 'file'}})
+E         Use -v to get more diff
+
+fsspec/implementations/tests/test_dirfs.py:403: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_dirfs.py::test_walk_detail[sync] - A...
+FAILED fsspec/implementations/tests/test_dirfs.py::test_walk_detail[async] - ...
+2 failed, 2 passed, 133 deselected in 1.13s
+
+pytest rc=1
+o\n-none] - Ass...
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[hello\n-bytes] - As...
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[hello\n-readahead]
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[\n\n-none] - Assert...
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[\n\n-bytes] - Asser...
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[\n\n-readahead] - A...
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[hello\nworld-none]
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[hello\nworld-bytes]
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[hello\nworld-readahead]
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[hello\r\nworld\r\n-none]
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[hello\r\nworld\r\n-bytes]
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[hello\r\nworld\r\n-readahead]
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[a\rb-none] - Assert...
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[a\rb-bytes] - Asser...
+FAILED fsspec/tests/test_spec.py::test_buffered_readlines[a\rb-readahead] - A...
+21 failed, 3 passed, 231 deselected in 2.36s
+
+pytest rc=1
+"parent/", "/parent/"])
+    @pytest.mark.parametrize("exists", [False, True])
+    @pytest.mark.parametrize("target", ["target", "target/"])
+    def test_other_paths_directory_nesting(prefix, exists, target):
+        source = prefix + "src"
+        paths = [source, source + "/file", source + "/nested/other"]
+        root = "target/src" if exists else "target"
+        expected = [root, root + "/file", root + "/nested/other"]
+    
+>       assert other_paths(paths, target, exists=exists) == expected
+E       AssertionError: assert ['target', 't...nested/other'] == ['target/src'...nested/other']
+E         
+E         At index 0 diff: 'target' != 'target/src'
+E         Use -v to get more diff
+
+fsspec/tests/test_utils.py:328: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_spec.py::test_get_top_level_directory[-True] - Asser...
+FAILED fsspec/tests/test_utils.py::test_other_paths[paths2-/path2-True-expected2]
+FAILED fsspec/tests/test_utils.py::test_other_paths_directory_nesting[target-True-]
+FAILED fsspec/tests/test_utils.py::test_other_paths_directory_nesting[target/-True-]
+4 failed, 39 passed, 286 deselected in 1.55s
+
+pytest rc=1
+a_is_the_decoded_length():
+        # an inline reference is stored in an encoded form ("base64:" or text),
+        # so its size is the length cat() returns, not the length of the encoding
+        binary = b"\x00\xff not utf-8 decodable"
+        refs = {
+            "a": "base64:" + base64.b64encode(binary).decode(),
+            "b": b"base64:" + base64.b64encode(binary),
+            "c": binary,
+            "d": "héllo",
+        }
+        fs = fsspec.filesystem("reference", fo=refs)
+        assert fs.cat("a") == binary
+>       assert fs.size("a") == len(binary)
+E       AssertionError: assert 39 == 22
+E        +  where 39 = <function AsyncFileSystem._size at 0x767fc779c220>('a')
+E        +    where <function AsyncFileSystem._size at 0x767fc779c220> = <fsspec.implementations.reference.ReferenceFileSystem object at 0x767fc777dbd0>.size
+E        +  and   22 = len(b'\x00\xff not utf-8 decodable')
+
+fsspec/implementations/tests/test_reference.py:176: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_reference.py::test_size_of_inline_data_is_the_decoded_length
+1 failed, 1 passed, 33 deselected in 1.89s
+
+pytest rc=1
+test_chmod_strips_protocol0')
+
+    @pytest.mark.skipif(WIN, reason="Windows only toggles the read-only flag")
+    def test_chmod_strips_protocol(tmpdir):
+        fs = LocalFileSystem()
+        path = make_path_posix(os.path.join(str(tmpdir), "afile"))
+        fs.touch(path)
+    
+>       fs.chmod(f"file://{path}", 0o600)
+
+fsspec/implementations/tests/test_local.py:843: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fsspec.implementations.local.LocalFileSystem object at 0x78bf33ce2210>
+path = 'file:///tmp/tb-candidate-home/pytest-of-nobody/pytest-9/test_chmod_strips_protocol0/afile'
+mode = 384
+
+    def chmod(self, path, mode):
+        path = stringify_path(path)
+>       return os.chmod(path, mode)
+               ^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'file:///tmp/tb-candidate-home/pytest-of-nobody/pytest-9/test_chmod_strips_protocol0/afile'
+
+fsspec/implementations/local.py:300: FileNotFoundError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_local.py::test_chmod_strips_protocol
+1 failed, 1 passed, 159 deselected in 1.30s
+
+pytest rc=1
+, **cache_options
+            )
+E           TypeError: ReadAheadCache.__init__() got an unexpected keyword argument 'trim'
+
+fsspec/spec.py:1927: TypeError
+---------------------------- Captured stderr setup -----------------------------
+[I 2026-12-25 09:30:02] concurrency model: async
+[I 2026-12-25 09:30:02] masquerade (NAT) address: None
+[I 2026-12-25 09:30:02] passive ports: None
+[I 2026-12-25 09:30:02] >>> starting FTP server on 0.0.0.0:2121, pid=1282 <<<
+----------------------------- Captured stderr call -----------------------------
+[I 2026-12-25 09:30:03] 127.0.0.1:38574-[] FTP session opened (connect)
+[I 2026-12-25 09:30:03] 127.0.0.1:38574-[user] USER 'user' logged in.
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_ftp.py::test_open_cache_type[none]
+FAILED fsspec/implementations/tests/test_ftp.py::test_open_cache_type[all] - ...
+FAILED fsspec/implementations/tests/test_ftp.py::test_open_cache_type[bytes]
+FAILED fsspec/implementations/tests/test_ftp.py::test_open_cache_type[mmap]
+FAILED fsspec/implementations/tests/test_ftp.py::test_open_cache_options - Ty...
+5 failed, 3 passed, 19 deselected in 9.22s
+
+pytest rc=1
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________________ test_infer_ipv6_host _____________________________
+
+    def test_infer_ipv6_host():
+        # The address itself contains colons, so only a colon after the closing
+        # bracket separates the port.
+        out = infer_storage_options("hdfs://[::1]/mnt/test.csv")
+>       assert out["host"] == "[::1]"
+E       AssertionError: assert '[:' == '[::1]'
+E         
+E         - [::1]
+E         + [:
+
+fsspec/tests/test_utils.py:230: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_utils.py::test_infer_ipv6_host - AssertionError: ass...
+1 failed, 1 passed, 72 deselected in 1.08s
+
+pytest rc=1
+f' != 'my file.pdf'
+E         Use -v to get more diff
+
+fsspec/implementations/tests/test_ftp.py:295: AssertionError
+________________ test_mlsd2_parses_symlink_name_without_target _________________
+
+    def test_mlsd2_parses_symlink_name_without_target():
+        # `ls -l` formats symlinks as "<name> -> <target>". Only the link's own
+        # name should be returned; the previous parser took split_line[-1] and so
+        # returned the target instead of the name.
+        ftp = _FakeDirFTP(
+            ["lrwxrwxrwx 1 owner group 10 Jan 12 07:08 link name -> some/target"]
+        )
+        out = _mlsd2(ftp, "/data")
+        assert len(out) == 1
+        name, info = out[0]
+>       assert name == "link name"
+E       AssertionError: assert 'some/target' == 'link name'
+E         
+E         - link name
+E         + some/target
+
+fsspec/implementations/tests/test_ftp.py:316: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_ftp.py::test_mlsd2_parses_filename_with_spaces
+FAILED fsspec/implementations/tests/test_ftp.py::test_mlsd2_parses_symlink_name_without_target
+2 failed, 3 passed, 19 deselected in 2.13s
+
+pytest rc=1
+doopFileSystem(skip_instance_cache=True).fsid
+            == HadoopFileSystem(host="default", port=0, skip_instance_cache=True).fsid
+        )
+
+fsspec/implementations/tests/test_arrow.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/functools.py:1025: in __get__
+    val = self.func(instance)
+          ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fsspec.implementations.arrow.HadoopFileSystem object at 0x771bb5355350>
+
+    @cached_property
+    def fsid(self):
+>       return "hdfs_" + tokenize(self.fs.host, self.fs.port)
+                                  ^^^^^^^^^^^^
+E       AttributeError: 'pyarrow._fs.LocalFileSystem' object has no attribute 'host'
+
+fsspec/implementations/arrow.py:63: AttributeError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_arrow.py::test_hadoop_fsid[default-0]
+FAILED fsspec/implementations/tests/test_arrow.py::test_hadoop_fsid[namenode-8020]
+FAILED fsspec/implementations/tests/test_arrow.py::test_hadoop_fsid_default_endpoint
+3 failed, 41 deselected in 1.15s
+
+pytest rc=1
+lf = <fsspec.implementations.local.LocalFileSystem object at 0x7a5e5265e150>
+path1 = 'local:///tmp/tb-candidate-home/pytest-of-nobody/pytest-12/test_get_file_source_paths__x07/source data %20.bin'
+path2 = <_io.BytesIO object at 0x7a5e529149f0>, callback = None, kwargs = {}
+
+    def get_file(self, path1, path2, callback=None, **kwargs):
+        if isfilelike(path2):
+>           with open(path1, "rb") as f:
+                 ^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: 'local:///tmp/tb-candidate-home/pytest-of-nobody/pytest-12/test_get_file_source_paths__x07/source data %20.bin'
+
+fsspec/implementations/local.py:154: FileNotFoundError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_local.py::test_get_file_source_paths[-True-file]
+FAILED fsspec/implementations/tests/test_local.py::test_get_file_source_paths[-True-local]
+FAILED fsspec/implementations/tests/test_local.py::test_get_file_source_paths[\x00binary\xff\n-True-file]
+FAILED fsspec/implementations/tests/test_local.py::test_get_file_source_paths[\x00binary\xff\n-True-local]
+4 failed, 13 passed, 159 deselected in 1.47s
+
+pytest rc=1
+D fsspec/implementations/tests/test_local.py::test_pathlike_nonrecursive_directory_is_not_copied[Path-put]
+FAILED fsspec/implementations/tests/test_local.py::test_pathlike_nonrecursive_directory_is_not_copied[_SourcePathLike-copy]
+FAILED fsspec/implementations/tests/test_local.py::test_pathlike_nonrecursive_directory_is_not_copied[_SourcePathLike-get]
+FAILED fsspec/implementations/tests/test_local.py::test_pathlike_nonrecursive_directory_is_not_copied[_SourcePathLike-put]
+FAILED fsspec/implementations/tests/test_local.py::test_pathlike_source_file_glob_and_pairs[file-Path-copy]
+FAILED fsspec/implementations/tests/test_local.py::test_pathlike_source_file_glob_and_pairs[file-Path-get]
+FAILED fsspec/implementations/tests/test_local.py::test_pathlike_source_file_glob_and_pairs[file-Path-put]
+FAILED fsspec/implementations/tests/test_local.py::test_pathlike_source_file_glob_and_pairs[file-_SourcePathLike-copy]
+FAILED fsspec/implementations/tests/test_local.py::test_pathlike_source_file_glob_and_pairs[file-_SourcePathLike-get]
+FAILED fsspec/implementations/tests/test_local.py::test_pathlike_source_file_glob_and_pairs[file-_SourcePathLike-put]
+24 failed, 40 passed, 159 deselected in 2.29s
+
+pytest rc=1
+c/sub/deeper/low.txt") == b"low"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+fsspec/implementations/tests/test_memory.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fsspec/spec.py:920: in cat
+    return self.cat_file(paths[0], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fsspec.implementations.memory.MemoryFileSystem object at 0x7310e5eda0d0>
+path = '/src/sub/deeper/low.txt', start = None, end = None, kwargs = {}
+
+    def cat_file(self, path, start=None, end=None, **kwargs):
+        logger.debug("cat: %s", path)
+        path = self._strip_protocol(path)
+        try:
+            return bytes(self.store[path].getbuffer()[start:end])
+        except KeyError as e:
+>           raise FileNotFoundError(path) from e
+E           FileNotFoundError: /src/sub/deeper/low.txt
+
+fsspec/implementations/memory.py:232: FileNotFoundError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_memory.py::test_mv_recursive_maxdepth_keeps_deeper_files
+1 failed, 1 passed, 29 deselected in 1.11s
+
+pytest rc=1
+                                          [100%]
+=================================== FAILURES ===================================
+____________________ test_chmod_sends_octal_permission[int] ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a00e39782b0>
+mode = 493
+
+    @pytest.mark.parametrize("mode", [0o755, "755"], ids=["int", "str"])
+    def test_chmod_sends_octal_permission(monkeypatch, mode):
+        fs = WebHDFS("localhost", skip_instance_cache=True)
+        sent = {}
+    
+        def request(method, url, params, **kwargs):
+            sent.update(params)
+            response = requests.Response()
+            response.status_code = 200
+            return response
+    
+        monkeypatch.setattr(fs.session, "request", request)
+        fs.chmod("/user/testuser/file", mode)
+>       assert sent["permission"] == "755"
+E       AssertionError: assert 493 == '755'
+
+fsspec/implementations/tests/test_webhdfs.py:311: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_webhdfs.py::test_chmod_sends_octal_permission[int]
+1 failed, 1 passed, 1 skipped, 15 deselected in 1.06s
+
+pytest rc=1
+ anchor used to make the link regex
+        # backtrack cubically, so listing this page took about a minute
+        from fsspec.tests.conftest import HTTPTestHandler
+    
+        body = b"<a" + b" " * 1500 + b'x><a href="/slow/file">file</a>'
+        HTTPTestHandler.dynamic_files["/slow"] = body
+        h = fsspec.filesystem("http", skip_instance_cache=True)
+        start = time.monotonic()
+        out = h.ls(server.address + "/slow", detail=False)
+>       assert time.monotonic() - start < 10
+E       assert (6156296.446469708 - 6156273.973699404) < 10
+E        +  where 6156296.446469708 = <built-in function monotonic>()
+E        +    where <built-in function monotonic> = time.monotonic
+
+fsspec/implementations/tests/test_http_sync.py:37: AssertionError
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [25/Dec/2026 09:30:56] "GET /slow HTTP/1.1" 200 -
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_http.py::test_list_pathological_listing
+FAILED fsspec/implementations/tests/test_http_sync.py::test_list_pathological_listing
+2 failed, 16 passed, 84 deselected in 48.15s
+
+pytest rc=1
+calls.append((path, mode))
+                (tmp_path / path.lstrip("/")).mkdir(mode=mode)
+    
+        if not create_parents:
+            (tmp_path / "parent").mkdir()
+        fs = fsspec.filesystem("sftp", host="host", skip_instance_cache=True)
+        fs.ftp = LocalSFTP()
+        kwargs = {} if mode is None else {"mode": mode}
+        fs.mkdir("parent/child", create_parents=create_parents, **kwargs)
+    
+        expected_mode = 0o777 if mode is None else mode
+        expected_paths = ["parent", "parent/child"] if create_parents else ["parent/child"]
+>       assert calls == [(path, expected_mode) for path in expected_paths]
+E       AssertionError: assert [('parent', 5.../child', 511)] == [('parent', 4.../child', 488)]
+E         
+E         At index 0 diff: ('parent', 511) != ('parent', 488)
+E         Use -v to get more diff
+
+fsspec/implementations/tests/test_sftp.py:307: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_sftp.py::test_mkdir_permissions[448-True]
+FAILED fsspec/implementations/tests/test_sftp.py::test_mkdir_permissions[488-True]
+2 failed, 4 passed, 2 skipped, 11 deselected in 1.22s
+
+pytest rc=1
+fs.info(subdir2)["type"] == "directory"
+    
+        assert not fs.info(subdir0)["islink"]
+        assert fs.info(subdir1)["islink"]
+        assert fs.info(subdir2)["islink"]
+    
+>       fs.rm(subdir1)
+
+fsspec/implementations/tests/test_local.py:836: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fsspec.implementations.local.LocalFileSystem object at 0x70b6b6ad92b0>
+path = ['/tmp/tb-candidate-home/pytest-of-nobody/pytest-15/test_linked_directories0/link1']
+recursive = False, maxdepth = None
+
+    def rm(self, path, recursive=False, maxdepth=None):
+        if not isinstance(path, list):
+            path = [path]
+    
+        for p in path:
+            p = self._strip_protocol(p)
+            if self.isdir(p):
+                if not recursive:
+>                   raise ValueError("Cannot delete directory, set recursive=True")
+E                   ValueError: Cannot delete directory, set recursive=True
+
+fsspec/implementations/local.py:199: ValueError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_local.py::test_linked_directories - ...
+1 failed, 159 deselected in 1.28s
+
+pytest rc=1
+/0',), kwargs = {}
+loop0 = <_UnixSelectorEventLoop running=True closed=False debug=False>
+
+    def sync(loop, func, *args, timeout=None, **kwargs):
+        """
+        Make loop run coroutine until it returns. Runs in other thread
+    
+        Examples
+        --------
+        >>> fsspec.asyn.sync(fsspec.asyn.get_loop(), func, *args,
+                             timeout=timeout, **kwargs)
+        """
+        timeout = timeout if timeout else None  # convert 0 or 0.0 to None
+        # NB: if the loop is not running *yet*, it is OK to submit work
+        # and we will wait for it
+        if loop is None or loop.is_closed():
+            raise RuntimeError("Loop is not running")
+        try:
+            loop0 = asyncio.events.get_running_loop()
+            if loop0 is loop:
+>               raise NotImplementedError("Calling sync() from within a running loop")
+E               NotImplementedError: Calling sync() from within a running loop
+
+fsspec/asyn.py:80: NotImplementedError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_reference.py::test_size_of_whole_file_reference
+1 failed, 1 passed, 33 deselected in 1.91s
+
+pytest rc=1
+       """
+        A read that begins outside every known byte range cannot be served: there
+        are no bytes to return and, per the ``strict`` docstring, such a read is
+        not zero padded either, so it must raise instead of quietly handing back
+        bytes from the wrong offsets.
+        """
+        parts = {
+            (10, 20): b"1" * 10,
+            (20, 30): b"2" * 10,
+        }
+        c = caches["parts"](None, None, 100, parts, strict=strict)
+        assert c.data == {(10, 30): b"1" * 10 + b"2" * 10}  # got consolidated
+    
+        # these used to be answered with bytes taken from the wrong offsets
+        for start, stop in [(5, 15), (5, 25), (9, 11)]:
+            hits = c.hit_count
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+fsspec/tests/test_caches.py:289: Failed
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_caches.py::test_known_parts_read_beginning_outside_a_part[True]
+FAILED fsspec/tests/test_caches.py::test_known_parts_read_beginning_outside_a_part[False]
+2 failed, 4 passed, 143 deselected in 1.13s
+
+pytest rc=1
+eadonly[readonly-numpy-0-readinto-none]
+FAILED fsspec/tests/test_spec.py::test_buffered_readinto_readonly[readonly-numpy-0-readinto-bytes]
+FAILED fsspec/tests/test_spec.py::test_buffered_readinto_readonly[readonly-numpy-0-readinto-readahead]
+FAILED fsspec/tests/test_spec.py::test_buffered_readinto_readonly[readonly-numpy-0-readinto1-none]
+FAILED fsspec/tests/test_spec.py::test_buffered_readinto_readonly[readonly-numpy-0-readinto1-bytes]
+FAILED fsspec/tests/test_spec.py::test_buffered_readinto_readonly[readonly-numpy-0-readinto1-readahead]
+FAILED fsspec/tests/test_spec.py::test_buffered_readinto_readonly[readonly-numpy-13-readinto-none]
+FAILED fsspec/tests/test_spec.py::test_buffered_readinto_readonly[readonly-numpy-13-readinto-bytes]
+FAILED fsspec/tests/test_spec.py::test_buffered_readinto_readonly[readonly-numpy-13-readinto-readahead]
+FAILED fsspec/tests/test_spec.py::test_buffered_readinto_readonly[readonly-numpy-13-readinto1-none]
+FAILED fsspec/tests/test_spec.py::test_buffered_readinto_readonly[readonly-numpy-13-readinto1-bytes]
+FAILED fsspec/tests/test_spec.py::test_buffered_readinto_readonly[readonly-numpy-13-readinto1-readahead]
+36 failed, 15 passed, 233 deselected in 2.12s
+
+pytest rc=1
+th pytest.raises(FileNotFoundError):
+            getattr(fs, method)(
+                "memory://source",
+                destination.as_uri(),
+                tempdir=str(tempdir),
+                on_error="raise",
+            )
+    
+        assert not destination.exists()
+>       assert tempdir.is_dir()
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/tmp/tb-candidate-home/pytest-of-nobody/pytest-16/test_copy_preserves_tempdir_on3/staging').is_dir
+
+fsspec/tests/test_generic.py:118: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_generic.py::test_copy_preserves_tempdir[copy] - Asse...
+FAILED fsspec/tests/test_generic.py::test_copy_preserves_tempdir[cp_file] - A...
+FAILED fsspec/tests/test_generic.py::test_copy_preserves_tempdir_on_error[True-copy]
+FAILED fsspec/tests/test_generic.py::test_copy_preserves_tempdir_on_error[True-cp_file]
+FAILED fsspec/tests/test_generic.py::test_copy_preserves_tempdir_on_error[False-copy]
+FAILED fsspec/tests/test_generic.py::test_copy_preserves_tempdir_on_error[False-cp_file]
+6 failed, 1 passed, 6 deselected in 1.68s
+
+pytest rc=1
+elf._func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = 
+        <BackgroundBlockCache:
+            block size  :   5
+            block count :   11
+            file size   :   52
+            cache hits  :   0
+            cache misses:   12
+            total requested bytes: 60>
+        
+block_number = 12, log_info = 'sync'
+
+    def _fetch_block(self, block_number: int, log_info: str = "sync") -> bytes:
+        """
+        Fetch the block of data for `block_number`.
+        """
+        if block_number > self.nblocks:
+>           raise ValueError(
+                f"'block_number={block_number}' is greater than "
+                f"the number of blocks ({self.nblocks})"
+            )
+E           ValueError: 'block_number=12' is greater than the number of blocks (11)
+
+fsspec/caching.py:912: ValueError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_caches.py::test_cache_fetch_past_end_of_file[blockcache]
+FAILED fsspec/tests/test_caches.py::test_cache_fetch_past_end_of_file[background]
+2 failed, 16 passed, 138 deselected in 1.24s
+
+pytest rc=1
+nge(partial_responses)]
+            + [response()]
+        )
+        monkeypatch.setattr(fs.session, "post", post)
+        fs.dircache["/parent"] = [{"name": "/parent/directory", "type": "directory"}]
+    
+>       assert fs.rm("/parent/directory", recursive=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+fsspec/implementations/tests/test_dbfs_unit.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fsspec/implementations/dbfs.py:198: in rm
+    self.rm(path=path, recursive=recursive)
+fsspec/implementations/dbfs.py:198: in rm
+    self.rm(path=path, recursive=recursive)
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals & position)
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_rm_partial_delete_completes_and_invalidates_cache[1]
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_rm_partial_delete_completes_and_invalidates_cache[2]
+FAILED fsspec/implementations/tests/test_dbfs_unit.py::test_rm_partial_delete_completes_and_invalidates_cache[1100]
+3 failed, 5 passed in 310.08s (0:05:10)
+
+pytest rc=1
+@pytest.mark.parametrize("protocol", ["", "github://"])
+    @pytest.mark.parametrize("detail", [False, True])
+    def test_ls_file(github_tree, path, protocol, detail):
+        for _ in range(2):
+            entries = github_tree.ls(protocol + path, detail=detail)
+            if detail:
+                assert [entry["name"] for entry in entries] == [path]
+                assert entries[0]["type"] == "file"
+                assert entries[0]["size"] == (12 if path == "README.md" else 8)
+            else:
+>               assert entries == [path]
+E               AssertionError: assert 'data/notes.txt' == ['data/notes.txt']
+
+fsspec/implementations/tests/test_github_listing.py:61: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_github_listing.py::test_ls_file[False--README.md]
+FAILED fsspec/implementations/tests/test_github_listing.py::test_ls_file[False--data/notes.txt]
+FAILED fsspec/implementations/tests/test_github_listing.py::test_ls_file[False-github://-README.md]
+FAILED fsspec/implementations/tests/test_github_listing.py::test_ls_file[False-github://-data/notes.txt]
+4 failed, 7 passed in 1.27s
+
+pytest rc=1
+rt exc.value.__traceback__ is not None
+            else:
+                fs.get_file(server.realfile, output, chunk_size=5, callback=callback)
+    
+            if caller_owned:
+                assert opened == []
+                assert not output.closed
+                assert output.getvalue() == (data[:5] if callback_fails else data)
+            else:
+                assert len(opened) == 1
+>               assert opened[0].closed
+E               AssertionError: assert False
+E                +  where False = <_io.BufferedWriter name='/tmp/tb-candidate-home/pytest-of-nobody/pytest-17/test_get_file_closes_only_owne2/download'>.closed
+
+fsspec/implementations/tests/test_http_sync.py:386: AssertionError
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [25/Dec/2026 09:37:06] "GET /index/realfile HTTP/1.1" 200 -
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_http_sync.py::test_get_file_closes_only_owned_output[False-False]
+FAILED fsspec/implementations/tests/test_http_sync.py::test_get_file_closes_only_owned_output[True-False]
+2 failed, 4 passed, 38 deselected in 1.88s
+
+pytest rc=1
+path, "rb", **kwargs) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fsspec/spec.py:1352: in open
+    f = self._open(
+fsspec/implementations/local.py:214: in _open
+    return LocalFileOpener(path, mode, fs=self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fsspec/implementations/local.py:391: in __init__
+    self._open()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fsspec.implementations.local.LocalFileOpener object at 0x7194b47a9d20>
+
+    def _open(self):
+        if self.f is None or self.f.closed:
+            if self.autocommit or "w" not in self.mode:
+>               self.f = open(self.path, mode=self.mode)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tb-candidate-home/pytest-of-nobody/pytest-18/test_rm_recursive_maxdepth_kee0/src/sub/deeper/low.txt'
+
+fsspec/implementations/local.py:396: FileNotFoundError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_local.py::test_rm_recursive_maxdepth_keeps_deeper_files
+1 failed, 1 passed, 159 deselected in 1.40s
+
+pytest rc=1
+          f.writelines([b"d", None])
+    
+        assert m.cat_file("file") == b"abcd"
+>       assert m.modified("file") > original
+E       AssertionError: assert datetime.datetime(2000, 1, 1, 0, 0, tzinfo=datetime.timezone.utc) > datetime.datetime(2000, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)
+E        +  where datetime.datetime(2000, 1, 1, 0, 0, tzinfo=datetime.timezone.utc) = modified('file')
+E        +    where modified = <fsspec.implementations.memory.MemoryFileSystem object at 0x7fc6e1bfed70>.modified
+
+fsspec/implementations/tests/test_memory.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_memory.py::test_modified_after_write[ab-write-args0-abcdef]
+FAILED fsspec/implementations/tests/test_memory.py::test_modified_after_write[r+b-write-args1-XYc]
+FAILED fsspec/implementations/tests/test_memory.py::test_modified_after_write[ab-writelines-args2-abcdef]
+FAILED fsspec/implementations/tests/test_memory.py::test_modified_after_write[r+b-truncate-args3-ab]
+FAILED fsspec/implementations/tests/test_memory.py::test_modified_after_partial_writelines
+5 failed, 1 passed, 30 deselected in 1.09s
+
+pytest rc=1
+>       assert mapper.pop("missing", default) is default
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+fsspec/tests/test_mapping.py:238: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fsspec/mapping.py:164: in pop
+    result = self.__getitem__(key, default)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fsspec.mapping.FSMap object at 0x78727fe68190>, key = 'missing'
+default = None
+
+    def __getitem__(self, key, default=None):
+        """Retrieve data"""
+        k = self._key_to_str(key)
+        try:
+            result = self.fs.cat(k)
+        except self.missing_exceptions as exc:
+            if default is not None:
+                return default
+>           raise KeyError(key) from exc
+E           KeyError: 'missing'
+
+fsspec/mapping.py:159: KeyError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_mapping.py::test_pop_missing_key_returns_explicit_default[None-memory]
+FAILED fsspec/tests/test_mapping.py::test_pop_missing_key_returns_explicit_default[None-file]
+2 failed, 13 passed, 16 deselected in 1.16s
+
+pytest rc=1
+ons/tests/test_memory.py:156: Failed
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_memory.py::test_copy_rejects_file_parent[/parent/child-cp_file]
+FAILED fsspec/implementations/tests/test_memory.py::test_copy_rejects_file_parent[/parent/child-copy]
+FAILED fsspec/implementations/tests/test_memory.py::test_copy_rejects_file_parent[/parent/child-mv]
+FAILED fsspec/implementations/tests/test_memory.py::test_copy_rejects_file_parent[memory://parent/sub/child-cp_file]
+FAILED fsspec/implementations/tests/test_memory.py::test_copy_rejects_file_parent[memory://parent/sub/child-copy]
+FAILED fsspec/implementations/tests/test_memory.py::test_copy_rejects_file_parent[memory://parent/sub/child-mv]
+FAILED fsspec/implementations/tests/test_memory.py::test_cp_file_rejects_directory_destination[False]
+FAILED fsspec/implementations/tests/test_memory.py::test_cp_file_rejects_directory_destination[True]
+FAILED fsspec/implementations/tests/test_memory.py::test_cp_directory_rejects_file_parent
+FAILED fsspec/implementations/tests/test_memory.py::test_cp_directory_rejects_file_destination
+10 failed, 4 passed, 29 deselected in 1.13s
+
+pytest rc=1
+amename.txt']
+E         
+E         Right contains one more item: 'dir2startwithsamename.txt'
+E         Use -v to get more diff
+
+fsspec/implementations/tests/test_zip.py:496: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_zip.py::test_pipe_file_normalizes_path[/]
+FAILED fsspec/implementations/tests/test_zip.py::test_pipe_file_normalizes_path[zip://]
+FAILED fsspec/implementations/tests/test_zip.py::test_pipe_file_normalizes_path[zip:///]
+FAILED fsspec/implementations/tests/test_zip.py::test_find_returns_expected_result_path_set[False-zip://]
+FAILED fsspec/implementations/tests/test_zip.py::test_find_returns_expected_result_path_set[False-zip:///]
+FAILED fsspec/implementations/tests/test_zip.py::test_find_returns_expected_result_path_set[True-zip://]
+FAILED fsspec/implementations/tests/test_zip.py::test_find_returns_expected_result_path_set[True-zip:///]
+FAILED fsspec/implementations/tests/test_zip.py::test_find_should_return_file_if_exact_match[zip://]
+FAILED fsspec/implementations/tests/test_zip.py::test_find_should_return_file_if_exact_match[zip:///]
+9 failed, 7 passed, 18 deselected in 1.17s
+
+pytest rc=1
+      other = b"other test data"
+        m.pipe("/b", other)
+    
+        fs = fsspec.filesystem(
+            "reference",
+            fo={
+                "c": ["memory://b"],
+                "d": ["memory://b", 4, 6],
+            },
+        )
+        assert fs.cat_file("c") == other
+        assert fs.cat_file("c", start=1) == other[1:]
+        assert fs.cat_file("c", start=-5) == other[-5:]
+        assert fs.cat_file("c", 1, -5) == other[1:-5]
+    
+        assert fs.cat_file("d") == other[4:10]
+        assert fs.cat_file("d", start=1) == other[4:10][1:]
+        assert fs.cat_file("d", start=-5) == other[4:10][-5:]
+        assert fs.cat_file("d", 1, -3) == other[4:10][1:-3]
+    
+        # Offsets beyond either end of the part stay inside it, as with slicing.
+>       assert fs.cat_file("d", start=2, end=100) == other[4:10][2:100]
+E       AssertionError: assert b'test data' == b'test'
+E         
+E         Use -v to get more diff
+
+fsspec/implementations/tests/test_reference.py:563: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_reference.py::test_cat_file_ranges
+1 failed, 33 deselected in 1.16s
+
+pytest rc=1
+, "type": "file", "size": 100},
+            {"name": "bucket/normal.txt", "type": "file", "size": 100},
+        )
+        fs = DummyTestFS(fs_content=fs_contents)
+>       paths = fs.expand_path("bucket/file*.txt", recursive=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+fsspec/tests/test_spec.py:1453: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fsspec/spec.py:1189: in expand_path
+    out = self.expand_path([path], recursive, maxdepth, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fsspec/spec.py:1204: in expand_path
+    self.expand_path(
+fsspec/spec.py:1204: in expand_path
+    self.expand_path(
+fsspec/spec.py:1204: in expand_path
+    self.expand_path(
+fsspec/spec.py:1204: in expand_path
+    self.expand_path(
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals & position)
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_async.py::test_expand_path_with_magic_input_async - ...
+FAILED fsspec/tests/test_spec.py::test_expand_path_with_magic_input - Recursi...
+2 failed, 4 passed, 247 deselected in 1.70s
+
+pytest rc=1
+rcache_negative_max_paths_retains_all_items():
+        dc = DirCache(max_paths=-1)
+    
+        for i in range(10):
+            dc[f"k{i}"] = i
+    
+        assert len(dc) == 10
+>       assert dc["k0"] == 0
+               ^^^^^^^^
+
+fsspec/tests/test_dircache.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fsspec.dircache.DirCache object at 0x7a18a2a3a490>, item = 'k0'
+
+    def __getitem__(self, item):
+        if self.listings_expiry_time is not None:
+            if self._times.get(item, 0) - time.time() < -self.listings_expiry_time:
+                del self._cache[item]
+        if self.max_paths:
+            self._q(item)
+>       return self._cache[item]  # maybe raises KeyError
+               ^^^^^^^^^^^^^^^^^
+E       KeyError: 'k0'
+
+fsspec/dircache.py:62: KeyError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_dircache.py::test_dircache_evicts_oldest_when_capacity_exceeded
+FAILED fsspec/tests/test_dircache.py::test_dircache_read_promotes_key_to_most_recent
+FAILED fsspec/tests/test_dircache.py::test_dircache_negative_max_paths_retains_all_items
+3 failed, 11 passed in 1.26s
+
+pytest rc=1
+a)
+                    tf.addfile(info, BytesIO(data))
+    
+        with open(temp_archive_file, "rb") as fd:
+            fs = TarFileSystem(fd)
+    
+            # The duplicate-slash member is discoverable with its slashes collapsed.
+>           assert fs.find("/") == [
+                "path/with/extra/slash/test.txt",
+                "regular/file.txt",
+            ]
+E           AssertionError: assert ['regular/file.txt'] == ['path/with/e...lar/file.txt']
+E             
+E             At index 0 diff: 'regular/file.txt' != 'path/with/extra/slash/test.txt'
+E             Right contains one more item: 'regular/file.txt'
+E             Use -v to get more diff
+
+fsspec/implementations/tests/test_tar.py:279: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_tar.py::test_ls_with_duplicate_slashes[tar]
+FAILED fsspec/implementations/tests/test_tar.py::test_ls_with_duplicate_slashes[tar-gz]
+FAILED fsspec/implementations/tests/test_tar.py::test_ls_with_duplicate_slashes[tar-bz2]
+FAILED fsspec/implementations/tests/test_tar.py::test_ls_with_duplicate_slashes[tar-xz]
+4 failed, 4 passed, 21 deselected in 1.11s
+
+pytest rc=1
+s.cat([*fs.references, "unknown"], on_error="omit") == {
+            "inline": b"inline data",
+            "whole": b"0123456789",
+            "range": b"123",
+        }
+E       AssertionError: assert {'inline': b'...: b'123', ...} == {'inline': b'...b'0123456789'}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Left contains 2 more items:
+E         {'missing_range': FileNotFoundError('/missing'),
+E          'missing_whole': FileNotFoundError('/missing')}
+E         Use -v to get more diff
+
+fsspec/implementations/tests/test_reference.py:676: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_reference.py::test_cat_omit_unreachable[missing-reference0]
+FAILED fsspec/implementations/tests/test_reference.py::test_cat_omit_unreachable[missing-reference1]
+FAILED fsspec/implementations/tests/test_reference.py::test_cat_omit_unreachable[path1-reference0]
+FAILED fsspec/implementations/tests/test_reference.py::test_cat_omit_unreachable[path1-reference1]
+FAILED fsspec/implementations/tests/test_reference.py::test_cat_omit_unreachable_mixed
+5 failed, 2 passed, 32 deselected in 1.39s
+
+pytest rc=1
+le", "memory://afile"])
+    @pytest.mark.parametrize("exist_ok", [False, True])
+    @pytest.mark.parametrize("method", ["makedirs", "mkdirs"])
+    def test_makedirs_existing_file(m, path, exist_ok, method):
+        m.pipe_file("/afile", b"payload")
+    
+>       with pytest.raises(FileExistsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'FileExistsError'>
+
+fsspec/implementations/tests/test_memory.py:164: Failed
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_memory.py::test_makedirs_existing_file[makedirs-True-afile]
+FAILED fsspec/implementations/tests/test_memory.py::test_makedirs_existing_file[makedirs-True-/afile]
+FAILED fsspec/implementations/tests/test_memory.py::test_makedirs_existing_file[makedirs-True-memory://afile]
+FAILED fsspec/implementations/tests/test_memory.py::test_makedirs_existing_file[mkdirs-True-afile]
+FAILED fsspec/implementations/tests/test_memory.py::test_makedirs_existing_file[mkdirs-True-/afile]
+FAILED fsspec/implementations/tests/test_memory.py::test_makedirs_existing_file[mkdirs-True-memory://afile]
+6 failed, 7 passed, 29 deselected in 1.09s
+
+pytest rc=1
+:34: AssertionError
+________________ test_arrow_file_reports_external_stream_close _________________
+
+tmp_path = PosixPath('/tmp/tb-candidate-home/pytest-of-nobody/pytest-23/test_arrow_file_reports_extern0')
+
+    def test_arrow_file_reports_external_stream_close(tmp_path):
+        path = tmp_path / "data"
+        path.write_bytes(b"data")
+        fs = ArrowFSWrapper(pyarrow_fs.LocalFileSystem())
+        with fs.open(str(path), "rb") as file:
+            file.stream.close()
+>           assert file.closed
+E           assert False
+E            +  where False = <fsspec.implementations.arrow.ArrowFile object at 0x7a68107fd930>.closed
+
+fsspec/implementations/tests/test_arrow.py:43: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_arrow.py::test_arrow_file_closed_state_follows_stream[rb]
+FAILED fsspec/implementations/tests/test_arrow.py::test_arrow_file_closed_state_follows_stream[wb]
+FAILED fsspec/implementations/tests/test_arrow.py::test_arrow_file_flushes_buffered_writes
+FAILED fsspec/implementations/tests/test_arrow.py::test_arrow_file_reports_external_stream_close
+4 failed, 41 deselected in 1.07s
+
+pytest rc=1
+:805: in cat_file
+    with self.open(path, "rb", **kwargs) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fsspec/spec.py:1352: in open
+    f = self._open(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Archive-like object TarFileSystem at 136122339215520>, path = '/b'
+mode = 'rb'
+kwargs = {'autocommit': True, 'block_size': None, 'cache_options': None}
+
+    def _open(self, path, mode="rb", **kwargs):
+        if mode != "rb":
+            raise ValueError("Read-only filesystem implementation")
+>       details, offset = self.index[path]
+                          ^^^^^^^^^^^^^^^^
+E       KeyError: '/b'
+
+fsspec/implementations/tar.py:121: KeyError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_archive.py::TestAnyArchive::test_leading_slash[tar]
+FAILED fsspec/implementations/tests/test_archive.py::TestAnyArchive::test_leading_slash[tar-gz]
+FAILED fsspec/implementations/tests/test_archive.py::TestAnyArchive::test_leading_slash[tar-bz2]
+FAILED fsspec/implementations/tests/test_archive.py::TestAnyArchive::test_leading_slash[tar-xz]
+4 failed, 2 passed, 102 deselected in 1.43s
+
+pytest rc=1
+ty_files(payloads):
+        pytest.importorskip("libarchive")
+        data = BytesIO()
+        with tarfile.open(fileobj=data, mode="w") as archive:
+            for payload in payloads:
+                member = tarfile.TarInfo("file")
+                member.size = len(payload)
+                archive.addfile(member, BytesIO(payload))
+        data.seek(0)
+        fs = fsspec.filesystem("libarchive", fo=data)
+        expected = payloads[-1]
+        assert fs.info("file")["size"] == len(expected)
+>       assert fs.cat_file("file") == expected
+E       AssertionError: assert b'first' == b'last'
+E         
+E         At index 0 diff: b'f' != b'l'
+E         Use -v to get more diff
+
+fsspec/implementations/tests/test_libarchive.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_libarchive.py::test_duplicate_members_with_empty_files[empty_first]
+FAILED fsspec/implementations/tests/test_libarchive.py::test_duplicate_members_with_empty_files[empty_last]
+FAILED fsspec/implementations/tests/test_libarchive.py::test_duplicate_members_with_empty_files[empty_middle]
+3 failed, 2 passed, 1 deselected in 1.06s
+
+pytest rc=1
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+______________________ test_serialize_no_password_nested _______________________
+
+    def test_serialize_no_password_nested():
+        fs = DummyTestFS(2, fs=DummyTestFS(1, password="admin"))
+    
+>       assert "password" not in fs.to_json(include_password=False)
+E       assert 'password' not in '{"cls": "fs...": "admin"}}'
+E         
+E         'password' is contained here:
+E           s": [1], "password": "admin"}}
+E         ?           ++++++++
+
+fsspec/tests/test_spec.py:1037: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_spec.py::test_serialize_no_password_nested - assert ...
+1 failed, 1 passed, 233 deselected in 1.27s
+
+pytest rc=1
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+__________________ test_cat_ranges_on_error_raise_propagates ___________________
+
+    def test_cat_ranges_on_error_raise_propagates():
+        # on_error="raise" must raise the first error instead of returning it inline.
+        fs = _CatRangesFS()
+>       with pytest.raises(FileNotFoundError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'FileNotFoundError'>
+
+fsspec/tests/test_async.py:272: Failed
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_async.py::test_cat_ranges_on_error_raise_propagates
+1 failed, 2 passed, 14 deselected in 1.01s
+
+pytest rc=1
+ange_server
+        assert len(server.encoded) > len(server.content)
+        fs = fsspec.filesystem("http")
+        with fs.open(server.url) as f:
+            assert f.size == len(server.content)
+            assert f.size < f.blocksize
+>           assert f.read() == server.content
+E           AssertionError: assert b'def main():...01\n    retur' == b'def main():...  return 42\n'
+E             
+E             Use -v to get more diff
+
+fsspec/implementations/tests/test_http.py:128: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_http.py::test_range_uses_identity_representation[HEAD-0]
+FAILED fsspec/implementations/tests/test_http.py::test_range_uses_identity_representation[HEAD-4096]
+FAILED fsspec/implementations/tests/test_http.py::test_range_uses_identity_representation[GET-0]
+FAILED fsspec/implementations/tests/test_http.py::test_range_uses_identity_representation[GET-4096]
+FAILED fsspec/implementations/tests/test_http.py::test_small_file_read_all_with_encoding[def main():\n    print("Hallo, R\xc3\xa4uber Hotzenplotz.")  # noqa: T201\n    return 42\n]
+5 failed, 11 passed, 60 deselected in 9.40s
+
+pytest rc=1
+>
+
+    def test_rm_list_with_missing_path_raises(m):
+        m.pipe("/present", b"data")
+>       with pytest.raises(FileNotFoundError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'FileNotFoundError'>
+
+fsspec/implementations/tests/test_memory.py:392: Failed
+_______________ test_mapper_delitem_missing_key_raises_keyerror ________________
+
+m = <fsspec.implementations.memory.MemoryFileSystem object at 0x7ce04b955a70>
+
+    def test_mapper_delitem_missing_key_raises_keyerror(m):
+        mapper = m.get_mapper("/mapper")
+        mapper["present"] = b"data"
+        del mapper["present"]
+>       with pytest.raises(KeyError):
+             ^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'KeyError'>
+
+fsspec/implementations/tests/test_memory.py:408: Failed
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_memory.py::test_rm_missing_path_raises
+FAILED fsspec/implementations/tests/test_memory.py::test_rm_list_with_missing_path_raises
+FAILED fsspec/implementations/tests/test_memory.py::test_mapper_delitem_missing_key_raises_keyerror
+3 failed, 2 passed, 29 deselected in 1.02s
+
+pytest rc=1
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_mv_recursive_propagates_cp_file_errors __________________
+
+m = <fsspec.implementations.memory.MemoryFileSystem object at 0x70c8611660d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70c8611316e0>
+
+    def test_mv_recursive_propagates_cp_file_errors(m, monkeypatch):
+        m.mkdir("src")
+        m.touch("src/file.txt")
+    
+        def failing_cp_file(path1, path2, **kwargs):
+            raise FileNotFoundError(path1)
+    
+        monkeypatch.setattr(m, "cp_file", failing_cp_file)
+    
+>       with pytest.raises(FileNotFoundError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'FileNotFoundError'>
+
+fsspec/implementations/tests/test_memory.py:124: Failed
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_memory.py::test_mv_recursive_propagates_cp_file_errors
+1 failed, 1 passed, 29 deselected in 1.00s
+
+pytest rc=1
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_discard_closes_file ___________________________
+
+tmp_path = PosixPath('/tmp/tb-candidate-home/pytest-of-nobody/pytest-24/test_discard_closes_file0')
+
+    def test_discard_closes_file(tmp_path):
+        stream = LocalFileOpener(tmp_path / "output", "wb", autocommit=False)
+        try:
+            stream.discard()
+>           assert stream.closed
+E           assert False
+E            +  where False = <fsspec.implementations.local.LocalFileOpener object at 0x71ba5cf2aaa0>.closed
+
+fsspec/implementations/tests/test_local.py:521: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_local.py::test_discard_closes_file
+1 failed, 1 passed, 159 deselected in 1.25s
+
+pytest rc=1
+ at 0x70d1cb4fac10>
+path = '/tmp/tb-candidate-home/pytest-of-nobody/pytest-25/test_check_preserves_contents_3/mapping/a'
+mode = 'wb', block_size = None, autocommit = True, cache_options = None
+kwargs = {}
+
+    def _open(
+        self,
+        path,
+        mode="rb",
+        block_size=None,
+        autocommit=True,
+        cache_options=None,
+        **kwargs,
+    ):
+        path = self._strip_protocol(path)
+        if "x" in mode and self.exists(path):
+            raise FileExistsError
+        if path in self.pseudo_dirs:
+>           raise IsADirectoryError(path)
+E           IsADirectoryError: /tmp/tb-candidate-home/pytest-of-nobody/pytest-25/test_check_preserves_contents_3/mapping/a
+
+fsspec/implementations/memory.py:184: IsADirectoryError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_mapping.py::test_check_preserves_contents[a-file] - ...
+FAILED fsspec/tests/test_mapping.py::test_check_preserves_contents[a-memory]
+FAILED fsspec/tests/test_mapping.py::test_check_preserves_contents[a/nested-file]
+FAILED fsspec/tests/test_mapping.py::test_check_preserves_contents[a/nested-memory]
+4 failed, 1 passed, 16 deselected in 1.11s
+
+pytest rc=1
+      
+E             At index 0 diff: b'\xef' != b'\xe9'
+E             Use -v to get more diff
+
+fsspec/implementations/tests/test_data.py:40: AssertionError
+_____________________ test_percent_encoded_all_byte_values _____________________
+
+    def test_percent_encoded_all_byte_values():
+        data = bytes(range(256))
+        uri = "data:application/octet-stream," + quote_from_bytes(data)
+        with fsspec.open(uri, "rb") as f:
+>           assert f.read() == data
+E           AssertionError: assert b'\x00\x01\x0...d\xef\xbf\xbd' == b'\x00\x01\x0...c\xfd\xfe\xff'
+E             
+E             At index 128 diff: b'\xef' != b'\x80'
+E             Use -v to get more diff
+
+fsspec/implementations/tests/test_data.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_data.py::test_percent_encoded_bytes[data:application/octet-stream,%FF%00%80-\xff\x00\x80]
+FAILED fsspec/implementations/tests/test_data.py::test_percent_encoded_bytes[data:text/plain;charset=iso-8859-1,%E9-\xe9]
+FAILED fsspec/implementations/tests/test_data.py::test_percent_encoded_all_byte_values
+3 failed, 5 passed, 1 deselected in 0.98s
+
+pytest rc=1
+tmp/tb-candidate-home/pytest-of-nobody/pytest-26/test_get_rejects_invalid_maxde1')
+maxdepth = -1
+
+    @pytest.mark.parametrize("maxdepth", [0, -1])
+    def test_get_rejects_invalid_maxdepth(tmp_path, maxdepth):
+        fs = ReferenceFileSystem(
+            fo={"dir/shallow.txt": b"shallow"}, skip_instance_cache=True
+        )
+    
+>       with pytest.raises(ValueError, match="maxdepth must be at least 1"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+fsspec/implementations/tests/test_reference.py:484: Failed
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_reference.py::test_get_respects_maxdepth[1-expected0]
+FAILED fsspec/implementations/tests/test_reference.py::test_get_respects_maxdepth[2-expected1]
+FAILED fsspec/implementations/tests/test_reference.py::test_get_maxdepth_skips_deeper_remote_references
+FAILED fsspec/implementations/tests/test_reference.py::test_get_rejects_invalid_maxdepth[0]
+FAILED fsspec/implementations/tests/test_reference.py::test_get_rejects_invalid_maxdepth[-1]
+5 failed, 2 passed, 33 deselected in 1.34s
+
+pytest rc=1
+ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fsspec/spec.py:1267: in _parent
+    path = cls._strip_protocol(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+fsspec/implementations/smb.py:220: in _strip_protocol
+    return infer_storage_options(path)["path"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fsspec/utils.py:61: in infer_storage_options
+    re.match(r"^[a-zA-Z]:[\\/]", urlpath)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+pattern = '^[a-zA-Z]:[\\\\/]', string = PurePosixPath('/share/dir/file.txt')
+flags = 0
+
+    def match(pattern, string, flags=0):
+        """Try to apply the pattern at the start of the string, returning
+        a Match object, or None if no match was found."""
+>       return _compile(pattern, flags).match(string)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: expected string or bytes-like object, got 'PurePosixPath'
+
+/usr/local/lib/python3.13/re/__init__.py:167: TypeError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_smb.py::test_parent_pathlike - TypeE...
+1 failed, 3 skipped, 15 deselected in 1.12s
+
+pytest rc=1
+and split_before:
+                end -= len(delimiter)
+    
+            offset = start
+            length = end - start
+    
+        f.seek(offset)
+    
+        # TODO: allow length to be None and read to the end of the file?
+>       assert length is not None
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+fsspec/utils.py:294: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_utils.py::test_read_block_without_delimiter_to_end[False-None-0]
+FAILED fsspec/tests/test_utils.py::test_read_block_without_delimiter_to_end[False-None-1]
+FAILED fsspec/tests/test_utils.py::test_read_block_without_delimiter_to_end[False-None-11]
+FAILED fsspec/tests/test_utils.py::test_read_block_without_delimiter_to_end[False-None-12]
+FAILED fsspec/tests/test_utils.py::test_read_block_without_delimiter_to_end[True-None-0]
+FAILED fsspec/tests/test_utils.py::test_read_block_without_delimiter_to_end[True-None-1]
+FAILED fsspec/tests/test_utils.py::test_read_block_without_delimiter_to_end[True-None-11]
+FAILED fsspec/tests/test_utils.py::test_read_block_without_delimiter_to_end[True-None-12]
+8 failed, 18 passed, 71 deselected in 1.40s
+
+pytest rc=1
+FileExistsError
+        if path in self.pseudo_dirs:
+            raise IsADirectoryError(path)
+        parent = path
+        while len(parent) > 1:
+            parent = self._parent(parent)
+            if self.isfile(parent):
+                raise FileExistsError(parent)
+        if mode in ["rb", "ab", "r+b", "a+b"]:
+            if path in self.store:
+                f = self.store[path]
+                if "a" in mode:
+                    # position at the end of file
+                    f.seek(0, 2)
+                else:
+                    # position at the beginning of file
+                    f.seek(0)
+                return f
+            else:
+>               raise FileNotFoundError(path)
+E               FileNotFoundError: /dir
+
+fsspec/implementations/memory.py:201: FileNotFoundError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_memory.py::test_open_implicit_directory_raises[rb]
+FAILED fsspec/implementations/tests/test_memory.py::test_open_implicit_directory_raises[wb]
+FAILED fsspec/implementations/tests/test_memory.py::test_open_implicit_directory_raises[ab]
+3 failed, 1 passed, 29 deselected in 1.10s
+
+pytest rc=1
+_kwargs_from_urls(url) == expected
+E       AssertionError: assert {'path': 'D',...\repo:master'} == {'path': 'D:\...ef': 'master'}
+E         
+E         Differing items:
+E         {'path': 'D'} != {'path': 'D:\\repo'}
+E         {'ref': '\\repo:master'} != {'ref': 'master'}
+E         Use -v to get more diff
+
+fsspec/implementations/tests/test_git.py:56: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_git.py::test_url_components[C:/repo-None-]
+FAILED fsspec/implementations/tests/test_git.py::test_url_components[C:/repo-None-git://]
+FAILED fsspec/implementations/tests/test_git.py::test_url_components[C:/repo-master-]
+FAILED fsspec/implementations/tests/test_git.py::test_url_components[C:/repo-master-git://]
+FAILED fsspec/implementations/tests/test_git.py::test_url_components[D:\\repo-None-]
+FAILED fsspec/implementations/tests/test_git.py::test_url_components[D:\\repo-None-git://]
+FAILED fsspec/implementations/tests/test_git.py::test_url_components[D:\\repo-master-]
+FAILED fsspec/implementations/tests/test_git.py::test_url_components[D:\\repo-master-git://]
+8 failed, 13 passed, 2 deselected in 1.15s
+
+pytest rc=1
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_________________________ test_lexists_strips_protocol _________________________
+
+tmpdir = local('/tmp/tb-candidate-home/pytest-of-nobody/pytest-29/test_lexists_strips_protocol0')
+
+    def test_lexists_strips_protocol(tmpdir):
+        fs = LocalFileSystem()
+        path = make_path_posix(os.path.join(str(tmpdir), "afile"))
+    
+        assert not fs.lexists(f"file://{path}")
+        fs.touch(path)
+>       assert fs.lexists(f"file://{path}")
+E       AssertionError: assert False
+E        +  where False = lexists('file:///tmp/tb-candidate-home/pytest-of-nobody/pytest-29/test_lexists_strips_protocol0/afile')
+E        +    where lexists = <fsspec.implementations.local.LocalFileSystem object at 0x7259fbeaa210>.lexists
+
+fsspec/implementations/tests/test_local.py:843: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_local.py::test_lexists_strips_protocol
+1 failed, 1 passed, 159 deselected in 1.22s
+
+pytest rc=1
+_size = 5
+        calls = []
+    
+        def counting_fetcher(start, end):
+            calls.append((start, end))
+            return letters_fetcher(start, end)
+    
+        cache = BytesCache(block_size, counting_fetcher, len(string.ascii_letters))
+    
+        assert cache._fetch(0, 5) == letters_fetcher(0, 5)
+        assert cache.miss_count == 1
+        assert cache.hit_count == 0
+        # the read ahead leaves the cache holding [0, 10)
+        assert calls == [(0, 10)]
+    
+        # ends exactly at the end of the cached range: every byte is already here
+        assert cache._fetch(5, 10) == letters_fetcher(5, 10)
+>       assert cache.hit_count == 1
+E       assert 0 == 1
+E        +  where 0 = \n        <BytesCache:\n            block size  :   5\n            block count :   0\n            file size   :   52\n            cache hits  :   0\n            cache misses:   2\n            total requested bytes: 15>\n        .hit_count
+
+fsspec/tests/test_caches.py:176: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_caches.py::test_bytes_cache_range_ending_at_cache_end
+1 failed, 1 passed, 146 deselected in 1.04s
+
+pytest rc=1
+  fs.pipe_file("member", b"complete")
+    
+        def fail_upload(*args, **kwargs):
+            # The ZIP central directory must be finalized before upload is attempted.
+            assert fs.zip.fp is None
+            raise OSError("upload failed")
+    
+        monkeypatch.setattr(fs.fo, "commit", fail_upload)
+>       with pytest.raises(OSError, match="upload failed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'OSError'>
+
+fsspec/implementations/tests/test_zip.py:164: Failed
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_zip.py::test_close_publishes_cached_archive[memory]
+FAILED fsspec/implementations/tests/test_zip.py::test_close_publishes_cached_archive[file]
+FAILED fsspec/implementations/tests/test_zip.py::test_close_releases_open_file_context
+FAILED fsspec/implementations/tests/test_zip.py::test_close_releases_owned_read_handle
+FAILED fsspec/implementations/tests/test_zip.py::test_close_with_open_member_can_be_retried
+FAILED fsspec/implementations/tests/test_zip.py::test_close_propagates_cached_upload_error
+6 failed, 3 passed, 22 deselected in 1.11s
+
+pytest rc=1
+p
+    
+        def abort():
+            raise ftplib.error_proto("500 Unknown command.")
+    
+        # a server that rejects ABOR makes a partial read reconnect
+        monkeypatch.setattr(first, "abort", abort)
+        with fs.open(f"/{os.path.basename(__file__)}", block_size=100) as f:
+            f.read(100)
+        assert fs.ftp is not first
+    
+        tls_data = []
+        ntransfercmd = fs.ftp.ntransfercmd
+    
+        def spy(cmd, rest=None):
+            conn, size = ntransfercmd(cmd, rest)
+            tls_data.append(isinstance(conn, ssl.SSLSocket))
+            return conn, size
+    
+        monkeypatch.setattr(fs.ftp, "ntransfercmd", spy)
+        out = fs.cat(f"/{os.path.basename(__file__)}")
+        assert out == open(__file__, "rb").read()
+>       assert tls_data == [True]
+E       assert [False] == [True]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+fsspec/implementations/tests/test_ftp.py:101: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_ftp.py::test_tls_reconnect_keeps_data_channel_protected
+1 failed, 1 passed, 19 deselected in 3.12s
+
+pytest rc=1
+test-of-nobody/pytest-31/test_join_rejects_escape_local5')
+path = '/../secret'
+
+    @pytest.mark.parametrize(
+        "path",
+        ["..", "../", "../secret", "foo/../..", "foo/../../secret", "/../secret"],
+    )
+    def test_join_rejects_escape_local(tmp_path, path):
+        dirfs = DirFileSystem(str(tmp_path), LocalFileSystem())
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+fsspec/implementations/tests/test_dirfs.py:114: Failed
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_dirfs.py::test_join_rejects_escape_local[..]
+FAILED fsspec/implementations/tests/test_dirfs.py::test_join_rejects_escape_local[../]
+FAILED fsspec/implementations/tests/test_dirfs.py::test_join_rejects_escape_local[../secret]
+FAILED fsspec/implementations/tests/test_dirfs.py::test_join_rejects_escape_local[foo/../..]
+FAILED fsspec/implementations/tests/test_dirfs.py::test_join_rejects_escape_local[foo/../../secret]
+FAILED fsspec/implementations/tests/test_dirfs.py::test_join_rejects_escape_local[/../secret]
+6 failed, 13 passed, 130 deselected in 1.22s
+
+pytest rc=1
+10, 1000, 10**7, 10**8, 10**16, 10**20, 1e8, 999.5]
+    )
+    def test_build_name_function_preserves_numeric_order(maximum):
+        name = build_name_function(maximum)
+        largest = int(maximum)
+        indices = sorted({0, largest // 2, largest})
+        names = [name(i) for i in indices]
+    
+>       assert names == sorted(names)
+E       AssertionError: assert ['00000000', ..., '100000000'] == ['00000000', ...', '50000000']
+E         
+E         At index 1 diff: '50000000' != '100000000'
+E         Use -v to get more diff
+
+fsspec/tests/test_utils.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_utils.py::test_build_name_function_preserves_numeric_order[10000000]
+FAILED fsspec/tests/test_utils.py::test_build_name_function_preserves_numeric_order[100000000]
+FAILED fsspec/tests/test_utils.py::test_build_name_function_preserves_numeric_order[10000000000000000]
+FAILED fsspec/tests/test_utils.py::test_build_name_function_preserves_numeric_order[100000000000000000000]
+FAILED fsspec/tests/test_utils.py::test_build_name_function_preserves_numeric_order[100000000.0]
+5 failed, 8 passed, 73 deselected in 1.07s
+
+pytest rc=1
+h pytest.raises(IndexError if short_read else OSError):
+                cache._fetch(0, 11)
+    
+>           assert cache.blocks == ({1} if failed_start == 0 else {0, 1})
+E           assert {0, 1, 2} == {0, 1}
+E             
+E             Extra items in the left set:
+E             2
+E             Use -v to get more diff
+
+fsspec/tests/test_caches.py:258: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_caches.py::test_mmap_cache_retries_failed_ranges[False-0-False]
+FAILED fsspec/tests/test_caches.py::test_mmap_cache_retries_failed_ranges[False-0-True]
+FAILED fsspec/tests/test_caches.py::test_mmap_cache_retries_failed_ranges[False-8-False]
+FAILED fsspec/tests/test_caches.py::test_mmap_cache_retries_failed_ranges[False-8-True]
+FAILED fsspec/tests/test_caches.py::test_mmap_cache_retries_failed_ranges[True-0-False]
+FAILED fsspec/tests/test_caches.py::test_mmap_cache_retries_failed_ranges[True-0-True]
+FAILED fsspec/tests/test_caches.py::test_mmap_cache_retries_failed_ranges[True-8-False]
+FAILED fsspec/tests/test_caches.py::test_mmap_cache_retries_failed_ranges[True-8-True]
+8 failed, 1 passed, 146 deselected in 1.19s
+
+pytest rc=1
+ would be deferred into a temporary file
+        # that nothing commits, and would vanish without an error.
+        fs = LocalFileSystem()
+        real_commit = LocalFileOpener.commit
+        tmp_before = set(glob.glob(os.path.join(tempfile.gettempdir(), "tmp*")))
+    
+        def commit(self):
+            if os.path.basename(self.path) == "b":
+                raise PermissionError(self.path)
+            real_commit(self)
+    
+        with patch.object(LocalFileOpener, "commit", commit):
+            with pytest.raises(PermissionError):
+                with fs.transaction:
+                    for name in ("a", "b", "c"):
+                        with fs.open(str(tmpdir / name), "wb") as f:
+                            f.write(b"data")
+    
+>       assert fs._intrans is False
+E       assert True is False
+E        +  where True = <fsspec.implementations.local.LocalFileSystem object at 0x7320b716a350>._intrans
+
+fsspec/implementations/tests/test_local.py:538: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_local.py::test_transaction_ends_when_a_commit_fails
+1 failed, 1 passed, 159 deselected in 1.26s
+
+pytest rc=1
+te_mode[True-True] _____________________
+
+tmp_path = PosixPath('/tmp/tb-candidate-home/pytest-of-nobody/pytest-33/test_put_file_create_mode_True1')
+as_uri = True, target_exists = True
+
+    @pytest.mark.parametrize("as_uri", [False, True])
+    @pytest.mark.parametrize("target_exists", [False, True])
+    def test_put_file_create_mode(tmp_path, as_uri, target_exists):
+        source = tmp_path / "source"
+        target = tmp_path / "target"
+        source.write_bytes(b"new data")
+        if target_exists:
+            target.write_bytes(b"existing data")
+        destination = target.as_uri() if as_uri else str(target)
+        fs = LocalFileSystem()
+    
+        if target_exists:
+>           with pytest.raises(FileExistsError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'FileExistsError'>
+
+fsspec/implementations/tests/test_local.py:1232: Failed
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_local.py::test_put_file_create_mode[True-False]
+FAILED fsspec/implementations/tests/test_local.py::test_put_file_create_mode[True-True]
+2 failed, 3 passed, 159 deselected in 1.32s
+
+pytest rc=1
+'autocommit': True, 'block_size': None, 'cache_options': None}
+
+    def _open(self, path, mode="rb", **kwargs):
+        path = self._strip_protocol(path)
+        # For read (or append), (try) download from remote
+        if "r" in mode or "a" in mode:
+            if not self._check_file(path):
+                if self.fs.exists(path):
+                    self._get_cached_file_before_open(path, **kwargs)
+                elif "r" in mode:
+                    raise FileNotFoundError(path)
+    
+>           detail, fn = self._check_file(path)
+            ^^^^^^^^^^
+E           TypeError: cannot unpack non-iterable bool object
+
+fsspec/implementations/cached.py:716: TypeError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_cached.py::test_cached_append_missing[ab-memory-filecache]
+FAILED fsspec/implementations/tests/test_cached.py::test_cached_append_missing[ab-file-filecache]
+FAILED fsspec/implementations/tests/test_cached.py::test_cached_append_missing[a+b-memory-filecache]
+FAILED fsspec/implementations/tests/test_cached.py::test_cached_append_missing[a+b-file-filecache]
+4 failed, 6 passed, 107 deselected in 1.80s
+
+pytest rc=1
+ buffered: buffered.read1(3),
+                             ^^^^^^^^^^^^^^^^^
+        ],
+        ids=["read", "peek", "read1"],
+    )
+E   AttributeError: 'ArrowFile' object has no attribute 'readinto'. Did you mean: 'readline'?
+
+fsspec/implementations/tests/test_arrow.py:276: AttributeError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_arrow.py::test_readinto[False] - Att...
+FAILED fsspec/implementations/tests/test_arrow.py::test_readinto[True] - Attr...
+FAILED fsspec/implementations/tests/test_arrow.py::test_readinto_supports_a_buffered_reader[False-read]
+FAILED fsspec/implementations/tests/test_arrow.py::test_readinto_supports_a_buffered_reader[False-peek]
+FAILED fsspec/implementations/tests/test_arrow.py::test_readinto_supports_a_buffered_reader[False-read1]
+FAILED fsspec/implementations/tests/test_arrow.py::test_readinto_supports_a_buffered_reader[True-read]
+FAILED fsspec/implementations/tests/test_arrow.py::test_readinto_supports_a_buffered_reader[True-peek]
+FAILED fsspec/implementations/tests/test_arrow.py::test_readinto_supports_a_buffered_reader[True-read1]
+8 failed, 6 passed, 35 deselected in 1.12s
+
+pytest rc=1
+fsspec.implementations.http_sync import RequestsSessionShim
+    
+        session = RequestsSessionShim()
+        response = object()
+        calls = []
+    
+        def request(method, url, **kwargs):
+            calls.append((method, url, kwargs))
+            return response
+    
+        monkeypatch.setattr(session, "request", request)
+        url = "https://example.com/data"
+        options = {"headers": {"X-Test": "value"}, "timeout": 10}
+        assert getattr(session, method)(url, **options) is response
+>       assert calls == [(method.upper(), url, options)]
+E       AssertionError: assert [('POST}', 'h...imeout': 10})] == [('POST', 'ht...imeout': 10})]
+E         
+E         At index 0 diff: ('POST}', 'https://example.com/data', {'headers': {'X-Test': 'value'}, 'timeout': 10}) != ('POST', 'https://example.com/data', {'headers': {'X-Test': 'value'}, 'timeout': 10})
+E         Use -v to get more diff
+
+fsspec/implementations/tests/test_http_sync.py:37: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_http_sync.py::test_session_shim_request_method[post]
+1 failed, 5 passed, 40 deselected in 1.25s
+
+pytest rc=1
+))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fsspec/core.py:432: in url_to_fs
+    fs = filesystem(protocol, **inkwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fsspec/registry.py:325: in filesystem
+    return cls(**storage_options)
+           ^^^^^^^^^^^^^^^^^^^^^^
+fsspec/spec.py:84: in __call__
+    obj = super().__call__(*args, **kwargs, **strip_tokenize_options)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fsspec.tests.test_generic._OptionsRequiredFS object at 0x72d4134c8fc0>
+token = None, args = (), kwargs = {}
+
+    def __init__(self, *args, token=None, **kwargs):
+        if token is None:
+>           raise ValueError("storage_options were not propagated")
+E           ValueError: storage_options were not propagated
+
+fsspec/tests/test_generic.py:131: ValueError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_generic.py::test_storage_options_propagated_to_backend
+FAILED fsspec/tests/test_generic.py::test_storage_options_propagated_cross_protocol
+2 failed, 1 passed, 6 deselected in 1.17s
+
+pytest rc=1
+, 13)  # doctest: +SKIP
+        b'Alice, 100\\nBo'
+        >>> fs.read_block('data/file.csv', 0, 13, delimiter=b'\\n')  # doctest: +SKIP
+        b'Alice, 100\\nBob, 200\\n'
+    
+        Use ``length=None`` to read to the end of the file.
+        >>> fs.read_block('data/file.csv', 0, None, delimiter=b'\\n')  # doctest: +SKIP
+        b'Alice, 100\\nBob, 200\\nCharlie, 300'
+    
+        See Also
+        --------
+        :func:`fsspec.utils.read_block`
+        """
+        with self.open(fn, "rb") as f:
+>           size = f.size
+                   ^^^^^^
+E           AttributeError: '_io.BufferedReader' object has no attribute 'size'
+
+fsspec/spec.py:1431: AttributeError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_cached.py::test_whole_file_cache_cat_file_negative[simplecache]
+FAILED fsspec/implementations/tests/test_cached.py::test_whole_file_cache_cat_file_negative[filecache]
+FAILED fsspec/implementations/tests/test_cached.py::test_whole_file_cache_read_block[simplecache]
+FAILED fsspec/implementations/tests/test_cached.py::test_whole_file_cache_read_block[filecache]
+4 failed, 1 passed, 108 deselected in 1.82s
+
+pytest rc=1
+tations.memory.MemoryFileSystem object at 0x760e69f520d0>
+
+    def test_info_created_matches_ls(m):
+        m.pipe_file("/dir/afile", b"data")
+    
+        info = m.info("/dir/afile")
+>       assert info["created"] == m.created("/dir/afile").timestamp()
+E       AssertionError: assert datetime.datetime(2026, 12, 25, 9, 39, 40, 833268, tzinfo=datetime.timezone.utc) == 1798191580.833268
+E        +  where 1798191580.833268 = <built-in method timestamp of datetime.datetime object at 0x760e69e09650>()
+E        +    where <built-in method timestamp of datetime.datetime object at 0x760e69e09650> = datetime.datetime(2026, 12, 25, 9, 39, 40, 833268, tzinfo=datetime.timezone.utc).timestamp
+E        +      where datetime.datetime(2026, 12, 25, 9, 39, 40, 833268, tzinfo=datetime.timezone.utc) = created('/dir/afile')
+E        +        where created = <fsspec.implementations.memory.MemoryFileSystem object at 0x760e69f520d0>.created
+
+fsspec/implementations/tests/test_memory.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_memory.py::test_info_created_matches_ls
+1 failed, 1 passed, 29 deselected in 1.02s
+
+pytest rc=1
+p_path)
+        )
+>       assert fs.tail("/tail/file", 3) == b"789"
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+fsspec/implementations/tests/test_cached.py:1451: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+fsspec/implementations/cached.py:477: in <lambda>
+    return lambda *args, **kw: getattr(type(self), item).__get__(self)(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fsspec.implementations.cached.WholeFileCacheFileSystem object at 0x720a0c231be0>
+path = '/tail/file', size = 3
+
+    def tail(self, path, size=1024):
+        """Get the last ``size`` bytes from file"""
+        with self.open(path, "rb") as f:
+>           f.seek(max(-size, -f.size), 2)
+                               ^^^^^^
+E           AttributeError: '_io.BufferedReader' object has no attribute 'size'
+
+fsspec/spec.py:1116: AttributeError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_cached.py::test_whole_file_cache_tail[simplecache]
+FAILED fsspec/implementations/tests/test_cached.py::test_whole_file_cache_tail[filecache]
+2 failed, 1 passed, 108 deselected in 1.67s
+
+pytest rc=1
+ FileExistsError
+        if path in self.pseudo_dirs:
+            raise IsADirectoryError(path)
+        parent = path
+        while len(parent) > 1:
+            parent = self._parent(parent)
+            if self.isfile(parent):
+                raise FileExistsError(parent)
+        if mode in ["rb", "ab", "r+b", "a+b"]:
+            if path in self.store:
+                f = self.store[path]
+                if "a" in mode:
+                    # position at the end of file
+                    f.seek(0, 2)
+                else:
+                    # position at the beginning of file
+                    f.seek(0)
+                return f
+            else:
+>               raise FileNotFoundError(path)
+E               FileNotFoundError: /newfile.txt
+
+fsspec/implementations/memory.py:201: FileNotFoundError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_memory.py::test_append_creates_missing_file[a]
+FAILED fsspec/implementations/tests/test_memory.py::test_append_creates_missing_file[ab]
+FAILED fsspec/implementations/tests/test_memory.py::test_append_creates_missing_file[a+b]
+3 failed, 1 passed, 29 deselected in 1.14s
+
+pytest rc=1
+at_file("file") == b"original"
+E               AssertionError: assert b'original-appended' == b'original'
+E                 
+E                 Use -v to get more diff
+
+fsspec/implementations/tests/test_memory.py:179: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_memory.py::test_transaction_append_existing_file[False-ab-False]
+FAILED fsspec/implementations/tests/test_memory.py::test_transaction_append_existing_file[False-ab-True]
+FAILED fsspec/implementations/tests/test_memory.py::test_transaction_append_existing_file[False-a+b-False]
+FAILED fsspec/implementations/tests/test_memory.py::test_transaction_append_existing_file[False-a+b-True]
+FAILED fsspec/implementations/tests/test_memory.py::test_transaction_append_existing_file[True-ab-False]
+FAILED fsspec/implementations/tests/test_memory.py::test_transaction_append_existing_file[True-ab-True]
+FAILED fsspec/implementations/tests/test_memory.py::test_transaction_append_existing_file[True-a+b-False]
+FAILED fsspec/implementations/tests/test_memory.py::test_transaction_append_existing_file[True-a+b-True]
+8 failed, 1 passed, 29 deselected in 1.10s
+
+pytest rc=1
+===
+FAILED fsspec/implementations/tests/test_github_paths.py::test_open_reserved_path_characters[data/report#1.csv]
+FAILED fsspec/implementations/tests/test_github_paths.py::test_open_reserved_path_characters[data/query?.csv]
+FAILED fsspec/implementations/tests/test_github_paths.py::test_open_reserved_path_characters[data/literal%23.csv]
+FAILED fsspec/implementations/tests/test_github_paths.py::test_open_reserved_path_characters[data/literal%2F.csv]
+FAILED fsspec/implementations/tests/test_github_paths.py::test_remove_reserved_path_characters[data/report#1.csv-False]
+FAILED fsspec/implementations/tests/test_github_paths.py::test_remove_reserved_path_characters[data/report#1.csv-True]
+FAILED fsspec/implementations/tests/test_github_paths.py::test_remove_reserved_path_characters[data/query?.csv-False]
+FAILED fsspec/implementations/tests/test_github_paths.py::test_remove_reserved_path_characters[data/query?.csv-True]
+FAILED fsspec/implementations/tests/test_github_paths.py::test_remove_reserved_path_characters[data/literal%23.csv-False]
+FAILED fsspec/implementations/tests/test_github_paths.py::test_remove_reserved_path_characters[data/literal%23.csv-True]
+10 failed, 3 passed in 1.65s
+
+pytest rc=1
+ content = base64.b64decode(content_json["content"])
+    
+            # as long as the content does not start with the string
+            # "version https://git-lfs.github.com/"
+            # then it is probably not a git-lfs pointer and we can just return
+            # the content directly
+            if not content.startswith(b"version https://git-lfs.github.com/"):
+                return MemoryFile(None, None, content)
+    
+        # we land here if the content was not present in the first response
+        # (regular file over 1MB or git-lfs tracked file)
+        # in this case, we get let the HTTPFileSystem handle the download
+        if self.http_fs is None:
+>           raise ImportError(
+                "Please install fsspec[http] to access github files >1 MB "
+                "or git-lfs tracked files."
+            )
+E           ImportError: Please install fsspec[http] to access github files >1 MB or git-lfs tracked files.
+
+fsspec/implementations/github.py:256: ImportError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_github_paths.py::test_open_inline_file_without_http[]
+1 failed, 6 passed in 1.31s
+
+pytest rc=1
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_rm_honours_maxdepth ___________________________
+
+    def test_rm_honours_maxdepth():
+        tree = ["/root/a.txt", "/root/d1/b.txt", "/root/d1/d2/c.txt"]
+        fs = _MaxDepthFS(tree)
+        fs.rm("/root", recursive=True, maxdepth=1)
+>       assert "/root/d1/b.txt" not in fs.removed_paths
+E       AssertionError: assert '/root/d1/b.txt' not in ['/root/d1/d2/c.txt', '/root/d1/d2', '/root/d1/b.txt', '/root/d1', '/root/a.txt', '/root']
+E        +  where ['/root/d1/d2/c.txt', '/root/d1/d2', '/root/d1/b.txt', '/root/d1', '/root/a.txt', '/root'] = <fsspec.tests.test_async._MaxDepthFS object at 0x7a9253e6a510>.removed_paths
+
+fsspec/tests/test_async.py:285: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_async.py::test_rm_honours_maxdepth - AssertionError:...
+1 failed, 1 passed, 14 deselected in 1.04s
+
+pytest rc=1
+rtionError: assert [] == ['part0.csv', 'part1.csv']
+E         
+E         Right contains 2 more items, first extra item: 'part0.csv'
+E         Use -v to get more diff
+
+fsspec/tests/test_core.py:82: AssertionError
+________________ test_expand_paths_if_needed_in_write_mode[x+] _________________
+
+mode = 'x+'
+
+    @pytest.mark.parametrize("mode", ["w", "w+", "x", "x+"])
+    def test_expand_paths_if_needed_in_write_mode(mode):
+        d = str(tempfile.mkdtemp())
+        path = os.path.join(d, "part*.csv")
+    
+        fs = fsspec.filesystem("file")
+        res = expand_paths_if_needed([path], mode, 2, fs, None)
+>       assert [os.path.basename(p) for p in res] == ["part0.csv", "part1.csv"]
+E       AssertionError: assert [] == ['part0.csv', 'part1.csv']
+E         
+E         Right contains 2 more items, first extra item: 'part0.csv'
+E         Use -v to get more diff
+
+fsspec/tests/test_core.py:82: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_core.py::test_expand_paths_if_needed_in_write_mode[x]
+FAILED fsspec/tests/test_core.py::test_expand_paths_if_needed_in_write_mode[x+]
+2 failed, 7 passed, 53 deselected in 1.07s
+
+pytest rc=1
+^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <gzip _io.BufferedWriter name='/tmp/tb-candidate-home/pytest-of-nobody/pytest-38/test_compressed_local_opener_a0/append.gz' 0x78f94b8f7430>
+offset = 0, whence = 2
+
+    def seek(self, offset, whence=io.SEEK_SET):
+        if self.mode == WRITE:
+            self._check_not_closed()
+            # Flush buffer to ensure validity of self.offset
+            self._buffer.flush()
+            if whence != io.SEEK_SET:
+                if whence == io.SEEK_CUR:
+                    offset = self.offset + offset
+                else:
+>                   raise ValueError('Seek from end not supported')
+E                   ValueError: Seek from end not supported
+
+/usr/local/lib/python3.13/gzip.py:432: ValueError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_local.py::test_append_opener_starts_at_end[ab]
+FAILED fsspec/implementations/tests/test_local.py::test_append_opener_starts_at_end[a+b]
+FAILED fsspec/implementations/tests/test_local.py::test_compressed_local_opener_append
+3 failed, 1 passed, 159 deselected in 1.38s
+
+pytest rc=1
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_paths_normalized_like_wrapped_fs _____________________
+
+    def test_paths_normalized_like_wrapped_fs():
+        fs = fsspec.filesystem("memory")
+        fs.pipe({"/norm/a": b"a", "/norm/sub/b": b"b"})
+        async_fs = AsyncFileSystemWrapper(fs, asynchronous=False)
+    
+>       assert async_fs._strip_protocol("memory://norm/a") == "/norm/a"
+E       AssertionError: assert 'memory://norm/a' == '/norm/a'
+E         
+E         - /norm/a
+E         + memory://norm/a
+
+fsspec/implementations/tests/test_asyn_wrapper.py:228: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_asyn_wrapper.py::test_paths_normalized_like_wrapped_fs
+1 failed, 1 passed, 10 deselected in 1.28s
+
+pytest rc=1
+chained:
+            assert fs.cache_check == 20
+            assert fs.fs.storage_options["token"] is original
+        else:
+            assert fs.storage_options["token"] is override
+    
+        # Reusing caller-owned options must not retain the previous call's override.
+        fs = resolve(**kwargs)
+        if chained:
+>           assert fs.cache_check == 10
+E           assert 20 == 10
+E            +  where 20 = <fsspec.implementations.cached.WholeFileCacheFileSystem object at 0x78920640e850>.cache_check
+
+fsspec/tests/test_core.py:505: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_core.py::test_protocol_options_not_mutated[False-open]
+FAILED fsspec/tests/test_core.py::test_protocol_options_not_mutated[False-url_to_fs]
+FAILED fsspec/tests/test_core.py::test_protocol_options_not_mutated[False-get_fs_token_paths]
+FAILED fsspec/tests/test_core.py::test_protocol_options_not_mutated[True-open]
+FAILED fsspec/tests/test_core.py::test_protocol_options_not_mutated[True-url_to_fs]
+FAILED fsspec/tests/test_core.py::test_protocol_options_not_mutated[True-get_fs_token_paths]
+6 failed, 1 passed, 57 deselected in 1.23s
+
+pytest rc=1
+ed_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-1-bytes]
+FAILED fsspec/tests/test_spec.py::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-1-readahead]
+FAILED fsspec/tests/test_spec.py::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-2-none]
+FAILED fsspec/tests/test_spec.py::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-2-bytes]
+FAILED fsspec/tests/test_spec.py::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-2-readahead]
+FAILED fsspec/tests/test_spec.py::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-3-none]
+FAILED fsspec/tests/test_spec.py::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-3-bytes]
+FAILED fsspec/tests/test_spec.py::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-3-readahead]
+FAILED fsspec/tests/test_spec.py::test_buffered_readuntil_delimiters[\r\n\r\n-\r\n-expected3-1-none]
+FAILED fsspec/tests/test_spec.py::test_buffered_readuntil_delimiters[\r\n\r\n-\r\n-expected3-1-bytes]
+FAILED fsspec/tests/test_spec.py::test_buffered_readuntil_delimiters[\r\n\r\n-\r\n-expected3-1-readahead]
+36 failed, 72 passed, 231 deselected in 2.83s
+
+pytest rc=1
+            assert h.ls(url, detail=False, headers={"X-Listing": "call"}, timeout=1) == [
+                server.address + "/options/file"
+            ]
+>           assert received == [(path, "call") for path in paths]
+E           AssertionError: assert [('/options/'...', 'default')] == [('/options/'...ons', 'call')]
+E             
+E             At index 0 diff: ('/options/', 'default') != ('/options/', 'call')
+E             Use -v to get more diff
+
+fsspec/implementations/tests/test_http_sync.py:68: AssertionError
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [25/Dec/2026 09:40:25] "GET /options/ HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 09:40:25] "GET /options HTTP/1.1" 200 -
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_http.py::test_list_request_options[False]
+FAILED fsspec/implementations/tests/test_http.py::test_list_request_options[True]
+FAILED fsspec/implementations/tests/test_http_sync.py::test_list_request_options[False]
+FAILED fsspec/implementations/tests/test_http_sync.py::test_list_request_options[True]
+4 failed, 2 passed, 98 deselected in 2.47s
+
+pytest rc=1
+sspec/spec.py:1352: in open
+    f = self._open(
+fsspec/implementations/local.py:214: in _open
+    return LocalFileOpener(path, mode, fs=self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fsspec/implementations/local.py:391: in __init__
+    self._open()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fsspec.implementations.local.LocalFileOpener object at 0x7ac0829f3640>
+
+    def _open(self):
+        if self.f is None or self.f.closed:
+            if self.autocommit or "w" not in self.mode:
+>               self.f = open(self.path, mode=self.mode)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tb-candidate-home/pytest-of-nobody/pytest-40/test_open_auto_mkdir_create_mo2/ab_dir/file'
+
+fsspec/implementations/local.py:396: FileNotFoundError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_local.py::test_open_auto_mkdir_create_modes[xb]
+FAILED fsspec/implementations/tests/test_local.py::test_open_auto_mkdir_create_modes[ab]
+2 failed, 3 passed, 158 deselected in 1.70s
+
+pytest rc=1
+ line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/filesystem_spec/fsspec/tests/conftest.py", line 74, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/filesystem_spec/fsspec/tests/conftest.py", line 110, in do_GET
+    start, end = ran.split("-")
+    ^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)
+----------------------------------------
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_http.py::test_cat_file_empty_range_does_not_make_request[None-0]
+FAILED fsspec/implementations/tests/test_http_sync.py::test_cat_file_empty_range_does_not_make_request[None-0]
+2 failed, 9 passed, 97 deselected in 2.59s
+
+pytest rc=1
+ class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type NoneType is not JSON serializable
+
+/usr/local/lib/python3.13/json/encoder.py:182: TypeError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_spec.py::test_serialize_none[None-dict] - TypeError:...
+FAILED fsspec/tests/test_spec.py::test_serialize_none[None-json] - TypeError:...
+FAILED fsspec/tests/test_spec.py::test_serialize_none[value1-dict] - TypeErro...
+FAILED fsspec/tests/test_spec.py::test_serialize_none[value1-json] - TypeErro...
+FAILED fsspec/tests/test_spec.py::test_serialize_none[value2-dict] - TypeErro...
+FAILED fsspec/tests/test_spec.py::test_serialize_none[value2-json] - TypeErro...
+FAILED fsspec/tests/test_spec.py::test_serialize_none[value3-dict] - TypeErro...
+FAILED fsspec/tests/test_spec.py::test_serialize_none[value3-json] - TypeErro...
+FAILED fsspec/tests/test_spec.py::test_serialize_http_none - TypeError: Objec...
+9 failed, 4 passed, 230 deselected in 1.96s
+
+pytest rc=1
+es must be integers, not 'str'
+
+fsspec/spec.py:443: TypeError
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [25/Dec/2026 09:40:43] "GET /index/ HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 09:40:43] "HEAD /index/ HTTP/1.1" 405 -
+127.0.0.1 - - [25/Dec/2026 09:40:43] "GET /index/ HTTP/1.1" 200 -
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_http.py::test_list_cache_detail_shape_is_independent_of_the_first_caller[True]
+FAILED fsspec/implementations/tests/test_http.py::test_list_cache_detail_shape_is_independent_of_the_first_caller[False]
+FAILED fsspec/implementations/tests/test_http.py::test_list_cache_detail_false_does_not_poison_the_detailed_consumers
+FAILED fsspec/implementations/tests/test_http_sync.py::test_list_cache_detail_shape_is_independent_of_the_first_caller[True]
+FAILED fsspec/implementations/tests/test_http_sync.py::test_list_cache_detail_shape_is_independent_of_the_first_caller[False]
+FAILED fsspec/implementations/tests/test_http_sync.py::test_list_cache_detail_false_does_not_poison_the_detailed_consumers
+6 failed, 12 passed, 88 deselected in 3.48s
+
+pytest rc=1
+Path('/tmp/tb-candidate-home/pytest-of-nobody/pytest-41/test_clear_expired_cache_honou0')
+
+    def test_clear_expired_cache_honours_disabled_expiry(tmp_path):
+        # __init__: "expiry_time ... Set to falsy to prevent expiry."
+        fs, path = _filecache_with_one_entry(tmp_path, expiry_time=0)
+    
+        fs.clear_expired_cache()
+    
+>       assert fs._check_file(path)
+E       AssertionError: assert False
+E        +  where False = <function CachingFileSystem.__getattribute__.<locals>.<lambda> at 0x73a870851800>('/tmp/tb-candidate-home/pytest-of-nobody/pytest-41/test_clear_expired_cache_honou0/source/data')
+E        +    where <function CachingFileSystem.__getattribute__.<locals>.<lambda> at 0x73a870851800> = <fsspec.implementations.cached.WholeFileCacheFileSystem object at 0x73a870912710>._check_file
+
+fsspec/implementations/tests/test_cached.py:1479: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_cached.py::test_clear_expired_cache_accepts_zero
+FAILED fsspec/implementations/tests/test_cached.py::test_clear_expired_cache_honours_disabled_expiry
+2 failed, 1 passed, 108 deselected in 1.69s
+
+pytest rc=1
+
+E         Use -v to get more diff
+
+fsspec/implementations/tests/test_github_pagination.py:124: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/implementations/tests/test_github_pagination.py::test_listing_follows_next_link[tags]
+FAILED fsspec/implementations/tests/test_github_pagination.py::test_listing_follows_next_link[branches]
+FAILED fsspec/implementations/tests/test_github_pagination.py::test_listing_follows_next_link[orgs]
+FAILED fsspec/implementations/tests/test_github_pagination.py::test_listing_follows_next_link[users]
+FAILED fsspec/implementations/tests/test_github_pagination.py::test_later_page_error_is_not_a_partial_listing[tags]
+FAILED fsspec/implementations/tests/test_github_pagination.py::test_later_page_error_is_not_a_partial_listing[branches]
+FAILED fsspec/implementations/tests/test_github_pagination.py::test_later_page_error_is_not_a_partial_listing[orgs]
+FAILED fsspec/implementations/tests/test_github_pagination.py::test_later_page_error_is_not_a_partial_listing[users]
+FAILED fsspec/implementations/tests/test_github_pagination.py::test_refs_includes_later_tags_and_branches
+9 failed, 8 passed in 1.46s
+
+2026-12-25 09:40:53,886 INFO SWE-sweep eval: score=0.0000 resolved=0/99 partial=0 visible_ok=True patch_applied=True build_ok=True

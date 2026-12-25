@@ -1,0 +1,27 @@
+Agent 'nop' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:02:23 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 2m 23s
+Results written to 
+/home/disk3/chenyizhu/tb-final-acceptance-d2hxru0k/repo/runs/current-20261225T09
+1059726252Z/nicer-archive-timing/nop/result.json
+Inspect results by running `harbor view 
+/home/disk3/chenyizhu/tb-final-acceptance-d2hxru0k/repo/runs/current-20261225T09
+1059726252Z/nicer-archive-timing`
+Share results by running `harbor upload 
+/home/disk3/chenyizhu/tb-final-acceptance-d2hxru0k/repo/runs/current-20261225T09
+1059726252Z/nicer-archive-timing/nop`
+
