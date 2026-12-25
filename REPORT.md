@@ -65,9 +65,9 @@ fsspec 为数据工作流统一文件系统接口。路径、缓存、异步读�
 | GPT-6.2 Sol | [1](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-1/README.md) | 0.0303 | 3/99 | 4/434 | 1808/1808 | 601/601 | 12.80 分钟 |
 | GPT-6.2 Sol | [2](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-2/README.md) | 0.0909 | 9/99 | 35/434 | 1808/1808 | 601/601 | 8.93 分钟 |
 | deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1/README.md) | 0 | 0/99 | 0/434 | 1808/1808 | 601/601 | 93.08 分钟 |
-| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) | 判分中 | — | — | — | — | 95.98 分钟 |
+| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) | 0 | 0/99 | 0/434 | 1808/1808 | 601/601 | 95.98 分钟 |
 
-进行中时长截至 2026-12-25 08:42:03 UTC；已结束作答使用最终作答耗时。
+作答耗时按各次 Agent 执行阶段的最终记录统计。
 
 ### NICER 目录审查与多观测计时
 
@@ -88,7 +88,7 @@ NICER 的 GPT 两次和 deepseek-v4.1-flash-1017 第一次通过全部 75 项。
 
 构建主要用 Codex 辅助，结合 Git、历史缺陷回放工具、Python、pytest、Astropy、PINT、Harbor 0.31.0 与 RLE。试做使用 mini-SWE-agent 2.4.6、GPT-6.2 Sol 与 `deepseek-v4.1-flash-1017`。同题预算为 1,000 步、12 小时，每次请求最多 128,000 输出 token，Bash 超时 120 秒，SDK 重试为 0。
 
-表内七条有效作答合计约 361.35 分钟，记录 164,805,314 输入、1,125,623 输出和 65,261,483 缓存 token。服务未返回美元费用，日志保留原始用量。控制与预检使用固定代码和数据，模型 API 请求数为 0。
+表内八条有效作答合计约 457.33 分钟，记录 242,864,993 输入、1,388,118 输出和 88,945,707 缓存 token。服务未返回美元费用，日志保留原始用量。控制与预检使用固定代码和数据，模型 API 请求数为 0。
 
 ### 评审复跑与设计取舍
 
@@ -98,4 +98,4 @@ NICER 的 GPT 两次和 deepseek-v4.1-flash-1017 第一次通过全部 75 项。
 
 ### 总结
 
-NICER 的本批样本显示整题分和效率差异：GPT 两次均通过 75 项检查，deepseek-v4.1-flash-1017 一次通过、一次通过 67 项，后者耗时明显更长。fsspec 的 GPT 两次修复 3、9 个缺陷，deepseek-v4.1-flash-1017 首次修复 0 个，三次均保留全部受保护回归。这些样本已显示修复覆盖与效率差异；重复次数较少，稳定性仍以重复作答结果评估。两题共同呈现修复覆盖、业务正确性与执行效率，差异分析建立在固定任务、相同预算和独立判分上。
+NICER 的本批样本显示整题分和效率差异：GPT 两次均通过 75 项检查，deepseek-v4.1-flash-1017 一次通过、一次通过 67 项，后者耗时明显更长。fsspec 的 GPT 两次修复 3、9 个缺陷，deepseek-v4.1-flash-1017 两次均修复 0 个，四次均保留全部受保护回归。本次重复试做显示了修复覆盖与执行效率的区分度。结论对应这两道任务、固定 Agent 与给定预算；增加重复次数可进一步检验稳定性。两题共同呈现修复覆盖、业务正确性与执行效率，差异分析建立在固定任务、相同预算和独立判分上。

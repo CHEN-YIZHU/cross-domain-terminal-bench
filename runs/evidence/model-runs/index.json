@@ -5,7 +5,7 @@
       "model": "gpt-6.2-sol",
       "repeat": 1,
       "trial": "fsspec-repository-repair__hhN7LbA",
-      "snapshot_at_utc": "2026-12-25T08:42:36.861783+00:00",
+      "snapshot_at_utc": "2026-12-25T08:52:47.546037+00:00",
       "status": "completed",
       "reward": 0.0303,
       "completed_valid": true,
@@ -47,7 +47,7 @@
       "model": "gpt-6.2-sol",
       "repeat": 2,
       "trial": "fsspec-repository-repair__4CiAZQC",
-      "snapshot_at_utc": "2026-12-25T08:42:36.861783+00:00",
+      "snapshot_at_utc": "2026-12-25T08:52:47.546037+00:00",
       "status": "completed",
       "reward": 0.0909,
       "completed_valid": true,
@@ -106,7 +106,7 @@
       "model": "deepseek-v4.1-flash-1017",
       "repeat": 1,
       "trial": "fsspec-repository-repair__5XehryG",
-      "snapshot_at_utc": "2026-12-25T08:42:36.861783+00:00",
+      "snapshot_at_utc": "2026-12-25T08:52:47.546037+00:00",
       "status": "completed",
       "reward": 0.0,
       "completed_valid": true,
@@ -131,7 +131,7 @@
       "path": "runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1",
       "label": "deepseek-v4.1-flash-1017",
       "elapsed_seconds": 5584.922,
-      "elapsed_checked_at_utc": "2026-12-25T08:42:03.725033+00:00",
+      "elapsed_checked_at_utc": "2026-12-25T08:52:39.623358+00:00",
       "software": {
         "resolved": 0,
         "total": 99,
@@ -150,10 +150,10 @@
       "model": "deepseek-v4.1-flash-1017",
       "repeat": 2,
       "trial": "fsspec-repository-repair__67D8Fib",
-      "snapshot_at_utc": "2026-12-25T08:42:36.861783+00:00",
-      "status": "grading",
-      "reward": null,
-      "completed_valid": false,
+      "snapshot_at_utc": "2026-12-25T08:52:47.546037+00:00",
+      "status": "completed",
+      "reward": 0.0,
+      "completed_valid": true,
       "served_models": [
         "deepseek-v4.1-flash-1017"
       ],
@@ -171,11 +171,23 @@
         "cost_usd": null
       },
       "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2/fsspec-repository-repair__67D8Fib",
-      "record_files": 10,
+      "record_files": 16,
       "path": "runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2",
       "label": "deepseek-v4.1-flash-1017",
       "elapsed_seconds": 5758.686,
-      "elapsed_checked_at_utc": "2026-12-25T08:42:03.725033+00:00"
+      "elapsed_checked_at_utc": "2026-12-25T08:52:39.623358+00:00",
+      "software": {
+        "resolved": 0,
+        "total": 99,
+        "f2p_passed": 0,
+        "f2p_total": 434,
+        "native_passed": 1808,
+        "native_total": 1808,
+        "targeted_p2p_passed": 601,
+        "targeted_p2p_total": 601
+      },
+      "preflight_passed": true,
+      "verifier_inputs_verified": true
     },
     {
       "task": "nicer-archive-timing",
@@ -362,5 +374,7 @@
       "label": "deepseek-v4.1-flash-1017"
     }
   ],
-  "snapshot_at_utc": "2026-12-25T08:42:36.861783+00:00"
+  "snapshot_at_utc": "2026-12-25T08:52:47.546037+00:00",
+  "complete": true,
+  "completion_basis": "Two valid repetitions for each of two models on each current task; infrastructure errors and a zero-call cancelled duplicate are separately preserved"
 }

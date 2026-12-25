@@ -1,11 +1,11 @@
 {
   "archive": "completed-evidence.tgz",
-  "sha256": "f6124dd2e56b5c21a29e06dd6d8416f797c75f4a745c7152dc1b58fc96285d72",
-  "bytes": 5091702,
-  "files": 62,
-  "finalized_trials": 4,
-  "valid_trials": 3,
+  "sha256": "df4d5f5e4c9fb84e7aa954df9399687d16381bf5d94d2999fbd95c693fc97bab",
+  "bytes": 9290383,
+  "files": 77,
+  "finalized_trials": 5,
+  "valid_trials": 4,
   "credential_scan": "passed",
-  "source_snapshot_sha256": "d7f16985ea3e51c4b3f20f5d2c98174c414c13563ae967a1d190b12136f99864",
+  "source_snapshot_sha256": "ce71133cd92a86bffdfdc0407ee29eacaa18fc6733ea7f66d93686a214f9baaf",
   "manifest": "FILES-SHA256.json"
 }

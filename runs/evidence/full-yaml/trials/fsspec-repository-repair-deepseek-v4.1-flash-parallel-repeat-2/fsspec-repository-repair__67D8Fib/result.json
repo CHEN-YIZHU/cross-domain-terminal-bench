@@ -1,0 +1,142 @@
+{
+    "schema_version": 1,
+    "id": "c37e3e07-736b-44a3-bf38-ba368eb26de3",
+    "task_name": "fsspec-repository-repair",
+    "trial_name": "fsspec-repository-repair__67D8Fib",
+    "trial_uri": "file:///home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2/fsspec-repository-repair__67D8Fib",
+    "task_id": {
+        "path": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/tasks/fsspec-repository-repair"
+    },
+    "source": null,
+    "task_checksum": "49b41f304afcb68385f94502fb5a647f87c67d24816979c4b3f465d004c44c61",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/tasks/fsspec-repository-repair",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "fsspec-repository-repair__67D8Fib",
+        "trials_dir": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agents:SoftwareMiniSWE",
+            "import_path": null,
+            "model_name": "deepseek-v4.1-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.software_environment:SoftwareRLE",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "838186eb-7bc3-41d6-8606-16b4581879b4",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "offline-mini-swe-agent",
+        "version": "2.4.6",
+        "model_info": {
+            "name": "deepseek-v4.1-flash",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 78059679,
+        "n_cache_tokens": 23684224,
+        "n_output_tokens": 262495,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "turns": 1000,
+            "tool_calls": 1000,
+            "stop": "LimitsExceeded"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0,
+            "n_subtasks": 99.0,
+            "n_resolved": 0.0,
+            "n_partial": 0.0,
+            "visible_ok": 1.0,
+            "n_regressions": 0.0,
+            "agent_patch_applied": 1.0,
+            "agent_build_ok": 1.0,
+            "grader_failed": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-25T07:03:19.589686Z",
+    "finished_at": "2026-12-25T08:51:52.848234Z",
+    "environment_setup": {
+        "started_at": "2026-12-25T07:03:19.961195Z",
+        "finished_at": "2026-12-25T07:04:00.107546Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-25T07:04:00.107607Z",
+        "finished_at": "2026-12-25T07:05:47.817773Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-25T07:05:47.818665Z",
+        "finished_at": "2026-12-25T08:41:46.513166Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-25T08:41:55.765730Z",
+        "finished_at": "2026-12-25T08:51:52.848202Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -18,9 +18,9 @@
 | GPT-6.2 Sol | [1](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-1/README.md) | 0.0303 | 3/99 | 4/434 | 1808/1808 | 601/601 | 12.80 分钟 |
 | GPT-6.2 Sol | [2](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-2/README.md) | 0.0909 | 9/99 | 35/434 | 1808/1808 | 601/601 | 8.93 分钟 |
 | deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1/README.md) | 0 | 0/99 | 0/434 | 1808/1808 | 601/601 | 93.08 分钟 |
-| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) | 判分中 | — | — | — | — | 95.98 分钟 |
+| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) | 0 | 0/99 | 0/434 | 1808/1808 | 601/601 | 95.98 分钟 |
 
-进行中时长截至 2026-12-25 08:42:03 UTC；已结束作答使用最终作答耗时。
+作答耗时按各次 Agent 执行阶段的最终记录统计。
 
 ### NICER 目录审查与多观测计时
 
@@ -31,7 +31,7 @@
 | deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/nicer-archive-timing/deepseek-v4.1-flash-1017/run-1/README.md) | 1 | 75/75 | 各分项满分 | 105.72 分钟 |
 | deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/nicer-archive-timing/deepseek-v4.1-flash-1017/run-2/README.md) | 0 | 67/75 | 筛选、时钟、计数、曝光各 10/12，其余满分 | 127.06 分钟 |
 
-每题、每个模型的两次试做分别存入 [model-runs](runs/evidence/model-runs/README.md)，可直接查看轨迹、代码和判分。进行中的记录保留快照状态。默认入口的控制验收见 [完整运行](runs/evidence/complete-run/README.md)：10 组、12 次执行，两题 Oracle 各两次为 1、白卷均为 0。
+每题、每个模型的两次试做分别存入 [model-runs](runs/evidence/model-runs/README.md)，可直接查看轨迹、代码和判分。八次有效试做均已完成。默认入口的控制验收见 [完整运行](runs/evidence/complete-run/README.md)：10 组、12 次执行，两题 Oracle 各两次为 1、白卷均为 0。
 
 ## 文件结构
 
@@ -51,6 +51,7 @@ harness/
     reviewer.env.example     API URL、API key 及运行参数模板
 authoring/                   任务构建、数据准备及科学核验代码
 runs/evidence/
+  model-runs/                每题、每个模型的两次完整记录
   complete-run/              一次完整 ./run.sh 的展开记录
   current-controls/          完整漏洞审计及日志
   full-yaml/                 软件题逐次试做记录

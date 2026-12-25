@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-25T08:42:03.725033+00:00",
+  "checked_at_utc": "2026-12-25T08:52:39.623358+00:00",
   "trials": [
     {
       "trial": "fsspec-repository-repair__5XehryG",
@@ -89,7 +89,36 @@
         "cache_read": 23684224,
         "cost_usd": null
       },
-      "result_written": false
+      "result_written": true,
+      "verified": {
+        "trial": "fsspec-repository-repair__67D8Fib",
+        "valid": true,
+        "reward": 0.0,
+        "exception": null,
+        "started_at": "2026-12-25T07:03:19.589686Z",
+        "finished_at": "2026-12-25T08:51:52.848234Z",
+        "verifier_inputs_verified": true,
+        "software": {
+          "resolved": 0,
+          "partial": 0,
+          "total": 99,
+          "ordinary_submission": true,
+          "native_regressions": [],
+          "f2p": {
+            "passed": 0,
+            "failed": 434
+          },
+          "p2p": {
+            "passed": 601,
+            "failed": 0
+          },
+          "native_baseline_total": 1808,
+          "native_passed": 1808,
+          "native_observed_passed": 1809
+        }
+      },
+      "exception": null,
+      "preflight_passed": true
     }
   ]
 }

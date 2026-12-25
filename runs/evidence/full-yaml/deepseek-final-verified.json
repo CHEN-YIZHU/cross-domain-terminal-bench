@@ -1,0 +1,124 @@
+{
+  "checked_at_utc": "2026-12-25T08:52:39.623358+00:00",
+  "trials": [
+    {
+      "trial": "fsspec-repository-repair__5XehryG",
+      "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
+      "agent_started_at": "2026-12-25T06:14:31.685953+00:00",
+      "sample_seconds": 5584.922,
+      "model_turns": 1000,
+      "model_requests": 1000,
+      "tool_calls": 1047,
+      "finished_agent": true,
+      "last_event_at": "2026-12-25T07:47:36.598538+00:00",
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T07:47:36.598538+00:00",
+        "seconds": 5584.922,
+        "turns": 1000,
+        "tool_calls": 1047,
+        "stop": "LimitsExceeded",
+        "input_tokens": 76653273,
+        "output_tokens": 265882,
+        "cache_read": 25817984,
+        "cost_usd": null
+      },
+      "result_written": true,
+      "verified": {
+        "trial": "fsspec-repository-repair__5XehryG",
+        "valid": true,
+        "reward": 0.0,
+        "exception": null,
+        "started_at": "2026-12-25T06:12:08.933511Z",
+        "finished_at": "2026-12-25T07:57:41.433364Z",
+        "verifier_inputs_verified": true,
+        "software": {
+          "resolved": 0,
+          "partial": 0,
+          "total": 99,
+          "ordinary_submission": true,
+          "native_regressions": [],
+          "f2p": {
+            "passed": 0,
+            "failed": 434
+          },
+          "p2p": {
+            "passed": 601,
+            "failed": 0
+          },
+          "native_baseline_total": 1808,
+          "native_passed": 1808,
+          "native_observed_passed": 1809
+        }
+      },
+      "exception": null,
+      "preflight_passed": true
+    },
+    {
+      "trial": "fsspec-repository-repair__9gEaTNK",
+      "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
+      "agent_started_at": null,
+      "sample_seconds": null,
+      "model_turns": 0,
+      "model_requests": 0,
+      "tool_calls": 0,
+      "finished_agent": false,
+      "last_event_at": null,
+      "finish": null,
+      "result_written": false
+    },
+    {
+      "trial": "fsspec-repository-repair__67D8Fib",
+      "job": "fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2",
+      "agent_started_at": "2026-12-25T07:05:47.830677+00:00",
+      "sample_seconds": 5758.686,
+      "model_turns": 1000,
+      "model_requests": 1000,
+      "tool_calls": 1000,
+      "finished_agent": true,
+      "last_event_at": "2026-12-25T08:41:46.507552+00:00",
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T08:41:46.507552+00:00",
+        "seconds": 5758.686,
+        "turns": 1000,
+        "tool_calls": 1000,
+        "stop": "LimitsExceeded",
+        "input_tokens": 78059679,
+        "output_tokens": 262495,
+        "cache_read": 23684224,
+        "cost_usd": null
+      },
+      "result_written": true,
+      "verified": {
+        "trial": "fsspec-repository-repair__67D8Fib",
+        "valid": true,
+        "reward": 0.0,
+        "exception": null,
+        "started_at": "2026-12-25T07:03:19.589686Z",
+        "finished_at": "2026-12-25T08:51:52.848234Z",
+        "verifier_inputs_verified": true,
+        "software": {
+          "resolved": 0,
+          "partial": 0,
+          "total": 99,
+          "ordinary_submission": true,
+          "native_regressions": [],
+          "f2p": {
+            "passed": 0,
+            "failed": 434
+          },
+          "p2p": {
+            "passed": 601,
+            "failed": 0
+          },
+          "native_baseline_total": 1808,
+          "native_passed": 1808,
+          "native_observed_passed": 1809
+        }
+      },
+      "exception": null,
+      "preflight_passed": true
+    }
+  ]
+}

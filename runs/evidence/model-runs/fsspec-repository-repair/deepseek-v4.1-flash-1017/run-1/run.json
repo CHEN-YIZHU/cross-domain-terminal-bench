@@ -3,7 +3,7 @@
   "model": "deepseek-v4.1-flash-1017",
   "repeat": 1,
   "trial": "fsspec-repository-repair__5XehryG",
-  "snapshot_at_utc": "2026-12-25T08:42:36.861783+00:00",
+  "snapshot_at_utc": "2026-12-25T08:52:47.546037+00:00",
   "status": "completed",
   "reward": 0.0,
   "completed_valid": true,
@@ -28,7 +28,7 @@
   "path": "runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1",
   "label": "deepseek-v4.1-flash-1017",
   "elapsed_seconds": 5584.922,
-  "elapsed_checked_at_utc": "2026-12-25T08:42:03.725033+00:00",
+  "elapsed_checked_at_utc": "2026-12-25T08:52:39.623358+00:00",
   "software": {
     "resolved": 0,
     "total": 99,
