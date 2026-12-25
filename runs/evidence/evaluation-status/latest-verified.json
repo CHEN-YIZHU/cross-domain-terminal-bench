@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-25T07:03:27.975245+00:00",
+  "checked_at_utc": "2026-12-25T07:07:47.699306+00:00",
   "cohorts": {
     "software_short_baseline": {
       "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/portable-repo/runs/software-fixed-models",
@@ -136,20 +136,7 @@
           "result_written": false,
           "completed_valid": false,
           "finish": null,
-          "commands": 0,
-          "exception": null,
-          "exception_message": null,
-          "reward": null,
-          "served_models": []
-        },
-        {
-          "trial": "fsspec-repository-repair__5XehryG",
-          "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
-          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__5XehryG",
-          "result_written": false,
-          "completed_valid": false,
-          "finish": null,
-          "commands": 583,
+          "commands": 2,
           "exception": null,
           "exception_message": null,
           "reward": null,
@@ -158,19 +145,75 @@
           ]
         },
         {
-          "trial": "fsspec-repository-repair__XCMJ6ru",
-          "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
-          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__XCMJ6ru",
+          "trial": "fsspec-repository-repair__5XehryG",
+          "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
+          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__5XehryG",
           "result_written": false,
           "completed_valid": false,
           "finish": null,
-          "commands": 25,
+          "commands": 637,
           "exception": null,
           "exception_message": null,
           "reward": null,
           "served_models": [
-            "gpt-6.2-sol"
+            "deepseek-v4.1-flash-1017"
           ]
+        },
+        {
+          "trial": "fsspec-repository-repair__4CiAZQC",
+          "job": "fsspec-repository-repair-gpt-6.2-sol-replacement-2",
+          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-replacement-2/fsspec-repository-repair__4CiAZQC",
+          "result_written": false,
+          "completed_valid": false,
+          "finish": null,
+          "commands": 0,
+          "exception": null,
+          "exception_message": null,
+          "reward": null,
+          "served_models": []
+        },
+        {
+          "trial": "fsspec-repository-repair__XCMJ6ru",
+          "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
+          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__XCMJ6ru",
+          "result_written": true,
+          "completed_valid": false,
+          "finish": null,
+          "commands": 25,
+          "exception": "KeyError",
+          "exception_message": "1",
+          "reward": null,
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
+          "started_at": "2026-12-25T06:42:35.074191Z",
+          "finished_at": "2026-12-25T07:05:38.662202Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
+          },
+          "software": {
+            "score": 0.0,
+            "n_subtasks": 99,
+            "n_resolved": 5,
+            "n_partial": 1,
+            "visible_ok": false,
+            "regressions": [
+              "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[libarchive]",
+              "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[tar-bz2]",
+              "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[tar-gz]",
+              "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[tar-xz]",
+              "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[tar]",
+              "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[zip]",
+              "fsspec.implementations.tests.test_dirfs::test_async_makedirs"
+            ],
+            "oracle": false
+          }
         },
         {
           "trial": "fsspec-repository-repair__hhN7LbA",

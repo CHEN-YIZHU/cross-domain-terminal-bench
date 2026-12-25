@@ -3,7 +3,7 @@
   "model": "gpt-6.2-sol",
   "repeat": 1,
   "trial": "fsspec-repository-repair__hhN7LbA",
-  "snapshot_at_utc": "2026-12-25T07:03:27.975245+00:00",
+  "snapshot_at_utc": "2026-12-25T07:07:47.699306+00:00",
   "status": "completed",
   "reward": 0.0303,
   "completed_valid": true,
@@ -34,5 +34,7 @@
     "native_total": 1808,
     "targeted_p2p_passed": 601,
     "targeted_p2p_total": 601
-  }
+  },
+  "path": "runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-1",
+  "label": "GPT-6.2 Sol"
 }

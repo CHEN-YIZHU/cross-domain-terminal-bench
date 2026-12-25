@@ -1,0 +1,148 @@
+{
+    "schema_version": 1,
+    "id": "d4c736ee-6c61-4893-a745-ca9d63422e3e",
+    "task_name": "fsspec-repository-repair",
+    "trial_name": "fsspec-repository-repair__XCMJ6ru",
+    "trial_uri": "file:///home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__XCMJ6ru",
+    "task_id": {
+        "path": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/tasks/fsspec-repository-repair"
+    },
+    "source": null,
+    "task_checksum": "49b41f304afcb68385f94502fb5a647f87c67d24816979c4b3f465d004c44c61",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/tasks/fsspec-repository-repair",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "fsspec-repository-repair__XCMJ6ru",
+        "trials_dir": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agents:SoftwareMiniSWE",
+            "import_path": null,
+            "model_name": "gpt-6.2-sol",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.software_environment:SoftwareRLE",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "86ae0cbc-b9e6-41bd-80cf-f53a9b1150cf",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "offline-mini-swe-agent",
+        "version": "2.4.6",
+        "model_info": {
+            "name": "gpt-6.2-sol",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0,
+            "n_subtasks": 99.0,
+            "n_resolved": 5.0,
+            "n_partial": 1.0,
+            "visible_ok": 0.0,
+            "n_regressions": 7.0,
+            "agent_patch_applied": 1.0,
+            "agent_build_ok": 1.0,
+            "grader_failed": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "KeyError",
+        "exception_message": "1",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 808, in _run_agent_phase\n    await wait_for_real_time(\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/deadline.py\", line 56, in wait_for_real_time\n    result = await aw\n             ^^^^^^^^\n  File \"/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/harness/mini_agent.py\", line 131, in run\n    result = await asyncio.to_thread(agent.run, instruction)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/python/lib/python3.12/asyncio/threads.py\", line 25, in to_thread\n    return await loop.run_in_executor(None, func_call)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/python/lib/python3.12/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/vendor/mini-swe-runtime/minisweagent/agents/default.py\", line 98, in run\n    self.step()\n  File \"/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/vendor/mini-swe-runtime/minisweagent/agents/default.py\", line 128, in step\n    return self.execute_actions(self.query())\n                                ^^^^^^^^^^^^\n  File \"/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/vendor/mini-swe-runtime/minisweagent/agents/default.py\", line 149, in query\n    message = self.model.query(self.messages)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/harness/model_gateway.py\", line 152, in query\n    served, blocks, stop, usage = self.bridge(receive(self.client, self.url, self.headers, request))\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/harness/mini_agent.py\", line 104, in bridge\n    return asyncio.run_coroutine_threadsafe(until_deadline(operation), loop).result()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/python/lib/python3.12/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/python/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/harness/mini_agent.py\", line 100, in until_deadline\n    return await operation\n           ^^^^^^^^^^^^^^^\n  File \"/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/harness/model_gateway.py\", line 88, in receive\n    block, arguments = active.pop(index)\n                       ^^^^^^^^^^^^^^^^^\nKeyError: 1\n",
+        "occurred_at": "2026-12-25T06:48:51.769340Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-25T06:42:35.074191Z",
+    "finished_at": "2026-12-25T07:05:38.662202Z",
+    "environment_setup": {
+        "started_at": "2026-12-25T06:42:35.392463Z",
+        "finished_at": "2026-12-25T06:43:06.936357Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-25T06:43:06.936412Z",
+        "finished_at": "2026-12-25T06:44:59.219335Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-25T06:44:59.220155Z",
+        "finished_at": "2026-12-25T06:48:51.767538Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-25T06:48:59.826492Z",
+        "finished_at": "2026-12-25T07:05:38.662171Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

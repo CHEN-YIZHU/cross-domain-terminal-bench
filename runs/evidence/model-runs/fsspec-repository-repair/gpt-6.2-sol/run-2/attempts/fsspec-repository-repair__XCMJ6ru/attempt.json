@@ -1,0 +1,43 @@
+{
+  "trial": "fsspec-repository-repair__XCMJ6ru",
+  "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
+  "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__XCMJ6ru",
+  "result_written": true,
+  "completed_valid": false,
+  "finish": null,
+  "commands": 25,
+  "exception": "KeyError",
+  "exception_message": "1",
+  "reward": null,
+  "served_models": [
+    "gpt-6.2-sol"
+  ],
+  "started_at": "2026-12-25T06:42:35.074191Z",
+  "finished_at": "2026-12-25T07:05:38.662202Z",
+  "agent_result": {
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null,
+    "cost_usd": null,
+    "model_usage": null,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "software": {
+    "score": 0.0,
+    "n_subtasks": 99,
+    "n_resolved": 5,
+    "n_partial": 1,
+    "visible_ok": false,
+    "regressions": [
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[libarchive]",
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[tar-bz2]",
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[tar-gz]",
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[tar-xz]",
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[tar]",
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_empty[zip]",
+      "fsspec.implementations.tests.test_dirfs::test_async_makedirs"
+    ],
+    "oracle": false
+  }
+}

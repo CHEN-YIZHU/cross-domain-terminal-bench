@@ -14,3 +14,5 @@
 统一入口为根目录 `./run.sh`，实现与 Agent 配置位于 `harness/`；配置模型后同一入口依次执行控制验证与真实试做。13 项入口和Agent 配置 回归检查通过，日志见 runs/evidence/full-yaml。
 
 软件题的 deepseek-v4.1-flash-1017 第二次已改为独立并行作业，调度回执见 runs/evidence/model-runs/PARALLEL-SAMPLING.json。两题各四次目标试做按模型与次序分别展开，完成状态见 runs/evidence/model-runs/index.json。
+
+GPT 第 2 次首次尝试 XCMJ6ru 已因响应流异常单列，独立补采作业已启动；原始轨迹、候选补丁和 verifier 快照随 attempts 目录保留。

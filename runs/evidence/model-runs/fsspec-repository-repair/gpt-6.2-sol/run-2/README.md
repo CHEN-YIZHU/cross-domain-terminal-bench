@@ -1,7 +1,8 @@
 # GPT-6.2 Sol · 第 2 次
 
-进行中，以下文件为当前快照；最终成绩以 result.json 和独立 verifier 为准。
+本次有效作答正在补采。[运行元数据](run.json) · [逐文件 SHA-256](FILES-SHA256.json)
 
-[运行元数据](run.json) · [配置](config.json) · [逐文件 SHA-256](FILES-SHA256.json)
+- [首次尝试：fsspec-repository-repair__XCMJ6ru](attempts/fsspec-repository-repair__XCMJ6ru/)：模型响应流中断，原始异常、轨迹、补丁与中断后的判分均保留，成绩排除。
+- [独立补采：fsspec-repository-repair__4CiAZQC](attempts/fsspec-repository-repair__4CiAZQC/)：相同冻结任务、Agent 配置及预算，重新创建干净上下文。
 
-`agent/` 保存模型回复、工具调用和输出；`artifacts/` 保存已收集的候选产物；已结束运行的 `verifier/` 与 `result.json` 保存分项及最终结果。快照截止时间见 run.json。生成的运行时私密值如有脱敏，其文件和原始哈希记录在 REDACTIONS.json；原始判分使用冻结源记录。
+两个 attempts 目录分别保留配置与当时已收集的完整文件。运行时私密值的脱敏及原始文件哈希记录在相应 REDACTIONS.json。

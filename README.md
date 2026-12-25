@@ -16,7 +16,7 @@
 | 模型 | 次序 | 得分 | 修复缺陷 | F2P | 原生 P2P | 逐缺陷 P2P | 作答耗时 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | GPT-6.2 Sol | [1](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-1/README.md) | 0.0303 | 3/99 | 4/434 | 1808/1808 | 601/601 | 12.80 分钟 |
-| GPT-6.2 Sol | [2](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-2/README.md) | 运行中 | — | — | — | — | — |
+| GPT-6.2 Sol | [2](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-2/README.md) | 补采中 | — | — | — | — | — |
 | deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1/README.md) | 运行中 | — | — | — | — | — |
 | deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) | 运行中 | — | — | — | — | — |
 

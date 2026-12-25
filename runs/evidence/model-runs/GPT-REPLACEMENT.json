@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-12-25T07:07:26.627553+00:00",
+  "reason": "Replace interrupted GPT stream attempt; original exception and verifier snapshot preserved; same task/runtime/profile/budget",
+  "excluded_trial": "fsspec-repository-repair__XCMJ6ru",
+  "model": "gpt-6.2-sol",
+  "status": "running",
+  "budget": {
+    "steps": 1000,
+    "wall_seconds": 43200,
+    "max_tokens": 128000,
+    "bash_seconds": 120,
+    "sdk_retries": 0
+  }
+}
