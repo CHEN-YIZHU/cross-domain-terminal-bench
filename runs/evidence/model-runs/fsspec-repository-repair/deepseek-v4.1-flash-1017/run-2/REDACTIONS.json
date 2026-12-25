@@ -1,0 +1,7 @@
+[
+  {
+    "file": "fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2/fsspec-repository-repair__67D8Fib/artifacts/logs/artifacts/model.patch",
+    "original_sha256": "2ca52d7412d59654613a213e0271a64b6373b8117beabef185d1494aff225435",
+    "reason": "Generated notebook runtime secret; source and grading remain unchanged"
+  }
+]

@@ -1,6 +1,6 @@
 {
   "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models",
-  "checked_at_utc": "2026-12-25T08:16:23.929722+00:00",
+  "checked_at_utc": "2026-12-25T08:42:36.861783+00:00",
   "trials": [
     {
       "trial": "fsspec-repository-repair__67D8Fib",
@@ -8,8 +8,19 @@
       "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2/fsspec-repository-repair__67D8Fib",
       "result_written": false,
       "completed_valid": false,
-      "finish": null,
-      "commands": 732,
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T08:41:46.507552+00:00",
+        "seconds": 5758.686,
+        "turns": 1000,
+        "tool_calls": 1000,
+        "stop": "LimitsExceeded",
+        "input_tokens": 78059679,
+        "output_tokens": 262495,
+        "cache_read": 23684224,
+        "cost_usd": null
+      },
+      "commands": 1000,
       "exception": null,
       "exception_message": null,
       "reward": null,

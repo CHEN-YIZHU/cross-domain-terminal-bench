@@ -5,7 +5,7 @@
       "model": "gpt-6.2-sol",
       "repeat": 1,
       "trial": "fsspec-repository-repair__hhN7LbA",
-      "snapshot_at_utc": "2026-12-25T08:16:23.929722+00:00",
+      "snapshot_at_utc": "2026-12-25T08:42:36.861783+00:00",
       "status": "completed",
       "reward": 0.0303,
       "completed_valid": true,
@@ -47,7 +47,7 @@
       "model": "gpt-6.2-sol",
       "repeat": 2,
       "trial": "fsspec-repository-repair__4CiAZQC",
-      "snapshot_at_utc": "2026-12-25T08:16:23.929722+00:00",
+      "snapshot_at_utc": "2026-12-25T08:42:36.861783+00:00",
       "status": "completed",
       "reward": 0.0909,
       "completed_valid": true,
@@ -106,7 +106,7 @@
       "model": "deepseek-v4.1-flash-1017",
       "repeat": 1,
       "trial": "fsspec-repository-repair__5XehryG",
-      "snapshot_at_utc": "2026-12-25T08:16:23.929722+00:00",
+      "snapshot_at_utc": "2026-12-25T08:42:36.861783+00:00",
       "status": "completed",
       "reward": 0.0,
       "completed_valid": true,
@@ -131,7 +131,7 @@
       "path": "runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1",
       "label": "deepseek-v4.1-flash-1017",
       "elapsed_seconds": 5584.922,
-      "elapsed_checked_at_utc": "2026-12-25T08:15:52.501723+00:00",
+      "elapsed_checked_at_utc": "2026-12-25T08:42:03.725033+00:00",
       "software": {
         "resolved": 0,
         "total": 99,
@@ -150,21 +150,32 @@
       "model": "deepseek-v4.1-flash-1017",
       "repeat": 2,
       "trial": "fsspec-repository-repair__67D8Fib",
-      "snapshot_at_utc": "2026-12-25T08:16:23.929722+00:00",
-      "status": "running",
+      "snapshot_at_utc": "2026-12-25T08:42:36.861783+00:00",
+      "status": "grading",
       "reward": null,
       "completed_valid": false,
       "served_models": [
         "deepseek-v4.1-flash-1017"
       ],
-      "commands": 732,
-      "finish": null,
+      "commands": 1000,
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T08:41:46.507552+00:00",
+        "seconds": 5758.686,
+        "turns": 1000,
+        "tool_calls": 1000,
+        "stop": "LimitsExceeded",
+        "input_tokens": 78059679,
+        "output_tokens": 262495,
+        "cache_read": 23684224,
+        "cost_usd": null
+      },
       "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2/fsspec-repository-repair__67D8Fib",
-      "record_files": 7,
+      "record_files": 10,
       "path": "runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2",
       "label": "deepseek-v4.1-flash-1017",
-      "elapsed_seconds": 4204.671046,
-      "elapsed_checked_at_utc": "2026-12-25T08:15:52.501723+00:00"
+      "elapsed_seconds": 5758.686,
+      "elapsed_checked_at_utc": "2026-12-25T08:42:03.725033+00:00"
     },
     {
       "task": "nicer-archive-timing",
@@ -351,5 +362,5 @@
       "label": "deepseek-v4.1-flash-1017"
     }
   ],
-  "snapshot_at_utc": "2026-12-25T08:16:23.929722+00:00"
+  "snapshot_at_utc": "2026-12-25T08:42:36.861783+00:00"
 }

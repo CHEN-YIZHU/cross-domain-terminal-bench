@@ -1,0 +1,245 @@
+diff --git a/.jupyter/migrated b/.jupyter/migrated
+new file mode 100644
+index 0000000..ef2f7e0
+--- /dev/null
++++ b/.jupyter/migrated
+@@ -0,0 +1 @@
++2026-12-25T07:09:37.159221+00:00
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile b/.local/share/Trash/files/afile
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 1 b/.local/share/Trash/files/afile 1
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 1	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 10 b/.local/share/Trash/files/afile 10
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 10	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 11 b/.local/share/Trash/files/afile 11
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 11	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 12 b/.local/share/Trash/files/afile 12
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 12	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 2 b/.local/share/Trash/files/afile 2
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 2	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 3 b/.local/share/Trash/files/afile 3
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 3	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 4 b/.local/share/Trash/files/afile 4
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 4	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 5 b/.local/share/Trash/files/afile 5
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 5	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 6 b/.local/share/Trash/files/afile 6
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 6	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 7 b/.local/share/Trash/files/afile 7
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 7	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 8 b/.local/share/Trash/files/afile 8
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 8	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/files/afile 9 b/.local/share/Trash/files/afile 9
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile 9	
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/info/afile 1.trashinfo b/.local/share/Trash/info/afile 1.trashinfo
+new file mode 100644
+index 0000000..249b8c1
+--- /dev/null
++++ b/.local/share/Trash/info/afile 1.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-2/test_simple0/afile
++DeletionDate=2026-12-25T07:09:37
+diff --git a/.local/share/Trash/info/afile 10.trashinfo b/.local/share/Trash/info/afile 10.trashinfo
+new file mode 100644
+index 0000000..a077d64
+--- /dev/null
++++ b/.local/share/Trash/info/afile 10.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-11/test_simple0/afile
++DeletionDate=2026-12-25T08:18:35
+diff --git a/.local/share/Trash/info/afile 11.trashinfo b/.local/share/Trash/info/afile 11.trashinfo
+new file mode 100644
+index 0000000..8059dc6
+--- /dev/null
++++ b/.local/share/Trash/info/afile 11.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-12/test_simple0/afile
++DeletionDate=2026-12-25T08:27:14
+diff --git a/.local/share/Trash/info/afile 12.trashinfo b/.local/share/Trash/info/afile 12.trashinfo
+new file mode 100644
+index 0000000..5e3653b
+--- /dev/null
++++ b/.local/share/Trash/info/afile 12.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-13/test_simple0/afile
++DeletionDate=2026-12-25T08:33:01
+diff --git a/.local/share/Trash/info/afile 2.trashinfo b/.local/share/Trash/info/afile 2.trashinfo
+new file mode 100644
+index 0000000..7705e2d
+--- /dev/null
++++ b/.local/share/Trash/info/afile 2.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-3/test_simple0/afile
++DeletionDate=2026-12-25T07:13:58
+diff --git a/.local/share/Trash/info/afile 3.trashinfo b/.local/share/Trash/info/afile 3.trashinfo
+new file mode 100644
+index 0000000..8f8c960
+--- /dev/null
++++ b/.local/share/Trash/info/afile 3.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-4/test_simple0/afile
++DeletionDate=2026-12-25T07:24:59
+diff --git a/.local/share/Trash/info/afile 4.trashinfo b/.local/share/Trash/info/afile 4.trashinfo
+new file mode 100644
+index 0000000..c5fb613
+--- /dev/null
++++ b/.local/share/Trash/info/afile 4.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-5/test_simple0/afile
++DeletionDate=2026-12-25T07:36:28
+diff --git a/.local/share/Trash/info/afile 5.trashinfo b/.local/share/Trash/info/afile 5.trashinfo
+new file mode 100644
+index 0000000..9b01a46
+--- /dev/null
++++ b/.local/share/Trash/info/afile 5.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-6/test_simple0/afile
++DeletionDate=2026-12-25T07:44:05
+diff --git a/.local/share/Trash/info/afile 6.trashinfo b/.local/share/Trash/info/afile 6.trashinfo
+new file mode 100644
+index 0000000..d32f0bc
+--- /dev/null
++++ b/.local/share/Trash/info/afile 6.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-7/test_simple0/afile
++DeletionDate=2026-12-25T07:50:33
+diff --git a/.local/share/Trash/info/afile 7.trashinfo b/.local/share/Trash/info/afile 7.trashinfo
+new file mode 100644
+index 0000000..5a9d489
+--- /dev/null
++++ b/.local/share/Trash/info/afile 7.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-8/test_simple0/afile
++DeletionDate=2026-12-25T08:00:36
+diff --git a/.local/share/Trash/info/afile 8.trashinfo b/.local/share/Trash/info/afile 8.trashinfo
+new file mode 100644
+index 0000000..01b27ef
+--- /dev/null
++++ b/.local/share/Trash/info/afile 8.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-9/test_simple0/afile
++DeletionDate=2026-12-25T08:07:46
+diff --git a/.local/share/Trash/info/afile 9.trashinfo b/.local/share/Trash/info/afile 9.trashinfo
+new file mode 100644
+index 0000000..3e3e8a2
+--- /dev/null
++++ b/.local/share/Trash/info/afile 9.trashinfo	
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-10/test_simple0/afile
++DeletionDate=2026-12-25T08:13:25
+diff --git a/.local/share/Trash/info/afile.trashinfo b/.local/share/Trash/info/afile.trashinfo
+new file mode 100644
+index 0000000..d50a86f
+--- /dev/null
++++ b/.local/share/Trash/info/afile.trashinfo
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-1/test_simple0/afile
++DeletionDate=2026-12-25T07:06:56
+diff --git a/.local/share/jupyter/runtime/jupyter_cookie_secret b/.local/share/jupyter/runtime/jupyter_cookie_secret
+new file mode 100644
+index 0000000..3e0bf3b
+--- /dev/null
++++ b/.local/share/jupyter/runtime/jupyter_cookie_secret
+@@ -0,0 +1 @@
++[REDACTED_GENERATED_RUNTIME_SECRET]
+diff --git a/x-8g5zvoyi b/x-8g5zvoyi
+new file mode 100644
+index 0000000..e69de29
+diff --git a/x8_cdakrt b/x8_cdakrt
+new file mode 100644
+index 0000000..e69de29
+diff --git a/xuaarg0qi b/xuaarg0qi
+new file mode 100644
+index 0000000..e69de29

@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-25T08:15:52.501723+00:00",
+  "checked_at_utc": "2026-12-25T08:42:03.725033+00:00",
   "trials": [
     {
       "trial": "fsspec-repository-repair__5XehryG",
@@ -71,13 +71,24 @@
       "trial": "fsspec-repository-repair__67D8Fib",
       "job": "fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2",
       "agent_started_at": "2026-12-25T07:05:47.830677+00:00",
-      "sample_seconds": 4204.671046,
-      "model_turns": 725,
-      "model_requests": 726,
-      "tool_calls": 725,
-      "finished_agent": false,
-      "last_event_at": "2026-12-25T08:15:49.716542+00:00",
-      "finish": null,
+      "sample_seconds": 5758.686,
+      "model_turns": 1000,
+      "model_requests": 1000,
+      "tool_calls": 1000,
+      "finished_agent": true,
+      "last_event_at": "2026-12-25T08:41:46.507552+00:00",
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T08:41:46.507552+00:00",
+        "seconds": 5758.686,
+        "turns": 1000,
+        "tool_calls": 1000,
+        "stop": "LimitsExceeded",
+        "input_tokens": 78059679,
+        "output_tokens": 262495,
+        "cache_read": 23684224,
+        "cost_usd": null
+      },
       "result_written": false
     }
   ]
