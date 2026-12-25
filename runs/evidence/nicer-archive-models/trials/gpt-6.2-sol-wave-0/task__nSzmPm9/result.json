@@ -1,0 +1,134 @@
+{
+    "schema_version": 1,
+    "id": "2c2522f1-2b28-4eff-94ad-95dc741fffcf",
+    "task_name": "task",
+    "trial_name": "task__nSzmPm9",
+    "trial_uri": "file:///dev/shm/nicer-archive-science-path-jgei5nwd/models/gpt-6.2-sol-wave-0/task__nSzmPm9",
+    "task_id": {
+        "path": "/dev/shm/nicer-archive-science-path-jgei5nwd/task"
+    },
+    "source": null,
+    "task_checksum": "573fdcaaab3d31d84e0cc81f7b4ad80259453ecfcf193cbab5a1fb5df8d5bc8b",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/dev/shm/nicer-archive-science-path-jgei5nwd/task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task__nSzmPm9",
+        "trials_dir": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/gpt-6.2-sol-wave-0",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 1.005,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.nicer_archive_eval:AuditedScienceMiniSWE",
+            "import_path": null,
+            "model_name": "gpt-6.2-sol",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.nicer_phase_eval:ExtendedScienceRLE",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "2ab8a12f-4e10-4557-9576-043bafcd84ba",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "offline-nicer-archive-mini-swe",
+        "version": "2.4.6",
+        "model_info": {
+            "name": "gpt-6.2-sol",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 326670,
+        "n_cache_tokens": 41216,
+        "n_output_tokens": 14201,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "turns": 16,
+            "tool_calls": 16,
+            "stop": "Submitted"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-25T02:20:23.284137Z",
+    "finished_at": "2026-12-25T02:32:05.339183Z",
+    "environment_setup": {
+        "started_at": "2026-12-25T02:20:23.392169Z",
+        "finished_at": "2026-12-25T02:20:55.757842Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-25T02:20:55.757880Z",
+        "finished_at": "2026-12-25T02:21:01.515908Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-25T02:21:01.517513Z",
+        "finished_at": "2026-12-25T02:28:56.480763Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-25T02:29:06.120244Z",
+        "finished_at": "2026-12-25T02:32:05.339159Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -3,6 +3,7 @@
 import asyncio
 from datetime import datetime, timezone
 import importlib.metadata
+import hashlib
 import json
 import shlex
 import time
@@ -49,13 +50,21 @@ class MiniEnvironment:
         return {"system": "Linux", "release": "", "version": "", "machine": "x86_64"}
 
     def serialize(self):
-        return {"info": {"config": {"environment": {"backend": "offline-rle", "cwd": "/app",
+        return {"info": {"config": {"environment": {"backend": "offline-rle", "cwd": self.environment.cwd,
                                                     "bash_timeout_seconds": BASH_TIMEOUT}}}}
 
 
 class MiniSWE(BaseAgent):
     system_template = SYSTEM
     command_environment = GuardedEnvironment
+    profile_path = None
+
+    def make_worker(self, environment):
+        worker = self.command_environment(environment)
+        if self.profile_path:
+            from harness.profiles import load_profile
+            worker.extra_env = load_profile(self.profile_path)['environment']['env']
+        return worker
 
     @staticmethod
     def name():
@@ -100,15 +109,23 @@ class MiniSWE(BaseAgent):
                                     "extra": {"exit_status": "TimeExceeded", "submission": ""}}) from None
 
         settings = yaml.safe_load((package_dir / "config/mini.yaml").read_text())
+        agent_settings = dict(step_limit=STEPS, cost_limit=0.0, wall_time_limit_seconds=WALL,
+                              system_template=self.system_template, instance_template="{{task}}")
+        if self.profile_path:
+            from harness.profiles import load_profile
+            settings = load_profile(self.profile_path)
+            agent_settings = dict(settings['agent'])
+            log('profile', sha256=hashlib.sha256(self.profile_path.read_bytes()).hexdigest(),
+                agent_fields=list(agent_settings), model_fields=list(settings['model']),
+                environment=settings['environment'])
         log("start", harness="mini-swe-agent", version=self.version(), max_turns=STEPS, wall_budget_sec=WALL,
             max_tokens=MAX_TOKENS, tool_timeout_seconds=BASH_TIMEOUT, sdk_retries=0)
         async with httpx.AsyncClient(transport=httpx.AsyncHTTPTransport(retries=0), trust_env=False,
                                      timeout=httpx.Timeout(1800, connect=30)) as client:
             model = GatewayModel(self.model_name, client, bridge, log, signature_log, settings["model"], *connection())
-            executor = MiniEnvironment(self.command_environment(environment), bridge, log)
+            executor = MiniEnvironment(self.make_worker(environment), bridge, log)
             agent = DefaultAgent(
-                model, executor, step_limit=STEPS, cost_limit=0.0, wall_time_limit_seconds=WALL,
-                system_template=self.system_template, instance_template="{{task}}",
+                model, executor, **agent_settings,
                 output_path=self.logs_dir / "mini-swe-trajectory.json",
             )
             result = await asyncio.to_thread(agent.run, instruction)

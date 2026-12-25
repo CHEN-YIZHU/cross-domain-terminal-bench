@@ -1,0 +1,36 @@
+Agent 'oracle' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'oracle' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  2/2 Agent_Build_Ok: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:07:21 0:00:00
+adhoc • oracle
+┏━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃ Tri… ┃ Exc… ┃ Age… ┃ Age… ┃ Gra… ┃ N_P… ┃ N_R… ┃ N_R… ┃ N_Su… ┃ Rew… ┃ Visi… ┃
+┡━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━━╇━━━━━━╇━━━━━━━┩
+│    2 │    0 │ 1.0… │ 1.0… │ 0.0… │ 0.0… │ 0.0… │ 99.… │ 99.0… │ 1.0… │ 1.000 │
+└──────┴──────┴──────┴──────┴──────┴──────┴──────┴──────┴───────┴──────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     2 │
+│ 99.0   │     2 │
+│ 99.0   │     2 │
+│ 0.0    │     2 │
+│ 1.0    │     2 │
+│ 0.0    │     2 │
+│ 1.0    │     2 │
+│ 1.0    │     2 │
+│ 0.0    │     2 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 7m 22s
+Results written to 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/fsspec-repository-repair/oracle/result.json
+Inspect results by running `harbor view 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/fsspec-repository-repair`
+Share results by running `harbor upload 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/fsspec-repository-repair/oracle`
+

@@ -1,0 +1,512 @@
+{
+  "checks": [
+    {
+      "name": "public-format",
+      "group": "format",
+      "passed": true
+    },
+    {
+      "name": "public-product_audit",
+      "group": "product_audit",
+      "passed": true
+    },
+    {
+      "name": "public-parameters",
+      "group": "parameters",
+      "passed": true
+    },
+    {
+      "name": "public-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010101",
+      "events": 209369,
+      "native_exposure_s": 1503.3229770064354
+    },
+    {
+      "name": "public-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010101",
+      "max_error_s": 1.1015799827873707e-08
+    },
+    {
+      "name": "public-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010101"
+    },
+    {
+      "name": "public-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010101"
+    },
+    {
+      "name": "public-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010101",
+      "max_error_s": 1.2381269698380493e-07
+    },
+    {
+      "name": "public-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010102",
+      "events": 129579,
+      "native_exposure_s": 930.7207002937794
+    },
+    {
+      "name": "public-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010102",
+      "max_error_s": 1.3727913028560579e-08
+    },
+    {
+      "name": "public-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010102"
+    },
+    {
+      "name": "public-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010102"
+    },
+    {
+      "name": "public-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010102",
+      "max_error_s": 6.864866719524798e-08
+    },
+    {
+      "name": "public-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010105",
+      "events": 752276,
+      "native_exposure_s": 5433.0
+    },
+    {
+      "name": "public-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010105",
+      "max_error_s": 1.6530975699424744e-08
+    },
+    {
+      "name": "public-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010105"
+    },
+    {
+      "name": "public-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010105"
+    },
+    {
+      "name": "public-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010105",
+      "max_error_s": 9.111147392104613e-10
+    },
+    {
+      "name": "public-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010107",
+      "events": 156615,
+      "native_exposure_s": 20.0
+    },
+    {
+      "name": "public-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010107",
+      "max_error_s": 9.313225746154785e-09
+    },
+    {
+      "name": "public-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010107"
+    },
+    {
+      "name": "public-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010107"
+    },
+    {
+      "name": "public-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010107",
+      "max_error_s": 3.770692647009355e-10
+    },
+    {
+      "name": "public-coherence",
+      "group": "coherence",
+      "passed": true,
+      "power": 4551.069284696579,
+      "reference": 4551.069284696574
+    },
+    {
+      "name": "public-predictive_consistency",
+      "group": "predictive_consistency",
+      "passed": true,
+      "phase_cycles": 0.008406264256162895,
+      "development_calibrated": true
+    },
+    {
+      "name": "soft-format",
+      "group": "format",
+      "passed": true
+    },
+    {
+      "name": "soft-product_audit",
+      "group": "product_audit",
+      "passed": true
+    },
+    {
+      "name": "soft-parameters",
+      "group": "parameters",
+      "passed": true
+    },
+    {
+      "name": "soft-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010101",
+      "events": 169765,
+      "native_exposure_s": 1503.3229770064354
+    },
+    {
+      "name": "soft-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010101",
+      "max_error_s": 1.0935764294117689e-08
+    },
+    {
+      "name": "soft-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010101"
+    },
+    {
+      "name": "soft-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010101"
+    },
+    {
+      "name": "soft-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010101",
+      "max_error_s": 3.0796886107964383e-07
+    },
+    {
+      "name": "soft-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010102",
+      "events": 105069,
+      "native_exposure_s": 930.7207002937794
+    },
+    {
+      "name": "soft-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010102",
+      "max_error_s": 9.47329681366682e-09
+    },
+    {
+      "name": "soft-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010102"
+    },
+    {
+      "name": "soft-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010102"
+    },
+    {
+      "name": "soft-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010102",
+      "max_error_s": 7.655589229216275e-08
+    },
+    {
+      "name": "soft-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010105",
+      "events": 609508,
+      "native_exposure_s": 5433.0
+    },
+    {
+      "name": "soft-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010105",
+      "max_error_s": 1.146690919995308e-08
+    },
+    {
+      "name": "soft-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010105"
+    },
+    {
+      "name": "soft-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010105"
+    },
+    {
+      "name": "soft-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010105",
+      "max_error_s": 7.99013173491403e-06
+    },
+    {
+      "name": "soft-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010107",
+      "events": 126778,
+      "native_exposure_s": 20.0
+    },
+    {
+      "name": "soft-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010107",
+      "max_error_s": 4.0745362639427185e-09
+    },
+    {
+      "name": "soft-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010107"
+    },
+    {
+      "name": "soft-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010107"
+    },
+    {
+      "name": "soft-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010107",
+      "max_error_s": 6.668483365501743e-08
+    },
+    {
+      "name": "soft-coherence",
+      "group": "coherence",
+      "passed": true,
+      "power": 3987.3240364825806,
+      "reference": 3987.324036482583
+    },
+    {
+      "name": "soft-predictive_consistency",
+      "group": "predictive_consistency",
+      "passed": true,
+      "phase_cycles": 0.008514843074393316,
+      "development_calibrated": true
+    },
+    {
+      "name": "windows_detector0-format",
+      "group": "format",
+      "passed": true
+    },
+    {
+      "name": "windows_detector0-product_audit",
+      "group": "product_audit",
+      "passed": true
+    },
+    {
+      "name": "windows_detector0-parameters",
+      "group": "parameters",
+      "passed": true
+    },
+    {
+      "name": "windows_detector0-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010101",
+      "events": 109583,
+      "native_exposure_s": 1497.3229770064354
+    },
+    {
+      "name": "windows_detector0-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010101",
+      "max_error_s": 7.828930392861366e-09
+    },
+    {
+      "name": "windows_detector0-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010101"
+    },
+    {
+      "name": "windows_detector0-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010101"
+    },
+    {
+      "name": "windows_detector0-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010101",
+      "max_error_s": 3.484864947722599e-07
+    },
+    {
+      "name": "windows_detector0-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010102",
+      "events": 67916,
+      "native_exposure_s": 930.7207002937794
+    },
+    {
+      "name": "windows_detector0-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010102",
+      "max_error_s": 9.47329681366682e-09
+    },
+    {
+      "name": "windows_detector0-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010102"
+    },
+    {
+      "name": "windows_detector0-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010102"
+    },
+    {
+      "name": "windows_detector0-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010102",
+      "max_error_s": 8.972958198683045e-08
+    },
+    {
+      "name": "windows_detector0-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010105",
+      "events": 394213,
+      "native_exposure_s": 5427.0
+    },
+    {
+      "name": "windows_detector0-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010105",
+      "max_error_s": 6.693881005048752e-09
+    },
+    {
+      "name": "windows_detector0-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010105"
+    },
+    {
+      "name": "windows_detector0-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010105"
+    },
+    {
+      "name": "windows_detector0-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010105",
+      "max_error_s": 8.611568915739554e-06
+    },
+    {
+      "name": "windows_detector0-selection",
+      "group": "selection",
+      "passed": true,
+      "obsid": "1013010107",
+      "events": 1368,
+      "native_exposure_s": 20.0
+    },
+    {
+      "name": "windows_detector0-clock",
+      "group": "clock",
+      "passed": true,
+      "obsid": "1013010107",
+      "max_error_s": 7.2177499532699585e-09
+    },
+    {
+      "name": "windows_detector0-phasors",
+      "group": "phasors",
+      "passed": true,
+      "obsid": "1013010107"
+    },
+    {
+      "name": "windows_detector0-phase_counts",
+      "group": "phase_counts",
+      "passed": true,
+      "obsid": "1013010107"
+    },
+    {
+      "name": "windows_detector0-phase_exposure",
+      "group": "phase_exposure",
+      "passed": true,
+      "obsid": "1013010107",
+      "max_error_s": 6.901004712123182e-08
+    },
+    {
+      "name": "windows_detector0-coherence",
+      "group": "coherence",
+      "passed": true,
+      "power": 2674.6078320687056,
+      "reference": 2674.607832068706
+    },
+    {
+      "name": "windows_detector0-predictive_consistency",
+      "group": "predictive_consistency",
+      "passed": true,
+      "phase_cycles": 0.013138749722764315,
+      "development_calibrated": true
+    }
+  ],
+  "groups": {
+    "format": true,
+    "product_audit": true,
+    "parameters": true,
+    "selection": true,
+    "clock": true,
+    "phasors": true,
+    "phase_counts": true,
+    "phase_exposure": true,
+    "coherence": true,
+    "predictive_consistency": true
+  },
+  "reward": 1
+}

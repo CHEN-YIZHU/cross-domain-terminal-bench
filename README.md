@@ -9,6 +9,18 @@
 
 每题提供题面、环境、参考解和隐藏测试。Agent 与 verifier 使用独立容器。任务执行仅使用 CPU；模型请求及认证由宿主处理。
 
+## 已核验结果
+
+| 任务 | 模型 | 次序 | 任务得分 | 分项 | 作答时间 |
+|---|---|---:|---:|---|---:|
+| fsspec | GPT-6.2 Sol，完整 YAML | 1 | 0.0303 | 修复 3/99；F2P 4/434；原生 P2P 1808/1808；逐缺陷 P2P 601/601 | 12.80 分钟 |
+| NICER | GPT-6.2 Sol | 1 | 1 | 75/75 | 7.92 分钟 |
+| NICER | GPT-6.2 Sol | 2 | 1 | 75/75 | 5.84 分钟 |
+| NICER | ds1017 | 1 | 1 | 75/75 | 105.72 分钟 |
+| NICER | ds1017 | 2 | 0 | 67/75 | 127.06 分钟 |
+
+[一次完整的 ./run.sh 记录](runs/evidence/complete-run/README.md) 已展开保存：10 组控制、12 次执行，两题各两次 Oracle 均为 1、白卷均为 0。[完整审计](runs/evidence/current-controls/summary.json) 为 17 组、19 次执行。每次模型的配置、轨迹、候选产物、判分与 token 见 [证据索引](runs/evidence/README.md)。软件题其余完整 YAML 试做仍在运行，状态和 API 异常单独记录。
+
 ## 文件结构
 
 ```text
@@ -19,16 +31,22 @@ tasks/
     environment/             公开数据、依赖与容器环境
     solution/                参考解
     tests/                   独立 verifier 使用的隐藏测试
-harness/                     Harbor/RLE 适配、隔离和判分汇总
-agent-config/                实际试做的 Agent 配置、源码和预算
-authoring/                   题目构建、数据准备及独立科学核验代码
-tools/                       评审接入和授权运行环境工具
-runs/evidence/               控制实验、有效试做和可复核日志
+harness/
+  run.sh                     构建、验证、评审 Agent 试做及汇总
+  cli.py                     统一命令入口
+  reviewer.py                API 接入与评审 Agent 调用
+  agent-config/              完整 YAML、模型预算和实际运行器源码
+    reviewer.env.example     API URL、API key 及运行参数模板
+authoring/                   任务构建、数据准备及科学核验代码
+runs/evidence/
+  complete-run/              一次完整 ./run.sh 的展开记录
+  current-controls/          完整漏洞审计及日志
+  full-yaml/                 软件题正式 YAML 试做记录
+  nicer-archive-models/       科学题逐次模型轨迹与判分
 figures/                     两题的构建流程图
-REPORT.md                    主报告
-run.sh                       构建、Oracle、白卷和判分审计
-evaluate.sh                  配置 API 并运行评审 Agent
-.env.example                 本地配置模板
+REPORT.md                    主报告，正文约 3000 字以内
+README.md                    环境准备、目录和评审接入说明
+run.sh                       根目录入口，转发到 harness/run.sh
 ```
 
 两道题都遵循题面、环境、参考解和隐藏测试的目录结构。`tasks/` 提供可执行题包，`authoring/` 保留构建方法，`runs/` 提供结果证据。Agent 工作区只加载公开输入，隐藏测试由另一 RLE session 或容器执行。
@@ -62,44 +80,46 @@ docker pull ccr-29e67cht-pub.cnc.bj.baidubce.com/swe-agent-dev/swe-sweep-paper-b
 ./run.sh
 ```
 
-已设置 RLE 认证路径时默认使用 RLE，其余情况默认 Docker。可用 `BENCH_BACKEND` 或 `--backend` 明确选择。入口核对依赖、运行 Harbor lint、创建独立任务与判分环境，对每题运行两次 Oracle、白卷与错误解，并生成 `runs/current-*/summary.json`。软件题另外检查真实终端回归基线、标记伪造、reward 伪造、测试框架篡改和不完整修复。
+已设置 RLE 认证路径时默认使用 RLE，其余情况默认 Docker。未配置模型时执行控制验证；配置 BENCH_MODEL 或 --model 后，在控制通过后继续真实 Agent 试做与汇总。可用 `BENCH_BACKEND` 或 `--backend` 明确选择。入口核对依赖、运行 Harbor lint、创建独立任务与判分环境，对每题运行两次 Oracle、白卷与错误解，并生成 `runs/current-*/summary.json`。软件题另外检查真实终端回归基线、标记伪造、reward 伪造、测试框架篡改和不完整修复。
 
 ```sh
 ./run.sh --backend rle --full-audit
 ./run.sh --backend docker --task nicer-archive-timing
 ```
 
-`--full-audit` 增加科学题的错配轨道、重复计数、窗口、时间零点及等价解对照。所有控制使用已有代码和数据，模型 API 请求数为 0。运行异常会使验收退出码为非零并保留日志。
+`--full-audit` 增加科学题的错配轨道、重复计数、窗口、时间零点及等价解对照。所有控制使用已有代码和数据，模型 API 请求数为 0。已配置模型时，`--controls-only` 可单独执行控制验证。运行异常会使验收退出码为非零并保留日志。
 
 ## API 配置与评测入口
 
-完成 `./run.sh` 后，输入评审服务的 URL、模型名和 API key。`evaluate.sh` 会核对通过的控制记录与当前题目，再创建独立作答环境。API key 支持终端隐藏输入和 `BENCH_API_KEY` 环境变量；模型请求在宿主执行。
+统一入口为 `./run.sh`，执行实现位于 `harness/run.sh`。配置评审服务的 URL、模型名和 API key 后，同一入口会先完成构建与控制验证，再创建独立作答环境运行评审 Agent。已通过且哈希一致的本地控制记录可复用。API key 支持终端隐藏输入和 `BENCH_API_KEY` 环境变量；模型请求在宿主执行。`--controls-only` 可显式只运行构建和验证。
 
 ```sh
 export BENCH_BASE_URL="https://api.example.com/v1"
 export BENCH_MODEL="openai/your-model"
 export BENCH_API_FORMAT=openai
-./evaluate.sh
+./run.sh
 ```
 
 默认采用 Harbor 的 `terminus-2`，每题独立试做两次。可用 `--agent` 接入自己的 Harbor Agent，用 `--task` 选择单题、`--repeats` 设置次数。OpenAI 兼容服务使用带 provider 前缀的模型名；Messages 兼容服务使用 `--api-format anthropic`。
 
-无人值守运行可复制 `.env.example` 为 `.env.local`，在本机填写配置后执行：
+无人值守运行可复制 `harness/agent-config/reviewer.env.example` 为 `.env.local`，在本机填写配置后执行：
 
 ```sh
+cp harness/agent-config/reviewer.env.example .env.local
+# 在本机填写 .env.local 中的连接配置
 set -a
 . ./.env.local
 set +a
-./evaluate.sh
+./run.sh
 ```
 
-复用报告中的 Mini-SWE-Agent 运行配置，采用 Messages API：
+复用本项目 Mini-SWE-Agent，软件题完整加载 `harness/agent-config/fsspec-mini-swe.yaml`，包括 system、instance、observation、format-error 以及环境字段。采用 Messages API：
 
 ```sh
 export BENCH_API_FORMAT=anthropic
 export BENCH_AGENT=matched-mini
 export BENCH_MODEL=deepseek-v4.1-flash
-./evaluate.sh
+./run.sh
 ```
 
 该配置固定实际试做的两个模型标识，DeepSeek 服务返回值需为 `deepseek-v4.1-flash-1017`；GPT 使用 `gpt-6.2-sol`。其他模型可通过评审自己的 Harbor Agent 接入。用量、轨迹、分项成绩与异常写入 `runs/review-*/`；API key 留在宿主环境，命令参数和汇总文件使用模型标识及运行配置。
@@ -116,7 +136,7 @@ harbor run -p tasks/fsspec-repository-repair -e harness.software_environment:Sof
 harbor run -p tasks/nicer-archive-timing -e harness.science_environment:ScienceRLE -a YOUR_AGENT -m YOUR_MODEL -k 2 -n 1 -r 0
 ```
 
-Docker 环境将 `-e` 改为 `harness.reviewer_docker:OfflineDocker`。复用本项目 Mini-SWE 适配器时，安装 `requirements-agent.txt`，分别使用 `harness.agents:SoftwareMiniSWE` 与 `harness.agents:ScienceMiniSWE`。预算与实际使用过的适配代码见 [agent-config](agent-config/README.md)。
+Docker 环境将 `-e` 改为 `harness.reviewer_docker:OfflineDocker`。复用本项目 Mini-SWE 适配器时，安装 `requirements-agent.txt`，分别使用 `harness.agents:SoftwareMiniSWE` 与 `harness.agents:ScienceMiniSWE`。预算与实际使用过的适配代码见 [Agent 配置](harness/agent-config/README.md)。
 
 软件题按完整修复缺陷比例计分，新增原生回归触发零分；科学题全部成果检查通过时得 1。API 和环境异常单列。当前两题的完整验收、逐次模型成绩及原始日志索引见 [runs/evidence](runs/evidence/README.md)。
 

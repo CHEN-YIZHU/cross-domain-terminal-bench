@@ -1,0 +1,33 @@
+{
+  "agent": "mini-SWE-agent",
+  "version": "2.4.6",
+  "steps": 1000,
+  "wall_seconds": 43200,
+  "max_tokens_per_request": 128000,
+  "bash_seconds": 120,
+  "sdk_retries": 0,
+  "models": [
+    "gpt-6.2-sol",
+    "deepseek-v4.1-flash-1017"
+  ],
+  "thinking_deepseek": {
+    "type": "adaptive",
+    "effort": "max"
+  },
+  "credentials": "host environment only",
+  "original_completed_trials": "runs/evidence/evaluation-status/latest-verified.json",
+  "software_worker_network": "provider no-network policy; local sockets available for the public native test suite",
+  "software_preflight": "exact worker uid, loopback round-trip, complete public native suite before model requests",
+  "requests": {
+    "gpt-6.2-sol": "gpt-6.2-sol",
+    "deepseek-v4.1-flash": "deepseek-v4.1-flash-1017"
+  },
+  "identity_policy": "Record the actual served ID; stop on a mismatch or permanent routing/authentication error. The 1214 route is excluded.",
+  "software_prompt_profile": "harness/agent-config/fsspec-mini-swe.yaml",
+  "software_profile_sections": [
+    "agent",
+    "model",
+    "environment"
+  ],
+  "science_prompt_profile": "Frozen science profile retained for the ongoing canonical cohort"
+}

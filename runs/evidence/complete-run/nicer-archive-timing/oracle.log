@@ -1,0 +1,28 @@
+Agent 'oracle' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'oracle' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  2/2 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:14 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      2 │          0 │ 1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     2 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 15s
+Results written to 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/nicer-archive-timing/oracle/result.json
+Inspect results by running `harbor view 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/nicer-archive-timing`
+Share results by running `harbor upload 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/nicer-archive-timing/oracle`
+

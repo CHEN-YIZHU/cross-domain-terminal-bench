@@ -1,0 +1,17 @@
+Agent 'nop' does not declare an options_model; leftover kwargs are ignored
+Agent 'nop' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Failed to download artifact '/app/analyze.py' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 359, in _download_artifact
+    await source_env.service_download_file(
+  File "/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/environments/base.py", line 1555, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/harness/rle.py", line 159, in download_file
+    await self._call("download", "--file", source_path, "--output", local)
+  File "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/harness/science_environment.py", line 35, in _call
+    return await super()._call(action, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/harness/rle.py", line 53, in _call
+    raise RuntimeError(f"RLE {action} failed; inspect local receipt {self.receipt}")
+RuntimeError: RLE download failed; inspect local receipt /tmp/v3-rle-xxyj3o5d/state.json

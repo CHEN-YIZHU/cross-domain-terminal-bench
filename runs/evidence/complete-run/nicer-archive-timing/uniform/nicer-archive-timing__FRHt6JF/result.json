@@ -1,0 +1,127 @@
+{
+    "schema_version": 1,
+    "id": "da5830b4-de88-4dff-86f2-06efe1336cd5",
+    "task_name": "nicer-archive-timing",
+    "trial_name": "nicer-archive-timing__FRHt6JF",
+    "trial_uri": "file:///home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-20261225T051707910817Z/nicer-archive-timing/uniform/nicer-archive-timing__FRHt6JF",
+    "task_id": {
+        "path": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/tasks/nicer-archive-timing"
+    },
+    "source": null,
+    "task_checksum": "d49bb770e0417983037effe7a983fbabfcfa4e24abb963b818a7911f75921776",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/tasks/nicer-archive-timing",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "nicer-archive-timing__FRHt6JF",
+        "trials_dir": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-20261225T051707910817Z/nicer-archive-timing/uniform",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.controls:ScienceControl",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.science_environment:ScienceRLE",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "380e6f11-a06a-4072-9267-812318ffd65a",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nicer-archive-public-contract-control",
+        "version": "1",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-25T05:37:02.433734Z",
+    "finished_at": "2026-12-25T05:40:03.371581Z",
+    "environment_setup": {
+        "started_at": "2026-12-25T05:37:02.577543Z",
+        "finished_at": "2026-12-25T05:37:50.442794Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-25T05:37:50.443004Z",
+        "finished_at": "2026-12-25T05:37:50.443190Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-25T05:37:50.443424Z",
+        "finished_at": "2026-12-25T05:37:51.326730Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-25T05:38:03.154302Z",
+        "finished_at": "2026-12-25T05:40:03.371555Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

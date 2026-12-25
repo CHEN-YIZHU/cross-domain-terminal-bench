@@ -1,0 +1,31 @@
+{
+  "source": "tools/reference_pipeline/upstream-samelang-r2/paperpipe/templates/mini_swe_agent.dateutil.yaml",
+  "source_sha256": "c1e386b1adeb6fcfcc3eeef2d157746b994f29d84d7882762022800be3fb4f5e",
+  "profile": "harness/agent-config/fsspec-mini-swe.yaml",
+  "profile_sha256": "20cf270a9eabeffbe7e8b2cbb003f587176fdf6ca457716091ea8d7066e9b5ef",
+  "adaptations": [
+    "Replace the two /dateutil repository paths with /filesystem_spec",
+    "Append the existing public offline environment section to the system template"
+  ],
+  "public_environment_note_sha256": "e812e12a92b2b5806a0fafbffd1b2d2c6019bf3a60df5383ce29c8ed875d21f1",
+  "sections": [
+    "agent",
+    "model",
+    "environment"
+  ],
+  "agent_fields": [
+    "system_template",
+    "instance_template",
+    "step_limit",
+    "cost_limit",
+    "wall_time_limit_seconds"
+  ],
+  "model_fields": [
+    "observation_template",
+    "format_error_template"
+  ],
+  "environment_fields": [
+    "env",
+    "timeout"
+  ]
+}

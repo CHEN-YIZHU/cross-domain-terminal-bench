@@ -1,0 +1,88 @@
+{
+    "schema_version": 1,
+    "id": "c27e3e81-8e21-4e23-badf-9eef903d9e64",
+    "started_at": "2026-12-25T13:19:50.843614",
+    "updated_at": "2026-12-25T13:34:36.096922",
+    "finished_at": "2026-12-25T13:34:36.096922",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "repository-repair-audit-control__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "agent_build_ok": 1.0,
+                        "agent_patch_applied": 1.0,
+                        "grader_failed": 0.0,
+                        "n_partial": 0.0,
+                        "n_regressions": 0.0,
+                        "n_resolved": 0.0,
+                        "n_subtasks": 99.0,
+                        "reward": 0.0,
+                        "visible_ok": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "fsspec-repository-repair__DX2hh4j"
+                        ]
+                    },
+                    "n_subtasks": {
+                        "99.0": [
+                            "fsspec-repository-repair__DX2hh4j"
+                        ]
+                    },
+                    "n_resolved": {
+                        "0.0": [
+                            "fsspec-repository-repair__DX2hh4j"
+                        ]
+                    },
+                    "n_partial": {
+                        "0.0": [
+                            "fsspec-repository-repair__DX2hh4j"
+                        ]
+                    },
+                    "visible_ok": {
+                        "1.0": [
+                            "fsspec-repository-repair__DX2hh4j"
+                        ]
+                    },
+                    "n_regressions": {
+                        "0.0": [
+                            "fsspec-repository-repair__DX2hh4j"
+                        ]
+                    },
+                    "agent_patch_applied": {
+                        "1.0": [
+                            "fsspec-repository-repair__DX2hh4j"
+                        ]
+                    },
+                    "agent_build_ok": {
+                        "1.0": [
+                            "fsspec-repository-repair__DX2hh4j"
+                        ]
+                    },
+                    "grader_failed": {
+                        "0.0": [
+                            "fsspec-repository-repair__DX2hh4j"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

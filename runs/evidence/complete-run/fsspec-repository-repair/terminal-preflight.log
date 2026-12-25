@@ -1,0 +1,24 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/home/users/chenyizhu/.config/mini-swe-agent/.env'
+Agent 'software-public-baseline-preflight' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  1/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:02:34 0:00:00
+adhoc • software-public-baseline-preflight
+┏━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃
+┡━━━━━━━━╇━━━━━━━━━━━━┩
+│      0 │          0 │
+└────────┴────────────┘
+
+Job Info
+Total runtime: 2m 34s
+Results written to 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/fsspec-repository-repair/terminal-preflight/result.json
+Inspect results by running `harbor view 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/fsspec-repository-repair`
+Share results by running `harbor upload 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/fsspec-repository-repair/terminal-preflight`
+

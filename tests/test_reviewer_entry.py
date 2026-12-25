@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools import reviewer
+from harness import reviewer
 
 
 class ReviewerConnectionTests(unittest.TestCase):

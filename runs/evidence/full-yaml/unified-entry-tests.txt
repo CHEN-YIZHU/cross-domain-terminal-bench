@@ -1,0 +1,21 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/home/users/chenyizhu/.config/mini-swe-agent/.env'
+test_all_source_sections_retained (test_complete_profile.CompleteProfileTests.test_all_source_sections_retained) ... ok
+test_complete_observation_and_format_error_templates (test_complete_profile.CompleteProfileTests.test_complete_observation_and_format_error_templates) ... ok
+test_native_agent_receives_full_system_and_instance (test_complete_profile.CompleteProfileTests.test_native_agent_receives_full_system_and_instance) ... ok
+test_public_environment_is_applied_inside_worker (test_complete_profile.CompleteProfileTests.test_public_environment_is_applied_inside_worker) ... ok
+test_key_stays_out_of_command_and_summary (test_reviewer_entry.ReviewerConnectionTests.test_key_stays_out_of_command_and_summary) ... ok
+test_messages_url_normalization (test_reviewer_entry.ReviewerConnectionTests.test_messages_url_normalization) ... ok
+test_neutral_configuration_aliases (test_reviewer_entry.ReviewerConnectionTests.test_neutral_configuration_aliases) ... ok
+test_openai_url_and_credential_fields (test_reviewer_entry.ReviewerConnectionTests.test_openai_url_and_credential_fields) ... ok
+test_rejects_credentials_in_url (test_reviewer_entry.ReviewerConnectionTests.test_rejects_credentials_in_url) ... ok
+test_configured_model_ensures_controls (test_unified_entry.UnifiedEntryTests.test_configured_model_ensures_controls) ... ok
+test_controls_only_overrides_model_environment (test_unified_entry.UnifiedEntryTests.test_controls_only_overrides_model_environment) ... ok
+test_default_runs_controls_without_model (test_unified_entry.UnifiedEntryTests.test_default_runs_controls_without_model) ... ok
+test_failed_controls_prevent_model_process (test_unified_entry.UnifiedEntryTests.test_failed_controls_prevent_model_process) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.065s
+
+OK

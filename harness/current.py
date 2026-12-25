@@ -27,6 +27,12 @@ def fingerprint(task):
             and '__pycache__' not in p.parts and 'wheels' not in p.parts}
 
 
+def runtime_fingerprint():
+    runtime_paths=[ROOT/'run.sh', ROOT/'harness/run.sh', *sorted((ROOT/'harness').rglob('*.py')), ROOT/'harness/science-wheels.json', ROOT/'harness/offline-compose.yaml', ROOT/'harness/security/offline_probe.sh', ROOT/'tools/rle/owned_session.py', ROOT/'harness/agent-config/matched.json', ROOT/'harness/agent-config/mini-swe-agent-runtime.tgz', ROOT/'harness/agent-config/mini-swe-agent-runtime.sha256', *sorted((ROOT/'harness/agent-config').glob('*.yaml')), *sorted((ROOT/'harness/agent-config').glob('*.source.json'))]
+    runtime_paths=[p for p in runtime_paths if '__pycache__' not in p.parts]
+    return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in runtime_paths}
+
+
 def parse_trial(path,task):
     record=json.loads(path.read_text());directory=path.parent
     rewards=(record.get('verifier_result') or {}).get('rewards') or {}
@@ -132,9 +138,7 @@ def main():
     out=(args.out or ROOT/'runs'/datetime.now(timezone.utc).strftime('current-%Y%m%dT%H%M%S%fZ')).resolve()
     out.mkdir(parents=True,exist_ok=False)
     files={task:fingerprint(task) for task in selected}
-    runtime_paths=[ROOT/'run.sh', *sorted((ROOT/'harness').rglob('*.py')), ROOT/'harness/science-wheels.json', ROOT/'harness/offline-compose.yaml', ROOT/'harness/security/offline_probe.sh', ROOT/'tools/rle/owned_session.py', ROOT/'agent-config/matched.json', ROOT/'agent-config/mini-swe-agent-runtime.tgz', ROOT/'agent-config/mini-swe-agent-runtime.sha256']
-    runtime_paths=[p for p in runtime_paths if '__pycache__' not in p.parts]
-    runtime={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in runtime_paths}
+    runtime=runtime_fingerprint()
     summary={'complete':False,'backend':args.backend,'task_files':files,'runtime_files':runtime,'jobs':[],
              'started_at':datetime.now(timezone.utc).isoformat(),'model_requests':0}
     save(out/'summary.json',summary)

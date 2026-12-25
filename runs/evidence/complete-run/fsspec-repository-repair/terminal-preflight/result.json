@@ -1,0 +1,30 @@
+{
+    "schema_version": 1,
+    "id": "7c9875e6-2dfd-478a-a29c-03a4f9589891",
+    "started_at": "2026-12-25T13:17:13.846066",
+    "updated_at": "2026-12-25T13:19:48.534601",
+    "finished_at": "2026-12-25T13:19:48.534601",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "software-public-baseline-preflight__adhoc": {
+                "n_trials": 0,
+                "n_errors": 0,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

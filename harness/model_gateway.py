@@ -1,6 +1,8 @@
 """Messages transport shared by the mini-SWE-agent adapters."""
 
 import json
+import hashlib
+from jinja2 import Template, StrictUndefined
 
 from minisweagent.exceptions import FormatError
 from minisweagent.models.utils.actions_toolcall import BASH_TOOL, format_toolcall_observation_messages
@@ -136,7 +138,10 @@ class GatewayModel:
         index = len(self.wire_blocks)
         wire, dropped = bound_history(wire)
         self.log("request", request=index + 1, max_tokens=MAX_TOKENS, sdk_retries=0,
-                 signature_count=sum(1 for _ in signatures(wire)), history_messages_dropped=dropped)
+                 signature_count=sum(1 for _ in signatures(wire)), history_messages_dropped=dropped,
+                 system_sha256=hashlib.sha256(system.encode()).hexdigest(), system_chars=len(system),
+                 first_user_sha256=hashlib.sha256(json.dumps(wire[0],ensure_ascii=False).encode()).hexdigest(),
+                 history_limit_bytes=HISTORY_BYTES)
         spec = BASH_TOOL["function"]
         request = {"model": self.model, "system": system, "messages": wire, "max_tokens": MAX_TOKENS,
                    "stream": True, "tool_choice": {"type": "auto", "disable_parallel_tool_use": True},
@@ -163,8 +168,11 @@ class GatewayModel:
         message = self.format_message(role="assistant", content=public, extra={"actions": actions, "index": index})
         if not actions:
             # Keep the exact returned assistant blocks for the next turn.
+            reason = {'max_tokens': 'length', 'tool_use': 'tool_calls'}.get(stop, stop)
+            feedback = Template(self.settings.get('format_error_template', 'Use the bash tool. To finish, issue the submission marker command.'), undefined=StrictUndefined).render(
+                error='No valid bash command was returned', finish_reason=reason, has_tool_calls=False)
             raise FormatError(message, self.format_message(
-                role="user", content="Use the bash tool. To finish, issue the submission marker command."))
+                role="user", content=feedback))
         return message
 
     def format_observation_messages(self, message, outputs, template_vars=None):

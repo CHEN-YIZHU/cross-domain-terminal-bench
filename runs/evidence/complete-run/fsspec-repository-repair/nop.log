@@ -1,0 +1,35 @@
+Agent 'nop' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  1/1 Agent_Build_Ok: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:10:49 0:00:00
+adhoc • nop
+┏━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃ Tri… ┃ Exc… ┃ Age… ┃ Age… ┃ Gra… ┃ N_P… ┃ N_R… ┃ N_R… ┃ N_Su… ┃ Rew… ┃ Visi… ┃
+┡━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━━╇━━━━━━╇━━━━━━━┩
+│    1 │    0 │ 1.0… │ 1.0… │ 0.0… │ 0.0… │ 0.0… │ 0.0… │ 99.0… │ 0.0… │ 1.000 │
+└──────┴──────┴──────┴──────┴──────┴──────┴──────┴──────┴───────┴──────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+│ 99.0   │     1 │
+│ 0.0    │     1 │
+│ 0.0    │     1 │
+│ 1.0    │     1 │
+│ 0.0    │     1 │
+│ 1.0    │     1 │
+│ 1.0    │     1 │
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 10m 49s
+Results written to 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/fsspec-repository-repair/nop/result.json
+Inspect results by running `harbor view 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/fsspec-repository-repair`
+Share results by running `harbor upload 
+/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone/runs/current-2026
+1225T051707910817Z/fsspec-repository-repair/nop`
+

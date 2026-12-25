@@ -1,23 +1,231 @@
 {
-  "checked_at_utc": "2026-12-25T05:21:17.023966+00:00",
-  "timing_definition": "finish.seconds is solver wall time including model/tool waits, excluding verifier; unfinished elapsed at checkpoint; exception durations use agent_execution if available",
+  "checked_at_utc": "2026-12-25T06:50:56.023789+00:00",
   "cohorts": {
-    "nicer_new": {
-      "checked_at_utc": "2026-12-25T04:45:30.152944+00:00",
-      "directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models",
+    "software_short_baseline": {
+      "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/portable-repo/runs/software-fixed-models",
       "complete": false,
+      "trials": [
+        {
+          "trial": "fsspec-repository-repair__MBwMBUD",
+          "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
+          "served_models": [
+            "deepseek-v4.1-flash-1017"
+          ],
+          "commands": 364,
+          "finish": null,
+          "result_written": true,
+          "completed_valid": false,
+          "reward": null,
+          "valid": false,
+          "exception": "CancelledError",
+          "started_at": "2026-12-25T05:17:40.663895Z",
+          "finished_at": "2026-12-25T05:53:42.608108Z",
+          "verifier_inputs_verified": false,
+          "software": {
+            "resolved": null,
+            "partial": null,
+            "total": null,
+            "ordinary_submission": false,
+            "native_regressions": [],
+            "f2p": {
+              "passed": 0,
+              "failed": 0
+            },
+            "p2p": {
+              "passed": 0,
+              "failed": 0
+            },
+            "native_baseline_total": 1808,
+            "native_passed": 0,
+            "native_observed_passed": 0
+          },
+          "exclusion": "Profile switch requested; interrupted record retained outside the formal cohort"
+        },
+        {
+          "trial": "fsspec-repository-repair__4N2iTSQ",
+          "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
+          "commands": 23,
+          "finish": null,
+          "result_written": true,
+          "completed_valid": false,
+          "reward": null,
+          "valid": false,
+          "exception": "CancelledError",
+          "started_at": "2026-12-25T05:47:57.773353Z",
+          "finished_at": "2026-12-25T05:53:42.575880Z",
+          "verifier_inputs_verified": false,
+          "software": {
+            "resolved": null,
+            "partial": null,
+            "total": null,
+            "ordinary_submission": false,
+            "native_regressions": [],
+            "f2p": {
+              "passed": 0,
+              "failed": 0
+            },
+            "p2p": {
+              "passed": 0,
+              "failed": 0
+            },
+            "native_baseline_total": 1808,
+            "native_passed": 0,
+            "native_observed_passed": 0
+          },
+          "exclusion": "Profile switch requested; interrupted record retained outside the formal cohort"
+        },
+        {
+          "trial": "fsspec-repository-repair__aYk8NLv",
+          "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
+          "commands": 79,
+          "finish": {
+            "event": "finish",
+            "utc": "2026-12-25T05:33:36.009369+00:00",
+            "seconds": 816.336,
+            "turns": 79,
+            "tool_calls": 79,
+            "stop": "Submitted",
+            "input_tokens": 3934644,
+            "output_tokens": 19421,
+            "cache_read": 858112,
+            "cost_usd": null
+          },
+          "result_written": true,
+          "completed_valid": true,
+          "reward": 0.1717,
+          "valid": true,
+          "exception": null,
+          "started_at": "2026-12-25T05:17:40.601089Z",
+          "finished_at": "2026-12-25T05:47:56.694185Z",
+          "verifier_inputs_verified": true,
+          "software": {
+            "resolved": 17,
+            "partial": 1,
+            "total": 99,
+            "ordinary_submission": true,
+            "native_regressions": [],
+            "f2p": {
+              "passed": 99,
+              "failed": 335
+            },
+            "p2p": {
+              "passed": 601,
+              "failed": 0
+            },
+            "native_baseline_total": 1808,
+            "native_passed": 1808,
+            "native_observed_passed": 1809
+          }
+        }
+      ]
+    },
+    "software_full_yaml": {
+      "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models",
+      "complete": false,
+      "trials": [
+        {
+          "trial": "fsspec-repository-repair__5XehryG",
+          "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
+          "served_models": [],
+          "commands": 442,
+          "finish": null,
+          "result_written": false,
+          "completed_valid": false,
+          "reward": null,
+          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__5XehryG",
+          "exception": null,
+          "exception_message": null
+        },
+        {
+          "trial": "fsspec-repository-repair__XCMJ6ru",
+          "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
+          "served_models": [],
+          "commands": 25,
+          "finish": null,
+          "result_written": false,
+          "completed_valid": false,
+          "reward": null,
+          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__XCMJ6ru",
+          "exception": null,
+          "exception_message": null
+        },
+        {
+          "trial": "fsspec-repository-repair__hhN7LbA",
+          "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
+          "served_models": [],
+          "commands": 32,
+          "finish": {
+            "event": "finish",
+            "utc": "2026-12-25T06:27:18.988888+00:00",
+            "seconds": 768.081,
+            "turns": 32,
+            "tool_calls": 32,
+            "stop": "Submitted",
+            "input_tokens": 1262172,
+            "output_tokens": 9018,
+            "cache_read": 31616,
+            "cost_usd": null
+          },
+          "result_written": true,
+          "completed_valid": true,
+          "reward": 0.0303,
+          "valid": true,
+          "exception": null,
+          "started_at": "2026-12-25T06:12:08.944848Z",
+          "finished_at": "2026-12-25T06:42:34.008075Z",
+          "verifier_inputs_verified": true,
+          "software": {
+            "resolved": 3,
+            "partial": 0,
+            "total": 99,
+            "ordinary_submission": true,
+            "native_regressions": [],
+            "f2p": {
+              "passed": 4,
+              "failed": 430
+            },
+            "p2p": {
+              "passed": 601,
+              "failed": 0
+            },
+            "native_baseline_total": 1808,
+            "native_passed": 1808,
+            "native_observed_passed": 1809
+          },
+          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__hhN7LbA",
+          "exception_message": null,
+          "agent_result": {
+            "n_input_tokens": 1262172,
+            "n_cache_tokens": 31616,
+            "n_output_tokens": 9018,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": {
+              "turns": 32,
+              "tool_calls": 32,
+              "stop": "Submitted"
+            }
+          }
+        }
+      ]
+    },
+    "nicer_new": {
+      "directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models",
+      "complete": true,
       "trials": [
         {
           "trial": "task__FbpHJDY",
           "job": "deepseek-v4.1-flash-wave-0",
-          "served_models": [
-            "deepseek-v4.1-flash-1017"
-          ],
+          "directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/deepseek-v4.1-flash-wave-0/task__FbpHJDY",
+          "result_written": true,
           "completed_valid": true,
-          "reward": 1.0,
-          "snapshot_reward_excluded": null,
-          "exception": null,
-          "exception_message": "",
           "finish": {
             "event": "finish",
             "utc": "2026-12-25T04:04:34.401196+00:00",
@@ -31,101 +239,134 @@
             "cost_usd": null
           },
           "commands": 493,
-          "result_written": true,
-          "science_groups": {
-            "format": {
-              "passed": 3,
-              "total": 3
-            },
-            "product_audit": {
-              "passed": 3,
-              "total": 3
-            },
-            "parameters": {
-              "passed": 3,
-              "total": 3
-            },
-            "selection": {
-              "passed": 12,
-              "total": 12
-            },
-            "clock": {
-              "passed": 12,
-              "total": 12
-            },
-            "phasors": {
-              "passed": 12,
-              "total": 12
-            },
-            "phase_counts": {
-              "passed": 12,
-              "total": 12
-            },
-            "phase_exposure": {
-              "passed": 12,
-              "total": 12
-            },
-            "coherence": {
-              "passed": 3,
-              "total": 3
-            },
-            "predictive_consistency": {
-              "passed": 3,
-              "total": 3
+          "exception": null,
+          "exception_message": null,
+          "reward": 1.0,
+          "served_models": [],
+          "started_at": "2026-12-25T02:18:05.371399Z",
+          "finished_at": "2026-12-25T04:09:03.757102Z",
+          "agent_result": {
+            "n_input_tokens": 43776073,
+            "n_cache_tokens": 20422016,
+            "n_output_tokens": 380058,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": {
+              "turns": 493,
+              "tool_calls": 493,
+              "stop": "Submitted"
             }
           },
-          "science_checks_passed": 75,
-          "science_checks_total": 75
+          "science": {
+            "passed": 75,
+            "total": 75,
+            "groups": {
+              "format": true,
+              "product_audit": true,
+              "parameters": true,
+              "selection": true,
+              "clock": true,
+              "phasors": true,
+              "phase_counts": true,
+              "phase_exposure": true,
+              "coherence": true,
+              "predictive_consistency": true
+            }
+          }
         },
         {
           "trial": "task__o6iYoFJ",
           "job": "deepseek-v4.1-flash-wave-0",
-          "served_models": [
-            "deepseek-v4.1-flash-1017"
-          ],
-          "completed_valid": false,
-          "reward": null,
-          "snapshot_reward_excluded": null,
+          "directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/deepseek-v4.1-flash-wave-0/task__o6iYoFJ",
+          "result_written": true,
+          "completed_valid": true,
+          "finish": {
+            "event": "finish",
+            "utc": "2026-12-25T06:16:45.993872+00:00",
+            "seconds": 7623.324,
+            "turns": 469,
+            "tool_calls": 470,
+            "stop": "Submitted",
+            "input_tokens": 40800467,
+            "output_tokens": 431386,
+            "cache_read": 18241536,
+            "cost_usd": null
+          },
+          "commands": 470,
           "exception": null,
-          "exception_message": "",
-          "finish": null,
-          "commands": 109,
-          "result_written": false
+          "exception_message": null,
+          "reward": 0.0,
+          "served_models": [],
+          "started_at": "2026-12-25T04:09:03.886461Z",
+          "finished_at": "2026-12-25T06:18:41.973229Z",
+          "agent_result": {
+            "n_input_tokens": 40800467,
+            "n_cache_tokens": 18241536,
+            "n_output_tokens": 431386,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": {
+              "turns": 469,
+              "tool_calls": 470,
+              "stop": "Submitted"
+            }
+          },
+          "science": {
+            "passed": 67,
+            "total": 75,
+            "groups": {
+              "format": true,
+              "product_audit": true,
+              "parameters": true,
+              "selection": false,
+              "clock": false,
+              "phasors": true,
+              "phase_counts": false,
+              "phase_exposure": false,
+              "coherence": true,
+              "predictive_consistency": true
+            }
+          }
         },
         {
           "trial": "task__Rd9VQXc",
           "job": "gpt-6.2-sol-wave-0",
-          "served_models": [
-            "gpt-6.2-sol"
-          ],
+          "directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/gpt-6.2-sol-wave-0/task__Rd9VQXc",
+          "result_written": true,
           "completed_valid": false,
-          "reward": null,
-          "snapshot_reward_excluded": 0.0,
-          "exception": "RuntimeError",
-          "exception_message": "Model gateway returned HTTP 429",
           "finish": null,
           "commands": 3,
-          "result_written": true,
-          "science_groups": {
-            "submission": {
-              "passed": 0,
-              "total": 1
-            }
+          "exception": "RuntimeError",
+          "exception_message": "Model gateway returned HTTP 429",
+          "reward": null,
+          "served_models": [],
+          "started_at": "2026-12-25T02:18:05.105246Z",
+          "finished_at": "2026-12-25T02:20:23.159487Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
           },
-          "science_checks_passed": 0,
-          "science_checks_total": 1
+          "science": {
+            "passed": 0,
+            "total": 1,
+            "groups": {
+              "submission": false
+            }
+          }
         },
         {
           "trial": "task__nSzmPm9",
           "job": "gpt-6.2-sol-wave-0",
-          "served_models": [
-            "gpt-6.2-sol"
-          ],
+          "directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/gpt-6.2-sol-wave-0/task__nSzmPm9",
+          "result_written": true,
           "completed_valid": true,
-          "reward": 1.0,
-          "snapshot_reward_excluded": null,
-          "exception": null,
-          "exception_message": "",
           "finish": {
             "event": "finish",
             "utc": "2026-12-25T02:28:56.480476+00:00",
@@ -139,145 +380,119 @@
             "cost_usd": null
           },
           "commands": 16,
-          "result_written": true,
-          "science_groups": {
-            "format": {
-              "passed": 3,
-              "total": 3
-            },
-            "product_audit": {
-              "passed": 3,
-              "total": 3
-            },
-            "parameters": {
-              "passed": 3,
-              "total": 3
-            },
-            "selection": {
-              "passed": 12,
-              "total": 12
-            },
-            "clock": {
-              "passed": 12,
-              "total": 12
-            },
-            "phasors": {
-              "passed": 12,
-              "total": 12
-            },
-            "phase_counts": {
-              "passed": 12,
-              "total": 12
-            },
-            "phase_exposure": {
-              "passed": 12,
-              "total": 12
-            },
-            "coherence": {
-              "passed": 3,
-              "total": 3
-            },
-            "predictive_consistency": {
-              "passed": 3,
-              "total": 3
+          "exception": null,
+          "exception_message": null,
+          "reward": 1.0,
+          "served_models": [],
+          "started_at": "2026-12-25T02:20:23.284137Z",
+          "finished_at": "2026-12-25T02:32:05.339183Z",
+          "agent_result": {
+            "n_input_tokens": 326670,
+            "n_cache_tokens": 41216,
+            "n_output_tokens": 14201,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": {
+              "turns": 16,
+              "tool_calls": 16,
+              "stop": "Submitted"
             }
           },
-          "science_checks_passed": 75,
-          "science_checks_total": 75
+          "science": {
+            "passed": 75,
+            "total": 75,
+            "groups": {
+              "format": true,
+              "product_audit": true,
+              "parameters": true,
+              "selection": true,
+              "clock": true,
+              "phasors": true,
+              "phase_counts": true,
+              "phase_exposure": true,
+              "coherence": true,
+              "predictive_consistency": true
+            }
+          }
         },
         {
           "trial": "task__WZxriSf",
           "job": "gpt-6.2-sol-wave-1",
-          "served_models": [
-            "gpt-6.2-sol"
-          ],
+          "directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/gpt-6.2-sol-wave-1/task__WZxriSf",
+          "result_written": true,
           "completed_valid": false,
-          "reward": null,
-          "snapshot_reward_excluded": 0.0,
-          "exception": "RuntimeError",
-          "exception_message": "Model gateway returned a stream error",
           "finish": null,
           "commands": 6,
-          "result_written": true,
-          "science_groups": {
-            "format": {
-              "passed": 0,
-              "total": 3
-            }
+          "exception": "RuntimeError",
+          "exception_message": "Model gateway returned a stream error",
+          "reward": null,
+          "served_models": [],
+          "started_at": "2026-12-25T02:32:11.947980Z",
+          "finished_at": "2026-12-25T02:37:21.542623Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
           },
-          "science_checks_passed": 0,
-          "science_checks_total": 3
+          "science": {
+            "passed": 0,
+            "total": 3,
+            "groups": {
+              "format": false
+            }
+          }
         },
         {
           "trial": "task__5ry3jYT",
           "job": "gpt-6.2-sol-wave-2",
-          "served_models": [
-            "gpt-6.2-sol"
-          ],
+          "directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/gpt-6.2-sol-wave-2/task__5ry3jYT",
+          "result_written": true,
           "completed_valid": false,
-          "reward": null,
-          "snapshot_reward_excluded": 1.0,
-          "exception": "RuntimeError",
-          "exception_message": "Model gateway returned HTTP 503",
           "finish": null,
           "commands": 7,
-          "result_written": true,
-          "science_groups": {
-            "format": {
-              "passed": 3,
-              "total": 3
-            },
-            "product_audit": {
-              "passed": 3,
-              "total": 3
-            },
-            "parameters": {
-              "passed": 3,
-              "total": 3
-            },
-            "selection": {
-              "passed": 12,
-              "total": 12
-            },
-            "clock": {
-              "passed": 12,
-              "total": 12
-            },
-            "phasors": {
-              "passed": 12,
-              "total": 12
-            },
-            "phase_counts": {
-              "passed": 12,
-              "total": 12
-            },
-            "phase_exposure": {
-              "passed": 12,
-              "total": 12
-            },
-            "coherence": {
-              "passed": 3,
-              "total": 3
-            },
-            "predictive_consistency": {
-              "passed": 3,
-              "total": 3
-            }
+          "exception": "RuntimeError",
+          "exception_message": "Model gateway returned HTTP 503",
+          "reward": null,
+          "served_models": [],
+          "started_at": "2026-12-25T02:37:26.612932Z",
+          "finished_at": "2026-12-25T02:42:14.154995Z",
+          "agent_result": {
+            "n_input_tokens": null,
+            "n_cache_tokens": null,
+            "n_output_tokens": null,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": null
           },
-          "science_checks_passed": 75,
-          "science_checks_total": 75
+          "science": {
+            "passed": 75,
+            "total": 75,
+            "groups": {
+              "format": true,
+              "product_audit": true,
+              "parameters": true,
+              "selection": true,
+              "clock": true,
+              "phasors": true,
+              "phase_counts": true,
+              "phase_exposure": true,
+              "coherence": true,
+              "predictive_consistency": true
+            }
+          }
         },
         {
           "trial": "task__zazwNJB",
           "job": "gpt-6.2-sol-wave-3",
-          "served_models": [
-            "gpt-6.2-sol"
-          ],
+          "directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/gpt-6.2-sol-wave-3/task__zazwNJB",
+          "result_written": true,
           "completed_valid": true,
-          "reward": 1.0,
-          "snapshot_reward_excluded": null,
-          "exception": null,
-          "exception_message": "",
           "finish": {
             "event": "finish",
             "utc": "2026-12-25T02:48:54.393460+00:00",
@@ -291,86 +506,41 @@
             "cost_usd": null
           },
           "commands": 12,
-          "result_written": true,
-          "science_groups": {
-            "format": {
-              "passed": 3,
-              "total": 3
-            },
-            "product_audit": {
-              "passed": 3,
-              "total": 3
-            },
-            "parameters": {
-              "passed": 3,
-              "total": 3
-            },
-            "selection": {
-              "passed": 12,
-              "total": 12
-            },
-            "clock": {
-              "passed": 12,
-              "total": 12
-            },
-            "phasors": {
-              "passed": 12,
-              "total": 12
-            },
-            "phase_counts": {
-              "passed": 12,
-              "total": 12
-            },
-            "phase_exposure": {
-              "passed": 12,
-              "total": 12
-            },
-            "coherence": {
-              "passed": 3,
-              "total": 3
-            },
-            "predictive_consistency": {
-              "passed": 3,
-              "total": 3
+          "exception": null,
+          "exception_message": null,
+          "reward": 1.0,
+          "served_models": [],
+          "started_at": "2026-12-25T02:42:19.256791Z",
+          "finished_at": "2026-12-25T02:50:11.260191Z",
+          "agent_result": {
+            "n_input_tokens": 276612,
+            "n_cache_tokens": 94336,
+            "n_output_tokens": 11674,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": {
+              "turns": 12,
+              "tool_calls": 12,
+              "stop": "Submitted"
             }
           },
-          "science_checks_passed": 75,
-          "science_checks_total": 75
-        }
-      ]
-    },
-    "software_fixed": {
-      "checked_at_utc": "2026-12-25T05:21:17.023966+00:00",
-      "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/portable-repo/runs/software-fixed-models",
-      "complete": false,
-      "trials": [
-        {
-          "trial": "fsspec-repository-repair__MBwMBUD",
-          "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
-          "completed_valid": false,
-          "reward": null,
-          "served_models": [
-            "deepseek-v4.1-flash-1017"
-          ],
-          "requests": 3,
-          "responses": 3,
-          "commands": 4,
-          "preflight_passed": true,
-          "result_written": false
-        },
-        {
-          "trial": "fsspec-repository-repair__aYk8NLv",
-          "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
-          "completed_valid": false,
-          "reward": null,
-          "served_models": [
-            "gpt-6.2-sol"
-          ],
-          "requests": 14,
-          "responses": 13,
-          "commands": 13,
-          "preflight_passed": true,
-          "result_written": false
+          "science": {
+            "passed": 75,
+            "total": 75,
+            "groups": {
+              "format": true,
+              "product_audit": true,
+              "parameters": true,
+              "selection": true,
+              "clock": true,
+              "phasors": true,
+              "phase_counts": true,
+              "phase_exposure": true,
+              "coherence": true,
+              "predictive_consistency": true
+            }
+          }
         }
       ]
     }

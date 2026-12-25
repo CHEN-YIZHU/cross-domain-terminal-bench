@@ -1,0 +1,472 @@
+2026-12-25 05:31:11,513 INFO agent patch: /logs/artifacts/model.patch (86169 bytes)
+2026-12-25 05:31:11,513 INFO SWE-sweep eval: task=fsspec__filesystem_spec version=49e6189b2cd8 subtasks=99
+pytest rc=0
+ng: Use Group.create_array instead.
+    arr = g.create_dataset(
+
+fsspec/implementations/tests/test_reference.py::test_parquet_no_references
+  /filesystem_spec/fsspec/implementations/tests/test_reference.py:953: ZarrDeprecationWarning: Use Group.create_array instead.
+    arr = g.create_dataset(
+
+fsspec/tests/test_async.py::test_async_streamed_file_write
+  /usr/local/lib/python3.13/functools.py:59: RuntimeWarning: coroutine 'test_run_coros_in_chunks.<locals>.runner' was never awaited
+    getattr(wrapper, attr).update(getattr(wrapped, attr, {}))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+fsspec/tests/test_downstream.py::test_xarray_zarr
+  /usr/local/lib/python3.13/site-packages/zarr/api/asynchronous.py:247: ZarrUserWarning: Consolidated metadata is currently not part in the Zarr format 3 specification. It may not be supported by other zarr implementations and may change in the future.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1809 passed, 63 skipped, 7 deselected, 2 xfailed, 17 warnings in 105.80s (0:01:45)
+
+pytest rc=0
+.........                                                                [100%]
+9 passed in 0.69s
+
+pytest rc=0
+...                                                                      [100%]
+3 passed, 108 deselected in 0.99s
+
+pytest rc=0
+................                                                         [100%]
+16 passed, 16 deselected in 0.68s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 1 deselected in 0.65s
+
+pytest rc=0
+..........                                                               [100%]
+10 passed, 19 deselected in 10.71s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 107 deselected in 0.89s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 233 deselected in 0.82s
+
+pytest rc=0
+........................................................................ [ 65%]
+......................................                                   [100%]
+110 passed, 39 deselected in 0.80s
+
+pytest rc=0
+.                                                                        [100%]
+1 passed, 1 deselected in 0.60s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 0.78s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 138 deselected in 0.67s
+
+pytest rc=0
+ss..                                                                     [100%]
+2 passed, 2 skipped, 11 deselected in 0.68s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 138 deselected in 0.68s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed in 0.66s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 53 deselected in 0.65s
+
+pytest rc=0
+....                                                                     [100%]
+4 passed, 133 deselected in 0.69s
+
+pytest rc=0
+........................                                                 [100%]
+24 passed, 231 deselected in 1.38s
+
+pytest rc=0
+...........................................                              [100%]
+43 passed, 286 deselected in 0.96s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 33 deselected in 1.42s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 0.78s
+
+pytest rc=0
+........                                                                 [100%]
+8 passed, 19 deselected in 8.76s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 72 deselected in 0.65s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 19 deselected in 1.65s
+
+pytest rc=0
+...                                                                      [100%]
+3 passed, 41 deselected in 0.67s
+
+pytest rc=0
+.................                                                        [100%]
+17 passed, 159 deselected in 0.82s
+
+pytest rc=0
+................................................................         [100%]
+64 passed, 159 deselected in 0.93s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 29 deselected in 0.65s
+
+pytest rc=0
+s..                                                                      [100%]
+2 passed, 1 skipped, 15 deselected in 0.66s
+
+pytest rc=0
+..................                                                       [100%]
+18 passed, 84 deselected in 2.60s
+
+pytest rc=0
+ss......                                                                 [100%]
+6 passed, 2 skipped, 11 deselected in 0.69s
+
+pytest rc=0
+.                                                                        [100%]
+1 passed, 159 deselected in 0.77s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 33 deselected in 1.35s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 143 deselected in 0.68s
+
+pytest rc=0
+...................................................                      [100%]
+51 passed, 233 deselected in 0.91s
+
+pytest rc=0
+.......                                                                  [100%]
+7 passed, 6 deselected in 1.25s
+
+pytest rc=0
+..................                                                       [100%]
+18 passed, 138 deselected in 0.69s
+
+pytest rc=0
+........                                                                 [100%]
+8 passed in 0.69s
+
+pytest rc=0
+...........                                                              [100%]
+11 passed in 0.82s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 38 deselected in 1.38s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 0.78s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 30 deselected in 0.66s
+
+pytest rc=0
+...............                                                          [100%]
+15 passed, 16 deselected in 0.67s
+
+pytest rc=0
+..............                                                           [100%]
+14 passed, 29 deselected in 0.67s
+
+pytest rc=0
+................                                                         [100%]
+16 passed, 18 deselected in 0.68s
+
+pytest rc=0
+.                                                                        [100%]
+1 passed, 33 deselected in 0.75s
+
+pytest rc=1
+                       # after decrementing then avoid expand_path call.
+                        if maxdepth is not None and maxdepth <= 1:
+                            continue
+                        out |= set(
+                            await self._expand_path(
+                                list(bit),
+                                recursive=recursive,
+                                maxdepth=maxdepth - 1 if maxdepth is not None else None,
+                            )
+                        )
+                    continue
+                elif recursive:
+                    rec = set(await self._find(p, maxdepth=maxdepth, withdirs=True))
+                    out |= rec
+                if p not in out and (recursive is False or (await self._exists(p))):
+                    # should only check once, for the root
+                    out.add(p)
+        if not out:
+>           raise FileNotFoundError(path)
+E           FileNotFoundError: []
+
+fsspec/asyn.py:905: FileNotFoundError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_async.py::test_expand_path_with_magic_input_async - ...
+1 failed, 5 passed, 247 deselected in 0.93s
+
+pytest rc=0
+..............                                                           [100%]
+14 passed in 0.87s
+
+pytest rc=0
+........                                                                 [100%]
+8 passed, 21 deselected in 0.69s
+
+pytest rc=0
+.......                                                                  [100%]
+7 passed, 32 deselected in 0.78s
+
+pytest rc=0
+.............                                                            [100%]
+13 passed, 29 deselected in 0.66s
+
+pytest rc=0
+....                                                                     [100%]
+4 passed, 41 deselected in 0.67s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 102 deselected in 0.70s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 1 deselected in 0.68s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 233 deselected in 0.83s
+
+pytest rc=1
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+__________________ test_cat_ranges_on_error_raise_propagates ___________________
+
+    def test_cat_ranges_on_error_raise_propagates():
+        # on_error="raise" must raise the first error instead of returning it inline.
+        fs = _CatRangesFS()
+>       with pytest.raises(FileNotFoundError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'FileNotFoundError'>
+
+fsspec/tests/test_async.py:272: Failed
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_async.py::test_cat_ranges_on_error_raise_propagates
+1 failed, 2 passed, 14 deselected in 0.66s
+
+pytest rc=0
+................                                                         [100%]
+16 passed, 60 deselected in 8.93s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 29 deselected in 0.66s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 29 deselected in 0.65s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 0.79s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 16 deselected in 0.64s
+
+pytest rc=0
+........                                                                 [100%]
+8 passed, 1 deselected in 0.62s
+
+pytest rc=0
+.......                                                                  [100%]
+7 passed, 33 deselected in 0.77s
+
+pytest rc=0
+sss.                                                                     [100%]
+1 passed, 3 skipped, 15 deselected in 0.70s
+
+pytest rc=0
+..........................                                               [100%]
+26 passed, 71 deselected in 0.72s
+
+pytest rc=0
+....                                                                     [100%]
+4 passed, 29 deselected in 0.64s
+
+pytest rc=0
+.....................                                                    [100%]
+21 passed, 2 deselected in 0.71s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 0.79s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 146 deselected in 0.68s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 22 deselected in 0.68s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 19 deselected in 2.66s
+
+pytest rc=0
+...................                                                      [100%]
+19 passed, 130 deselected in 0.72s
+
+pytest rc=0
+.............                                                            [100%]
+13 passed, 73 deselected in 0.66s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 146 deselected in 0.73s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 159 deselected in 0.80s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 159 deselected in 0.80s
+
+pytest rc=0
+..........                                                               [100%]
+10 passed, 107 deselected in 0.91s
+
+pytest rc=0
+..............                                                           [100%]
+14 passed, 35 deselected in 0.68s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 40 deselected in 0.72s
+
+pytest rc=0
+...                                                                      [100%]
+3 passed, 6 deselected in 0.63s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 108 deselected in 1.00s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 29 deselected in 0.64s
+
+pytest rc=0
+...                                                                      [100%]
+3 passed, 108 deselected in 0.99s
+
+pytest rc=0
+....                                                                     [100%]
+4 passed, 29 deselected in 0.65s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 29 deselected in 0.65s
+
+pytest rc=0
+.............                                                            [100%]
+13 passed in 0.81s
+
+pytest rc=0
+.......                                                                  [100%]
+7 passed in 0.80s
+
+pytest rc=1
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_rm_honours_maxdepth ___________________________
+
+    def test_rm_honours_maxdepth():
+        tree = ["/root/a.txt", "/root/d1/b.txt", "/root/d1/d2/c.txt"]
+        fs = _MaxDepthFS(tree)
+        fs.rm("/root", recursive=True, maxdepth=1)
+>       assert "/root/d1/b.txt" not in fs.removed_paths
+E       AssertionError: assert '/root/d1/b.txt' not in ['/root/d1/d2/c.txt', '/root/d1/d2', '/root/d1/b.txt', '/root/d1', '/root/a.txt', '/root']
+E        +  where ['/root/d1/d2/c.txt', '/root/d1/d2', '/root/d1/b.txt', '/root/d1', '/root/a.txt', '/root'] = <fsspec.tests.test_async._MaxDepthFS object at 0x7e33d6226120>.removed_paths
+
+fsspec/tests/test_async.py:285: AssertionError
+=========================== short test summary info ============================
+FAILED fsspec/tests/test_async.py::test_rm_honours_maxdepth - AssertionError:...
+1 failed, 1 passed, 14 deselected in 0.66s
+
+pytest rc=0
+.........                                                                [100%]
+9 passed, 53 deselected in 0.65s
+
+pytest rc=0
+....                                                                     [100%]
+4 passed, 159 deselected in 0.80s
+
+pytest rc=0
+..                                                                       [100%]
+2 passed, 10 deselected in 0.82s
+
+pytest rc=0
+.......                                                                  [100%]
+7 passed, 57 deselected in 0.68s
+
+pytest rc=0
+........................................................................ [ 66%]
+....................................                                     [100%]
+108 passed, 231 deselected in 1.48s
+
+pytest rc=0
+......                                                                   [100%]
+6 passed, 98 deselected in 1.93s
+
+pytest rc=0
+.....                                                                    [100%]
+5 passed, 158 deselected in 0.99s
+
+pytest rc=0
+...........                                                              [100%]
+11 passed, 97 deselected in 1.90s
+
+pytest rc=0
+.............                                                            [100%]
+13 passed, 230 deselected in 0.84s
+
+pytest rc=0
+..................                                                       [100%]
+18 passed, 88 deselected in 2.61s
+
+pytest rc=0
+...                                                                      [100%]
+3 passed, 108 deselected in 1.00s
+
+pytest rc=0
+.................                                                        [100%]
+17 passed in 0.83s
+
+2026-12-25 05:37:25,511 INFO SWE-sweep eval: score=0.9697 resolved=96/99 partial=1 visible_ok=True patch_applied=True build_ok=True

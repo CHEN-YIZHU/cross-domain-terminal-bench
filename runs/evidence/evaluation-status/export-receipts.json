@@ -1,0 +1,22 @@
+{
+  "science": {
+    "archive": "science-completed-evidence.tgz",
+    "bytes": 2051714,
+    "sha256": "2be40a792e024f0a5d6dcf98b3b69d06232d0aceea3d6823989bd0295ee4a3e7",
+    "files": 136,
+    "finalized_trials": 7,
+    "valid_trials": 4,
+    "credential_scan": "passed",
+    "manifest": "FILES-SHA256.json"
+  },
+  "software": {
+    "archive": "software-completed-evidence.tgz",
+    "bytes": 508180,
+    "sha256": "2cbfc02198e716692c1764528594e84f96131226b3ea6a02ee56909d0798caae",
+    "files": 15,
+    "finalized_trials": 1,
+    "valid_trials": 1,
+    "credential_scan": "passed",
+    "manifest": "FILES-SHA256.json"
+  }
+}

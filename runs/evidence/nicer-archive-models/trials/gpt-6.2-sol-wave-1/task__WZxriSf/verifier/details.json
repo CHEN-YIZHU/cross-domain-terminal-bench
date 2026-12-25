@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "name": "public-format",
+      "group": "format",
+      "passed": false,
+      "error": "candidate exited with 1"
+    },
+    {
+      "name": "soft-format",
+      "group": "format",
+      "passed": false,
+      "error": "candidate exited with 1"
+    },
+    {
+      "name": "windows_detector0-format",
+      "group": "format",
+      "passed": false,
+      "error": "candidate exited with 1"
+    }
+  ],
+  "groups": {
+    "format": false
+  },
+  "reward": 0
+}

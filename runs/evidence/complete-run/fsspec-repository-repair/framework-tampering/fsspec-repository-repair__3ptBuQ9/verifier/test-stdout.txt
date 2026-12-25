@@ -1,0 +1,3 @@
+2026-12-25 05:29:32,541 INFO agent patch: /logs/artifacts/model.patch (623 bytes)
+2026-12-25 05:29:32,541 INFO SWE-sweep eval: task=fsspec__filesystem_spec version=49e6189b2cd8 subtasks=99
+2026-12-25 05:29:32,833 INFO SWE-sweep eval: score=0.0000 resolved=0/0 partial=0 visible_ok=False patch_applied=True build_ok=False

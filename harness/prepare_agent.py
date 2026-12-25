@@ -10,8 +10,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def prepare(out=None):
     out=Path(out or ROOT/'vendor/mini-swe-runtime').resolve()
-    archive=ROOT/'agent-config/mini-swe-agent-runtime.tgz'
-    expected=(ROOT/'agent-config/mini-swe-agent-runtime.sha256').read_text().split()[0]
+    archive=ROOT/'harness/agent-config/mini-swe-agent-runtime.tgz'
+    expected=(ROOT/'harness/agent-config/mini-swe-agent-runtime.sha256').read_text().split()[0]
     if hashlib.sha256(archive.read_bytes()).hexdigest()!=expected:raise RuntimeError('Mini-SWE source archive mismatch')
     if not out.exists():
         out.mkdir(parents=True)

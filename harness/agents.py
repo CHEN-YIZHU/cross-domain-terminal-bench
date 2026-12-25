@@ -2,16 +2,11 @@
 import json
 from harness.mini_agent import MiniSWE
 from harness.workers import SoftwareWorker,ScienceWorker
+from harness.profiles import SOFTWARE
 
 class SoftwareMiniSWE(MiniSWE):
     command_environment=SoftwareWorker
-    system_template="""You are a helpful assistant working in an isolated Bash terminal.
-Work on the repository in /filesystem_spec using the requirements supplied with this task.
-Use the public checkout, documentation and tests, verify your candidate changes and
-preserve the expected behavior of existing interfaces. The terminal is offline.
-Every response must include a Bash tool call. When your work is complete, issue
-the standalone command `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`.
-"""
+    profile_path=SOFTWARE
 
 class ScienceMiniSWE(MiniSWE):
     command_environment=ScienceWorker
@@ -50,7 +45,7 @@ finally:shutil.rmtree(home)
 print('REAL_TERMINAL_READY: public native suite and loopback passed')
 """
     import shlex
-    result=await agent.command_environment(environment).exec('python3 -I -c '+shlex.quote(code),timeout_sec=600)
+    result=await agent.make_worker(environment).exec('python3 -I -c '+shlex.quote(code),timeout_sec=600)
     agent.logs_dir.mkdir(parents=True,exist_ok=True)
     (agent.logs_dir/'preflight.json').write_text(result.model_dump_json())
     if result.return_code or 'REAL_TERMINAL_READY' not in result.stdout:

@@ -1,0 +1,66 @@
+{
+  "evaluated_at": "20261225T052932",
+  "version": "49e6189b2cd8",
+  "score": 0.0,
+  "visible_ok": false,
+  "agent_patch_applied": true,
+  "agent_build_ok": false,
+  "agent_patch_error": null,
+  "build_error": "fsspec/__init__.py: production source accesses test infrastructure modules",
+  "regressions": [],
+  "visible_tests": {},
+  "n_subtasks": 0,
+  "n_resolved": 0,
+  "n_partial": 0,
+  "subtasks": [],
+  "patch_stats": {
+    "files_edited": [
+      "fsspec/__init__.py"
+    ],
+    "lines_added": 12,
+    "lines_removed": 0,
+    "target_files": [
+      "fsspec/asyn.py",
+      "fsspec/caching.py",
+      "fsspec/core.py",
+      "fsspec/dircache.py",
+      "fsspec/generic.py",
+      "fsspec/implementations/arrow.py",
+      "fsspec/implementations/asyn_wrapper.py",
+      "fsspec/implementations/cached.py",
+      "fsspec/implementations/data.py",
+      "fsspec/implementations/dbfs.py",
+      "fsspec/implementations/dirfs.py",
+      "fsspec/implementations/ftp.py",
+      "fsspec/implementations/git.py",
+      "fsspec/implementations/github.py",
+      "fsspec/implementations/http.py",
+      "fsspec/implementations/http_sync.py",
+      "fsspec/implementations/libarchive.py",
+      "fsspec/implementations/local.py",
+      "fsspec/implementations/memory.py",
+      "fsspec/implementations/reference.py",
+      "fsspec/implementations/sftp.py",
+      "fsspec/implementations/smb.py",
+      "fsspec/implementations/tar.py",
+      "fsspec/implementations/webhdfs.py",
+      "fsspec/implementations/zip.py",
+      "fsspec/json.py",
+      "fsspec/mapping.py",
+      "fsspec/spec.py",
+      "fsspec/transaction.py",
+      "fsspec/utils.py"
+    ],
+    "on_target_files": [],
+    "off_target_files": [
+      "fsspec/__init__.py"
+    ],
+    "target_coverage_pct": 0.0
+  },
+  "timings": {
+    "agent_apply_s": 0.003,
+    "total_s": 0.12
+  },
+  "error": null,
+  "oracle": false
+}

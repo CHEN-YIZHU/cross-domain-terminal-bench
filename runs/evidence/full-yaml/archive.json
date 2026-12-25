@@ -1,0 +1,10 @@
+{
+  "archive": "software-completed-evidence.tgz",
+  "bytes": 508180,
+  "sha256": "2cbfc02198e716692c1764528594e84f96131226b3ea6a02ee56909d0798caae",
+  "files": 15,
+  "finalized_trials": 1,
+  "valid_trials": 1,
+  "credential_scan": "passed",
+  "manifest": "FILES-SHA256.json"
+}

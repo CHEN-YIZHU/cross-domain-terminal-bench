@@ -1,0 +1,605 @@
+{
+  "baseline_suite": null,
+  "post_suite": {
+    "command": "python -m pytest fsspec -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-upcdki_s/report.xml --deselect=fsspec/implementations/tests/test_github.py --deselect=fsspec/implementations/tests/test_reference.py::test_async_cat_file_ranges",
+    "returncode": 0,
+    "text": "........................................................................ [  3%]\n........................................................................ [  7%]\n........................................................................ [ 11%]\n........................................................................ [ 15%]\n........................................................................ [ 19%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 30%]\n........................................................................ [ 34%]\n........................................................................ [ 38%]\n........................................................................ [ 42%]\n........................................................................ [ 46%]\n.....................................ss........ss.sssss.......sss....s.. [ 50%]\n........................................................................ [ 53%]\n................sssssssssssssssssssssssssssssss......................... [ 57%]\nssssssssssssssss......................................x................. [ 61%]\n........................................................................ [ 65%]\n........................................................................ [ 69%]\n........................................................................ [ 73%]\n........................................................................ [ 76%]\n........................................................................ [ 80%]\n........................................................................ [ 84%]\nx....................................................................... [ 88%]\n........................................................................ [ 92%]\n........................................................................ [ 96%]\n.......................................................................  [100%]Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7a19f7c7c7d0>\n\n=============================== warnings summary ===============================\nfsspec/implementations/tests/test_reference.py::test_missing_nonasync\n  /usr/local/lib/python3.13/site-packages/zarr/core/metadata/v2.py:190: ZarrUserWarning: Found an empty list of filters in the array metadata document. This is contrary to the Zarr V2 specification, and will cause an error in the future. Use None (or Null in a JSON document) instead of an empty list of filters.\n    warnings.warn(msg, ZarrUserWarning, stacklevel=1)\n\nfsspec/implementations/tests/test_reference.py::test_append_parquet\n  /filesystem_spec/fsspec/implementations/tests/test_reference.py:811: ZarrDeprecationWarning: Use Group.create_array instead.\n    g.create_dataset(name=\"data\", shape=(100,), chunks=(10,), dtype=\"int64\")\n\nfsspec/implementations/tests/test_reference.py::test_append_parquet\nfsspec/implementations/tests/test_reference.py::test_deep_parq[fastparquet]\nfsspec/implementations/tests/test_reference.py::test_deep_parq[pyarrow]\nfsspec/implementations/tests/test_reference.py::test_parquet_no_data\nfsspec/implementations/tests/test_reference.py::test_parquet_no_references\n  /usr/local/lib/python3.13/site-packages/zarr/core/group.py:2786: ZarrDeprecationWarning: Use AsyncGroup.create_array instead.\n    return Array(self._sync(self._async_group.create_dataset(name, **kwargs)))\n\nfsspec/implementations/tests/test_reference.py::test_deep_parq[fastparquet]\nfsspec/implementations/tests/test_reference.py::test_deep_parq[fastparquet]\nfsspec/implementations/tests/test_reference.py::test_deep_parq[pyarrow]\nfsspec/implementations/tests/test_reference.py::test_deep_parq[pyarrow]\n  /usr/local/lib/python3.13/site-packages/zarr/api/asynchronous.py:849: ZarrDeprecationWarning: zarr_version is deprecated, use zarr_format\n    zarr_format = _handle_zarr_version_or_format(zarr_version=zarr_version, zarr_format=zarr_format)\n\nfsspec/implementations/tests/test_reference.py::test_deep_parq[fastparquet]\nfsspec/implementations/tests/test_reference.py::test_deep_parq[pyarrow]\n  /filesystem_spec/fsspec/implementations/tests/test_reference.py:874: ZarrDeprecationWarning: Use Group.create_array instead.\n    arr = g2.create_dataset(name=\"one\", shape=(3,), dtype=\"int64\")\n\nfsspec/implementations/tests/test_reference.py::test_parquet_no_data\n  /filesystem_spec/fsspec/implementations/tests/test_reference.py:923: ZarrDeprecationWarning: Use Group.create_array instead.\n    arr = g.create_dataset(\n\nfsspec/implementations/tests/test_reference.py::test_parquet_no_references\n  /filesystem_spec/fsspec/implementations/tests/test_reference.py:953: ZarrDeprecationWarning: Use Group.create_array instead.\n    arr = g.create_dataset(\n\nfsspec/tests/test_async.py::test_async_streamed_file_write\n  /usr/local/lib/python3.13/functools.py:59: RuntimeWarning: coroutine 'test_run_coros_in_chunks.<locals>.runner' was never awaited\n    getattr(wrapper, attr).update(getattr(wrapped, attr, {}))\n  Enable tracemalloc to get traceback where the object was allocated.\n  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\nfsspec/tests/test_downstream.py::test_xarray_zarr\n  /usr/local/lib/python3.13/site-packages/zarr/api/asynchronous.py:247: ZarrUserWarning: Consolidated metadata is currently not part in the Zarr format 3 specification. It may not be supported by other zarr implementations and may change in the future.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1809 passed, 63 skipped, 7 deselected, 2 xfailed, 17 warnings in 105.80s (0:01:45)\n",
+    "truncated": false
+  },
+  "subtasks": {
+    "fsspec__filesystem_spec-06e40a6fdecb": {
+      "command": "python -m pytest fsspec/implementations/tests/test_dbfs_unit.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-jdp93g5c/report.xml -k test_exclusive_create_existing_file_stops_before_upload or test_open_write_mode_controls_overwrite",
+      "returncode": 0,
+      "text": ".........                                                                [100%]\n9 passed in 0.69s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-09f6a50a08e0": {
+      "command": "python -m pytest fsspec/implementations/tests/test_cached.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-tfjk96v0/report.xml -k test_class_has_cat_file_and_cat_ranges or test_simplecache_instance_cache",
+      "returncode": 0,
+      "text": "...                                                                      [100%]\n3 passed, 108 deselected in 0.99s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-0c606c58cb39": {
+      "command": "python -m pytest fsspec/tests/test_mapping.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-k2hzyroo/report.xml -k test_clear_missing_root or test_clear_propagates_recreation_failure or test_delete_directory_key_raises_key_error or test_delete_missing_key or test_delete_preserves_file_error_when_path_is_also_a_directory or test_delete_preserves_removal_error_when_directory_check_fails or test_fsmap_dirfs or test_removal_propagates_backend_failures",
+      "returncode": 0,
+      "text": "................                                                         [100%]\n16 passed, 16 deselected in 0.68s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-0dff384d121c": {
+      "command": "python -m pytest fsspec/implementations/tests/test_libarchive.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-lboat5zq/report.xml -k test_explicit_directory_metadata",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 1 deselected in 0.65s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-0f679143f107": {
+      "command": "python -m pytest fsspec/implementations/tests/test_ftp.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-u3vaag_a/report.xml -k test_cat_file_negative_start_empty_or_missing or test_cat_file_reads_past_cached_size or test_cat_file_start or test_cat_get",
+      "returncode": 0,
+      "text": "..........                                                               [100%]\n10 passed, 19 deselected in 10.71s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-0f7ed8c2f2c0": {
+      "command": "python -m pytest fsspec/implementations/tests/test_cached.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-quhkj4dl/report.xml -k test_again or test_multi_cache_closes_readers",
+      "returncode": 0,
+      "text": "......                                                                   [100%]\n6 passed, 107 deselected in 0.89s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-0ffd63dbcce7": {
+      "command": "python -m pytest fsspec/tests/test_spec.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-5ro6tg_c/report.xml -k test_cat_ranges_forwards_kwargs or test_copy_wildcard_path_passthrough_kwargs_to_ls",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 233 deselected in 0.82s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-124349869a44": {
+      "command": "python -m pytest fsspec/tests/test_caches.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-dfisjjw6/report.xml -k test_cache_basic or test_known_read_starting_outside_a_part",
+      "returncode": 0,
+      "text": "........................................................................ [ 65%]\n......................................                                   [100%]\n110 passed, 39 deselected in 0.80s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-1b926cdd9a96": {
+      "command": "python -m pytest fsspec/implementations/tests/test_data.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-t3k_fo03/report.xml -k test_1",
+      "returncode": 0,
+      "text": ".                                                                        [100%]\n1 passed, 1 deselected in 0.60s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-1bdba443744c": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-rpjpe3ce/report.xml -k test_commit_discard or test_transaction_with_compression",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 159 deselected in 0.78s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-24c8439a0f16": {
+      "command": "python -m pytest fsspec/tests/test_caches.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-2cf8073q/report.xml -k test_cache_getitem",
+      "returncode": 0,
+      "text": ".........                                                                [100%]\n9 passed, 138 deselected in 0.67s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-25337378cd62": {
+      "command": "python -m pytest fsspec/implementations/tests/test_sftp.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-yezsceqb/report.xml -k test_makedirs_exist_ok or test_makedirs_with_url",
+      "returncode": 0,
+      "text": "ss..                                                                     [100%]\n2 passed, 2 skipped, 11 deselected in 0.68s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-2567fbcfe9b8": {
+      "command": "python -m pytest fsspec/tests/test_caches.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-r9iay8h2/report.xml -k test_cache_pickleable",
+      "returncode": 0,
+      "text": ".........                                                                [100%]\n9 passed, 138 deselected in 0.68s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-28ceca23d225": {
+      "command": "python -m pytest fsspec/implementations/tests/test_dbfs_unit.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-g70vtdf9/report.xml -k test_makedirs_existing_path or test_makedirs_missing_path or test_makedirs_preserves_status_error",
+      "returncode": 0,
+      "text": "......                                                                   [100%]\n6 passed in 0.66s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-2a69a737589f": {
+      "command": "python -m pytest fsspec/tests/test_core.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-3x3qp0t0/report.xml -k test_expand_fs_token_paths or test_get_fs_token_paths_protocol_mismatch or test_list",
+      "returncode": 0,
+      "text": "......                                                                   [100%]\n6 passed, 53 deselected in 0.65s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-2dd641ddfa6e": {
+      "command": "python -m pytest fsspec/implementations/tests/test_dirfs.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-hsl3vpoc/report.xml -k test_walk or test_walk_detail",
+      "returncode": 0,
+      "text": "....                                                                     [100%]\n4 passed, 133 deselected in 0.69s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-2e13d08a7b8c": {
+      "command": "python -m pytest fsspec/tests/test_spec.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-2m1gj6hn/report.xml -k test_buffered_readlines or test_cache",
+      "returncode": 0,
+      "text": "........................                                                 [100%]\n24 passed, 231 deselected in 1.38s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-2e480cd476ea": {
+      "command": "python -m pytest fsspec/tests/test_spec.py fsspec/tests/test_utils.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-474n6k_i/report.xml -k test_common_prefix or test_get_top_level_directory or test_other_paths or test_other_paths_directory_nesting",
+      "returncode": 0,
+      "text": "...........................................                              [100%]\n43 passed, 286 deselected in 0.96s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-3024ca090e9c": {
+      "command": "python -m pytest fsspec/implementations/tests/test_reference.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-i4zapcdh/report.xml -k test_info or test_size_of_inline_data_is_the_decoded_length",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 33 deselected in 1.42s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-3030716296ed": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-w1sk3ete/report.xml -k test_chmod_strips_protocol or test_linked_directories",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 159 deselected in 0.78s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-319bc42a17bb": {
+      "command": "python -m pytest fsspec/implementations/tests/test_ftp.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-pkk9n3mv/report.xml -k test_open_cache_default or test_open_cache_options or test_open_cache_type or test_rm_get_recursive",
+      "returncode": 0,
+      "text": "........                                                                 [100%]\n8 passed, 19 deselected in 8.76s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-31ee6e50785e": {
+      "command": "python -m pytest fsspec/tests/test_utils.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-i9uy2o3d/report.xml -k test_infer_ipv6_host or test_infer_simple",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 72 deselected in 0.65s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-344014242d94": {
+      "command": "python -m pytest fsspec/implementations/tests/test_ftp.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-wdrzx25z/report.xml -k test_mlsd2_parses_filename_with_spaces or test_mlsd2_parses_filename_without_spaces or test_mlsd2_parses_symlink_name_without_target or test_mlsd2_skips_short_lines or test_rm_get_recursive",
+      "returncode": 0,
+      "text": ".....                                                                    [100%]\n5 passed, 19 deselected in 1.65s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-34eed661013a": {
+      "command": "python -m pytest fsspec/implementations/tests/test_arrow.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-dxnw71w8/report.xml -k test_hadoop_fsid or test_hadoop_fsid_default_endpoint",
+      "returncode": 0,
+      "text": "...                                                                      [100%]\n3 passed, 41 deselected in 0.67s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-3eaae1bf40e5": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-zaal8mo4/report.xml -k test_get_file_source_paths or test_not_found",
+      "returncode": 0,
+      "text": ".................                                                        [100%]\n17 passed, 159 deselected in 0.82s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-40822813a474": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-d0dqquyj/report.xml -k test_issue_1447 or test_pathlike_nonrecursive_directory_is_not_copied or test_pathlike_recursive_source_preserves_tree or test_pathlike_source_file_glob_and_pairs or test_pathlike_source_list_still_flattens",
+      "returncode": 0,
+      "text": "................................................................         [100%]\n64 passed, 159 deselected in 0.93s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-43d619babf0d": {
+      "command": "python -m pytest fsspec/implementations/tests/test_memory.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-hpblqi7h/report.xml -k test_mv_recursive or test_mv_recursive_maxdepth_keeps_deeper_files",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 29 deselected in 0.65s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-43dbc472fd4e": {
+      "command": "python -m pytest fsspec/implementations/tests/test_webhdfs.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-ubimwac_/report.xml -k test_chmod_sends_octal_permission or test_created_time",
+      "returncode": 0,
+      "text": "s..                                                                      [100%]\n2 passed, 1 skipped, 15 deselected in 0.66s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-48b62d5674f7": {
+      "command": "python -m pytest fsspec/implementations/tests/test_http.py fsspec/implementations/tests/test_http_sync.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-f5_jy6w6/report.xml -k test_list or test_list_pathological_listing",
+      "returncode": 0,
+      "text": "..................                                                       [100%]\n18 passed, 84 deselected in 2.60s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-4b28e82aec8a": {
+      "command": "python -m pytest fsspec/implementations/tests/test_sftp.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-zs8isfc9/report.xml -k test_makedirs_exist_ok or test_mkdir_permissions",
+      "returncode": 0,
+      "text": "ss......                                                                 [100%]\n6 passed, 2 skipped, 11 deselected in 0.69s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-4e05fa05e274": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-c2831dq0/report.xml -k test_linked_directories",
+      "returncode": 0,
+      "text": ".                                                                        [100%]\n1 passed, 159 deselected in 0.77s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-4eb4309918ac": {
+      "command": "python -m pytest fsspec/implementations/tests/test_reference.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-acjozr6a/report.xml -k test_info or test_size_of_whole_file_reference",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 33 deselected in 1.35s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-4f11b7676627": {
+      "command": "python -m pytest fsspec/tests/test_caches.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-g8u5zce5/report.xml -k test_known or test_known_parts_read_beginning_outside_a_part",
+      "returncode": 0,
+      "text": "......                                                                   [100%]\n6 passed, 143 deselected in 0.68s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-52522a28f12a": {
+      "command": "python -m pytest fsspec/tests/test_spec.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-gmffdug0/report.xml -k test_buffered_readinto_readonly or test_buffered_readinto_readonly_closed or test_ls_from_cache",
+      "returncode": 0,
+      "text": "...................................................                      [100%]\n51 passed, 233 deselected in 0.91s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-53850a49965a": {
+      "command": "python -m pytest fsspec/tests/test_generic.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-zpqrh7nt/report.xml -k test_copy_preserves_tempdir or test_copy_preserves_tempdir_on_error or test_cp_one",
+      "returncode": 0,
+      "text": ".......                                                                  [100%]\n7 passed, 6 deselected in 1.25s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-5537a2a3365a": {
+      "command": "python -m pytest fsspec/tests/test_caches.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-0ubgiy8g/report.xml -k test_cache_empty_file or test_cache_fetch_past_end_of_file",
+      "returncode": 0,
+      "text": "..................                                                       [100%]\n18 passed, 138 deselected in 0.69s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-64f23a3e19d3": {
+      "command": "python -m pytest fsspec/implementations/tests/test_dbfs_unit.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-ewxmsdk2/report.xml -k test_rm_partial_delete_completes_and_invalidates_cache or test_rm_preserves_terminal_error",
+      "returncode": 0,
+      "text": "........                                                                 [100%]\n8 passed in 0.69s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-694380ae484d": {
+      "command": "python -m pytest fsspec/implementations/tests/test_github_listing.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-j4ddgovu/report.xml -k test_ls_directory or test_ls_file or test_ls_missing_file",
+      "returncode": 0,
+      "text": "...........                                                              [100%]\n11 passed in 0.82s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-6d7dbb92782e": {
+      "command": "python -m pytest fsspec/implementations/tests/test_http_sync.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-yg77dvkx/report.xml -k test_get_file_closes_only_owned_output or test_put_file",
+      "returncode": 0,
+      "text": "......                                                                   [100%]\n6 passed, 38 deselected in 1.38s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-6ea1993f22dd": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-l5wlq1ii/report.xml -k test_delete_non_recursive_dir_fails or test_rm_recursive_maxdepth_keeps_deeper_files",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 159 deselected in 0.78s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-71d722bc5a18": {
+      "command": "python -m pytest fsspec/implementations/tests/test_memory.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-4vrd5_5b/report.xml -k test_modified_after_partial_writelines or test_modified_after_write or test_modified_unchanged_without_write",
+      "returncode": 0,
+      "text": "......                                                                   [100%]\n6 passed, 30 deselected in 0.66s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-738a226d7c74": {
+      "command": "python -m pytest fsspec/tests/test_mapping.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-xd0_dfg1/report.xml -k test_fsmap_dirfs or test_pop_existing_key_returns_and_removes_value or test_pop_missing_key_returns_explicit_default or test_pop_without_default_raises_for_missing_key",
+      "returncode": 0,
+      "text": "...............                                                          [100%]\n15 passed, 16 deselected in 0.67s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-764929239c54": {
+      "command": "python -m pytest fsspec/implementations/tests/test_memory.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-0mdpq2qt/report.xml -k test_copy_creates_missing_parents_and_overwrites_file or test_copy_rejects_file_parent or test_copy_to_existing_directory or test_cp_directory_rejects_file_destination or test_cp_directory_rejects_file_parent or test_cp_file_rejects_directory_destination or test_touch",
+      "returncode": 0,
+      "text": "..............                                                           [100%]\n14 passed, 29 deselected in 0.67s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-76793b609f32": {
+      "command": "python -m pytest fsspec/implementations/tests/test_zip.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-0311cfmp/report.xml -k test_find_returns_expected_result_detail_false_include_dirs or test_find_returns_expected_result_path_set or test_find_should_return_file_if_exact_match or test_find_with_and_without_slash_should_return_same_result or test_pipe_file_normalizes_path or test_write_seek",
+      "returncode": 0,
+      "text": "................                                                         [100%]\n16 passed, 18 deselected in 0.68s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-7798b7481b71": {
+      "command": "python -m pytest fsspec/implementations/tests/test_reference.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-gyytoofm/report.xml -k test_cat_file_ranges",
+      "returncode": 0,
+      "text": ".                                                                        [100%]\n1 passed, 33 deselected in 0.75s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-79dde118bd6c": {
+      "command": "python -m pytest fsspec/tests/test_async.py fsspec/tests/test_spec.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-rz0aubst/report.xml -k test_copy_wildcard_path_passthrough_kwargs_to_ls or test_expand_path_special_characters or test_expand_path_with_magic_input or test_rm_file_without_implementation",
+      "returncode": 1,
+      "text": "..F...                                                                   [100%]\n=================================== FAILURES ===================================\n___________________ test_expand_path_with_magic_input_async ____________________\n\n    @pytest.mark.asyncio\n    async def test_expand_path_with_magic_input_async():\n        fs_files = [\n            \"bucket\",\n            \"bucket/file[1].txt\",\n            \"bucket/file?.txt\",\n            \"bucket/normal.txt\",\n        ]\n        fs = _PrefixCapturingFS(fs_files=fs_files)\n>       paths = await fs._expand_path(\"bucket/file*.txt\", recursive=True)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nfsspec/tests/test_async.py:308: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nfsspec/asyn.py:876: in _expand_path\n    out = await self._expand_path([path], recursive, maxdepth)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nfsspec/asyn.py:891: in _expand_path\n    await self._expand_path(\nfsspec/asyn.py:891: in _expand_path\n    await self._expand_path(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <fsspec.tests.test_async._PrefixCapturingFS object at 0x787dca449950>\npath = [], recursive = True, maxdepth = None\n\n    async def _expand_path(self, path, recursive=False, maxdepth=None):\n        if maxdepth is not None and maxdepth < 1:\n            raise ValueError(\"maxdepth must be at least 1\")\n    \n        if isinstance(path, str):\n            out = await self._expand_path([path], recursive, maxdepth)\n        else:\n            out = set()\n            path = [self._strip_protocol(p) for p in path]\n            for p in path:  # can gather here\n                if has_magic(p):\n                    bit = set(await self._glob(p, maxdepth=maxdepth))\n                    out |= bit\n                    if recursive:\n                        # glob call above expanded one depth so if maxdepth is defined\n                        # then decrement it in expand_path call below. If it is zero\n                        # after decrementing then avoid expand_path call.\n                        if maxdepth is not None and maxdepth <= 1:\n                            continue\n                        out |= set(\n                            await self._expand_path(\n                                list(bit),\n                                recursive=recursive,\n                                maxdepth=maxdepth - 1 if maxdepth is not None else None,\n                            )\n                        )\n                    continue\n                elif recursive:\n                    rec = set(await self._find(p, maxdepth=maxdepth, withdirs=True))\n                    out |= rec\n                if p not in out and (recursive is False or (await self._exists(p))):\n                    # should only check once, for the root\n                    out.add(p)\n        if not out:\n>           raise FileNotFoundError(path)\nE           FileNotFoundError: []\n\nfsspec/asyn.py:905: FileNotFoundError\n=========================== short test summary info ============================\nFAILED fsspec/tests/test_async.py::test_expand_path_with_magic_input_async - ...\n1 failed, 5 passed, 247 deselected in 0.93s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-7d59054ce037": {
+      "command": "python -m pytest fsspec/tests/test_dircache.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-x96_une2/report.xml -k test_dircache_clear_removes_all_entries or test_dircache_del_removes_entry or test_dircache_disabled_ignores_writes or test_dircache_disabled_raises_key_error_on_read or test_dircache_evicts_oldest_when_capacity_exceeded or test_dircache_expired_entry_not_in_cache or test_dircache_expired_entry_raises_key_error_on_get or test_dircache_iter_excludes_expired_entries or test_dircache_missing_key_not_in_cache_with_expiry or test_dircache_negative_max_paths_retains_all_items or test_dircache_pickle_roundtrip or test_dircache_read_promotes_key_to_most_recent or test_dircache_unlimited_paths_retains_all_items or test_dircache_zero_max_paths_retains_all_items",
+      "returncode": 0,
+      "text": "..............                                                           [100%]\n14 passed in 0.87s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-7fe5362cae48": {
+      "command": "python -m pytest fsspec/implementations/tests/test_tar.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-h8tvvez6/report.xml -k test_ls_with_duplicate_slashes or test_ls_with_folders",
+      "returncode": 0,
+      "text": "........                                                                 [100%]\n8 passed, 21 deselected in 0.69s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-818bfd379aee": {
+      "command": "python -m pytest fsspec/implementations/tests/test_reference.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-3c6h2i2s/report.xml -k test_cat_missing or test_cat_omit_unreachable or test_cat_omit_unreachable_mixed",
+      "returncode": 0,
+      "text": ".......                                                                  [100%]\n7 passed, 32 deselected in 0.78s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-83bdd639da71": {
+      "command": "python -m pytest fsspec/implementations/tests/test_memory.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-wvtg1lf5/report.xml -k test_dir_errors or test_makedirs_existing_file",
+      "returncode": 0,
+      "text": ".............                                                            [100%]\n13 passed, 29 deselected in 0.66s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-849fe3dbde8c": {
+      "command": "python -m pytest fsspec/implementations/tests/test_arrow.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-f80o9f5t/report.xml -k test_arrow_file_closed_state_follows_stream or test_arrow_file_flushes_buffered_writes or test_arrow_file_reports_external_stream_close",
+      "returncode": 0,
+      "text": "....                                                                     [100%]\n4 passed, 41 deselected in 0.67s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-874e6bfa2bfa": {
+      "command": "python -m pytest fsspec/implementations/tests/test_archive.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-hc7gpcsw/report.xml -k test_leading_slash",
+      "returncode": 0,
+      "text": "......                                                                   [100%]\n6 passed, 102 deselected in 0.70s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-88977bba808d": {
+      "command": "python -m pytest fsspec/implementations/tests/test_libarchive.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-4gfqmndj/report.xml -k test_duplicate_members_with_empty_files",
+      "returncode": 0,
+      "text": ".....                                                                    [100%]\n5 passed, 1 deselected in 0.68s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-89d6bd1a1817": {
+      "command": "python -m pytest fsspec/tests/test_spec.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-q15j72lk/report.xml -k test_serialize_no_password or test_serialize_no_password_nested",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 233 deselected in 0.83s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-8aa2e3514115": {
+      "command": "python -m pytest fsspec/tests/test_async.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-gq5m607_/report.xml -k test_cat_ranges_on_error_raise_propagates or test_cat_ranges_on_error_return_keeps_exceptions_inline or test_rm_file_without_implementation",
+      "returncode": 1,
+      "text": "..F                                                                      [100%]\n=================================== FAILURES ===================================\n__________________ test_cat_ranges_on_error_raise_propagates ___________________\n\n    def test_cat_ranges_on_error_raise_propagates():\n        # on_error=\"raise\" must raise the first error instead of returning it inline.\n        fs = _CatRangesFS()\n>       with pytest.raises(FileNotFoundError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'FileNotFoundError'>\n\nfsspec/tests/test_async.py:272: Failed\n=========================== short test summary info ============================\nFAILED fsspec/tests/test_async.py::test_cat_ranges_on_error_raise_propagates\n1 failed, 2 passed, 14 deselected in 0.66s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-8bcdf239a94d": {
+      "command": "python -m pytest fsspec/implementations/tests/test_http.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-n06_uio8/report.xml -k test_full_read_preserves_compression or test_range_preserves_explicit_encoding or test_range_uses_identity_representation or test_small_file_read_all_with_encoding",
+      "returncode": 0,
+      "text": "................                                                         [100%]\n16 passed, 60 deselected in 8.93s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-8eb226902aca": {
+      "command": "python -m pytest fsspec/implementations/tests/test_memory.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-39rlagtk/report.xml -k test_mapper_delitem_missing_key_raises_keyerror or test_open_path_windows or test_rm_list_with_missing_path_raises or test_rm_missing_path_raises or test_rm_recursive_still_removes_implicit_parents",
+      "returncode": 0,
+      "text": ".....                                                                    [100%]\n5 passed, 29 deselected in 0.66s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-8f4eb1ddb8b0": {
+      "command": "python -m pytest fsspec/implementations/tests/test_memory.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-vo9benm2/report.xml -k test_mv_recursive_propagates_cp_file_errors or test_mv_same_paths",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 29 deselected in 0.65s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-906797d3484f": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-1jw18k8_/report.xml -k test_commit_discard or test_discard_closes_file",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 159 deselected in 0.79s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-950aac4ea55f": {
+      "command": "python -m pytest fsspec/tests/test_mapping.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-w8l2g6sc/report.xml -k test_check_preserves_contents or test_mapping_prefix",
+      "returncode": 0,
+      "text": ".....                                                                    [100%]\n5 passed, 16 deselected in 0.64s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-97b5fa7f274c": {
+      "command": "python -m pytest fsspec/implementations/tests/test_data.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-x27q_yaf/report.xml -k test_info or test_percent_encoded_all_byte_values or test_percent_encoded_bytes",
+      "returncode": 0,
+      "text": "........                                                                 [100%]\n8 passed, 1 deselected in 0.62s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-9c3c6157ea63": {
+      "command": "python -m pytest fsspec/implementations/tests/test_reference.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-3c5cp1u5/report.xml -k test_get_maxdepth_skips_deeper_remote_references or test_get_rejects_invalid_maxdepth or test_get_respects_maxdepth or test_get_sync",
+      "returncode": 0,
+      "text": ".......                                                                  [100%]\n7 passed, 33 deselected in 0.77s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-9ed5cfddaeed": {
+      "command": "python -m pytest fsspec/implementations/tests/test_smb.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-x8zy04b4/report.xml -k test_parent_pathlike or test_rename_from_upath",
+      "returncode": 0,
+      "text": "sss.                                                                     [100%]\n1 passed, 3 skipped, 15 deselected in 0.70s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-9f2ae81793ab": {
+      "command": "python -m pytest fsspec/tests/test_utils.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-71rixgl9/report.xml -k test_read_block or test_read_block_without_delimiter_to_end",
+      "returncode": 0,
+      "text": "..........................                                               [100%]\n26 passed, 71 deselected in 0.72s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-9f7dbca01b76": {
+      "command": "python -m pytest fsspec/implementations/tests/test_memory.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-lfpo6x7t/report.xml -k test_open_implicit_directory_raises or test_open_path_windows",
+      "returncode": 0,
+      "text": "....                                                                     [100%]\n4 passed, 29 deselected in 0.64s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-a24db9a2b50e": {
+      "command": "python -m pytest fsspec/implementations/tests/test_git.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-m160soz5/report.xml -k test_url or test_url_components",
+      "returncode": 0,
+      "text": ".....................                                                    [100%]\n21 passed, 2 deselected in 0.71s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-a66ca6bedc90": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-4ow42a_3/report.xml -k test_lexists_strips_protocol or test_linked_directories",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 159 deselected in 0.79s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-a736b88fc098": {
+      "command": "python -m pytest fsspec/tests/test_caches.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-melztufx/report.xml -k test_bytes_cache_range_ending_at_cache_end or test_readahead_cache",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 146 deselected in 0.68s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-a9c3b485f7cc": {
+      "command": "python -m pytest fsspec/implementations/tests/test_zip.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-8e0uj06c/report.xml -k test_close_keeps_caller_file_open or test_close_propagates_cached_upload_error or test_close_publishes_cached_archive or test_close_releases_open_file_context or test_close_releases_owned_read_handle or test_close_with_open_member_can_be_retried or test_write_seek",
+      "returncode": 0,
+      "text": ".........                                                                [100%]\n9 passed, 22 deselected in 0.68s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-aaeac57be591": {
+      "command": "python -m pytest fsspec/implementations/tests/test_ftp.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-umek2d_h/report.xml -k test_tls_reconnect_keeps_data_channel_protected or test_tls_v12",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 19 deselected in 2.66s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-aba1f2f51240": {
+      "command": "python -m pytest fsspec/implementations/tests/test_dirfs.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-6374r0x6/report.xml -k test_join_allows_internal_local or test_join_keeps_dotdot_for_non_local or test_join_rejects_escape_local or test_path_no_leading_slash",
+      "returncode": 0,
+      "text": "...................                                                      [100%]\n19 passed, 130 deselected in 0.72s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-ac34f6db4343": {
+      "command": "python -m pytest fsspec/tests/test_utils.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-4svlfp2h/report.xml -k test_build_name_function_preserves_numeric_order or test_build_name_function_rejects_negative_maximum",
+      "returncode": 0,
+      "text": ".............                                                            [100%]\n13 passed, 73 deselected in 0.66s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-ad84012d0eb0": {
+      "command": "python -m pytest fsspec/tests/test_caches.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-m2bo6zb6/report.xml -k test_mmap_cache or test_mmap_cache_retries_failed_ranges",
+      "returncode": 0,
+      "text": ".........                                                                [100%]\n9 passed, 146 deselected in 0.73s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-b47376395059": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-osod406q/report.xml -k test_commit_discard or test_transaction_ends_when_a_commit_fails",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 159 deselected in 0.80s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-b6d69dab8f0f": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-xevako28/report.xml -k test_put_file_create_mode or test_symlink",
+      "returncode": 0,
+      "text": ".....                                                                    [100%]\n5 passed, 159 deselected in 0.80s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-b6dab1473c29": {
+      "command": "python -m pytest fsspec/implementations/tests/test_cached.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-stq3xva5/report.xml -k test_cached_append_binary or test_cached_append_missing",
+      "returncode": 0,
+      "text": "..........                                                               [100%]\n10 passed, 107 deselected in 0.91s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-ba20529daef6": {
+      "command": "python -m pytest fsspec/implementations/tests/test_arrow.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-co4m_0ue/report.xml -k test_readinto or test_readinto_supports_a_buffered_reader or test_seekable",
+      "returncode": 0,
+      "text": "..............                                                           [100%]\n14 passed, 35 deselected in 0.68s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-bf4f81d159bd": {
+      "command": "python -m pytest fsspec/implementations/tests/test_http_sync.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-kri7a1vy/report.xml -k test_session_shim_request_method",
+      "returncode": 0,
+      "text": "......                                                                   [100%]\n6 passed, 40 deselected in 0.72s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-c0fd2996619c": {
+      "command": "python -m pytest fsspec/tests/test_generic.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-2qw_9w60/report.xml -k test_rsync or test_storage_options_propagated_cross_protocol or test_storage_options_propagated_to_backend",
+      "returncode": 0,
+      "text": "...                                                                      [100%]\n3 passed, 6 deselected in 0.63s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-c13eddd08831": {
+      "command": "python -m pytest fsspec/implementations/tests/test_cached.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-cz5hzwhx/report.xml -k test_simplecache_instance_cache or test_whole_file_cache_cat_file_negative or test_whole_file_cache_read_block",
+      "returncode": 0,
+      "text": ".....                                                                    [100%]\n5 passed, 108 deselected in 1.00s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-c2dc31c7891e": {
+      "command": "python -m pytest fsspec/implementations/tests/test_memory.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-21w2gd39/report.xml -k test_info_created_matches_ls or test_ls",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 29 deselected in 0.64s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-c372e21d7cf0": {
+      "command": "python -m pytest fsspec/implementations/tests/test_cached.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-n3ioywkg/report.xml -k test_simplecache_instance_cache or test_whole_file_cache_tail",
+      "returncode": 0,
+      "text": "...                                                                      [100%]\n3 passed, 108 deselected in 0.99s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-c5d1687bbef0": {
+      "command": "python -m pytest fsspec/implementations/tests/test_memory.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-p0rou3bb/report.xml -k test_append_creates_missing_file or test_no_rewind_append_mode",
+      "returncode": 0,
+      "text": "....                                                                     [100%]\n4 passed, 29 deselected in 0.65s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-c7134c607633": {
+      "command": "python -m pytest fsspec/implementations/tests/test_memory.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-mjszehbe/report.xml -k test_no_rewind_append_mode or test_transaction_append_existing_file",
+      "returncode": 0,
+      "text": ".........                                                                [100%]\n9 passed, 29 deselected in 0.65s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-d374159a1f4b": {
+      "command": "python -m pytest fsspec/implementations/tests/test_github_paths.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-bbxfvwko/report.xml -k test_open_reserved_path_characters or test_remove_reserved_path_characters",
+      "returncode": 0,
+      "text": ".............                                                            [100%]\n13 passed in 0.81s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-d5ec4498709b": {
+      "command": "python -m pytest fsspec/implementations/tests/test_github_paths.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-y3qwiylk/report.xml -k test_open_download_fallback or test_open_inline_file_without_http",
+      "returncode": 0,
+      "text": ".......                                                                  [100%]\n7 passed in 0.80s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-d5f62aab3010": {
+      "command": "python -m pytest fsspec/tests/test_async.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-2xevngdp/report.xml -k test_rm_file_without_implementation or test_rm_honours_maxdepth",
+      "returncode": 1,
+      "text": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n___________________________ test_rm_honours_maxdepth ___________________________\n\n    def test_rm_honours_maxdepth():\n        tree = [\"/root/a.txt\", \"/root/d1/b.txt\", \"/root/d1/d2/c.txt\"]\n        fs = _MaxDepthFS(tree)\n        fs.rm(\"/root\", recursive=True, maxdepth=1)\n>       assert \"/root/d1/b.txt\" not in fs.removed_paths\nE       AssertionError: assert '/root/d1/b.txt' not in ['/root/d1/d2/c.txt', '/root/d1/d2', '/root/d1/b.txt', '/root/d1', '/root/a.txt', '/root']\nE        +  where ['/root/d1/d2/c.txt', '/root/d1/d2', '/root/d1/b.txt', '/root/d1', '/root/a.txt', '/root'] = <fsspec.tests.test_async._MaxDepthFS object at 0x7e33d6226120>.removed_paths\n\nfsspec/tests/test_async.py:285: AssertionError\n=========================== short test summary info ============================\nFAILED fsspec/tests/test_async.py::test_rm_honours_maxdepth - AssertionError:...\n1 failed, 1 passed, 14 deselected in 0.66s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-dde7175901d5": {
+      "command": "python -m pytest fsspec/tests/test_core.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-hdxrmeex/report.xml -k test_expand_paths_if_needed_in_read_mode or test_expand_paths_if_needed_in_write_mode",
+      "returncode": 0,
+      "text": ".........                                                                [100%]\n9 passed, 53 deselected in 0.65s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-df7a6a46fa14": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-_96331o9/report.xml -k test_append_opener_starts_at_end or test_compressed_local_opener_append or test_issue_1447",
+      "returncode": 0,
+      "text": "....                                                                     [100%]\n4 passed, 159 deselected in 0.80s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-e1cf7ce6001f": {
+      "command": "python -m pytest fsspec/implementations/tests/test_asyn_wrapper.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-puby54wl/report.xml -k test_deadlock_when_asynchronous or test_paths_normalized_like_wrapped_fs",
+      "returncode": 0,
+      "text": "..                                                                       [100%]\n2 passed, 10 deselected in 0.82s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-e3885838aa2c": {
+      "command": "python -m pytest fsspec/tests/test_core.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-bxldx1ty/report.xml -k test_automkdir_local or test_protocol_options_not_mutated",
+      "returncode": 0,
+      "text": ".......                                                                  [100%]\n7 passed, 57 deselected in 0.68s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-eb22a16261f5": {
+      "command": "python -m pytest fsspec/tests/test_spec.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-owh9iuyt/report.xml -k test_buffered_readuntil_delimiters or test_cache",
+      "returncode": 0,
+      "text": "........................................................................ [ 66%]\n....................................                                     [100%]\n108 passed, 231 deselected in 1.48s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-ebe5913fe51d": {
+      "command": "python -m pytest fsspec/implementations/tests/test_http.py fsspec/implementations/tests/test_http_sync.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-8uym30zr/report.xml -k test_list_invalid_args or test_list_request_options",
+      "returncode": 0,
+      "text": "......                                                                   [100%]\n6 passed, 98 deselected in 1.93s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-ed22604cbb87": {
+      "command": "python -m pytest fsspec/implementations/tests/test_local.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-hv0qnsol/report.xml -k test_open_auto_mkdir_create_modes or test_touch",
+      "returncode": 0,
+      "text": ".....                                                                    [100%]\n5 passed, 158 deselected in 0.99s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-f1bbe44c169f": {
+      "command": "python -m pytest fsspec/implementations/tests/test_http.py fsspec/implementations/tests/test_http_sync.py fsspec/tests/conftest.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-zkju_0l8/report.xml -k test_cat_file_empty_range_does_not_make_request or test_cat_file_range",
+      "returncode": 0,
+      "text": "...........                                                              [100%]\n11 passed, 97 deselected in 1.90s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-f35e1d5dc550": {
+      "command": "python -m pytest fsspec/tests/test_spec.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-jq2nbjvk/report.xml -k test_json or test_serialize_http_none or test_serialize_none",
+      "returncode": 0,
+      "text": ".............                                                            [100%]\n13 passed, 230 deselected in 0.84s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-f6969bb101c2": {
+      "command": "python -m pytest fsspec/implementations/tests/test_http.py fsspec/implementations/tests/test_http_sync.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-0ny93l7s/report.xml -k test_list_cache or test_list_cache_detail_false_does_not_poison_the_detailed_consumers or test_list_cache_detail_shape_is_independent_of_the_first_caller",
+      "returncode": 0,
+      "text": "..................                                                       [100%]\n18 passed, 88 deselected in 2.61s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-f88b82bddbd4": {
+      "command": "python -m pytest fsspec/implementations/tests/test_cached.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-xhkghd4g/report.xml -k test_clear_expired_cache_accepts_zero or test_clear_expired_cache_honours_disabled_expiry or test_simplecache_instance_cache",
+      "returncode": 0,
+      "text": "...                                                                      [100%]\n3 passed, 108 deselected in 1.00s\n",
+      "truncated": false
+    },
+    "fsspec__filesystem_spec-fe9cad0decd2": {
+      "command": "python -m pytest fsspec/implementations/tests/test_github_pagination.py -p no:cacheprovider -o addopts= -q --continue-on-collection-errors --junitxml=/tmp/tb-pytest-report-5hezi7v2/report.xml -k test_later_page_error_is_not_a_partial_listing or test_listing_follows_next_link or test_listing_without_next_link or test_refs_includes_later_tags_and_branches",
+      "returncode": 0,
+      "text": ".................                                                        [100%]\n17 passed in 0.83s\n",
+      "truncated": false
+    }
+  }
+}
