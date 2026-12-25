@@ -1,0 +1,21 @@
+schema_version = "1.4"
+artifacts = ["/app/analyze.py"]
+
+[metadata]
+category = "scientific-computing"
+domain = "D4"
+
+[agent]
+network_mode = "no-network"
+timeout_sec = 43200.0
+
+[environment]
+build_timeout_sec = 600.0
+network_mode = "no-network"
+cpus = 1
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 2400.0
+environment_mode = "separate"
+network_mode = "no-network"

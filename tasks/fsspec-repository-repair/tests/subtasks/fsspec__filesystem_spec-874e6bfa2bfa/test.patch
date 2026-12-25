@@ -1,0 +1,19 @@
+diff --git a/fsspec/implementations/tests/test_archive.py b/fsspec/implementations/tests/test_archive.py
+index 457714b..04e395f 100644
+--- a/fsspec/implementations/tests/test_archive.py
++++ b/fsspec/implementations/tests/test_archive.py
+@@ -380,3 +380,14 @@ class TestAnyArchive:
+         with scenario.provider(archive_data) as archive:
+             fs = fsspec.filesystem(scenario.protocol, fo=archive)
+             assert fs.open("a").read() == b""
++
++    def test_leading_slash(self, scenario: ArchiveTestScenario):
++        # Paths are relative to the archive root, so a leading "/" is ignored.
++        with scenario.provider(archive_data) as archive:
++            fs = fsspec.filesystem(scenario.protocol, fo=archive)
++
++            assert fs.cat("/b") == archive_data["b"]
++            with fs.open("/deeply/nested/path") as f:
++                assert f.read() == archive_data["deeply/nested/path"]
++            assert fs.info("/b")["name"] == "b"
++            assert fs.isfile("/b")

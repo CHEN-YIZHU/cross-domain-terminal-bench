@@ -1,0 +1,26 @@
+diff --git a/fsspec/tests/test_spec.py b/fsspec/tests/test_spec.py
+index 40079bb..5b083e3 100644
+--- a/fsspec/tests/test_spec.py
++++ b/fsspec/tests/test_spec.py
+@@ -1422,3 +1422,21 @@ def test_copy_wildcard_path_passthrough_kwargs_to_ls(tmpfs, tmpdir):
+ def test_expand_path_wildcard_path_passthrough_kwargs_to_ls(tmpfs, tmpdir):
+     expanded_paths = tmpfs.expand_path(tmpdir / "*", limit=2)
+     assert len(expanded_paths) == 2
++
++
++def test_cat_ranges_forwards_kwargs():
++    # See GH#2016: cat_ranges must forward **kwargs to cat_file, otherwise
++    # parameters such as a cache's block_size are silently dropped.
++    received = []
++
++    class RecordingFS(AbstractFileSystem):
++        cachable = False
++
++        def cat_file(self, path, start=None, end=None, **kwargs):
++            received.append(kwargs)
++            return b""
++
++    fs = RecordingFS()
++    fs.cat_ranges(["a", "b"], [0, 0], [1, 1], block_size=42)
++
++    assert received == [{"block_size": 42}, {"block_size": 42}]

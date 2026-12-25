@@ -1,9 +1,0 @@
-{
-  "served": "Ernie-5.5-Flash-Preview-SFT-V2-d1-w4a8-dspark-1110-24000step",
-  "usage": {
-    "input_tokens": 182,
-    "output_tokens": 23
-  },
-  "stop": "tool_use",
-  "native_tool_use": true
-}

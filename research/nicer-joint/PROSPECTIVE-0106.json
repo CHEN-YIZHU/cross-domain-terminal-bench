@@ -1,0 +1,25 @@
+{
+  "created_at_utc": "2026-12-25T01:41:12.243324+00:00",
+  "candidate_observation": "1013010106",
+  "archive_event_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010106/xti/event_cl/ni1013010106_0mpu7_cl.evt.gz",
+  "role": "prospective validation only; never training or parameter tuning",
+  "selection_reason": "real observation between Aug 10 and Aug 14 training visits; its orbit is already archived and its photons have not been read for task design",
+  "training": [
+    "1013010101",
+    "1013010102",
+    "1013010105",
+    "1013010107"
+  ],
+  "development_validation": "1013010103",
+  "subset": "retain exact TIME PI DET_ID for DET_ID=0 and all native GTIs, with unchanged epochs and time zero",
+  "parameter_fitting": "training photons only; freeze the existing parameter bounds and Z2 objective",
+  "predictive_check": "first-harmonic circular phase difference from pooled training <=0.08 cycles for the already-defined PI cases",
+  "quality_rule": "before using for a graded predictive check, require first-harmonic Rayleigh power >=25 at the training Oracle model in each case; weak observations remain diagnostics, never count as model failure",
+  "no_retuning": "preserve successful and failed prospective outcomes; do not adjust the 0.08-cycle threshold or training selection to this observation",
+  "file_hashes_before_download": {
+    "authoring/nicer/archive_task/instruction.md": "dfbbf4649397361ca6b89cf70977e23864ec75ae559cf25d6e7fa64e8154e4f6",
+    "authoring/nicer/archive_task/solution/analyze.py": "f5527a0c027b4f34be9f23ec37311ad93367ab582dd1d520d0449aa9c5199546",
+    "authoring/nicer/archive_task/tests/grade.py": "521c52edcc56f77379a92bb9c4956dcd67378e511d6901c983ccf0cc9219bc7c",
+    "authoring/nicer/archive_task/tests/cases.calibrated.json": "50d868856c30a974dc56c04eab249edaa53228dc6e96fc0e9c21cb381baba464"
+  }
+}

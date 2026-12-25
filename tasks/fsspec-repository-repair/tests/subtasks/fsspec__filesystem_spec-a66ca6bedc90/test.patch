@@ -1,0 +1,21 @@
+diff --git a/fsspec/implementations/tests/test_local.py b/fsspec/implementations/tests/test_local.py
+index c3caf1d..97477c8 100644
+--- a/fsspec/implementations/tests/test_local.py
++++ b/fsspec/implementations/tests/test_local.py
+@@ -834,6 +834,16 @@ def test_linked_directories(tmpdir):
+     assert fs.info(subdir2)["islink"]
+ 
+ 
++def test_lexists_strips_protocol(tmpdir):
++    fs = LocalFileSystem()
++    path = make_path_posix(os.path.join(str(tmpdir), "afile"))
++
++    assert not fs.lexists(f"file://{path}")
++    fs.touch(path)
++    assert fs.lexists(f"file://{path}")
++    assert fs.lexists(f"local://{path}")
++
++
+ def test_isfilestore():
+     fs = LocalFileSystem(auto_mkdir=False)
+     assert fs._isfilestore()

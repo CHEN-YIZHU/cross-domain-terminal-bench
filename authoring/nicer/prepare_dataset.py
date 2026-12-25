@@ -89,7 +89,7 @@ def main():
             shutil.copyfile(args.baseline / "crab.detector00.fits.gz", target)
             shutil.copyfile(args.baseline / "crab.orbit.fits.gz", orbit)
             metadata = inspect_derived(target, orbit)
-            metadata["existing_source_manifest"] = "tasks/nicer-crab-timing/SOURCES.json"
+            metadata["existing_source_manifest"] = "tasks/nicer-archive-timing/environment/products.json"
         else:
             row = index[obsid]
             source = args.raw / f"{obsid}.evt.gz"

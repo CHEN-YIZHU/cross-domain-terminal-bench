@@ -1,48 +1,65 @@
 # 跨领域 Terminal-Bench
 
-[构建报告](REPORT.md) · [造题源码](authoring/README.md) · [交互评审页](report/site/index.html)
+[构建报告](REPORT.md) · [运行状态](STATUS.md) · [任务合成流程](authoring/WORKFLOW.md) · [当前证据](runs/evidence/README.md)
 
-| 正式任务 | 领域 | 交付物 |
+| 任务目录 | 领域 | 工作与判分 |
 |---|---|---|
-| `fsspec-io-contracts` | 软件工程 | 修复真实 fsspec 历史版本的文件发布链路 |
-| `nicer-crab-timing` | 科学计算 | 从真实 NICER 观测计算质心时间、周期、折叠计数与相位曝光 |
+| `tasks/fsspec-repository-repair` | 软件工程 | 从真实仓库发现并修复缺陷；99 个评分单元，434 个 F2P，原生回归门禁 |
+| `tasks/nicer-archive-timing` | 科学计算，作者非专长领域 | 11 份真实 NICER 产品审查与四观测计时；75 项成果检查，整题 0/1 |
 
-每题在 `tasks/` 中提供 Harbor 配置、题面、环境、参考解和隐藏测试。两题均使用独立 verifier。默认入口使用 CPU-only Docker，不需要内部 RLE 权限或模型账号。
+每题提供题面、环境、参考解和隐藏测试。Agent 与 verifier 使用独立容器。任务执行仅使用 CPU；模型请求及认证由宿主处理。
 
-## 独立环境复跑
+## 准备运行环境
 
-需要 Linux/amd64、Python 3.12、Docker Engine 和 Docker Compose v2。以下是可联网的准备步骤。镜像按发布的 digest 拉取，离线 wheel 归档在交付物中单独提供。
+宿主需要 Linux/amd64 和 Python 3.12。先在宿主联网准备依赖，再离线运行任务容器。
 
 ```sh
-python3 -m pip install -r requirements.txt
-docker pull --platform linux/amd64 docker.io/library/python:3.12.12-bookworm@sha256:c0abd0758831ad99b7a29e0c1a875da9c4abb9a2e3f21e2eeb585dbcadfb6cd0
-tar -xzf /path/to/terminal-bench-offline-inputs-linux-amd64.tgz -C .
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m harness.dependencies --online
 ```
 
-完全隔离的宿主可以在一台联网机器先准备上述镜像与宿主 Python 依赖，再通过 `docker save` 和 `docker load` 导入同一镜像。任务 wheel 存在 `vendor/`，运行时校验所有已锁定的散列。
+科学依赖由 `harness/science-wheels.json` 固定文件名和 SHA-256。也可导入已准备好的离线依赖，设置 `V3_WHEELS` 指向含 `science/` 的目录。当前宿主和依赖准备状态在验收记录中单列。
+
+RLE 路径使用已授权的公司 Harbor 环境，宿主设置 `V3_COMPANY_HARBOR` 和 `V3_RLE_CREDENTIALS`，分别指向适配库和私有认证文件。认证文件留在仓库之外。资源请求为 1 CPU、4096 MiB，上限为 4 CPU、16384 MiB。
+
+Docker 路径需要 Docker Engine 与 Compose v2，并提前准备以下固定镜像。软件镜像需要相应仓库的授权拉取权限，也可通过 `docker save/load` 离线导入。
+
+```sh
+docker pull docker.io/library/python:3.12.12-bookworm@sha256:c0abd0758831ad99b7a29e0c1a875da9c4abb9a2e3f21e2eeb585dbcadfb6cd0
+docker pull ccr-29e67cht-pub.cnc.bj.baidubce.com/swe-agent-dev/swe-sweep-paper-base@sha256:f3fec5d4881625d12d0a6f1f9d358d1c6141a8d23219b4b0b3a43e6463beb9f2
+docker pull ccr-29e67cht-pub.cnc.bj.baidubce.com/swe-agent-dev/swe-sweep-paper-base@sha256:08b7de1a0f27349f4516abb5991da0196fb2fa5dc7b6db207da55bed37a6d130
+```
+
+## 无人值守构建与验证
 
 ```sh
 ./run.sh
 ```
 
-入口构建两题，依序对每题运行两次参考解、一次白卷和一次错误解，保存逐次判分、检查和合并汇总到 `runs/paired-*/`。默认用 Docker 本地镜像缓存构建，构建步骤和容器运行使用无网络配置。可指定 `./run.sh --task nicer-crab-timing` 或 `./run.sh --task fsspec-io-contracts`。初始离线材料缺失时入口会报出所需镜像或文件。
+已设置 RLE 认证路径时默认使用 RLE，其余情况默认 Docker。可用 `BENCH_BACKEND` 或 `--backend` 明确选择。入口核对依赖、运行 Harbor lint、创建独立任务与判分环境，对每题运行两次 Oracle、白卷与错误解，并生成 `runs/current-*/summary.json`。软件题另外检查真实终端回归基线、标记伪造、reward 伪造、测试框架篡改和不完整修复。
 
-冻结运行时的完整实测记录存于 [runs/evidence/release-validation](runs/evidence/release-validation/)，包括逐次判分、日志、隔离探针及 Git 提交号。正常门禁顺序为 1、1、0、0。
+```sh
+./run.sh --backend rle --full-audit
+./run.sh --backend docker --task nicer-archive-timing
+```
+
+`--full-audit` 增加科学题的错配轨道、重复计数、窗口、时间零点及等价解对照。所有控制使用已有代码和数据，模型 API 请求数为 0。运行异常会使验收退出码为非零并保留日志。
 
 ## 接入评审 Agent
 
-先运行一次 `./run.sh` 以核验依赖并准备构建上下文。从仓库根目录使用同一离线后端，换成评审 Agent 注册名和模型名。Agent 的模型请求需要由宿主执行。
+评审可换用自己的 Harbor Agent，按相同输入和隔离后端运行。模型认证保留在宿主。
 
 ```sh
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
-harbor run -p tasks/fsspec-io-contracts -e harness.reviewer_docker:OfflineDocker -a YOUR_AGENT -m YOUR_MODEL -k 2 -n 1 -r 0
-harbor run -p tasks/nicer-crab-timing -e harness.reviewer_docker:OfflineDocker -a YOUR_AGENT -m YOUR_MODEL -k 2 -n 1 -r 0
+export V3_WHEELS="${V3_WHEELS:-$PWD/vendor/science-wheels}"
+export NICER_OFFLINE_RECEIPTS="$PWD/runs/network-receipts"
+harbor run -p tasks/fsspec-repository-repair -e harness.software_environment:SoftwareRLE -a YOUR_AGENT -m YOUR_MODEL -k 2 -n 1 -r 0
+harbor run -p tasks/nicer-archive-timing -e harness.science_environment:ScienceRLE -a YOUR_AGENT -m YOUR_MODEL -k 2 -n 1 -r 0
 ```
 
-模型鉴权留在宿主。评价正式整题分 0/1，软件题另报 F2P 和 P2P，科学题另报 18 项数值检查。网络或启动异常应与正常作答失败分开。
+Docker 环境将 `-e` 改为 `harness.reviewer_docker:OfflineDocker`。复用本项目 Mini-SWE 适配器时，安装 `requirements-agent.txt`，分别使用 `harness.agents:SoftwareMiniSWE` 与 `harness.agents:ScienceMiniSWE`。预算与实际使用过的适配代码见 [agent-config](agent-config/README.md)。
 
-## 已存历史与内部复跑
+软件题按完整修复缺陷比例计分，新增原生回归触发零分；科学题全部成果检查通过时得 1。API 和环境异常单列。当前两题的完整验收、逐次模型成绩及原始日志索引见 [runs/evidence](runs/evidence/README.md)。
 
-另可在已获授权的环境使用 `./run.sh --backend rle`。宿主按需设置 `V3_COMPANY_HARBOR`、`V3_RLE_CREDENTIALS`、`V3_WHEELS` 及 `FSSPEC_IO_WHEELS`。这些设置与任何凭据均在仓库之外。
-
-单观测 NICER 是此交付快照的正式科学题。多观测候选及旧任务在 Git 祖先 `b557aef` 中保留，候选五项离线对照和模型阶段证据仍可查阅。[多观测证据](research/nicer-joint/README.md) · [宇轩历史 Paperpipe 对照](research/v3/references/swe-sweep/FSSPEC-COMPARISON.md)
+旧题和历史轨迹已清理，已有 Git 提交历史保留。本轮按委托上传私有仓库；运行状态和验收回执见 STATUS.md。

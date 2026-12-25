@@ -1,0 +1,24 @@
+diff --git a/fsspec/implementations/tests/test_memory.py b/fsspec/implementations/tests/test_memory.py
+index 2fb02c77..129d6dd8 100644
+--- a/fsspec/implementations/tests/test_memory.py
++++ b/fsspec/implementations/tests/test_memory.py
+@@ -177,6 +177,19 @@ def test_no_rewind_append_mode(m):
+         assert f.tell() == 7
+ 
+ 
++@pytest.mark.parametrize("mode", ["a", "ab", "a+b"])
++def test_append_creates_missing_file(m, mode):
++    # append modes create the file if it does not exist, matching builtin
++    # open() and LocalFileSystem
++    filename = "newfile.txt"
++    assert not m.exists(filename)
++    with m.open(filename, mode) as f:
++        # append mode must position at the end of the (newly created) file
++        assert f.tell() == f.seek(0, 2)
++        f.write(b"data" if "b" in mode else "data")
++    assert m.cat(filename) == b"data"
++
++
+ def test_moves(m):
+     m.touch("source.txt")
+     m.mv("source.txt", "target.txt")

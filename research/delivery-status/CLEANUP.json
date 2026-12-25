@@ -1,0 +1,278 @@
+{
+  "cleaned_at_utc": "2026-12-25T03:33:00.837189+00:00",
+  "scope": "delivery working tree only; existing Git ancestry and live remote trials retained",
+  "removed": [
+    {
+      "path": "runs/evidence/reviewer-audit",
+      "files": 3,
+      "bytes": 20270
+    },
+    {
+      "path": "runs/evidence/agent-startup.json",
+      "files": 1,
+      "bytes": 716
+    },
+    {
+      "path": "runs/evidence/20261223T143116338332Z",
+      "files": 129,
+      "bytes": 273695
+    },
+    {
+      "path": "runs/evidence/20261223T120101130629Z",
+      "files": 87,
+      "bytes": 126565
+    },
+    {
+      "path": "runs/evidence/20261223T141057315912Z",
+      "files": 132,
+      "bytes": 265629
+    },
+    {
+      "path": "runs/evidence/checks",
+      "files": 23,
+      "bytes": 82240
+    },
+    {
+      "path": "runs/evidence/s1-matched",
+      "files": 10,
+      "bytes": 20304
+    },
+    {
+      "path": "runs/evidence/paired-controls",
+      "files": 21,
+      "bytes": 36369
+    },
+    {
+      "path": "runs/evidence/20261223T143856141366Z",
+      "files": 129,
+      "bytes": 1305025
+    },
+    {
+      "path": "runs/evidence/fsspec-miniswe",
+      "files": 2,
+      "bytes": 15449234
+    },
+    {
+      "path": "runs/evidence/release-validation",
+      "files": 4,
+      "bytes": 64257
+    },
+    {
+      "path": "runs/evidence/v2",
+      "files": 1867,
+      "bytes": 13552934
+    },
+    {
+      "path": "runs/evidence/20261223T140804779512Z",
+      "files": 87,
+      "bytes": 126684
+    },
+    {
+      "path": "runs/evidence/v3",
+      "files": 1323,
+      "bytes": 37111131
+    },
+    {
+      "path": "runs/evidence/trials.jsonl",
+      "files": 1,
+      "bytes": 7568
+    },
+    {
+      "path": "runs/evidence/20261224T021015361673Z",
+      "files": 129,
+      "bytes": 404768
+    },
+    {
+      "path": "runs/evidence/20261223T144111308059Z",
+      "files": 111,
+      "bytes": 423674
+    },
+    {
+      "path": "runs/evidence/replay",
+      "files": 14,
+      "bytes": 4645
+    },
+    {
+      "path": "runs/evidence/exploratory",
+      "files": 14,
+      "bytes": 21614
+    },
+    {
+      "path": "runs/evidence/intermediate",
+      "files": 8,
+      "bytes": 15509
+    },
+    {
+      "path": "runs/evidence/20261223T141447561209Z",
+      "files": 131,
+      "bytes": 907174
+    },
+    {
+      "path": "runs/evidence/20261224T021015361668Z",
+      "files": 129,
+      "bytes": 1446242
+    },
+    {
+      "path": "runs/evidence/20261223T143723503044Z",
+      "files": 87,
+      "bytes": 128108
+    },
+    {
+      "path": "runs/evidence/20261223T141835367701Z",
+      "files": 128,
+      "bytes": 2099217
+    },
+    {
+      "path": "runs/evidence/nicer-phase-controls",
+      "files": 4,
+      "bytes": 105292
+    },
+    {
+      "path": "research/v1",
+      "files": 8,
+      "bytes": 47888
+    },
+    {
+      "path": "research/v3",
+      "files": 22,
+      "bytes": 79091
+    },
+    {
+      "path": "research/v4",
+      "files": 2,
+      "bytes": 10453
+    },
+    {
+      "path": "research/next-candidates",
+      "files": 206,
+      "bytes": 263009
+    },
+    {
+      "path": "ANALYSIS.md",
+      "files": 1,
+      "bytes": 24401
+    },
+    {
+      "path": "research/DESIGN.md",
+      "files": 1,
+      "bytes": 2967
+    },
+    {
+      "path": "research/MATRIX.md",
+      "files": 1,
+      "bytes": 5523
+    },
+    {
+      "path": "research/EXPERIMENT.md",
+      "files": 1,
+      "bytes": 2426
+    },
+    {
+      "path": "research/V3-PLAN.md",
+      "files": 1,
+      "bytes": 2952
+    },
+    {
+      "path": "research/nicer-joint/MODEL-ANALYSIS.md",
+      "files": 1,
+      "bytes": 1532
+    },
+    {
+      "path": "report/site/index.html",
+      "files": 1,
+      "bytes": 10248
+    },
+    {
+      "path": "report/site/data.js",
+      "files": 1,
+      "bytes": 13610
+    },
+    {
+      "path": "report/site/style.css",
+      "files": 1,
+      "bytes": 9646
+    },
+    {
+      "path": "report/site/site.js",
+      "files": 1,
+      "bytes": 7119
+    },
+    {
+      "path": "report/build_site_data.py",
+      "files": 1,
+      "bytes": 6600
+    }
+  ],
+  "kept_runtime_tasks": [
+    "tasks/fsspec-repository-repair",
+    "tasks/nicer-archive-timing"
+  ],
+  "runtime_note": "Default launcher now selects only the replacement tasks. Their acceptance is tracked separately.",
+  "additional_removed_current_exploration_files": [
+    "runs/evidence/nicer-archive-controls/exploratory-model-checkpoint.json",
+    "runs/evidence/nicer-archive-controls/path-fix-preservation.tgz"
+  ],
+  "validation": {
+    "local_run_sh_help": "not executed successfully: host default Python 3.9 has no Harbor installed; Python 3.12 plus requirements are documented prerequisites",
+    "git_diff_check": "passed",
+    "current_entrypoint_dependencies": "preserved"
+  },
+  "replaced_default_tasks": {
+    "fsspec-io-contracts": "fsspec-repository-repair",
+    "nicer-crab-timing": "nicer-archive-timing"
+  },
+  "removed_legacy_harness_paths": [
+    "harness/probe_budget.py",
+    "harness/probe_partial_repair.py",
+    "harness/fsspec_miniswe.py",
+    "harness/probe_partial.py",
+    "harness/fsspec_io_eval.py",
+    "harness/check_stream.py",
+    "harness/session_table.py",
+    "harness/holdout.sh",
+    "harness/fsspec_mini_gateway.py",
+    "harness/probe_identity.py",
+    "harness/audit.py",
+    "harness/fsspec_pjob_runtime.py",
+    "harness/probe_reserve.py",
+    "harness/mutants.py",
+    "harness/nicer_phase_eval.py",
+    "harness/requirements-linux-312.txt",
+    "harness/recheck.sh",
+    "harness/nsbox.py",
+    "harness/nicer_phase.py",
+    "harness/fsspec_io.py",
+    "harness/nicer_offline.py",
+    "harness/independent.py",
+    "harness/s1_scorecard.json",
+    "harness/verify_records.py",
+    "harness/wheels.sha256",
+    "harness/holdout.py",
+    "harness/diagnose.py",
+    "harness/check_evidence.sh",
+    "harness/bootstrap.sh",
+    "harness/launch.py",
+    "harness/v3",
+    "harness/peer_reference.py",
+    "harness/reviewer.py",
+    "harness/probe_rollback.py",
+    "harness/probe_remap.py",
+    "harness/probe_noop.py",
+    "harness/fault_probe.sh",
+    "harness/fsspec_pjob.py",
+    "harness/nicer_archive.py",
+    "harness/nicer_archive_eval.py",
+    "harness/probe_options.py",
+    "harness/finance_check.py",
+    "harness/extended.sh",
+    "harness/peer_reference_eval.py",
+    "harness/paired.py",
+    "harness/probe_recovery.py",
+    "harness/compare.py",
+    "harness/image.py",
+    "harness/shortcut_checks.py",
+    "harness/messages_agent.py",
+    "harness/replay_turn.py",
+    "harness/probe_remap_ds1017.py"
+  ]
+}

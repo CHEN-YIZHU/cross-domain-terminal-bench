@@ -1,1 +1,0 @@
-"""Inkbook editor integration."""

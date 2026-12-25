@@ -1,0 +1,30 @@
+{
+  "candidate": "NICER archive audit and four-visit coherent timing",
+  "control_stage_devcpu": "/dev/shm/nicer-archive-harbor-xwtb1mz2",
+  "control_gate": "runs/evidence/nicer-archive-controls/initial-gate.json",
+  "canonical_model_stage_devcpu": "/dev/shm/nicer-archive-science-path-jgei5nwd",
+  "canonical_marker_devcpu": "/dev/shm/nicer-archive-canonical.path",
+  "canonical_session": "nicer-archive-canonical-matched-miniswe",
+  "collector_session": "nicer-canonical-evidence-collector",
+  "durable_backup_devcpu": "/home/disk3/chenyizhu/terminal-bench-evidence/nicer-science-path-20261225-jgei5nwd",
+  "completed_exploratory_backup_devcpu": "/home/disk3/chenyizhu/terminal-bench-evidence/nicer-path-exploration-20261225-xwtb1mz2.tgz",
+  "exploratory_status": "Retained separately after worker PATH mismatch; do not combine with canonical comparisons",
+  "runtime_fix": "Agent PATH starts with installed science Python 3.12; exact MiniEnvironment preflight imports Astropy, NumPy, SciPy and PINT",
+  "task_and_verifier_changed_by_runtime_fix": false,
+  "models": [
+    "gpt-6.2-sol",
+    "deepseek-v4.1-flash-1017"
+  ],
+  "budget": {
+    "steps": 1000,
+    "wall_seconds": 43200,
+    "response_max_tokens": 128000,
+    "bash_seconds": 120,
+    "sdk_retries": 0
+  },
+  "target": "two valid independent trials per model; preserve failures and exclude infrastructure errors",
+  "prospective_observation": "1013010106 audit only, no change to frozen official reward",
+  "official_task": "tasks/nicer-archive-timing",
+  "promoted_in_working_tree": true,
+  "git_committed": false
+}

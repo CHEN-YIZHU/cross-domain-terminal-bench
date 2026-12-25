@@ -1,1 +1,0 @@
-FAIL empty-splice / incorrect fields

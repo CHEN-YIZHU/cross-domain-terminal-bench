@@ -1,0 +1,348 @@
+{
+  "checked_at_utc": "2026-12-25T04:45:30.152944+00:00",
+  "timing_definition": "finish.seconds is solver wall time including model/tool waits, excluding verifier; unfinished elapsed at checkpoint; exception durations use agent_execution if available",
+  "cohorts": {
+    "nicer_new": {
+      "checked_at_utc": "2026-12-25T04:45:30.152944+00:00",
+      "directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models",
+      "complete": false,
+      "trials": [
+        {
+          "trial": "task__FbpHJDY",
+          "job": "deepseek-v4.1-flash-wave-0",
+          "served_models": [
+            "deepseek-v4.1-flash-1017"
+          ],
+          "completed_valid": true,
+          "reward": 1.0,
+          "snapshot_reward_excluded": null,
+          "exception": null,
+          "exception_message": "",
+          "finish": {
+            "event": "finish",
+            "utc": "2026-12-25T04:04:34.401196+00:00",
+            "seconds": 6343.147,
+            "turns": 493,
+            "tool_calls": 493,
+            "stop": "Submitted",
+            "input_tokens": 43776073,
+            "output_tokens": 380058,
+            "cache_read": 20422016,
+            "cost_usd": null
+          },
+          "commands": 493,
+          "result_written": true,
+          "science_groups": {
+            "format": {
+              "passed": 3,
+              "total": 3
+            },
+            "product_audit": {
+              "passed": 3,
+              "total": 3
+            },
+            "parameters": {
+              "passed": 3,
+              "total": 3
+            },
+            "selection": {
+              "passed": 12,
+              "total": 12
+            },
+            "clock": {
+              "passed": 12,
+              "total": 12
+            },
+            "phasors": {
+              "passed": 12,
+              "total": 12
+            },
+            "phase_counts": {
+              "passed": 12,
+              "total": 12
+            },
+            "phase_exposure": {
+              "passed": 12,
+              "total": 12
+            },
+            "coherence": {
+              "passed": 3,
+              "total": 3
+            },
+            "predictive_consistency": {
+              "passed": 3,
+              "total": 3
+            }
+          },
+          "science_checks_passed": 75,
+          "science_checks_total": 75
+        },
+        {
+          "trial": "task__o6iYoFJ",
+          "job": "deepseek-v4.1-flash-wave-0",
+          "served_models": [
+            "deepseek-v4.1-flash-1017"
+          ],
+          "completed_valid": false,
+          "reward": null,
+          "snapshot_reward_excluded": null,
+          "exception": null,
+          "exception_message": "",
+          "finish": null,
+          "commands": 109,
+          "result_written": false
+        },
+        {
+          "trial": "task__Rd9VQXc",
+          "job": "gpt-6.2-sol-wave-0",
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
+          "completed_valid": false,
+          "reward": null,
+          "snapshot_reward_excluded": 0.0,
+          "exception": "RuntimeError",
+          "exception_message": "Model gateway returned HTTP 429",
+          "finish": null,
+          "commands": 3,
+          "result_written": true,
+          "science_groups": {
+            "submission": {
+              "passed": 0,
+              "total": 1
+            }
+          },
+          "science_checks_passed": 0,
+          "science_checks_total": 1
+        },
+        {
+          "trial": "task__nSzmPm9",
+          "job": "gpt-6.2-sol-wave-0",
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
+          "completed_valid": true,
+          "reward": 1.0,
+          "snapshot_reward_excluded": null,
+          "exception": null,
+          "exception_message": "",
+          "finish": {
+            "event": "finish",
+            "utc": "2026-12-25T02:28:56.480476+00:00",
+            "seconds": 474.962,
+            "turns": 16,
+            "tool_calls": 16,
+            "stop": "Submitted",
+            "input_tokens": 326670,
+            "output_tokens": 14201,
+            "cache_read": 41216,
+            "cost_usd": null
+          },
+          "commands": 16,
+          "result_written": true,
+          "science_groups": {
+            "format": {
+              "passed": 3,
+              "total": 3
+            },
+            "product_audit": {
+              "passed": 3,
+              "total": 3
+            },
+            "parameters": {
+              "passed": 3,
+              "total": 3
+            },
+            "selection": {
+              "passed": 12,
+              "total": 12
+            },
+            "clock": {
+              "passed": 12,
+              "total": 12
+            },
+            "phasors": {
+              "passed": 12,
+              "total": 12
+            },
+            "phase_counts": {
+              "passed": 12,
+              "total": 12
+            },
+            "phase_exposure": {
+              "passed": 12,
+              "total": 12
+            },
+            "coherence": {
+              "passed": 3,
+              "total": 3
+            },
+            "predictive_consistency": {
+              "passed": 3,
+              "total": 3
+            }
+          },
+          "science_checks_passed": 75,
+          "science_checks_total": 75
+        },
+        {
+          "trial": "task__WZxriSf",
+          "job": "gpt-6.2-sol-wave-1",
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
+          "completed_valid": false,
+          "reward": null,
+          "snapshot_reward_excluded": 0.0,
+          "exception": "RuntimeError",
+          "exception_message": "Model gateway returned a stream error",
+          "finish": null,
+          "commands": 6,
+          "result_written": true,
+          "science_groups": {
+            "format": {
+              "passed": 0,
+              "total": 3
+            }
+          },
+          "science_checks_passed": 0,
+          "science_checks_total": 3
+        },
+        {
+          "trial": "task__5ry3jYT",
+          "job": "gpt-6.2-sol-wave-2",
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
+          "completed_valid": false,
+          "reward": null,
+          "snapshot_reward_excluded": 1.0,
+          "exception": "RuntimeError",
+          "exception_message": "Model gateway returned HTTP 503",
+          "finish": null,
+          "commands": 7,
+          "result_written": true,
+          "science_groups": {
+            "format": {
+              "passed": 3,
+              "total": 3
+            },
+            "product_audit": {
+              "passed": 3,
+              "total": 3
+            },
+            "parameters": {
+              "passed": 3,
+              "total": 3
+            },
+            "selection": {
+              "passed": 12,
+              "total": 12
+            },
+            "clock": {
+              "passed": 12,
+              "total": 12
+            },
+            "phasors": {
+              "passed": 12,
+              "total": 12
+            },
+            "phase_counts": {
+              "passed": 12,
+              "total": 12
+            },
+            "phase_exposure": {
+              "passed": 12,
+              "total": 12
+            },
+            "coherence": {
+              "passed": 3,
+              "total": 3
+            },
+            "predictive_consistency": {
+              "passed": 3,
+              "total": 3
+            }
+          },
+          "science_checks_passed": 75,
+          "science_checks_total": 75
+        },
+        {
+          "trial": "task__zazwNJB",
+          "job": "gpt-6.2-sol-wave-3",
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
+          "completed_valid": true,
+          "reward": 1.0,
+          "snapshot_reward_excluded": null,
+          "exception": null,
+          "exception_message": "",
+          "finish": {
+            "event": "finish",
+            "utc": "2026-12-25T02:48:54.393460+00:00",
+            "seconds": 350.646,
+            "turns": 12,
+            "tool_calls": 12,
+            "stop": "Submitted",
+            "input_tokens": 276612,
+            "output_tokens": 11674,
+            "cache_read": 94336,
+            "cost_usd": null
+          },
+          "commands": 12,
+          "result_written": true,
+          "science_groups": {
+            "format": {
+              "passed": 3,
+              "total": 3
+            },
+            "product_audit": {
+              "passed": 3,
+              "total": 3
+            },
+            "parameters": {
+              "passed": 3,
+              "total": 3
+            },
+            "selection": {
+              "passed": 12,
+              "total": 12
+            },
+            "clock": {
+              "passed": 12,
+              "total": 12
+            },
+            "phasors": {
+              "passed": 12,
+              "total": 12
+            },
+            "phase_counts": {
+              "passed": 12,
+              "total": 12
+            },
+            "phase_exposure": {
+              "passed": 12,
+              "total": 12
+            },
+            "coherence": {
+              "passed": 3,
+              "total": 3
+            },
+            "predictive_consistency": {
+              "passed": 3,
+              "total": 3
+            }
+          },
+          "science_checks_passed": 75,
+          "science_checks_total": 75
+        }
+      ]
+    },
+    "software_fixed": {
+      "complete": false,
+      "trials": [],
+      "state": "Awaiting exact control gate and full public native-suite worker preflight"
+    }
+  }
+}

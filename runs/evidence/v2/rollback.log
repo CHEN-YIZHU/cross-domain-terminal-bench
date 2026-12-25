@@ -1,5 +1,0 @@
-MISMATCH trial 3158 got submit exp reject insert inside
-notebook-rebase__Py8rG8Q 39 expected submit actual reject valid False
-notebook-rebase__Py8rG8Q 43 expected submit actual submit valid True
-notebook-rebase__Py8rG8Q 45 expected submit actual reject valid False
-notebook-rebase__Py8rG8Q 52 expected submit actual reject valid False

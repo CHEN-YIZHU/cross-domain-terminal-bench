@@ -1,0 +1,12 @@
+diff --git a/fsspec/tests/test_caches.py b/fsspec/tests/test_caches.py
+index b9c5293c..52eaec4d 100644
+--- a/fsspec/tests/test_caches.py
++++ b/fsspec/tests/test_caches.py
+@@ -19,6 +19,7 @@ def test_cache_getitem(Cache_imp):
+     assert cacher._fetch(0, 4) == b"abcd"
+     assert cacher._fetch(None, 4) == b"abcd"
+     assert cacher._fetch(2, 4) == b"cd"
++    assert cacher._fetch(0, None) == string.ascii_letters.encode()
+ 
+ 
+ def test_block_cache_lru():

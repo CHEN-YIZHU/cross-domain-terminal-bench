@@ -1,0 +1,109 @@
+diff --git a/fsspec/implementations/tests/test_http.py b/fsspec/implementations/tests/test_http.py
+index 86ec142..b126bab 100644
+--- a/fsspec/implementations/tests/test_http.py
++++ b/fsspec/implementations/tests/test_http.py
+@@ -11,7 +11,14 @@ import pytest
+ import fsspec.asyn
+ import fsspec.utils
+ from fsspec.implementations.http import HTTPStreamFile
+-from fsspec.tests.conftest import data, reset_files, server, win  # noqa: F401
++from fsspec.tests.conftest import (  # noqa: F401
++    HTTPTestHandler,
++    data,
++    reset_faults,
++    reset_files,
++    server,
++    win,
++)
+ 
+ 
+ def test_list(server):
+@@ -368,6 +375,14 @@ def test_cat_file_range(server):
+     assert h.cat(urla, end=-10) == data[:-10]
+ 
+ 
++@pytest.mark.parametrize("start,end", [(None, 0), (0, 0), (1, 1), (-1, -1)])
++def test_cat_file_empty_range_does_not_make_request(server, reset_faults, start, end):
++    h = fsspec.filesystem("http", skip_instance_cache=True)
++
++    assert h.cat_file(server.realfile, start=start, end=end) == b""
++    assert HTTPTestHandler.get_counts.get("/index/realfile", 0) == 0
++
++
+ def test_cat_file_range_numpy(server):
+     np = pytest.importorskip("numpy")
+     h = fsspec.filesystem("http", headers={"give_length": "true", "head_ok": "true "})
+diff --git a/fsspec/implementations/tests/test_http_sync.py b/fsspec/implementations/tests/test_http_sync.py
+index 5b0efab..7449186 100644
+--- a/fsspec/implementations/tests/test_http_sync.py
++++ b/fsspec/implementations/tests/test_http_sync.py
+@@ -6,7 +6,15 @@ import time
+ import pytest
+ 
+ import fsspec.utils
+-from fsspec.tests.conftest import data, requests, reset_files, server, win  # noqa: F401
++from fsspec.tests.conftest import (  # noqa: F401
++    HTTPTestHandler,
++    data,
++    requests,
++    reset_faults,
++    reset_files,
++    server,
++    win,
++)
+ 
+ 
+ @pytest.fixture()
+@@ -298,6 +306,16 @@ def test_cat_file_range(server, sync):
+     assert h.cat(urla, end=-10) == data[:-10]
+ 
+ 
++@pytest.mark.parametrize("start,end", [(None, 0), (0, 0), (1, 1), (-1, -1)])
++def test_cat_file_empty_range_does_not_make_request(
++    server, sync, reset_faults, start, end
++):
++    h = fsspec.filesystem("http", skip_instance_cache=True)
++
++    assert h.cat_file(server.realfile, start=start, end=end) == b""
++    assert HTTPTestHandler.get_counts.get("/index/realfile", 0) == 0
++
++
+ def test_mcat_cache(server, sync):
+     urla = server.address + "/index/realfile"
+     urlb = server.address + "/index/otherfile"
+diff --git a/fsspec/tests/conftest.py b/fsspec/tests/conftest.py
+index 0a56521..9a3ed6e 100644
+--- a/fsspec/tests/conftest.py
++++ b/fsspec/tests/conftest.py
+@@ -44,6 +44,15 @@ def reset_files():
+     HTTPTestHandler.dynamic_files.clear()
+ 
+ 
++@pytest.fixture
++def reset_faults():
++    # Per-path request counters; reset before and after each test so that
++    # assertions about whether a request was made are independent.
++    HTTPTestHandler.get_counts.clear()
++    yield
++    HTTPTestHandler.get_counts.clear()
++
++
+ class HTTPTestHandler(BaseHTTPRequestHandler):
+     static_files = {
+         "/index/realfile": data,
+@@ -57,6 +66,7 @@ class HTTPTestHandler(BaseHTTPRequestHandler):
+         "/unauthorized": AssertionError("shouldn't access"),
+     }
+     dynamic_files = {}
++    get_counts = {}
+ 
+     files = ChainMap(dynamic_files, static_files)
+ 
+@@ -76,6 +86,7 @@ class HTTPTestHandler(BaseHTTPRequestHandler):
+     def do_GET(self):
+         baseurl = f"http://127.0.0.1:{self.server.server_port}"
+         file_path = self.path
++        self.get_counts[self.path] = self.get_counts.get(self.path, 0) + 1
+         if file_path.endswith("/") and file_path.rstrip("/") in self.files:
+             file_path = file_path.rstrip("/")
+         file_data = self.files.get(file_path)

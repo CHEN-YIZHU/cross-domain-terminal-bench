@@ -1,0 +1,18 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "PingFang SC, Noto Sans CJK SC, Arial, sans-serif",
+    "fontSize": "19px",
+    "lineColor": "#617282",
+    "primaryColor": "#edf5fb",
+    "primaryTextColor": "#142c3a"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 34,
+    "rankSpacing": 36,
+    "padding": 18,
+    "wrappingWidth": 400
+  }
+}

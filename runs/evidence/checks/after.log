@@ -1,9 +1,0 @@
-reject-read-write REJECTED simultaneous-reads / incorrect fields
-reject-empty-splice REJECTED empty-splice / incorrect fields
-last-writer-wins REJECTED same-view-conflict / incorrect fields
-allow-mixed-merchants REJECTED mixed / missing or extra branch
-include-future-batch-holds REJECTED early-hold / incorrect cents
-dedup-by-amount REJECTED global / no complete response
-omit-memo REJECTED known / missing or extra branch
-ignore-pool REJECTED early-hold / missing or extra branch
-ignore-lower-date REJECTED holiday / missing or extra branch

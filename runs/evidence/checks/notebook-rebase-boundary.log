@@ -1,2 +1,0 @@
-{"case": {"kind": "start", "base": {"files": {"a.md": ["a", "b"]}, "cells": {"a": {"lead": "", "pad": 0, "eol": "\n", "body": "x"}, "b": {"lead": "", "pad": 0, "eol": "\n", "body": "y"}}, "views": {"q": ["a", "b"]}}, "events": [{"op": "view", "view": "q", "cells": ["a"]}], "fixes": [{"view": "q", "write": [5, 6], "reads": [], "text": "z"}]}, "expected": "submit", "observed": {"kind": "submit", "version": 1, "edits": [{"file": "a.md", "start": [2, 0], "end": [2, 1], "text": "z"}]}}
-matches reference interpretation

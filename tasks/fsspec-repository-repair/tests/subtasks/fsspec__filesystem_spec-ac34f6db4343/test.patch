@@ -1,0 +1,38 @@
+diff --git a/fsspec/tests/test_utils.py b/fsspec/tests/test_utils.py
+index fd12861..1209f7c 100644
+--- a/fsspec/tests/test_utils.py
++++ b/fsspec/tests/test_utils.py
+@@ -7,6 +7,7 @@ import pytest
+ 
+ import fsspec.utils
+ from fsspec.utils import (
++    build_name_function,
+     can_be_local,
+     common_prefix,
+     get_file_extension,
+@@ -23,6 +24,25 @@ from fsspec.utils import (
+ WIN = sys.platform.startswith("win")
+ 
+ 
++@pytest.mark.parametrize(
++    "maximum", [0, 1, 9, 10, 1000, 10**7, 10**8, 10**16, 10**20, 1e8, 999.5]
++)
++def test_build_name_function_preserves_numeric_order(maximum):
++    name = build_name_function(maximum)
++    largest = int(maximum)
++    indices = sorted({0, largest // 2, largest})
++    names = [name(i) for i in indices]
++
++    assert names == sorted(names)
++    assert len({len(value) for value in names}) == 1
++
++
++@pytest.mark.parametrize("maximum", [-1, -100])
++def test_build_name_function_rejects_negative_maximum(maximum):
++    with pytest.raises(ValueError):
++        build_name_function(maximum)
++
++
+ def test_read_block():
+     delimiter = b"\n"
+     data = delimiter.join([b"123", b"456", b"789"])

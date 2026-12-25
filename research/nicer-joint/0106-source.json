@@ -1,0 +1,20 @@
+{
+  "source_rows": 81898511,
+  "rows": 1429749,
+  "gtis": 6,
+  "detector": 0,
+  "date_obs": "2017-08-10T23:56:24",
+  "date_end": "2017-08-11T05:10:20",
+  "obsid": "1013010106",
+  "first_tt_met": 113875270.00077978,
+  "last_tt_met": 113893820.99459581,
+  "event_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010106/xti/event_cl/ni1013010106_0mpu7_cl.evt.gz",
+  "event_bytes": 1820186931,
+  "event_etag": "\"dbbd108c97dbfd4d6ee69def6cdd751d-109\"",
+  "event_sha256": "d34483b41c9e27bb455332db92d02ea25f09729f3781926fb016c0d354a9cea8",
+  "derived_sha256": "b8cb1499d8d148e186caaf168ee09588b4c40ffb19185378b4701b99414075c7",
+  "orbit_sha256": "610661cb80bbf6bd7e59ecef910d711853ee279155499a18ecf9ccff8827a80b",
+  "preregistration_sha256": "a189efa205ea26cbf966d1a01d87da6d59c1dcdd82c3ac14287e1febcadb62d2",
+  "frozen_training_models_sha256": "0dd8351708aad3cccaee388f6b885a9d3f6a417c46c61c34bcc4c025bf95ebdb",
+  "preparation_seconds": 339.36523070791736
+}

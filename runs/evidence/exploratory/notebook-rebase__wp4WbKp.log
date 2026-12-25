@@ -1,4 +1,0 @@
-{"case": {"kind": "start", "base": {"files": {"a.md": ["a", "b"]}, "cells": {"a": {"lead": "", "pad": 0, "eol": "\n", "body": "x"}, "b": {"lead": "", "pad": 0, "eol": "\n", "body": "y"}}, "views": {"q": ["a", "b"]}}, "events": [{"op": "view", "view": "q", "cells": ["a"]}], "fixes": [{"view": "q", "write": [5, 6], "reads": [], "text": "z"}]}, "expected": "submit", "observed": {"kind": "reject", "version": 1}}
-differs from reference interpretation incorrect fields
-{"case": {"kind": "start", "base": {"files": {"a.md": ["a"]}, "cells": {"a": {"lead": "", "pad": 0, "eol": "\n", "body": "x x"}}, "views": {"q": ["a"]}}, "events": [], "fixes": [{"view": "q", "write": [7, 8], "reads": [], "text": "z"}]}, "expected_body": "x z", "observed": {"kind": "submit", "version": 0, "edits": [{"file": "a.md", "start": [2, 2], "end": [2, 3], "text": "z"}]}}
-exact

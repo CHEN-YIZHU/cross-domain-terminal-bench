@@ -1,0 +1,41 @@
+{
+  "observation": "1013010106",
+  "training_models_refitted": false,
+  "official_scores_changed": false,
+  "preregistration_sha256": "a189efa205ea26cbf966d1a01d87da6d59c1dcdd82c3ac14287e1febcadb62d2",
+  "frozen_training_models_sha256": "0dd8351708aad3cccaee388f6b885a9d3f6a417c46c61c34bcc4c025bf95ebdb",
+  "source_sha256": "d34483b41c9e27bb455332db92d02ea25f09729f3781926fb016c0d354a9cea8",
+  "independent_clock": "PINT 1.1.1; frozen training parameters; original event and orbit epochs",
+  "cases": {
+    "public": {
+      "events": 1034173,
+      "frequency_hz": 29.63968087488962,
+      "derivative_hz_per_s": -3.6877425048197283e-10,
+      "first_harmonic_rayleigh_power": 1159.9658270359212,
+      "phase_difference_cycles": -0.00912602662752481,
+      "eligible_signal": true,
+      "within_preregistered_0_08_cycles": true,
+      "approx_phase_standard_error_cycles": 0.004673018863757565
+    },
+    "soft": {
+      "events": 837269,
+      "frequency_hz": 29.639680868250984,
+      "derivative_hz_per_s": -3.6875166911192234e-10,
+      "first_harmonic_rayleigh_power": 1021.3750576437353,
+      "phase_difference_cycles": -0.012460016652779224,
+      "eligible_signal": true,
+      "within_preregistered_0_08_cycles": true,
+      "approx_phase_standard_error_cycles": 0.004979978956880667
+    },
+    "windows_detector0": {
+      "events": 541991,
+      "frequency_hz": 29.639680854289466,
+      "derivative_hz_per_s": -3.687509072617552e-10,
+      "first_harmonic_rayleigh_power": 770.7463145987994,
+      "phase_difference_cycles": -0.010143390539242583,
+      "eligible_signal": true,
+      "within_preregistered_0_08_cycles": true,
+      "approx_phase_standard_error_cycles": 0.005732768483535917
+    }
+  }
+}

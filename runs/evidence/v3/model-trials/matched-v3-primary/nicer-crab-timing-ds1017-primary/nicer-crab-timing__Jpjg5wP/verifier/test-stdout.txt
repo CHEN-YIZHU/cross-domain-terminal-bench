@@ -1,2 +1,0 @@
-PINT interpolation midpoint max error (s) 9.948962542694062e-09
-PINT interpolation midpoint max error (s) 9.771611075848341e-09

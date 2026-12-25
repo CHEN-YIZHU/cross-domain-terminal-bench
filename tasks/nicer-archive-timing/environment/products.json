@@ -1,0 +1,69 @@
+[
+  {
+    "file": "1013010101.events.fits.gz",
+    "sha256": "737c1d35a129e448ad82d49c9c7829d2b3c26e6dba2954eb891270cf4cb77503",
+    "archive_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010101/xti/event_cl/ni1013010101_0mpu7_cl.evt.gz",
+    "subset": "EVENTS retains original TIME, PI, DET_ID and native GTI; DET_ID=0 except 1013010107 retains the supplied full-array 20s interval"
+  },
+  {
+    "file": "1013010101.orb.gz",
+    "sha256": "c7c513faf12152a2b018e24db705b8cbec8d1f637a78a41e03a3343dbd891d76",
+    "archive_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010101/auxil/ni1013010101.orb.gz",
+    "subset": "EVENTS retains original TIME, PI, DET_ID and native GTI; DET_ID=0 except 1013010107 retains the supplied full-array 20s interval"
+  },
+  {
+    "file": "1013010102.events.fits.gz",
+    "sha256": "4a59c827540d3f37e842a7381aef218c6f17ae1e2ad89c2493ca1d7606cc9f8a",
+    "archive_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010102/xti/event_cl/ni1013010102_0mpu7_cl.evt.gz",
+    "subset": "EVENTS retains original TIME, PI, DET_ID and native GTI; DET_ID=0 except 1013010107 retains the supplied full-array 20s interval"
+  },
+  {
+    "file": "1013010102.orb.gz",
+    "sha256": "e9e6d44428be83b590d6d06c714f00c3c9b34c28b9a9f061d981c51785f3af02",
+    "archive_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010102/auxil/ni1013010102.orb.gz",
+    "subset": "EVENTS retains original TIME, PI, DET_ID and native GTI; DET_ID=0 except 1013010107 retains the supplied full-array 20s interval"
+  },
+  {
+    "file": "1013010105.events.fits.gz",
+    "sha256": "2350eecd132b17089d5051c76b4ee5c2a2c1bc67fed7865d11ae24382877760e",
+    "archive_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010105/xti/event_cl/ni1013010105_0mpu7_cl.evt.gz",
+    "subset": "EVENTS retains original TIME, PI, DET_ID and native GTI; DET_ID=0 except 1013010107 retains the supplied full-array 20s interval"
+  },
+  {
+    "file": "1013010105.orb.gz",
+    "sha256": "296fa7fe0ed1261ae47ecaed3a3aff70993aff4450cfdc015202f59e01b09bc0",
+    "archive_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010105/auxil/ni1013010105.orb.gz",
+    "subset": "EVENTS retains original TIME, PI, DET_ID and native GTI; DET_ID=0 except 1013010107 retains the supplied full-array 20s interval"
+  },
+  {
+    "file": "1013010107.events.fits.gz",
+    "sha256": "6eac0015836a3292c8ef8dc67245b8597fbb0fe762807d364c3c74cef5b9971a",
+    "archive_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010107/xti/event_cl/ni1013010107_0mpu7_cl.evt.gz",
+    "subset": "EVENTS retains original TIME, PI, DET_ID and native GTI; DET_ID=0 except 1013010107 retains the supplied full-array 20s interval"
+  },
+  {
+    "file": "1013010107.orb.gz",
+    "sha256": "6fd9627c7e99c9693e18e77f67020b95b4fdcdd3ffa46c2915cd1bb8336a992b",
+    "archive_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010107/auxil/ni1013010107.orb.gz",
+    "subset": "EVENTS retains original TIME, PI, DET_ID and native GTI; DET_ID=0 except 1013010107 retains the supplied full-array 20s interval"
+  },
+  {
+    "file": "1013010104.orb.gz",
+    "sha256": "7e818b1371e2931cc395e21099197f135059f8d6640e4b576defec05d06afe0c",
+    "archive_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010104/auxil/ni1013010104.orb.gz",
+    "subset": "EVENTS retains original TIME, PI, DET_ID and native GTI; DET_ID=0 except 1013010107 retains the supplied full-array 20s interval"
+  },
+  {
+    "file": "1013010106.orb.gz",
+    "sha256": "610661cb80bbf6bd7e59ecef910d711853ee279155499a18ecf9ccff8827a80b",
+    "archive_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010106/auxil/ni1013010106.orb.gz",
+    "subset": "EVENTS retains original TIME, PI, DET_ID and native GTI; DET_ID=0 except 1013010107 retains the supplied full-array 20s interval"
+  },
+  {
+    "file": "repeat-download.events.fits.gz",
+    "sha256": "4a59c827540d3f37e842a7381aef218c6f17ae1e2ad89c2493ca1d7606cc9f8a",
+    "archive_url": "https://nasa-heasarc.s3.amazonaws.com/nicer/data/obs/2017_08/1013010102/xti/event_cl/ni1013010102_0mpu7_cl.evt.gz",
+    "subset": "EVENTS retains original TIME, PI, DET_ID and native GTI; DET_ID=0 except 1013010107 retains the supplied full-array 20s interval",
+    "duplicate_of": "1013010102.events.fits.gz"
+  }
+]

@@ -1,16 +1,15 @@
-# 题目与提交验收
+# 当前两题交付验收
 
-| 简报要求 | 当前证据 | 状态 |
-|---|---|---|
-| 两个不同领域，至少一道为非专长 | D1 修复真实 fsspec 发布链路，D4 从真实 NICER 观测恢复脉冲 | 已有两道候选 |
-| 原创 Harbor 任务 | Paperpipe 按真实 commit 和 PR 复现后独立写契约及隐藏用例。科学题从 NASA 观测定义完整计时产物 | 已记录来源和已知重叠范围，各题保留题面、环境、参考解及隐藏测试 |
-| CPU、离线、可复现 | 公开镜像固定 digest，作答与判分使用独立 Docker 容器，网络命名空间只有环回接口。RLE 运行也保留原证据 | 两条后端的八条门禁均已在全新克隆复跑通过。NICER 历史模型轨迹按当时网络条件解读 |
-| Oracle 稳定，白卷零分 | 两题检验 Oracle、白卷与有业务意义的错误解，检查伪造满分 | 有逐次判分日志 |
-| 每题至少两次真实前沿 Agent 试做 | D1 扩展预算与 D4 单观测同条件批次均为 GPT 与 DeepSeek 各两条有效作答 | [D1 完整评测摘要](../runs/evidence/fsspec-miniswe/summary.json)。D4 多观测候选两条 GPT-6.2 均得 1，DeepSeek 另行完成对照 |
-| `./run.sh` 无人值守 | 默认选择两道当前候选并汇总，README 保留旧入口和评审 Agent 接入说明 | 已在 devcpu 干净工作目录验收 |
-| 报告约三千字，工具和成本可查 | 主报告与可筛选的网页使用同一份实验口径，历史批次和异常明确标注 | 金额字段未由接口提供 |
-| 完整交付分支历史，保留 AI 指令及配置 | 交付快照的 `tasks/` 只含两题。项目 `AGENTS.md`、运行配置和作者侧代码保留 | 冻结 RLE 版本从完整 Git bundle 的全新克隆复跑，8 项门禁全部通过。独立 Docker 验收单独记录。[冻结版回执](../runs/evidence/release-validation/runtime-clean-clone-dd4bdcb.json) |
+| 要求 | 当前证据与后续步骤 |
+|---|---|
+| 两个领域，至少一个非专长 | 软件工程为作者专业领域；NICER 科学计算为非专长领域 |
+| 真实来源与公开基准排重 | 软件题固定上游 commit、生成快照和题包哈希；逐项来源映射与完整排重待验收。科学题固定 NASA 产品、哈希和筛选规则 |
+| Harbor task format | 两题已有题面、环境、参考解和隐藏测试包；默认 tasks 与 run.sh 已替换，独立运行验收进行中 |
+| CPU、离线、独立 verifier | 当前 RLE 控制已保留独立判分和网络探针证据；面向评审环境的构建与运行材料待最终复跑 |
+| Oracle、白卷及审计 | 软件题联合参考补丁普通提交达到 99/99；加固判分完整门禁复跑中；科学题两次 Oracle 均为 75/75，白卷及六类错误解为 0，两类等价解为 1 |
+| 每题重复真实试做 | 软件题旧终端批次归入环境异常，修正后重新试做；科学题 GPT 两次与 DS 第一次有效且均为 75/75，DS 第二次运行中 |
+| ./run.sh 构建、验证与汇总 | 当前入口为 harness.current；独立工作目录执行完整控制中；Git 提交冻结后进行全新 clone 验收 |
+| 报告与工具声明 | REPORT.md 约 3000 字内，列明工具、预算、当前得分、token 和耗时；金额按实际账单核对 |
+| 项目指令及完整 Git 历史 | AGENTS.md、Agent 配置与作者代码保留；当前修改待冻结后提交 |
 
-公开 Docker 复跑已在全新 Git 克隆实测，其任务运行无需内部凭据。[独立 Docker 回执](../runs/evidence/release-validation/independent-docker-99baf51.json) · [RLE 回执](../runs/evidence/release-validation/runtime-clean-clone-dd4bdcb.json)
-
-[主报告](../REPORT.md) · [交互页](site/index.html) · [软件题验证](../research/fsspec-io/VALIDATION.md) · [科学题验证](../research/v3/SCIENCE-SCORING.md)
+[主报告](../REPORT.md) · [当前证据](../runs/evidence/README.md) · [软件题来源](../research/peer-reference/SELECTION.md) · [科学独立验证](../research/nicer-joint/ARCHIVE-VALIDATION.md)

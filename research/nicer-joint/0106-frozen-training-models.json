@@ -1,0 +1,19 @@
+{
+  "preregistration_sha256": "a189efa205ea26cbf966d1a01d87da6d59c1dcdd82c3ac14287e1febcadb62d2",
+  "training_models": {
+    "public": [
+      29.63968087488962,
+      -3.6877425048197283e-10
+    ],
+    "soft": [
+      29.639680868250984,
+      -3.6875166911192234e-10
+    ],
+    "windows_detector0": [
+      29.639680854289466,
+      -3.687509072617552e-10
+    ]
+  },
+  "epoch_tdb_mjd": 57971.5,
+  "created_before_reading_new_photons": true
+}

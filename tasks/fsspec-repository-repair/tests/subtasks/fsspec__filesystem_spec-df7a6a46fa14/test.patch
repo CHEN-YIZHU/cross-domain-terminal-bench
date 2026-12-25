@@ -1,0 +1,44 @@
+diff --git a/fsspec/implementations/tests/test_local.py b/fsspec/implementations/tests/test_local.py
+index c3caf1d..767cc2d 100644
+--- a/fsspec/implementations/tests/test_local.py
++++ b/fsspec/implementations/tests/test_local.py
+@@ -16,7 +16,12 @@ import pytest
+ import fsspec
+ from fsspec import compression
+ from fsspec.core import OpenFile, get_fs_token_paths, open_files
+-from fsspec.implementations.local import LocalFileSystem, get_umask, make_path_posix
++from fsspec.implementations.local import (
++    LocalFileOpener,
++    LocalFileSystem,
++    get_umask,
++    make_path_posix,
++)
+ from fsspec.tests.test_utils import WIN
+ 
+ files = {
+@@ -1390,3 +1395,25 @@ def test_issue_1447():
+             assert isinstance(fs, fsspec.implementations.local.LocalFileSystem)
+             with fs.open(urlpath, "rb") as f:
+                 assert f.read() == contents
++
++
++@pytest.mark.parametrize("mode", ["ab", "a+b"])
++def test_append_opener_starts_at_end(tmp_path, mode):
++    path = tmp_path / "append.bin"
++    path.write_bytes(b"existing")
++    with LocalFileSystem().open(path, mode) as stream:
++        assert stream.tell() == len(b"existing")
++        if "+" in mode:
++            assert stream.read() == b""
++        stream.write(b" appended")
++    assert path.read_bytes() == b"existing appended"
++
++
++def test_compressed_local_opener_append(tmp_path):
++    path = str(tmp_path / "append.gz")
++    with gzip.open(path, "wb") as stream:
++        stream.write(b"existing")
++    with LocalFileOpener(path, "ab", compression="gzip") as stream:
++        stream.write(b" appended")
++    with gzip.open(path, "rb") as stream:
++        assert stream.read() == b"existing appended"

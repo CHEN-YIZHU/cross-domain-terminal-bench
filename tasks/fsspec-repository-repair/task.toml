@@ -1,0 +1,47 @@
+artifacts = [ "/logs/artifacts/model.patch",]
+version = "1.0"
+
+[metadata]
+benchmark = "swe-sweep"
+upstream_task = "fsspec__filesystem_spec"
+version = "49e6189b2cd8"
+base_ref = "49e6189b2cd8ee95b9357bff6a5671ea3b32c2ca"
+clone_url = "https://github.com/fsspec/filesystem_spec.git"
+container_repo = "/filesystem_spec"
+n_subtasks = 99
+upstream_commit = "49e6189b2cd8ee95b9357bff6a5671ea3b32c2ca"
+category = "software-engineering"
+tags = [ "debugging", "repository-level", "swe-sweep", "paperpipe",]
+delivery_profile = "harbor-scored-prebuilt-v2"
+delivery_task_name = "swe-sweep__fsspec__filesystem_spec"
+repo = "fsspec/filesystem_spec"
+
+[environment]
+workdir = "/filesystem_spec"
+cpus = 1
+memory_mb = 4096
+storage_mb = 102400
+build_timeout_sec = 14400
+network_mode = "no-network"
+docker_image = "ccr-29e67cht-pub.cnc.bj.baidubce.com/swe-agent-dev/swe-sweep-paper-base@sha256:f3fec5d4881625d12d0a6f1f9d358d1c6141a8d23219b4b0b3a43e6463beb9f2"
+
+[agent]
+timeout_sec = 43200
+network_mode = "no-network"
+
+[verifier]
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 43200
+[[verifier.collect]]
+command = "env -i HOME=/filesystem_spec PATH=/usr/local/bin:/usr/bin:/bin /usr/bin/env python3 -I /opt/tb-peer/network_guard.py --worker-uid 65534 -- /bin/bash -c 'mkdir -p /logs/artifacts && cd /filesystem_spec && git -c core.hooksPath=/dev/null add -A && git diff --cached --binary baseline > /logs/artifacts/model.patch'"
+timeout_sec = 900
+
+[verifier.environment]
+workdir = "/filesystem_spec"
+cpus = 1
+memory_mb = 4096
+storage_mb = 102400
+build_timeout_sec = 14400
+network_mode = "no-network"
+docker_image = "ccr-29e67cht-pub.cnc.bj.baidubce.com/swe-agent-dev/swe-sweep-paper-base@sha256:08b7de1a0f27349f4516abb5991da0196fb2fa5dc7b6db207da55bed37a6d130"

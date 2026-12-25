@@ -1,0 +1,18 @@
+diff --git a/fsspec/implementations/tests/test_memory.py b/fsspec/implementations/tests/test_memory.py
+index 600022a..993f0c0 100644
+--- a/fsspec/implementations/tests/test_memory.py
++++ b/fsspec/implementations/tests/test_memory.py
+@@ -380,3 +380,13 @@ def test_open_path_windows(m):
+         f.write(b"some\nlines\nof\ntext")
+ 
+     assert m.read_text(path) == "some\nlines\nof\ntext"
++
++
++@pytest.mark.parametrize("mode", ["rb", "wb", "ab"])
++def test_open_implicit_directory_raises(m, mode):
++    # "/dir" exists only because a file lives under it
++    m.pipe("/dir/file", b"data")
++    with pytest.raises(IsADirectoryError):
++        m.open("/dir", mode)
++    assert m.isdir("/dir")
++    assert m.cat("/dir/file") == b"data"

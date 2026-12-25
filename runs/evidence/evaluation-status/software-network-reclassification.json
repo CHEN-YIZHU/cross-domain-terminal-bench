@@ -1,0 +1,11 @@
+{
+  "stopped_at_utc": "2026-12-25T04:14:01.191757+00:00",
+  "reason": "The worker seccomp policy blocks socket() needed by pytest_rerunfailures and local HTTP tests. Version-only preflight missed actual pytest startup. Quarantine this entire matched software cohort.",
+  "controller_pid": 3047343,
+  "harbor_pid": 3065741,
+  "signals": [
+    "SIGTERM controller to prevent rescheduling",
+    "SIGINT active Harbor to allow cleanup"
+  ],
+  "science_cohort_unchanged": true
+}

@@ -1,0 +1,72 @@
+{
+  "complete": false,
+  "task_files": {
+    "environment/Dockerfile": "47125ae805703a177e8f9d2505e751b2c1d9affd04672f3aaadd9ff1309b956c",
+    "environment/de421.bsp": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+    "environment/fit.json": "dac2fce211e1caea8e7d196c4f00e6fc0d92f011c53adff181069f36c5a4c40d",
+    "environment/products.json": "0b4199a53ce8b3ab1f3013e2e3cc571b088cdb875bc8f0c43c9394a7e632e30e",
+    "environment/products.tar": "b6841c542b92cce82059931d6efe35d010d2294cc2eddf5f351bf08f0c1cb5b1",
+    "environment/setup.sh": "88c234e5a6995de88065f0613940a75e619df11be4439374d425e0534bea05e9",
+    "instruction.md": "dfbbf4649397361ca6b89cf70977e23864ec75ae559cf25d6e7fa64e8154e4f6",
+    "solution/analyze.py": "f5527a0c027b4f34be9f23ec37311ad93367ab582dd1d520d0449aa9c5199546",
+    "solution/solve.sh": "15f555e1673bf40e4976572e8f3ca764ba0230cb6930ffab5d5cb8d93686cc2f",
+    "task.toml": "237c52670291c09e8923024a337ac576ceb58a24be44fb5b225a37e7dc072e16",
+    "tests/clock.py": "5299ba751e8f96f55a526629c3f5eb72f2ae8830eb462cb1c4226f32bb1ca4f3",
+    "tests/common.py": "9fe1536ef3a26a6dd9860c416a65b2b58664b938dc9557f32d449477a8903121",
+    "tests/grade.py": "521c52edcc56f77379a92bb9c4956dcd67378e511d6901c983ccf0cc9219bc7c",
+    "tests/holdout/1013010103.events.fits.gz": "54895f9fc9b307071f4879e61591ef01ee95dd0852d6d2ed6828563c81988275",
+    "tests/holdout/1013010103.orb.gz": "3fcc33a0388213a0faf1f19d2841d79d78af73939dc9f5cccfc75c939c5e24cf",
+    "tests/holdout/cases.json": "50d868856c30a974dc56c04eab249edaa53228dc6e96fc0e9c21cb381baba464",
+    "tests/test.sh": "2046142f6b734f7482a526baac489e1f185160ec8693cf53718def6e85df17c6"
+  },
+  "runtime_files": {
+    "harness/nicer_archive_eval.py": "7852731a0b3823ab8296b7df3fec90b4b98bbe496846c8f9c750099e6b3c4072",
+    "harness/nicer_archive.py": "b3f747498f5b7875a06b5cfd19b1eb50a2b3920ac01b46505065027dcbbbde7e",
+    "harness/nicer_phase_eval.py": "a9389529fef607f902a95ba5c2b01239a5489c04592a46f347ecb886bb031a0a",
+    "harness/nicer_offline.py": "7ae915cfb14075b5c3c7d0d399c50dafeea8ead8b9427f87b17bdf5fb318e9bd",
+    "harness/fsspec_miniswe.py": "af88aa216ac83178f175f3effb37aab627d3132ad45820c6ee8da0f8e004d5a0",
+    "harness/fsspec_mini_gateway.py": "1d4a176e7a688fc81e325af5d8d48695010c03a663677ba2b4a8a119dd791017",
+    "harness/messages_agent.py": "c06909a2dcf56c760030a23e4a4579d8d82457c2a2c773ae7eec1f1d509abfb0",
+    "harness/v3/rle.py": "d558240617b264439ae1b34288553da45f5b48034f2d72abe16d07a0692c202b",
+    "harness/v3/prepare.py": "f9f7e347db6953aa73c40ba63c202b2008c0541441e8a8499a40da85f2e4178c",
+    "harness/v3/wheels.json": "c6b41a484a9a53d29d269a59bb494b4770679cf9eb417305b9dc813b110f087a",
+    "tools/rle/owned_session.py": "f69509ca125ff93e15510801f8fec2f5702cb378984a7fa3d62c15a2e50c780c",
+    "tasks/fsspec-io-contracts/environment/network_guard.py": "956b3b22c6e1bbcff7dde45b3885633924a4b824e79db9e37112f1bb5791caaa"
+  },
+  "models": {
+    "gpt-6.2-sol": "gpt-6.2-sol",
+    "deepseek-v4.1-flash": "deepseek-v4.1-flash-1017"
+  },
+  "agent": "mini-SWE-agent 2.4.6",
+  "budget": {
+    "steps": 1000,
+    "wall_seconds": 43200,
+    "response_max_tokens": 128000,
+    "bash_seconds": 120,
+    "sdk_retries": 0
+  },
+  "supplementary_observation_1013010106": "prospective independent audit only; does not change frozen official scores",
+  "jobs": [],
+  "cohort_label": "canonical_science_python_path",
+  "checked_at_unix": 1798165698.2400534,
+  "running_trials": [
+    {
+      "trial": "task__FbpHJDY",
+      "preflight": [
+        "SCIENCE_REAL_EXECUTOR_READY {\"python\": \"/opt/miniconda3/bin/python\", \"astropy\": \"7.0.2\", \"numpy\": \"2.2.6\", \"scipy\": \"1.15.3\", \"pint\": \"1.1.1\"}\n"
+      ]
+    },
+    {
+      "trial": "task__nSzmPm9",
+      "preflight": [
+        "SCIENCE_REAL_EXECUTOR_READY {\"python\": \"/opt/miniconda3/bin/python\", \"astropy\": \"7.0.2\", \"numpy\": \"2.2.6\", \"scipy\": \"1.15.3\", \"pint\": \"1.1.1\"}\n"
+      ]
+    },
+    {
+      "trial": "task__Rd9VQXc",
+      "preflight": [
+        "SCIENCE_REAL_EXECUTOR_READY {\"python\": \"/opt/miniconda3/bin/python\", \"astropy\": \"7.0.2\", \"numpy\": \"2.2.6\", \"scipy\": \"1.15.3\", \"pint\": \"1.1.1\"}\n"
+      ]
+    }
+  ]
+}

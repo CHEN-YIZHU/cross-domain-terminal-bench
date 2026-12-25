@@ -1,0 +1,54 @@
+{
+  "public": {
+    "config": {},
+    "verified_reference_power": 4551.069284696574
+  },
+  "soft": {
+    "config": {
+      "pi_range": [
+        120,
+        550
+      ],
+      "phase_bins": 19
+    },
+    "verified_reference_power": 3987.324036482583
+  },
+  "windows_detector0": {
+    "config": {
+      "pi_range": [
+        160,
+        720
+      ],
+      "phase_bins": 27,
+      "detector_ids": [
+        0
+      ],
+      "tt_windows": {
+        "1013010101": [
+          [
+            113425243.25,
+            113428275.25
+          ],
+          [
+            113428266.25,
+            113431298.25
+          ]
+        ],
+        "1013010102": null,
+        "1013010105": [
+          [
+            113791917.25,
+            113798383.75
+          ],
+          [
+            113798374.75,
+            113804841.25
+          ]
+        ],
+        "1013010107": null
+      }
+    },
+    "rename_products": true,
+    "verified_reference_power": 2674.607832068706
+  }
+}

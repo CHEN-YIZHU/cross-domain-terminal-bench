@@ -1,0 +1,21 @@
+diff --git a/fsspec/implementations/tests/test_asyn_wrapper.py b/fsspec/implementations/tests/test_asyn_wrapper.py
+index ee2c8a7..ea71e69 100644
+--- a/fsspec/implementations/tests/test_asyn_wrapper.py
++++ b/fsspec/implementations/tests/test_asyn_wrapper.py
+@@ -218,3 +218,16 @@ async def test_deadlock_when_asynchronous():
+ 
+     with pytest.raises(RuntimeError, match="Concurrent requests!"):
+         await asyncio.gather(*(fs._cat_file(path) for path in paths))
++
++
++def test_paths_normalized_like_wrapped_fs():
++    fs = fsspec.filesystem("memory")
++    fs.pipe({"/norm/a": b"a", "/norm/sub/b": b"b"})
++    async_fs = AsyncFileSystemWrapper(fs, asynchronous=False)
++
++    assert async_fs._strip_protocol("memory://norm/a") == "/norm/a"
++    assert async_fs._parent("memory://norm/a") == "/norm"
++
++    dirfs = fsspec.filesystem("dir", path="memory://norm", fs=async_fs)
++    assert dirfs.ls("", detail=False) == ["a", "sub"]
++    assert dirfs.find("") == ["a", "sub/b"]

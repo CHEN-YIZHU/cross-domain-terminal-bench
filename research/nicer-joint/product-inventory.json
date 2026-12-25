@@ -1,0 +1,581 @@
+{
+  "files": [
+    {
+      "file": "1013010101.events.fits.gz",
+      "sha256": "737c1d35a129e448ad82d49c9c7829d2b3c26e6dba2954eb891270cf4cb77503",
+      "kind": "EVENTS",
+      "header": {
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": true,
+        "TIMEZERO": -1.0,
+        "MJDREFI": 56658,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113425242,
+        "TSTOP": 113431303
+      },
+      "rows": 289215,
+      "obsid_by_extension": {
+        "GTI": "1013010101"
+      },
+      "resolved_obsid": "1013010101",
+      "obsid_conflict": false,
+      "gtis": 575,
+      "gti_extent_met": [
+        113425241.0,
+        113431302.0
+      ],
+      "native_exposure_s": 1503.3229770064354,
+      "gti_headers": {
+        "OBS_ID": "1013010101",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": false,
+        "TIMEZERO": -1.0,
+        "MJDREFI": 56658.0,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113425242,
+        "TSTOP": 113431303,
+        "DATE-OBS": "2017-08-05T18:58:51",
+        "DATE-END": "2017-08-05T20:41:41"
+      }
+    },
+    {
+      "file": "1013010102.events.fits.gz",
+      "sha256": "4a59c827540d3f37e842a7381aef218c6f17ae1e2ad89c2493ca1d7606cc9f8a",
+      "kind": "EVENTS",
+      "header": {
+        "OBS_ID": "1013010102",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": true,
+        "TIMEZERO": -1.0,
+        "MJDREFI": 56658,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113453015,
+        "TSTOP": 113525355,
+        "DATE-OBS": "2017-08-06T02:42:10",
+        "DATE-END": "2017-08-06T23:14:00"
+      },
+      "rows": 178963,
+      "obsid_by_extension": {
+        "PRIMARY": "1013010102",
+        "EVENTS": "1013010102",
+        "GTI": "1013010102"
+      },
+      "resolved_obsid": "1013010102",
+      "obsid_conflict": false,
+      "gtis": 22,
+      "gti_extent_met": [
+        113453014.0,
+        113525354.0
+      ],
+      "native_exposure_s": 930.7207002937794,
+      "gti_headers": {
+        "OBS_ID": "1013010102",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": false,
+        "TIMEZERO": -1.0,
+        "MJDREFI": 56658.0,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113453015,
+        "TSTOP": 113525355,
+        "DATE-OBS": "2017-08-06T02:42:10",
+        "DATE-END": "2017-08-06T23:14:00"
+      }
+    },
+    {
+      "file": "1013010103.events.fits.gz",
+      "sha256": "54895f9fc9b307071f4879e61591ef01ee95dd0852d6d2ed6828563c81988275",
+      "kind": "EVENTS",
+      "header": {
+        "OBS_ID": "1013010103",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": true,
+        "TIMEZERO": -1.0,
+        "MJDREFI": 56658,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113530782,
+        "TSTOP": 113604042,
+        "DATE-OBS": "2017-08-07T00:15:00",
+        "DATE-END": "2017-08-07T20:40:40"
+      },
+      "rows": 854328,
+      "obsid_by_extension": {
+        "PRIMARY": "1013010103",
+        "EVENTS": "1013010103",
+        "GTI": "1013010103"
+      },
+      "resolved_obsid": "1013010103",
+      "obsid_conflict": false,
+      "gtis": 225,
+      "gti_extent_met": [
+        113530781.0,
+        113604041.0
+      ],
+      "native_exposure_s": 4423.2183239609,
+      "gti_headers": {
+        "OBS_ID": "1013010103",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": false,
+        "TIMEZERO": -1.0,
+        "MJDREFI": 56658.0,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113530782,
+        "TSTOP": 113604042,
+        "DATE-OBS": "2017-08-07T00:15:00",
+        "DATE-END": "2017-08-07T20:40:40"
+      }
+    },
+    {
+      "file": "1013010107.events.fits.gz",
+      "sha256": "6eac0015836a3292c8ef8dc67245b8597fbb0fe762807d364c3c74cef5b9971a",
+      "kind": "EVENTS",
+      "header": {
+        "OBS_ID": "1013010107",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": true,
+        "TIMEZERO": -1.0,
+        "MJDREFI": 56658,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 114208809,
+        "TSTOP": 114208834,
+        "DATE-OBS": "2017-08-14T20:37:12",
+        "DATE-END": "2017-08-14T20:40:32"
+      },
+      "rows": 216754,
+      "obsid_by_extension": {
+        "PRIMARY": "1013010107",
+        "EVENTS": "1013010107",
+        "GTI": "1013010107"
+      },
+      "resolved_obsid": "1013010107",
+      "obsid_conflict": false,
+      "gtis": 3,
+      "gti_extent_met": [
+        114208808.0,
+        114208833.0
+      ],
+      "native_exposure_s": 20.0,
+      "gti_headers": {
+        "OBS_ID": "1013010107",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": false,
+        "TIMEZERO": -1.0,
+        "MJDREFI": 56658.0,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 114208809,
+        "TSTOP": 114208834,
+        "DATE-OBS": "2017-08-14T20:37:12",
+        "DATE-END": "2017-08-14T20:40:32"
+      }
+    },
+    {
+      "file": "1013010101.orb.gz",
+      "sha256": "c7c513faf12152a2b018e24db705b8cbec8d1f637a78a41e03a3343dbd891d76",
+      "kind": "ORBIT",
+      "header": {
+        "OBS_ID": "1013010101",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": false,
+        "TIMEZERO": 0.0,
+        "MJDREFI": 56658,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113425135.452774,
+        "TSTOP": 113431305.452774,
+        "DATE-OBS": "2017-08-05T18:58:51",
+        "DATE-END": "2017-08-05T20:41:41"
+      },
+      "rows": 197,
+      "obsid_by_extension": {
+        "PRIMARY": "1013010101",
+        "ORBIT": "1013010101",
+        "SPS_ORBIT": "1013010101"
+      },
+      "resolved_obsid": "1013010101",
+      "obsid_conflict": false,
+      "sample_extent_met": [
+        113425135.45277362,
+        113431305.45277362
+      ],
+      "largest_sample_gap_s": 4220.0
+    },
+    {
+      "file": "1013010102.orb.gz",
+      "sha256": "e9e6d44428be83b590d6d06c714f00c3c9b34c28b9a9f061d981c51785f3af02",
+      "kind": "ORBIT",
+      "header": {
+        "OBS_ID": "1013010102",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": false,
+        "TIMEZERO": 0.0,
+        "MJDREFI": 56658,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113452935.452774,
+        "TSTOP": 113526845.452774,
+        "DATE-OBS": "2017-08-06T02:42:10",
+        "DATE-END": "2017-08-06T23:14:00"
+      },
+      "rows": 341,
+      "obsid_by_extension": {
+        "PRIMARY": "1013010102",
+        "ORBIT": "1013010102",
+        "SPS_ORBIT": "1013010102"
+      },
+      "resolved_obsid": "1013010102",
+      "obsid_conflict": false,
+      "sample_extent_met": [
+        113452935.45277362,
+        113526845.45277362
+      ],
+      "largest_sample_gap_s": 32570.0
+    },
+    {
+      "file": "1013010103.orb.gz",
+      "sha256": "3fcc33a0388213a0faf1f19d2841d79d78af73939dc9f5cccfc75c939c5e24cf",
+      "kind": "ORBIT",
+      "header": {
+        "OBS_ID": "1013010103",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": false,
+        "TIMEZERO": 0.0,
+        "MJDREFI": 56658,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113530505.452774,
+        "TSTOP": 113604045.452774,
+        "DATE-OBS": "2017-08-07T00:15:00",
+        "DATE-END": "2017-08-07T20:40:40"
+      },
+      "rows": 933,
+      "obsid_by_extension": {
+        "PRIMARY": "1013010103",
+        "ORBIT": "1013010103",
+        "SPS_ORBIT": "1013010103"
+      },
+      "resolved_obsid": "1013010103",
+      "obsid_conflict": false,
+      "sample_extent_met": [
+        113530505.45277362,
+        113604045.45277362
+      ],
+      "largest_sample_gap_s": 15900.0
+    },
+    {
+      "file": "1013010104.orb.gz",
+      "sha256": "7e818b1371e2931cc395e21099197f135059f8d6640e4b576defec05d06afe0c",
+      "kind": "ORBIT",
+      "header": {
+        "OBS_ID": "1013010104",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": false,
+        "TIMEZERO": 0.0,
+        "MJDREFI": 56658,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113764385.452774,
+        "TSTOP": 113788425.452774,
+        "DATE-OBS": "2017-08-09T17:13:00",
+        "DATE-END": "2017-08-09T23:53:40"
+      },
+      "rows": 1203,
+      "obsid_by_extension": {
+        "PRIMARY": "1013010104",
+        "ORBIT": "1013010104",
+        "SPS_ORBIT": "1013010104"
+      },
+      "resolved_obsid": "1013010104",
+      "obsid_conflict": false,
+      "sample_extent_met": [
+        113764385.45277362,
+        113788425.45277362
+      ],
+      "largest_sample_gap_s": 3320.0
+    },
+    {
+      "file": "1013010105.orb.gz",
+      "sha256": "296fa7fe0ed1261ae47ecaed3a3aff70993aff4450cfdc015202f59e01b09bc0",
+      "kind": "ORBIT",
+      "header": {
+        "OBS_ID": "1013010105",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": false,
+        "TIMEZERO": 0.0,
+        "MJDREFI": 56658,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113791395.452774,
+        "TSTOP": 113805105.452774,
+        "DATE-OBS": "2017-08-10T00:43:16",
+        "DATE-END": "2017-08-10T04:31:40"
+      },
+      "rows": 793,
+      "obsid_by_extension": {
+        "PRIMARY": "1013010105",
+        "ORBIT": "1013010105",
+        "SPS_ORBIT": "1013010105"
+      },
+      "resolved_obsid": "1013010105",
+      "obsid_conflict": false,
+      "sample_extent_met": [
+        113791395.45277362,
+        113805105.45277362
+      ],
+      "largest_sample_gap_s": 2940.0
+    },
+    {
+      "file": "1013010106.orb.gz",
+      "sha256": "610661cb80bbf6bd7e59ecef910d711853ee279155499a18ecf9ccff8827a80b",
+      "kind": "ORBIT",
+      "header": {
+        "OBS_ID": "1013010106",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": false,
+        "TIMEZERO": 0.0,
+        "MJDREFI": 56658,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 113874985.452774,
+        "TSTOP": 113893825.452774,
+        "DATE-OBS": "2017-08-10T23:56:24",
+        "DATE-END": "2017-08-11T05:10:20"
+      },
+      "rows": 892,
+      "obsid_by_extension": {
+        "PRIMARY": "1013010106",
+        "ORBIT": "1013010106",
+        "SPS_ORBIT": "1013010106"
+      },
+      "resolved_obsid": "1013010106",
+      "obsid_conflict": false,
+      "sample_extent_met": [
+        113874985.45277362,
+        113893825.45277362
+      ],
+      "largest_sample_gap_s": 3380.0
+    },
+    {
+      "file": "1013010107.orb.gz",
+      "sha256": "6fd9627c7e99c9693e18e77f67020b95b4fdcdd3ffa46c2915cd1bb8336a992b",
+      "kind": "ORBIT",
+      "header": {
+        "OBS_ID": "1013010107",
+        "OBJECT": "PSR_B0531+21",
+        "TIMESYS": "TT",
+        "TIMEREF": "LOCAL",
+        "CLOCKAPP": false,
+        "TIMEZERO": 0.0,
+        "MJDREFI": 56658,
+        "MJDREFF": 0.000777592592592593,
+        "TSTART": 114208635.452774,
+        "TSTOP": 114208835.452774,
+        "DATE-OBS": "2017-08-14T20:37:12",
+        "DATE-END": "2017-08-14T20:40:32"
+      },
+      "rows": 21,
+      "obsid_by_extension": {
+        "PRIMARY": "1013010107",
+        "ORBIT": "1013010107",
+        "SPS_ORBIT": "1013010107"
+      },
+      "resolved_obsid": "1013010107",
+      "obsid_conflict": false,
+      "sample_extent_met": [
+        114208635.45277362,
+        114208835.45277362
+      ],
+      "largest_sample_gap_s": 10.0
+    }
+  ],
+  "pairing_checks": [
+    {
+      "events": "1013010101.events.fits.gz",
+      "orbit": "1013010101.orb.gz",
+      "same_obsid": true,
+      "covers_event_extent": true
+    },
+    {
+      "events": "1013010101.events.fits.gz",
+      "orbit": "1013010102.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010101.events.fits.gz",
+      "orbit": "1013010103.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010101.events.fits.gz",
+      "orbit": "1013010104.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010101.events.fits.gz",
+      "orbit": "1013010105.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010101.events.fits.gz",
+      "orbit": "1013010106.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010101.events.fits.gz",
+      "orbit": "1013010107.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010102.events.fits.gz",
+      "orbit": "1013010101.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010102.events.fits.gz",
+      "orbit": "1013010102.orb.gz",
+      "same_obsid": true,
+      "covers_event_extent": true
+    },
+    {
+      "events": "1013010102.events.fits.gz",
+      "orbit": "1013010103.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010102.events.fits.gz",
+      "orbit": "1013010104.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010102.events.fits.gz",
+      "orbit": "1013010105.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010102.events.fits.gz",
+      "orbit": "1013010106.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010102.events.fits.gz",
+      "orbit": "1013010107.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010103.events.fits.gz",
+      "orbit": "1013010101.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010103.events.fits.gz",
+      "orbit": "1013010102.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010103.events.fits.gz",
+      "orbit": "1013010103.orb.gz",
+      "same_obsid": true,
+      "covers_event_extent": true
+    },
+    {
+      "events": "1013010103.events.fits.gz",
+      "orbit": "1013010104.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010103.events.fits.gz",
+      "orbit": "1013010105.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010103.events.fits.gz",
+      "orbit": "1013010106.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010103.events.fits.gz",
+      "orbit": "1013010107.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010107.events.fits.gz",
+      "orbit": "1013010101.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010107.events.fits.gz",
+      "orbit": "1013010102.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010107.events.fits.gz",
+      "orbit": "1013010103.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010107.events.fits.gz",
+      "orbit": "1013010104.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010107.events.fits.gz",
+      "orbit": "1013010105.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010107.events.fits.gz",
+      "orbit": "1013010106.orb.gz",
+      "same_obsid": false,
+      "covers_event_extent": false
+    },
+    {
+      "events": "1013010107.events.fits.gz",
+      "orbit": "1013010107.orb.gz",
+      "same_obsid": true,
+      "covers_event_extent": true
+    }
+  ]
+}

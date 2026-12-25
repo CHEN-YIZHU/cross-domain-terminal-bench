@@ -1,5 +1,0 @@
-{
-  "stdout": "{\"parent_uid\": 0, \"child_exit\": 0, \"child_result\": {\"uid\": 65534, \"public_read\": true, \"private_read_denied\": true, \"root_recovery_denied\": true, \"scratch_write\": true}, \"error_type\": null}\n",
-  "stderr": "",
-  "return_code": 0
-}

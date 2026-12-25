@@ -1,0 +1,1656 @@
+{
+  "fsspec__filesystem_spec-06e40a6fdecb": {
+    "f2p": [
+      "fsspec.implementations.tests.test_dbfs_unit::test_exclusive_create_existing_file_stops_before_upload[empty]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_exclusive_create_existing_file_stops_before_upload[multi-block]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_exclusive_create_existing_file_stops_before_upload[small]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_open_write_mode_controls_overwrite[empty-xb-False]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_open_write_mode_controls_overwrite[multi-block-xb-False]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_open_write_mode_controls_overwrite[small-xb-False]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_dbfs_unit::test_open_write_mode_controls_overwrite[empty-wb-True]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_open_write_mode_controls_overwrite[multi-block-wb-True]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_open_write_mode_controls_overwrite[small-wb-True]"
+    ]
+  },
+  "fsspec__filesystem_spec-09f6a50a08e0": {
+    "f2p": [
+      "fsspec.implementations.tests.test_cached::test_class_has_cat_file_and_cat_ranges[filecache]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_cached::test_class_has_cat_file_and_cat_ranges[simplecache]",
+      "fsspec.implementations.tests.test_cached::test_simplecache_instance_cache"
+    ]
+  },
+  "fsspec__filesystem_spec-0c606c58cb39": {
+    "f2p": [
+      "fsspec.tests.test_mapping::test_clear_propagates_recreation_failure[FileExistsError]",
+      "fsspec.tests.test_mapping::test_clear_propagates_recreation_failure[OSError]",
+      "fsspec.tests.test_mapping::test_clear_propagates_recreation_failure[PermissionError]",
+      "fsspec.tests.test_mapping::test_delete_preserves_file_error_when_path_is_also_a_directory",
+      "fsspec.tests.test_mapping::test_delete_preserves_removal_error_when_directory_check_fails",
+      "fsspec.tests.test_mapping::test_removal_propagates_backend_failures[OSError-clear]",
+      "fsspec.tests.test_mapping::test_removal_propagates_backend_failures[OSError-delete]",
+      "fsspec.tests.test_mapping::test_removal_propagates_backend_failures[OSError-pop]",
+      "fsspec.tests.test_mapping::test_removal_propagates_backend_failures[PermissionError-clear]",
+      "fsspec.tests.test_mapping::test_removal_propagates_backend_failures[PermissionError-delete]",
+      "fsspec.tests.test_mapping::test_removal_propagates_backend_failures[PermissionError-pop]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_mapping::test_clear_missing_root",
+      "fsspec.tests.test_mapping::test_delete_directory_key_raises_key_error[file]",
+      "fsspec.tests.test_mapping::test_delete_directory_key_raises_key_error[memory]",
+      "fsspec.tests.test_mapping::test_delete_missing_key",
+      "fsspec.tests.test_mapping::test_fsmap_dirfs"
+    ]
+  },
+  "fsspec__filesystem_spec-0dff384d121c": {
+    "f2p": [
+      "fsspec.implementations.tests.test_libarchive::test_explicit_directory_metadata[False]",
+      "fsspec.implementations.tests.test_libarchive::test_explicit_directory_metadata[True]"
+    ],
+    "p2p": []
+  },
+  "fsspec__filesystem_spec-0f679143f107": {
+    "f2p": [
+      "fsspec.implementations.tests.test_ftp::test_cat_file_negative_start_empty_or_missing",
+      "fsspec.implementations.tests.test_ftp::test_cat_file_start[-100]",
+      "fsspec.implementations.tests.test_ftp::test_cat_file_start[-10]",
+      "fsspec.implementations.tests.test_ftp::test_cat_file_start[-3]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_ftp::test_cat_file_reads_past_cached_size[3]",
+      "fsspec.implementations.tests.test_ftp::test_cat_file_reads_past_cached_size[None]",
+      "fsspec.implementations.tests.test_ftp::test_cat_file_start[0]",
+      "fsspec.implementations.tests.test_ftp::test_cat_file_start[3]",
+      "fsspec.implementations.tests.test_ftp::test_cat_file_start[None]",
+      "fsspec.implementations.tests.test_ftp::test_cat_get"
+    ]
+  },
+  "fsspec__filesystem_spec-0f7ed8c2f2c0": {
+    "f2p": [
+      "fsspec.implementations.tests.test_cached::test_multi_cache_closes_readers[False-filecache]",
+      "fsspec.implementations.tests.test_cached::test_multi_cache_closes_readers[False-simplecache]",
+      "fsspec.implementations.tests.test_cached::test_multi_cache_closes_readers[True-filecache]",
+      "fsspec.implementations.tests.test_cached::test_multi_cache_closes_readers[True-simplecache]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_cached::test_again[filecache]",
+      "fsspec.implementations.tests.test_cached::test_again[simplecache]"
+    ]
+  },
+  "fsspec__filesystem_spec-0ffd63dbcce7": {
+    "f2p": [
+      "fsspec.tests.test_spec::test_cat_ranges_forwards_kwargs"
+    ],
+    "p2p": [
+      "fsspec.tests.test_spec::test_copy_wildcard_path_passthrough_kwargs_to_ls"
+    ]
+  },
+  "fsspec__filesystem_spec-124349869a44": {
+    "f2p": [
+      "fsspec.tests.test_caches::test_known_read_starting_outside_a_part[False]",
+      "fsspec.tests.test_caches::test_known_read_starting_outside_a_part[True]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-1-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-1-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-1-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-10-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-10-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-10-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-100-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-100-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-100-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-52-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-52-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[BaseCache-52-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[all-1-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[all-1-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[all-1-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[all-10-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[all-10-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[all-10-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[all-100-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[all-100-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[all-100-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[all-52-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[all-52-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[all-52-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[background-1-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[background-1-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[background-1-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[background-10-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[background-10-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[background-10-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[background-100-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[background-100-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[background-100-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[background-52-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[background-52-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[background-52-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-1-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-1-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-1-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-10-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-10-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-10-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-100-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-100-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-100-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-52-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-52-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[blockcache-52-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-1-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-1-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-1-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-10-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-10-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-10-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-100-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-100-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-100-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-52-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-52-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[bytes-52-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[first-1-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[first-1-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[first-1-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[first-10-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[first-10-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[first-10-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[first-100-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[first-100-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[first-100-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[first-52-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[first-52-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[first-52-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-1-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-1-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-1-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-10-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-10-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-10-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-100-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-100-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-100-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-52-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-52-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[mmap-52-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[none-1-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[none-1-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[none-1-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[none-10-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[none-10-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[none-10-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[none-100-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[none-100-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[none-100-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[none-52-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[none-52-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[none-52-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-1-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-1-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-1-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-10-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-10-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-10-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-100-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-100-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-100-size_requests2]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-52-size_requests0]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-52-size_requests1]",
+      "fsspec.tests.test_caches::test_cache_basic[readahead-52-size_requests2]"
+    ]
+  },
+  "fsspec__filesystem_spec-1b926cdd9a96": {
+    "f2p": [
+      "fsspec.implementations.tests.test_data::test_1"
+    ],
+    "p2p": []
+  },
+  "fsspec__filesystem_spec-1bdba443744c": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_transaction_with_compression"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_local::test_commit_discard"
+    ]
+  },
+  "fsspec__filesystem_spec-24c8439a0f16": {
+    "f2p": [
+      "fsspec.tests.test_caches::test_cache_getitem[first]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_caches::test_cache_getitem[BaseCache]",
+      "fsspec.tests.test_caches::test_cache_getitem[all]",
+      "fsspec.tests.test_caches::test_cache_getitem[background]",
+      "fsspec.tests.test_caches::test_cache_getitem[blockcache]",
+      "fsspec.tests.test_caches::test_cache_getitem[bytes]",
+      "fsspec.tests.test_caches::test_cache_getitem[mmap]",
+      "fsspec.tests.test_caches::test_cache_getitem[none]",
+      "fsspec.tests.test_caches::test_cache_getitem[readahead]"
+    ]
+  },
+  "fsspec__filesystem_spec-25337378cd62": {
+    "f2p": [
+      "fsspec.implementations.tests.test_sftp::test_makedirs_with_url[sftp]",
+      "fsspec.implementations.tests.test_sftp::test_makedirs_with_url[ssh]"
+    ],
+    "p2p": []
+  },
+  "fsspec__filesystem_spec-2567fbcfe9b8": {
+    "f2p": [
+      "fsspec.tests.test_caches::test_cache_pickleable[background]",
+      "fsspec.tests.test_caches::test_cache_pickleable[blockcache]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_caches::test_cache_pickleable[BaseCache]",
+      "fsspec.tests.test_caches::test_cache_pickleable[all]",
+      "fsspec.tests.test_caches::test_cache_pickleable[bytes]",
+      "fsspec.tests.test_caches::test_cache_pickleable[first]",
+      "fsspec.tests.test_caches::test_cache_pickleable[mmap]",
+      "fsspec.tests.test_caches::test_cache_pickleable[none]",
+      "fsspec.tests.test_caches::test_cache_pickleable[readahead]"
+    ]
+  },
+  "fsspec__filesystem_spec-28ceca23d225": {
+    "f2p": [
+      "fsspec.implementations.tests.test_dbfs_unit::test_makedirs_preserves_status_error[INTERNAL_ERROR]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_makedirs_preserves_status_error[IO_ERROR]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_makedirs_preserves_status_error[PERMISSION_DENIED]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_dbfs_unit::test_makedirs_existing_path",
+      "fsspec.implementations.tests.test_dbfs_unit::test_makedirs_missing_path[False]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_makedirs_missing_path[True]"
+    ]
+  },
+  "fsspec__filesystem_spec-2a69a737589f": {
+    "f2p": [
+      "fsspec.tests.test_core::test_get_fs_token_paths_protocol_mismatch"
+    ],
+    "p2p": [
+      "fsspec.tests.test_core::test_expand_fs_token_paths[w+]",
+      "fsspec.tests.test_core::test_expand_fs_token_paths[w]",
+      "fsspec.tests.test_core::test_expand_fs_token_paths[x+]",
+      "fsspec.tests.test_core::test_expand_fs_token_paths[x]",
+      "fsspec.tests.test_core::test_list"
+    ]
+  },
+  "fsspec__filesystem_spec-2dd641ddfa6e": {
+    "f2p": [
+      "fsspec.implementations.tests.test_dirfs::test_walk_detail[async]",
+      "fsspec.implementations.tests.test_dirfs::test_walk_detail[sync]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_dirfs::test_walk[async]",
+      "fsspec.implementations.tests.test_dirfs::test_walk[sync]"
+    ]
+  },
+  "fsspec__filesystem_spec-2e13d08a7b8c": {
+    "f2p": [
+      "fsspec.tests.test_spec::test_buffered_readlines[-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readlines[-none]",
+      "fsspec.tests.test_spec::test_buffered_readlines[-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readlines[\\n\\n-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readlines[\\n\\n-none]",
+      "fsspec.tests.test_spec::test_buffered_readlines[\\n\\n-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readlines[a\\rb-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readlines[a\\rb-none]",
+      "fsspec.tests.test_spec::test_buffered_readlines[a\\rb-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello-none]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello\\n-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello\\n-none]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello\\n-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello\\nworld-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello\\nworld-none]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello\\nworld-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello\\r\\nworld\\r\\n-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello\\r\\nworld\\r\\n-none]",
+      "fsspec.tests.test_spec::test_buffered_readlines[hello\\r\\nworld\\r\\n-readahead]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_spec::test_cache",
+      "fsspec.tests.test_spec::test_cache_not_pickled",
+      "fsspec.tests.test_spec::test_cache_options"
+    ]
+  },
+  "fsspec__filesystem_spec-2e480cd476ea": {
+    "f2p": [
+      "fsspec.tests.test_spec::test_get_top_level_directory[-True]",
+      "fsspec.tests.test_utils::test_other_paths[paths2-/path2-True-expected2]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target-True-]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target/-True-]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_spec::test_get_top_level_directory[-False]",
+      "fsspec.tests.test_spec::test_get_top_level_directory[/-False]",
+      "fsspec.tests.test_spec::test_get_top_level_directory[/-True]",
+      "fsspec.tests.test_utils::test_common_prefix[paths0-/more]",
+      "fsspec.tests.test_utils::test_common_prefix[paths1-]",
+      "fsspec.tests.test_utils::test_common_prefix[paths2-/]",
+      "fsspec.tests.test_utils::test_common_prefix[paths3-]",
+      "fsspec.tests.test_utils::test_common_prefix[paths4-/more]",
+      "fsspec.tests.test_utils::test_common_prefix[paths5-more]",
+      "fsspec.tests.test_utils::test_other_paths[paths0-/path2-False-expected0]",
+      "fsspec.tests.test_utils::test_other_paths[paths1-/path2-False-expected1]",
+      "fsspec.tests.test_utils::test_other_paths[paths10-/path2-True-expected10]",
+      "fsspec.tests.test_utils::test_other_paths[paths11-/path2/-False-expected11]",
+      "fsspec.tests.test_utils::test_other_paths[paths12-/path2/-True-expected12]",
+      "fsspec.tests.test_utils::test_other_paths[paths13-/path2/-False-expected13]",
+      "fsspec.tests.test_utils::test_other_paths[paths14-/path2/-True-expected14]",
+      "fsspec.tests.test_utils::test_other_paths[paths15-dest/-False-expected15]",
+      "fsspec.tests.test_utils::test_other_paths[paths16-dest/-False-expected16]",
+      "fsspec.tests.test_utils::test_other_paths[paths3-/path2-True-expected3]",
+      "fsspec.tests.test_utils::test_other_paths[paths4-/path2/-True-expected4]",
+      "fsspec.tests.test_utils::test_other_paths[paths5-other5-False-expected5]",
+      "fsspec.tests.test_utils::test_other_paths[paths6-other6-True-expected6]",
+      "fsspec.tests.test_utils::test_other_paths[paths7-/path2-False-expected7]",
+      "fsspec.tests.test_utils::test_other_paths[paths8-/path2-True-expected8]",
+      "fsspec.tests.test_utils::test_other_paths[paths9-/path2-False-expected9]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target-False-/]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target-False-/parent/]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target-False-]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target-False-parent/]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target-True-/]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target-True-/parent/]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target-True-parent/]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target/-False-/]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target/-False-/parent/]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target/-False-]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target/-False-parent/]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target/-True-/]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target/-True-/parent/]",
+      "fsspec.tests.test_utils::test_other_paths_directory_nesting[target/-True-parent/]"
+    ]
+  },
+  "fsspec__filesystem_spec-3024ca090e9c": {
+    "f2p": [
+      "fsspec.implementations.tests.test_reference::test_size_of_inline_data_is_the_decoded_length"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_reference::test_info"
+    ]
+  },
+  "fsspec__filesystem_spec-3030716296ed": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_chmod_strips_protocol"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_local::test_linked_directories"
+    ]
+  },
+  "fsspec__filesystem_spec-319bc42a17bb": {
+    "f2p": [
+      "fsspec.implementations.tests.test_ftp::test_open_cache_options",
+      "fsspec.implementations.tests.test_ftp::test_open_cache_type[all]",
+      "fsspec.implementations.tests.test_ftp::test_open_cache_type[bytes]",
+      "fsspec.implementations.tests.test_ftp::test_open_cache_type[mmap]",
+      "fsspec.implementations.tests.test_ftp::test_open_cache_type[none]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_ftp::test_open_cache_default",
+      "fsspec.implementations.tests.test_ftp::test_open_cache_type[readahead]",
+      "fsspec.implementations.tests.test_ftp::test_rm_get_recursive"
+    ]
+  },
+  "fsspec__filesystem_spec-31ee6e50785e": {
+    "f2p": [
+      "fsspec.tests.test_utils::test_infer_ipv6_host"
+    ],
+    "p2p": [
+      "fsspec.tests.test_utils::test_infer_simple"
+    ]
+  },
+  "fsspec__filesystem_spec-344014242d94": {
+    "f2p": [
+      "fsspec.implementations.tests.test_ftp::test_mlsd2_parses_filename_with_spaces",
+      "fsspec.implementations.tests.test_ftp::test_mlsd2_parses_symlink_name_without_target"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_ftp::test_mlsd2_parses_filename_without_spaces",
+      "fsspec.implementations.tests.test_ftp::test_mlsd2_skips_short_lines",
+      "fsspec.implementations.tests.test_ftp::test_rm_get_recursive"
+    ]
+  },
+  "fsspec__filesystem_spec-34eed661013a": {
+    "f2p": [
+      "fsspec.implementations.tests.test_arrow::test_hadoop_fsid[default-0]",
+      "fsspec.implementations.tests.test_arrow::test_hadoop_fsid[namenode-8020]",
+      "fsspec.implementations.tests.test_arrow::test_hadoop_fsid_default_endpoint"
+    ],
+    "p2p": []
+  },
+  "fsspec__filesystem_spec-3eaae1bf40e5": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[-True-file]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[-True-local]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[\\x00binary\\xff\\n-True-file]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[\\x00binary\\xff\\n-True-local]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[-False-file]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[-False-local]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[-False-path]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[-False-str]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[-True-path]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[-True-str]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[\\x00binary\\xff\\n-False-file]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[\\x00binary\\xff\\n-False-local]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[\\x00binary\\xff\\n-False-path]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[\\x00binary\\xff\\n-False-str]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[\\x00binary\\xff\\n-True-path]",
+      "fsspec.implementations.tests.test_local::test_get_file_source_paths[\\x00binary\\xff\\n-True-str]",
+      "fsspec.implementations.tests.test_local::test_not_found"
+    ]
+  },
+  "fsspec__filesystem_spec-40822813a474": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_pathlike_nonrecursive_directory_is_not_copied[Path-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_nonrecursive_directory_is_not_copied[Path-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_nonrecursive_directory_is_not_copied[Path-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_nonrecursive_directory_is_not_copied[_SourcePathLike-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_nonrecursive_directory_is_not_copied[_SourcePathLike-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_nonrecursive_directory_is_not_copied[_SourcePathLike-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[False-Path-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[False-Path-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[False-Path-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[False-_SourcePathLike-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[False-_SourcePathLike-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[False-_SourcePathLike-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[True-Path-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[True-Path-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[True-Path-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[True-_SourcePathLike-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[True-_SourcePathLike-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[True-_SourcePathLike-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[file-Path-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[file-Path-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[file-Path-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[file-_SourcePathLike-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[file-_SourcePathLike-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[file-_SourcePathLike-put]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_local::test_issue_1447",
+      "fsspec.implementations.tests.test_local::test_pathlike_nonrecursive_directory_is_not_copied[str-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_nonrecursive_directory_is_not_copied[str-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_nonrecursive_directory_is_not_copied[str-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[False-str-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[False-str-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[False-str-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[True-str-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[True-str-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_recursive_source_preserves_tree[True-str-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[file-str-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[file-str-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[file-str-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[glob-Path-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[glob-Path-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[glob-Path-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[glob-_SourcePathLike-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[glob-_SourcePathLike-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[glob-_SourcePathLike-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[glob-str-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[glob-str-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[glob-str-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[pairs-Path-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[pairs-Path-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[pairs-Path-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[pairs-_SourcePathLike-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[pairs-_SourcePathLike-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[pairs-_SourcePathLike-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[pairs-str-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[pairs-str-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_file_glob_and_pairs[pairs-str-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_list_still_flattens[Path-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_list_still_flattens[Path-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_list_still_flattens[Path-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_list_still_flattens[_SourcePathLike-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_list_still_flattens[_SourcePathLike-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_list_still_flattens[_SourcePathLike-put]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_list_still_flattens[str-copy]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_list_still_flattens[str-get]",
+      "fsspec.implementations.tests.test_local::test_pathlike_source_list_still_flattens[str-put]"
+    ]
+  },
+  "fsspec__filesystem_spec-43d619babf0d": {
+    "f2p": [
+      "fsspec.implementations.tests.test_memory::test_mv_recursive_maxdepth_keeps_deeper_files"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_memory::test_mv_recursive"
+    ]
+  },
+  "fsspec__filesystem_spec-43dbc472fd4e": {
+    "f2p": [
+      "fsspec.implementations.tests.test_webhdfs::test_chmod_sends_octal_permission[int]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_webhdfs::test_chmod_sends_octal_permission[str]"
+    ]
+  },
+  "fsspec__filesystem_spec-48b62d5674f7": {
+    "f2p": [
+      "fsspec.implementations.tests.test_http::test_list_pathological_listing",
+      "fsspec.implementations.tests.test_http_sync::test_list_pathological_listing"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_http::test_list",
+      "fsspec.implementations.tests.test_http::test_list_cache",
+      "fsspec.implementations.tests.test_http::test_list_cache_reuse",
+      "fsspec.implementations.tests.test_http::test_list_cache_with_expiry_time_cached",
+      "fsspec.implementations.tests.test_http::test_list_cache_with_expiry_time_purged",
+      "fsspec.implementations.tests.test_http::test_list_cache_with_max_paths",
+      "fsspec.implementations.tests.test_http::test_list_cache_with_skip_instance_cache",
+      "fsspec.implementations.tests.test_http::test_list_invalid_args",
+      "fsspec.implementations.tests.test_http_sync::test_list",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_reuse",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_with_expiry_time_cached",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_with_expiry_time_purged",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_with_max_paths",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_with_skip_instance_cache",
+      "fsspec.implementations.tests.test_http_sync::test_list_invalid_args"
+    ]
+  },
+  "fsspec__filesystem_spec-4b28e82aec8a": {
+    "f2p": [
+      "fsspec.implementations.tests.test_sftp::test_mkdir_permissions[448-True]",
+      "fsspec.implementations.tests.test_sftp::test_mkdir_permissions[488-True]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_sftp::test_mkdir_permissions[448-False]",
+      "fsspec.implementations.tests.test_sftp::test_mkdir_permissions[488-False]",
+      "fsspec.implementations.tests.test_sftp::test_mkdir_permissions[None-False]",
+      "fsspec.implementations.tests.test_sftp::test_mkdir_permissions[None-True]"
+    ]
+  },
+  "fsspec__filesystem_spec-4e05fa05e274": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_linked_directories"
+    ],
+    "p2p": []
+  },
+  "fsspec__filesystem_spec-4eb4309918ac": {
+    "f2p": [
+      "fsspec.implementations.tests.test_reference::test_size_of_whole_file_reference"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_reference::test_info"
+    ]
+  },
+  "fsspec__filesystem_spec-4f11b7676627": {
+    "f2p": [
+      "fsspec.tests.test_caches::test_known_parts_read_beginning_outside_a_part[False]",
+      "fsspec.tests.test_caches::test_known_parts_read_beginning_outside_a_part[True]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_caches::test_known[False-False]",
+      "fsspec.tests.test_caches::test_known[False-True]",
+      "fsspec.tests.test_caches::test_known[True-False]",
+      "fsspec.tests.test_caches::test_known[True-True]"
+    ]
+  },
+  "fsspec__filesystem_spec-52522a28f12a": {
+    "f2p": [
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-0-readinto-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-0-readinto-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-0-readinto-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-0-readinto1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-0-readinto1-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-0-readinto1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-13-readinto-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-13-readinto-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-13-readinto-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-13-readinto1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-13-readinto1-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[bytes-13-readinto1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-0-readinto-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-0-readinto-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-0-readinto-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-0-readinto1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-0-readinto1-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-0-readinto1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-13-readinto-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-13-readinto-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-13-readinto-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-13-readinto1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-13-readinto1-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-numpy-13-readinto1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-0-readinto-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-0-readinto-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-0-readinto-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-0-readinto1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-0-readinto1-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-0-readinto1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-13-readinto-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-13-readinto-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-13-readinto-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-13-readinto1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-13-readinto1-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[readonly-view-13-readinto1-readahead]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-0-readinto-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-0-readinto-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-0-readinto-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-0-readinto1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-0-readinto1-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-0-readinto1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-13-readinto-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-13-readinto-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-13-readinto-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-13-readinto1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-13-readinto1-none]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly[empty-readonly-13-readinto1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly_closed[readinto1]",
+      "fsspec.tests.test_spec::test_buffered_readinto_readonly_closed[readinto]",
+      "fsspec.tests.test_spec::test_ls_from_cache"
+    ]
+  },
+  "fsspec__filesystem_spec-53850a49965a": {
+    "f2p": [
+      "fsspec.tests.test_generic::test_copy_preserves_tempdir[copy]",
+      "fsspec.tests.test_generic::test_copy_preserves_tempdir[cp_file]",
+      "fsspec.tests.test_generic::test_copy_preserves_tempdir_on_error[False-copy]",
+      "fsspec.tests.test_generic::test_copy_preserves_tempdir_on_error[False-cp_file]",
+      "fsspec.tests.test_generic::test_copy_preserves_tempdir_on_error[True-copy]",
+      "fsspec.tests.test_generic::test_copy_preserves_tempdir_on_error[True-cp_file]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_generic::test_cp_one"
+    ]
+  },
+  "fsspec__filesystem_spec-5537a2a3365a": {
+    "f2p": [
+      "fsspec.tests.test_caches::test_cache_fetch_past_end_of_file[background]",
+      "fsspec.tests.test_caches::test_cache_fetch_past_end_of_file[blockcache]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_caches::test_cache_empty_file[BaseCache]",
+      "fsspec.tests.test_caches::test_cache_empty_file[all]",
+      "fsspec.tests.test_caches::test_cache_empty_file[background]",
+      "fsspec.tests.test_caches::test_cache_empty_file[blockcache]",
+      "fsspec.tests.test_caches::test_cache_empty_file[bytes]",
+      "fsspec.tests.test_caches::test_cache_empty_file[first]",
+      "fsspec.tests.test_caches::test_cache_empty_file[mmap]",
+      "fsspec.tests.test_caches::test_cache_empty_file[none]",
+      "fsspec.tests.test_caches::test_cache_empty_file[readahead]",
+      "fsspec.tests.test_caches::test_cache_fetch_past_end_of_file[BaseCache]",
+      "fsspec.tests.test_caches::test_cache_fetch_past_end_of_file[all]",
+      "fsspec.tests.test_caches::test_cache_fetch_past_end_of_file[bytes]",
+      "fsspec.tests.test_caches::test_cache_fetch_past_end_of_file[first]",
+      "fsspec.tests.test_caches::test_cache_fetch_past_end_of_file[mmap]",
+      "fsspec.tests.test_caches::test_cache_fetch_past_end_of_file[none]",
+      "fsspec.tests.test_caches::test_cache_fetch_past_end_of_file[readahead]"
+    ]
+  },
+  "fsspec__filesystem_spec-64f23a3e19d3": {
+    "f2p": [
+      "fsspec.implementations.tests.test_dbfs_unit::test_rm_partial_delete_completes_and_invalidates_cache[1100]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_rm_partial_delete_completes_and_invalidates_cache[1]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_rm_partial_delete_completes_and_invalidates_cache[2]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_dbfs_unit::test_rm_partial_delete_completes_and_invalidates_cache[0]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_rm_preserves_terminal_error[IO_ERROR-0]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_rm_preserves_terminal_error[IO_ERROR-1]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_rm_preserves_terminal_error[PERMISSION_DENIED-0]",
+      "fsspec.implementations.tests.test_dbfs_unit::test_rm_preserves_terminal_error[PERMISSION_DENIED-1]"
+    ]
+  },
+  "fsspec__filesystem_spec-694380ae484d": {
+    "f2p": [
+      "fsspec.implementations.tests.test_github_listing::test_ls_file[False--README.md]",
+      "fsspec.implementations.tests.test_github_listing::test_ls_file[False--data/notes.txt]",
+      "fsspec.implementations.tests.test_github_listing::test_ls_file[False-github://-README.md]",
+      "fsspec.implementations.tests.test_github_listing::test_ls_file[False-github://-data/notes.txt]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_github_listing::test_ls_directory",
+      "fsspec.implementations.tests.test_github_listing::test_ls_file[True--README.md]",
+      "fsspec.implementations.tests.test_github_listing::test_ls_file[True--data/notes.txt]",
+      "fsspec.implementations.tests.test_github_listing::test_ls_file[True-github://-README.md]",
+      "fsspec.implementations.tests.test_github_listing::test_ls_file[True-github://-data/notes.txt]",
+      "fsspec.implementations.tests.test_github_listing::test_ls_missing_file[data/missing.txt]",
+      "fsspec.implementations.tests.test_github_listing::test_ls_missing_file[missing.txt]"
+    ]
+  },
+  "fsspec__filesystem_spec-6d7dbb92782e": {
+    "f2p": [
+      "fsspec.implementations.tests.test_http_sync::test_get_file_closes_only_owned_output[False-False]",
+      "fsspec.implementations.tests.test_http_sync::test_get_file_closes_only_owned_output[True-False]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_http_sync::test_get_file_closes_only_owned_output[False-True]",
+      "fsspec.implementations.tests.test_http_sync::test_get_file_closes_only_owned_output[True-True]",
+      "fsspec.implementations.tests.test_http_sync::test_put_file[POST]",
+      "fsspec.implementations.tests.test_http_sync::test_put_file[PUT]"
+    ]
+  },
+  "fsspec__filesystem_spec-6ea1993f22dd": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_rm_recursive_maxdepth_keeps_deeper_files"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_local::test_delete_non_recursive_dir_fails"
+    ]
+  },
+  "fsspec__filesystem_spec-71d722bc5a18": {
+    "f2p": [
+      "fsspec.implementations.tests.test_memory::test_modified_after_partial_writelines",
+      "fsspec.implementations.tests.test_memory::test_modified_after_write[ab-write-args0-abcdef]",
+      "fsspec.implementations.tests.test_memory::test_modified_after_write[ab-writelines-args2-abcdef]",
+      "fsspec.implementations.tests.test_memory::test_modified_after_write[r+b-truncate-args3-ab]",
+      "fsspec.implementations.tests.test_memory::test_modified_after_write[r+b-write-args1-XYc]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_memory::test_modified_unchanged_without_write"
+    ]
+  },
+  "fsspec__filesystem_spec-738a226d7c74": {
+    "f2p": [
+      "fsspec.tests.test_mapping::test_pop_missing_key_returns_explicit_default[None-file]",
+      "fsspec.tests.test_mapping::test_pop_missing_key_returns_explicit_default[None-memory]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_mapping::test_fsmap_dirfs",
+      "fsspec.tests.test_mapping::test_pop_existing_key_returns_and_removes_value[file]",
+      "fsspec.tests.test_mapping::test_pop_existing_key_returns_and_removes_value[memory]",
+      "fsspec.tests.test_mapping::test_pop_missing_key_returns_explicit_default[-file]",
+      "fsspec.tests.test_mapping::test_pop_missing_key_returns_explicit_default[-memory]",
+      "fsspec.tests.test_mapping::test_pop_missing_key_returns_explicit_default[0-file]",
+      "fsspec.tests.test_mapping::test_pop_missing_key_returns_explicit_default[0-memory]",
+      "fsspec.tests.test_mapping::test_pop_missing_key_returns_explicit_default[False-file]",
+      "fsspec.tests.test_mapping::test_pop_missing_key_returns_explicit_default[False-memory]",
+      "fsspec.tests.test_mapping::test_pop_missing_key_returns_explicit_default[default4-file]",
+      "fsspec.tests.test_mapping::test_pop_missing_key_returns_explicit_default[default4-memory]",
+      "fsspec.tests.test_mapping::test_pop_without_default_raises_for_missing_key[file]",
+      "fsspec.tests.test_mapping::test_pop_without_default_raises_for_missing_key[memory]"
+    ]
+  },
+  "fsspec__filesystem_spec-764929239c54": {
+    "f2p": [
+      "fsspec.implementations.tests.test_memory::test_copy_rejects_file_parent[/parent/child-copy]",
+      "fsspec.implementations.tests.test_memory::test_copy_rejects_file_parent[/parent/child-cp_file]",
+      "fsspec.implementations.tests.test_memory::test_copy_rejects_file_parent[/parent/child-mv]",
+      "fsspec.implementations.tests.test_memory::test_copy_rejects_file_parent[memory://parent/sub/child-copy]",
+      "fsspec.implementations.tests.test_memory::test_copy_rejects_file_parent[memory://parent/sub/child-cp_file]",
+      "fsspec.implementations.tests.test_memory::test_copy_rejects_file_parent[memory://parent/sub/child-mv]",
+      "fsspec.implementations.tests.test_memory::test_cp_directory_rejects_file_destination",
+      "fsspec.implementations.tests.test_memory::test_cp_directory_rejects_file_parent",
+      "fsspec.implementations.tests.test_memory::test_cp_file_rejects_directory_destination[False]",
+      "fsspec.implementations.tests.test_memory::test_cp_file_rejects_directory_destination[True]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_memory::test_copy_creates_missing_parents_and_overwrites_file[copy]",
+      "fsspec.implementations.tests.test_memory::test_copy_creates_missing_parents_and_overwrites_file[cp_file]",
+      "fsspec.implementations.tests.test_memory::test_copy_to_existing_directory",
+      "fsspec.implementations.tests.test_memory::test_touch"
+    ]
+  },
+  "fsspec__filesystem_spec-76793b609f32": {
+    "f2p": [
+      "fsspec.implementations.tests.test_zip::test_find_returns_expected_result_path_set[False-zip:///]",
+      "fsspec.implementations.tests.test_zip::test_find_returns_expected_result_path_set[False-zip://]",
+      "fsspec.implementations.tests.test_zip::test_find_returns_expected_result_path_set[True-zip:///]",
+      "fsspec.implementations.tests.test_zip::test_find_returns_expected_result_path_set[True-zip://]",
+      "fsspec.implementations.tests.test_zip::test_find_should_return_file_if_exact_match[zip:///]",
+      "fsspec.implementations.tests.test_zip::test_find_should_return_file_if_exact_match[zip://]",
+      "fsspec.implementations.tests.test_zip::test_pipe_file_normalizes_path[/]",
+      "fsspec.implementations.tests.test_zip::test_pipe_file_normalizes_path[zip:///]",
+      "fsspec.implementations.tests.test_zip::test_pipe_file_normalizes_path[zip://]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_zip::test_find_returns_expected_result_detail_false_include_dirs",
+      "fsspec.implementations.tests.test_zip::test_find_returns_expected_result_path_set[False-/]",
+      "fsspec.implementations.tests.test_zip::test_find_returns_expected_result_path_set[True-/]",
+      "fsspec.implementations.tests.test_zip::test_find_should_return_file_if_exact_match[/]",
+      "fsspec.implementations.tests.test_zip::test_find_with_and_without_slash_should_return_same_result",
+      "fsspec.implementations.tests.test_zip::test_pipe_file_normalizes_path[]",
+      "fsspec.implementations.tests.test_zip::test_write_seek"
+    ]
+  },
+  "fsspec__filesystem_spec-7798b7481b71": {
+    "f2p": [
+      "fsspec.implementations.tests.test_reference::test_cat_file_ranges"
+    ],
+    "p2p": []
+  },
+  "fsspec__filesystem_spec-79dde118bd6c": {
+    "f2p": [
+      "fsspec.tests.test_async::test_expand_path_with_magic_input_async",
+      "fsspec.tests.test_spec::test_expand_path_with_magic_input"
+    ],
+    "p2p": [
+      "fsspec.tests.test_async::test_expand_path_special_characters_async",
+      "fsspec.tests.test_async::test_rm_file_without_implementation",
+      "fsspec.tests.test_spec::test_copy_wildcard_path_passthrough_kwargs_to_ls",
+      "fsspec.tests.test_spec::test_expand_path_special_characters"
+    ]
+  },
+  "fsspec__filesystem_spec-7d59054ce037": {
+    "f2p": [
+      "fsspec.tests.test_dircache::test_dircache_evicts_oldest_when_capacity_exceeded",
+      "fsspec.tests.test_dircache::test_dircache_negative_max_paths_retains_all_items",
+      "fsspec.tests.test_dircache::test_dircache_read_promotes_key_to_most_recent"
+    ],
+    "p2p": [
+      "fsspec.tests.test_dircache::test_dircache_clear_removes_all_entries",
+      "fsspec.tests.test_dircache::test_dircache_del_removes_entry",
+      "fsspec.tests.test_dircache::test_dircache_disabled_ignores_writes",
+      "fsspec.tests.test_dircache::test_dircache_disabled_raises_key_error_on_read",
+      "fsspec.tests.test_dircache::test_dircache_expired_entry_not_in_cache",
+      "fsspec.tests.test_dircache::test_dircache_expired_entry_raises_key_error_on_get",
+      "fsspec.tests.test_dircache::test_dircache_iter_excludes_expired_entries",
+      "fsspec.tests.test_dircache::test_dircache_missing_key_not_in_cache_with_expiry",
+      "fsspec.tests.test_dircache::test_dircache_pickle_roundtrip",
+      "fsspec.tests.test_dircache::test_dircache_unlimited_paths_retains_all_items",
+      "fsspec.tests.test_dircache::test_dircache_zero_max_paths_retains_all_items"
+    ]
+  },
+  "fsspec__filesystem_spec-7fe5362cae48": {
+    "f2p": [
+      "fsspec.implementations.tests.test_tar::test_ls_with_duplicate_slashes[tar-bz2]",
+      "fsspec.implementations.tests.test_tar::test_ls_with_duplicate_slashes[tar-gz]",
+      "fsspec.implementations.tests.test_tar::test_ls_with_duplicate_slashes[tar-xz]",
+      "fsspec.implementations.tests.test_tar::test_ls_with_duplicate_slashes[tar]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_tar::test_ls_with_folders[tar-bz2]",
+      "fsspec.implementations.tests.test_tar::test_ls_with_folders[tar-gz]",
+      "fsspec.implementations.tests.test_tar::test_ls_with_folders[tar-xz]",
+      "fsspec.implementations.tests.test_tar::test_ls_with_folders[tar]"
+    ]
+  },
+  "fsspec__filesystem_spec-818bfd379aee": {
+    "f2p": [
+      "fsspec.implementations.tests.test_reference::test_cat_omit_unreachable[missing-reference0]",
+      "fsspec.implementations.tests.test_reference::test_cat_omit_unreachable[missing-reference1]",
+      "fsspec.implementations.tests.test_reference::test_cat_omit_unreachable[path1-reference0]",
+      "fsspec.implementations.tests.test_reference::test_cat_omit_unreachable[path1-reference1]",
+      "fsspec.implementations.tests.test_reference::test_cat_omit_unreachable_mixed"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_reference::test_cat_missing[memory protocol]",
+      "fsspec.implementations.tests.test_reference::test_cat_missing[mixed protocols: memory and unspecified]"
+    ]
+  },
+  "fsspec__filesystem_spec-83bdd639da71": {
+    "f2p": [
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[makedirs-True-/afile]",
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[makedirs-True-afile]",
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[makedirs-True-memory://afile]",
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[mkdirs-True-/afile]",
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[mkdirs-True-afile]",
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[mkdirs-True-memory://afile]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_memory::test_dir_errors",
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[makedirs-False-/afile]",
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[makedirs-False-afile]",
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[makedirs-False-memory://afile]",
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[mkdirs-False-/afile]",
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[mkdirs-False-afile]",
+      "fsspec.implementations.tests.test_memory::test_makedirs_existing_file[mkdirs-False-memory://afile]"
+    ]
+  },
+  "fsspec__filesystem_spec-849fe3dbde8c": {
+    "f2p": [
+      "fsspec.implementations.tests.test_arrow::test_arrow_file_closed_state_follows_stream[rb]",
+      "fsspec.implementations.tests.test_arrow::test_arrow_file_closed_state_follows_stream[wb]",
+      "fsspec.implementations.tests.test_arrow::test_arrow_file_flushes_buffered_writes",
+      "fsspec.implementations.tests.test_arrow::test_arrow_file_reports_external_stream_close"
+    ],
+    "p2p": []
+  },
+  "fsspec__filesystem_spec-874e6bfa2bfa": {
+    "f2p": [
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_leading_slash[tar-bz2]",
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_leading_slash[tar-gz]",
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_leading_slash[tar-xz]",
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_leading_slash[tar]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_leading_slash[libarchive]",
+      "fsspec.implementations.tests.test_archive.TestAnyArchive::test_leading_slash[zip]"
+    ]
+  },
+  "fsspec__filesystem_spec-88977bba808d": {
+    "f2p": [
+      "fsspec.implementations.tests.test_libarchive::test_duplicate_members_with_empty_files[empty_first]",
+      "fsspec.implementations.tests.test_libarchive::test_duplicate_members_with_empty_files[empty_last]",
+      "fsspec.implementations.tests.test_libarchive::test_duplicate_members_with_empty_files[empty_middle]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_libarchive::test_duplicate_members_with_empty_files[all_empty]",
+      "fsspec.implementations.tests.test_libarchive::test_duplicate_members_with_empty_files[nonempty]"
+    ]
+  },
+  "fsspec__filesystem_spec-89d6bd1a1817": {
+    "f2p": [
+      "fsspec.tests.test_spec::test_serialize_no_password_nested"
+    ],
+    "p2p": [
+      "fsspec.tests.test_spec::test_serialize_no_password"
+    ]
+  },
+  "fsspec__filesystem_spec-8aa2e3514115": {
+    "f2p": [
+      "fsspec.tests.test_async::test_cat_ranges_on_error_raise_propagates"
+    ],
+    "p2p": [
+      "fsspec.tests.test_async::test_cat_ranges_on_error_return_keeps_exceptions_inline",
+      "fsspec.tests.test_async::test_rm_file_without_implementation"
+    ]
+  },
+  "fsspec__filesystem_spec-8bcdf239a94d": {
+    "f2p": [
+      "fsspec.implementations.tests.test_http::test_range_uses_identity_representation[GET-0]",
+      "fsspec.implementations.tests.test_http::test_range_uses_identity_representation[GET-4096]",
+      "fsspec.implementations.tests.test_http::test_range_uses_identity_representation[HEAD-0]",
+      "fsspec.implementations.tests.test_http::test_range_uses_identity_representation[HEAD-4096]",
+      "fsspec.implementations.tests.test_http::test_small_file_read_all_with_encoding[def main():\\n    print(\"Hallo, R\\xc3\\xa4uber Hotzenplotz.\")  # noqa: T201\\n    return 42\\n]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_http::test_full_read_preserves_compression[0]",
+      "fsspec.implementations.tests.test_http::test_full_read_preserves_compression[16]",
+      "fsspec.implementations.tests.test_http::test_range_preserves_explicit_encoding[request-Accept-Encoding]",
+      "fsspec.implementations.tests.test_http::test_range_preserves_explicit_encoding[request-aCcEpT-EnCoDiNg]",
+      "fsspec.implementations.tests.test_http::test_range_preserves_explicit_encoding[request-accept-encoding]",
+      "fsspec.implementations.tests.test_http::test_range_preserves_explicit_encoding[request_over_session-Accept-Encoding]",
+      "fsspec.implementations.tests.test_http::test_range_preserves_explicit_encoding[request_over_session-aCcEpT-EnCoDiNg]",
+      "fsspec.implementations.tests.test_http::test_range_preserves_explicit_encoding[request_over_session-accept-encoding]",
+      "fsspec.implementations.tests.test_http::test_range_preserves_explicit_encoding[session-Accept-Encoding]",
+      "fsspec.implementations.tests.test_http::test_range_preserves_explicit_encoding[session-aCcEpT-EnCoDiNg]",
+      "fsspec.implementations.tests.test_http::test_range_preserves_explicit_encoding[session-accept-encoding]"
+    ]
+  },
+  "fsspec__filesystem_spec-8eb226902aca": {
+    "f2p": [
+      "fsspec.implementations.tests.test_memory::test_mapper_delitem_missing_key_raises_keyerror",
+      "fsspec.implementations.tests.test_memory::test_rm_list_with_missing_path_raises",
+      "fsspec.implementations.tests.test_memory::test_rm_missing_path_raises"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_memory::test_open_path_windows",
+      "fsspec.implementations.tests.test_memory::test_rm_recursive_still_removes_implicit_parents"
+    ]
+  },
+  "fsspec__filesystem_spec-8f4eb1ddb8b0": {
+    "f2p": [
+      "fsspec.implementations.tests.test_memory::test_mv_recursive_propagates_cp_file_errors"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_memory::test_mv_same_paths"
+    ]
+  },
+  "fsspec__filesystem_spec-906797d3484f": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_discard_closes_file"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_local::test_commit_discard"
+    ]
+  },
+  "fsspec__filesystem_spec-950aac4ea55f": {
+    "f2p": [
+      "fsspec.tests.test_mapping::test_check_preserves_contents[a-file]",
+      "fsspec.tests.test_mapping::test_check_preserves_contents[a-memory]",
+      "fsspec.tests.test_mapping::test_check_preserves_contents[a/nested-file]",
+      "fsspec.tests.test_mapping::test_check_preserves_contents[a/nested-memory]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_mapping::test_mapping_prefix"
+    ]
+  },
+  "fsspec__filesystem_spec-97b5fa7f274c": {
+    "f2p": [
+      "fsspec.implementations.tests.test_data::test_percent_encoded_all_byte_values",
+      "fsspec.implementations.tests.test_data::test_percent_encoded_bytes[data:application/octet-stream,%FF%00%80-\\xff\\x00\\x80]",
+      "fsspec.implementations.tests.test_data::test_percent_encoded_bytes[data:text/plain;charset=iso-8859-1,%E9-\\xe9]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_data::test_info",
+      "fsspec.implementations.tests.test_data::test_percent_encoded_bytes[data:,%25+%2f-%+/]",
+      "fsspec.implementations.tests.test_data::test_percent_encoded_bytes[data:,-]",
+      "fsspec.implementations.tests.test_data::test_percent_encoded_bytes[data:,Hello%2C%20World%21-Hello, World!]",
+      "fsspec.implementations.tests.test_data::test_percent_encoded_bytes[data:text/plain;charset=utf-8,%C3%A9-\\xc3\\xa9]"
+    ]
+  },
+  "fsspec__filesystem_spec-9c3c6157ea63": {
+    "f2p": [
+      "fsspec.implementations.tests.test_reference::test_get_maxdepth_skips_deeper_remote_references",
+      "fsspec.implementations.tests.test_reference::test_get_rejects_invalid_maxdepth[-1]",
+      "fsspec.implementations.tests.test_reference::test_get_rejects_invalid_maxdepth[0]",
+      "fsspec.implementations.tests.test_reference::test_get_respects_maxdepth[1-expected0]",
+      "fsspec.implementations.tests.test_reference::test_get_respects_maxdepth[2-expected1]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_reference::test_get_respects_maxdepth[None-expected2]",
+      "fsspec.implementations.tests.test_reference::test_get_sync"
+    ]
+  },
+  "fsspec__filesystem_spec-9ed5cfddaeed": {
+    "f2p": [
+      "fsspec.implementations.tests.test_smb::test_parent_pathlike"
+    ],
+    "p2p": []
+  },
+  "fsspec__filesystem_spec-9f2ae81793ab": {
+    "f2p": [
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-None-0]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-None-11]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-None-12]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-None-1]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-None-0]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-None-11]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-None-12]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-None-1]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_utils::test_read_block",
+      "fsspec.tests.test_utils::test_read_block_split_before",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-0-0]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-0-11]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-0-12]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-0-1]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-100-0]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-100-11]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-100-12]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[False-100-1]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-0-0]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-0-11]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-0-12]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-0-1]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-100-0]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-100-11]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-100-12]",
+      "fsspec.tests.test_utils::test_read_block_without_delimiter_to_end[True-100-1]"
+    ]
+  },
+  "fsspec__filesystem_spec-9f7dbca01b76": {
+    "f2p": [
+      "fsspec.implementations.tests.test_memory::test_open_implicit_directory_raises[ab]",
+      "fsspec.implementations.tests.test_memory::test_open_implicit_directory_raises[rb]",
+      "fsspec.implementations.tests.test_memory::test_open_implicit_directory_raises[wb]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_memory::test_open_path_windows"
+    ]
+  },
+  "fsspec__filesystem_spec-a24db9a2b50e": {
+    "f2p": [
+      "fsspec.implementations.tests.test_git::test_url_components[C:/repo-None-]",
+      "fsspec.implementations.tests.test_git::test_url_components[C:/repo-None-git://]",
+      "fsspec.implementations.tests.test_git::test_url_components[C:/repo-master-]",
+      "fsspec.implementations.tests.test_git::test_url_components[C:/repo-master-git://]",
+      "fsspec.implementations.tests.test_git::test_url_components[D:\\\\repo-None-]",
+      "fsspec.implementations.tests.test_git::test_url_components[D:\\\\repo-None-git://]",
+      "fsspec.implementations.tests.test_git::test_url_components[D:\\\\repo-master-]",
+      "fsspec.implementations.tests.test_git::test_url_components[D:\\\\repo-master-git://]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_git::test_url",
+      "fsspec.implementations.tests.test_git::test_url_components[//server/share/repo-None-]",
+      "fsspec.implementations.tests.test_git::test_url_components[//server/share/repo-None-git://]",
+      "fsspec.implementations.tests.test_git::test_url_components[//server/share/repo-master-]",
+      "fsspec.implementations.tests.test_git::test_url_components[//server/share/repo-master-git://]",
+      "fsspec.implementations.tests.test_git::test_url_components[/repo-None-]",
+      "fsspec.implementations.tests.test_git::test_url_components[/repo-None-git://]",
+      "fsspec.implementations.tests.test_git::test_url_components[/repo-master-]",
+      "fsspec.implementations.tests.test_git::test_url_components[/repo-master-git://]",
+      "fsspec.implementations.tests.test_git::test_url_components[relative/repo-None-]",
+      "fsspec.implementations.tests.test_git::test_url_components[relative/repo-None-git://]",
+      "fsspec.implementations.tests.test_git::test_url_components[relative/repo-master-]",
+      "fsspec.implementations.tests.test_git::test_url_components[relative/repo-master-git://]"
+    ]
+  },
+  "fsspec__filesystem_spec-a66ca6bedc90": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_lexists_strips_protocol"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_local::test_linked_directories"
+    ]
+  },
+  "fsspec__filesystem_spec-a736b88fc098": {
+    "f2p": [
+      "fsspec.tests.test_caches::test_bytes_cache_range_ending_at_cache_end"
+    ],
+    "p2p": [
+      "fsspec.tests.test_caches::test_readahead_cache"
+    ]
+  },
+  "fsspec__filesystem_spec-a9c3b485f7cc": {
+    "f2p": [
+      "fsspec.implementations.tests.test_zip::test_close_propagates_cached_upload_error",
+      "fsspec.implementations.tests.test_zip::test_close_publishes_cached_archive[file]",
+      "fsspec.implementations.tests.test_zip::test_close_publishes_cached_archive[memory]",
+      "fsspec.implementations.tests.test_zip::test_close_releases_open_file_context",
+      "fsspec.implementations.tests.test_zip::test_close_releases_owned_read_handle",
+      "fsspec.implementations.tests.test_zip::test_close_with_open_member_can_be_retried"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_zip::test_close_keeps_caller_file_open[buffer]",
+      "fsspec.implementations.tests.test_zip::test_close_keeps_caller_file_open[file]",
+      "fsspec.implementations.tests.test_zip::test_write_seek"
+    ]
+  },
+  "fsspec__filesystem_spec-aaeac57be591": {
+    "f2p": [
+      "fsspec.implementations.tests.test_ftp::test_tls_reconnect_keeps_data_channel_protected"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_ftp::test_tls_v12[tlsv1_2-ImplicitFTPTLS]"
+    ]
+  },
+  "fsspec__filesystem_spec-aba1f2f51240": {
+    "f2p": [
+      "fsspec.implementations.tests.test_dirfs::test_join_rejects_escape_local[../]",
+      "fsspec.implementations.tests.test_dirfs::test_join_rejects_escape_local[../secret]",
+      "fsspec.implementations.tests.test_dirfs::test_join_rejects_escape_local[..]",
+      "fsspec.implementations.tests.test_dirfs::test_join_rejects_escape_local[/../secret]",
+      "fsspec.implementations.tests.test_dirfs::test_join_rejects_escape_local[foo/../../secret]",
+      "fsspec.implementations.tests.test_dirfs::test_join_rejects_escape_local[foo/../..]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_dirfs::test_join_allows_internal_local[foo/../bar]",
+      "fsspec.implementations.tests.test_dirfs::test_join_allows_internal_local[foo/bar]",
+      "fsspec.implementations.tests.test_dirfs::test_join_allows_internal_local[foo]",
+      "fsspec.implementations.tests.test_dirfs::test_join_keeps_dotdot_for_non_local[async-../secret]",
+      "fsspec.implementations.tests.test_dirfs::test_join_keeps_dotdot_for_non_local[async-..]",
+      "fsspec.implementations.tests.test_dirfs::test_join_keeps_dotdot_for_non_local[async-foo/../../secret]",
+      "fsspec.implementations.tests.test_dirfs::test_join_keeps_dotdot_for_non_local[sync-../secret]",
+      "fsspec.implementations.tests.test_dirfs::test_join_keeps_dotdot_for_non_local[sync-..]",
+      "fsspec.implementations.tests.test_dirfs::test_join_keeps_dotdot_for_non_local[sync-foo/../../secret]",
+      "fsspec.implementations.tests.test_dirfs::test_path_no_leading_slash[async-/root--root]",
+      "fsspec.implementations.tests.test_dirfs::test_path_no_leading_slash[async-/root-foo-root/foo]",
+      "fsspec.implementations.tests.test_dirfs::test_path_no_leading_slash[sync-/root--root]",
+      "fsspec.implementations.tests.test_dirfs::test_path_no_leading_slash[sync-/root-foo-root/foo]"
+    ]
+  },
+  "fsspec__filesystem_spec-ac34f6db4343": {
+    "f2p": [
+      "fsspec.tests.test_utils::test_build_name_function_preserves_numeric_order[100000000.0]",
+      "fsspec.tests.test_utils::test_build_name_function_preserves_numeric_order[100000000000000000000]",
+      "fsspec.tests.test_utils::test_build_name_function_preserves_numeric_order[10000000000000000]",
+      "fsspec.tests.test_utils::test_build_name_function_preserves_numeric_order[100000000]",
+      "fsspec.tests.test_utils::test_build_name_function_preserves_numeric_order[10000000]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_utils::test_build_name_function_preserves_numeric_order[0]",
+      "fsspec.tests.test_utils::test_build_name_function_preserves_numeric_order[1000]",
+      "fsspec.tests.test_utils::test_build_name_function_preserves_numeric_order[10]",
+      "fsspec.tests.test_utils::test_build_name_function_preserves_numeric_order[1]",
+      "fsspec.tests.test_utils::test_build_name_function_preserves_numeric_order[999.5]",
+      "fsspec.tests.test_utils::test_build_name_function_preserves_numeric_order[9]",
+      "fsspec.tests.test_utils::test_build_name_function_rejects_negative_maximum[-100]",
+      "fsspec.tests.test_utils::test_build_name_function_rejects_negative_maximum[-1]"
+    ]
+  },
+  "fsspec__filesystem_spec-ad84012d0eb0": {
+    "f2p": [
+      "fsspec.tests.test_caches::test_mmap_cache_retries_failed_ranges[False-0-False]",
+      "fsspec.tests.test_caches::test_mmap_cache_retries_failed_ranges[False-0-True]",
+      "fsspec.tests.test_caches::test_mmap_cache_retries_failed_ranges[False-8-False]",
+      "fsspec.tests.test_caches::test_mmap_cache_retries_failed_ranges[False-8-True]",
+      "fsspec.tests.test_caches::test_mmap_cache_retries_failed_ranges[True-0-False]",
+      "fsspec.tests.test_caches::test_mmap_cache_retries_failed_ranges[True-0-True]",
+      "fsspec.tests.test_caches::test_mmap_cache_retries_failed_ranges[True-8-False]",
+      "fsspec.tests.test_caches::test_mmap_cache_retries_failed_ranges[True-8-True]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_caches::test_mmap_cache"
+    ]
+  },
+  "fsspec__filesystem_spec-b47376395059": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_transaction_ends_when_a_commit_fails"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_local::test_commit_discard"
+    ]
+  },
+  "fsspec__filesystem_spec-b6d69dab8f0f": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_put_file_create_mode[True-False]",
+      "fsspec.implementations.tests.test_local::test_put_file_create_mode[True-True]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_local::test_put_file_create_mode[False-False]",
+      "fsspec.implementations.tests.test_local::test_put_file_create_mode[False-True]",
+      "fsspec.implementations.tests.test_local::test_symlink"
+    ]
+  },
+  "fsspec__filesystem_spec-b6dab1473c29": {
+    "f2p": [
+      "fsspec.implementations.tests.test_cached::test_cached_append_missing[a+b-file-filecache]",
+      "fsspec.implementations.tests.test_cached::test_cached_append_missing[a+b-memory-filecache]",
+      "fsspec.implementations.tests.test_cached::test_cached_append_missing[ab-file-filecache]",
+      "fsspec.implementations.tests.test_cached::test_cached_append_missing[ab-memory-filecache]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_cached::test_cached_append_binary[filecache]",
+      "fsspec.implementations.tests.test_cached::test_cached_append_binary[simplecache]",
+      "fsspec.implementations.tests.test_cached::test_cached_append_missing[a+b-file-simplecache]",
+      "fsspec.implementations.tests.test_cached::test_cached_append_missing[a+b-memory-simplecache]",
+      "fsspec.implementations.tests.test_cached::test_cached_append_missing[ab-file-simplecache]",
+      "fsspec.implementations.tests.test_cached::test_cached_append_missing[ab-memory-simplecache]"
+    ]
+  },
+  "fsspec__filesystem_spec-ba20529daef6": {
+    "f2p": [
+      "fsspec.implementations.tests.test_arrow::test_readinto[False]",
+      "fsspec.implementations.tests.test_arrow::test_readinto[True]",
+      "fsspec.implementations.tests.test_arrow::test_readinto_supports_a_buffered_reader[False-peek]",
+      "fsspec.implementations.tests.test_arrow::test_readinto_supports_a_buffered_reader[False-read1]",
+      "fsspec.implementations.tests.test_arrow::test_readinto_supports_a_buffered_reader[False-read]",
+      "fsspec.implementations.tests.test_arrow::test_readinto_supports_a_buffered_reader[True-peek]",
+      "fsspec.implementations.tests.test_arrow::test_readinto_supports_a_buffered_reader[True-read1]",
+      "fsspec.implementations.tests.test_arrow::test_readinto_supports_a_buffered_reader[True-read]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_arrow::test_seekable[False]",
+      "fsspec.implementations.tests.test_arrow::test_seekable[True]",
+      "fsspec.implementations.tests.test_arrow::test_seekable_false_prevents_size_method[False]",
+      "fsspec.implementations.tests.test_arrow::test_seekable_false_prevents_size_method[True]",
+      "fsspec.implementations.tests.test_arrow::test_seekable_true_allows_size_method[False]",
+      "fsspec.implementations.tests.test_arrow::test_seekable_true_allows_size_method[True]"
+    ]
+  },
+  "fsspec__filesystem_spec-bf4f81d159bd": {
+    "f2p": [
+      "fsspec.implementations.tests.test_http_sync::test_session_shim_request_method[post]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_http_sync::test_session_shim_request_method[delete]",
+      "fsspec.implementations.tests.test_http_sync::test_session_shim_request_method[get]",
+      "fsspec.implementations.tests.test_http_sync::test_session_shim_request_method[head]",
+      "fsspec.implementations.tests.test_http_sync::test_session_shim_request_method[patch]",
+      "fsspec.implementations.tests.test_http_sync::test_session_shim_request_method[put]"
+    ]
+  },
+  "fsspec__filesystem_spec-c0fd2996619c": {
+    "f2p": [
+      "fsspec.tests.test_generic::test_storage_options_propagated_cross_protocol",
+      "fsspec.tests.test_generic::test_storage_options_propagated_to_backend"
+    ],
+    "p2p": [
+      "fsspec.tests.test_generic::test_rsync"
+    ]
+  },
+  "fsspec__filesystem_spec-c13eddd08831": {
+    "f2p": [
+      "fsspec.implementations.tests.test_cached::test_whole_file_cache_cat_file_negative[filecache]",
+      "fsspec.implementations.tests.test_cached::test_whole_file_cache_cat_file_negative[simplecache]",
+      "fsspec.implementations.tests.test_cached::test_whole_file_cache_read_block[filecache]",
+      "fsspec.implementations.tests.test_cached::test_whole_file_cache_read_block[simplecache]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_cached::test_simplecache_instance_cache"
+    ]
+  },
+  "fsspec__filesystem_spec-c2dc31c7891e": {
+    "f2p": [
+      "fsspec.implementations.tests.test_memory::test_info_created_matches_ls"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_memory::test_ls"
+    ]
+  },
+  "fsspec__filesystem_spec-c372e21d7cf0": {
+    "f2p": [
+      "fsspec.implementations.tests.test_cached::test_whole_file_cache_tail[filecache]",
+      "fsspec.implementations.tests.test_cached::test_whole_file_cache_tail[simplecache]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_cached::test_simplecache_instance_cache"
+    ]
+  },
+  "fsspec__filesystem_spec-c5d1687bbef0": {
+    "f2p": [
+      "fsspec.implementations.tests.test_memory::test_append_creates_missing_file[a+b]",
+      "fsspec.implementations.tests.test_memory::test_append_creates_missing_file[a]",
+      "fsspec.implementations.tests.test_memory::test_append_creates_missing_file[ab]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_memory::test_no_rewind_append_mode"
+    ]
+  },
+  "fsspec__filesystem_spec-c7134c607633": {
+    "f2p": [
+      "fsspec.implementations.tests.test_memory::test_transaction_append_existing_file[False-a+b-False]",
+      "fsspec.implementations.tests.test_memory::test_transaction_append_existing_file[False-a+b-True]",
+      "fsspec.implementations.tests.test_memory::test_transaction_append_existing_file[False-ab-False]",
+      "fsspec.implementations.tests.test_memory::test_transaction_append_existing_file[False-ab-True]",
+      "fsspec.implementations.tests.test_memory::test_transaction_append_existing_file[True-a+b-False]",
+      "fsspec.implementations.tests.test_memory::test_transaction_append_existing_file[True-a+b-True]",
+      "fsspec.implementations.tests.test_memory::test_transaction_append_existing_file[True-ab-False]",
+      "fsspec.implementations.tests.test_memory::test_transaction_append_existing_file[True-ab-True]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_memory::test_no_rewind_append_mode"
+    ]
+  },
+  "fsspec__filesystem_spec-d374159a1f4b": {
+    "f2p": [
+      "fsspec.implementations.tests.test_github_paths::test_open_reserved_path_characters[data/literal%23.csv]",
+      "fsspec.implementations.tests.test_github_paths::test_open_reserved_path_characters[data/literal%2F.csv]",
+      "fsspec.implementations.tests.test_github_paths::test_open_reserved_path_characters[data/query?.csv]",
+      "fsspec.implementations.tests.test_github_paths::test_open_reserved_path_characters[data/report#1.csv]",
+      "fsspec.implementations.tests.test_github_paths::test_remove_reserved_path_characters[data/literal%23.csv-False]",
+      "fsspec.implementations.tests.test_github_paths::test_remove_reserved_path_characters[data/literal%23.csv-True]",
+      "fsspec.implementations.tests.test_github_paths::test_remove_reserved_path_characters[data/query?.csv-False]",
+      "fsspec.implementations.tests.test_github_paths::test_remove_reserved_path_characters[data/query?.csv-True]",
+      "fsspec.implementations.tests.test_github_paths::test_remove_reserved_path_characters[data/report#1.csv-False]",
+      "fsspec.implementations.tests.test_github_paths::test_remove_reserved_path_characters[data/report#1.csv-True]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_github_paths::test_open_reserved_path_characters[data/a b.csv]",
+      "fsspec.implementations.tests.test_github_paths::test_open_reserved_path_characters[data/caf\\xe9.csv]",
+      "fsspec.implementations.tests.test_github_paths::test_open_reserved_path_characters[data/plain.csv]"
+    ]
+  },
+  "fsspec__filesystem_spec-d5ec4498709b": {
+    "f2p": [
+      "fsspec.implementations.tests.test_github_paths::test_open_inline_file_without_http[]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_github_paths::test_open_download_fallback[False--none]",
+      "fsspec.implementations.tests.test_github_paths::test_open_download_fallback[False-version https://git-lfs.github.com/spec/v1\\n-base64]",
+      "fsspec.implementations.tests.test_github_paths::test_open_download_fallback[True--none]",
+      "fsspec.implementations.tests.test_github_paths::test_open_download_fallback[True-version https://git-lfs.github.com/spec/v1\\n-base64]",
+      "fsspec.implementations.tests.test_github_paths::test_open_inline_file_without_http[\\x00\\xff\\x80]",
+      "fsspec.implementations.tests.test_github_paths::test_open_inline_file_without_http[file contents]"
+    ]
+  },
+  "fsspec__filesystem_spec-d5f62aab3010": {
+    "f2p": [
+      "fsspec.tests.test_async::test_rm_honours_maxdepth"
+    ],
+    "p2p": [
+      "fsspec.tests.test_async::test_rm_file_without_implementation"
+    ]
+  },
+  "fsspec__filesystem_spec-dde7175901d5": {
+    "f2p": [
+      "fsspec.tests.test_core::test_expand_paths_if_needed_in_write_mode[x+]",
+      "fsspec.tests.test_core::test_expand_paths_if_needed_in_write_mode[x]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_core::test_expand_paths_if_needed_in_read_mode[create_files0-apath-out0]",
+      "fsspec.tests.test_core::test_expand_paths_if_needed_in_read_mode[create_files1-apath*-out1]",
+      "fsspec.tests.test_core::test_expand_paths_if_needed_in_read_mode[create_files2-apath*-out2]",
+      "fsspec.tests.test_core::test_expand_paths_if_needed_in_read_mode[create_files3-apath[1]-out3]",
+      "fsspec.tests.test_core::test_expand_paths_if_needed_in_read_mode[create_files4-apath?-out4]",
+      "fsspec.tests.test_core::test_expand_paths_if_needed_in_write_mode[w+]",
+      "fsspec.tests.test_core::test_expand_paths_if_needed_in_write_mode[w]"
+    ]
+  },
+  "fsspec__filesystem_spec-df7a6a46fa14": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_append_opener_starts_at_end[a+b]",
+      "fsspec.implementations.tests.test_local::test_append_opener_starts_at_end[ab]",
+      "fsspec.implementations.tests.test_local::test_compressed_local_opener_append"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_local::test_issue_1447"
+    ]
+  },
+  "fsspec__filesystem_spec-e1cf7ce6001f": {
+    "f2p": [
+      "fsspec.implementations.tests.test_asyn_wrapper::test_paths_normalized_like_wrapped_fs"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_asyn_wrapper::test_deadlock_when_asynchronous"
+    ]
+  },
+  "fsspec__filesystem_spec-e3885838aa2c": {
+    "f2p": [
+      "fsspec.tests.test_core::test_protocol_options_not_mutated[False-get_fs_token_paths]",
+      "fsspec.tests.test_core::test_protocol_options_not_mutated[False-open]",
+      "fsspec.tests.test_core::test_protocol_options_not_mutated[False-url_to_fs]",
+      "fsspec.tests.test_core::test_protocol_options_not_mutated[True-get_fs_token_paths]",
+      "fsspec.tests.test_core::test_protocol_options_not_mutated[True-open]",
+      "fsspec.tests.test_core::test_protocol_options_not_mutated[True-url_to_fs]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_core::test_automkdir_local"
+    ]
+  },
+  "fsspec__filesystem_spec-eb22a16261f5": {
+    "f2p": [
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-1-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-1-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-2-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-2-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-2-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-None-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-None-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-None-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-1-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-2-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-2-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-2-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-3-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-3-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-3-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-None-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-None-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-None-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-1-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-2-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-2-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-2-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-3-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-3-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-3-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-None-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-None-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-None-readahead]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-1-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-2-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-2-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-2-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-3-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-3-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-3-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-8-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-8-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-8-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-None-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-None-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[-\\r\\n-expected5-None-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-2-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-2-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-2-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-3-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-3-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-3-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-8-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-8-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-8-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-None-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-None-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[\\r\\n\\r\\n-\\r\\n-expected3-None-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-1-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-2-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-2-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-2-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-3-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-3-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-3-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-8-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-8-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-8-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-None-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-None-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\nb\\ntail-\\n-expected6-None-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-3-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-3-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-3-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-8-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-8-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a\\r\\nb\\r\\ntail-\\r\\n-expected0-8-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-1-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-1-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-1-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-2-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-2-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-2-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-3-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-3-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-3-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-8-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-8-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-8-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-None-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-None-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[abc\\r-\\r\\n-expected4-None-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-8-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-8-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[a||||b||||tail-||||-expected1-8-readahead]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-8-bytes]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-8-none]",
+      "fsspec.tests.test_spec::test_buffered_readuntil_delimiters[xxababaYYababaZ-ababa-expected2-8-readahead]",
+      "fsspec.tests.test_spec::test_cache",
+      "fsspec.tests.test_spec::test_cache_not_pickled",
+      "fsspec.tests.test_spec::test_cache_options"
+    ]
+  },
+  "fsspec__filesystem_spec-ebe5913fe51d": {
+    "f2p": [
+      "fsspec.implementations.tests.test_http::test_list_request_options[False]",
+      "fsspec.implementations.tests.test_http::test_list_request_options[True]",
+      "fsspec.implementations.tests.test_http_sync::test_list_request_options[False]",
+      "fsspec.implementations.tests.test_http_sync::test_list_request_options[True]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_http::test_list_invalid_args",
+      "fsspec.implementations.tests.test_http_sync::test_list_invalid_args"
+    ]
+  },
+  "fsspec__filesystem_spec-ed22604cbb87": {
+    "f2p": [
+      "fsspec.implementations.tests.test_local::test_open_auto_mkdir_create_modes[ab]",
+      "fsspec.implementations.tests.test_local::test_open_auto_mkdir_create_modes[xb]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_local::test_open_auto_mkdir_create_modes[wb]",
+      "fsspec.implementations.tests.test_local::test_touch",
+      "fsspec.implementations.tests.test_local::test_touch_truncate"
+    ]
+  },
+  "fsspec__filesystem_spec-f1bbe44c169f": {
+    "f2p": [
+      "fsspec.implementations.tests.test_http::test_cat_file_empty_range_does_not_make_request[None-0]",
+      "fsspec.implementations.tests.test_http_sync::test_cat_file_empty_range_does_not_make_request[None-0]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_http::test_cat_file_empty_range_does_not_make_request[-1--1]",
+      "fsspec.implementations.tests.test_http::test_cat_file_empty_range_does_not_make_request[0-0]",
+      "fsspec.implementations.tests.test_http::test_cat_file_empty_range_does_not_make_request[1-1]",
+      "fsspec.implementations.tests.test_http::test_cat_file_range",
+      "fsspec.implementations.tests.test_http::test_cat_file_range_numpy",
+      "fsspec.implementations.tests.test_http_sync::test_cat_file_empty_range_does_not_make_request[-1--1]",
+      "fsspec.implementations.tests.test_http_sync::test_cat_file_empty_range_does_not_make_request[0-0]",
+      "fsspec.implementations.tests.test_http_sync::test_cat_file_empty_range_does_not_make_request[1-1]",
+      "fsspec.implementations.tests.test_http_sync::test_cat_file_range"
+    ]
+  },
+  "fsspec__filesystem_spec-f35e1d5dc550": {
+    "f2p": [
+      "fsspec.tests.test_spec::test_serialize_http_none",
+      "fsspec.tests.test_spec::test_serialize_none[None-dict]",
+      "fsspec.tests.test_spec::test_serialize_none[None-json]",
+      "fsspec.tests.test_spec::test_serialize_none[value1-dict]",
+      "fsspec.tests.test_spec::test_serialize_none[value1-json]",
+      "fsspec.tests.test_spec::test_serialize_none[value2-dict]",
+      "fsspec.tests.test_spec::test_serialize_none[value2-json]",
+      "fsspec.tests.test_spec::test_serialize_none[value3-dict]",
+      "fsspec.tests.test_spec::test_serialize_none[value3-json]"
+    ],
+    "p2p": [
+      "fsspec.tests.test_spec::test_json",
+      "fsspec.tests.test_spec::test_json_dict_attr",
+      "fsspec.tests.test_spec::test_json_fs_attr",
+      "fsspec.tests.test_spec::test_json_path_attr"
+    ]
+  },
+  "fsspec__filesystem_spec-f6969bb101c2": {
+    "f2p": [
+      "fsspec.implementations.tests.test_http::test_list_cache_detail_false_does_not_poison_the_detailed_consumers",
+      "fsspec.implementations.tests.test_http::test_list_cache_detail_shape_is_independent_of_the_first_caller[False]",
+      "fsspec.implementations.tests.test_http::test_list_cache_detail_shape_is_independent_of_the_first_caller[True]",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_detail_false_does_not_poison_the_detailed_consumers",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_detail_shape_is_independent_of_the_first_caller[False]",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_detail_shape_is_independent_of_the_first_caller[True]"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_http::test_list_cache",
+      "fsspec.implementations.tests.test_http::test_list_cache_reuse",
+      "fsspec.implementations.tests.test_http::test_list_cache_with_expiry_time_cached",
+      "fsspec.implementations.tests.test_http::test_list_cache_with_expiry_time_purged",
+      "fsspec.implementations.tests.test_http::test_list_cache_with_max_paths",
+      "fsspec.implementations.tests.test_http::test_list_cache_with_skip_instance_cache",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_reuse",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_with_expiry_time_cached",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_with_expiry_time_purged",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_with_max_paths",
+      "fsspec.implementations.tests.test_http_sync::test_list_cache_with_skip_instance_cache"
+    ]
+  },
+  "fsspec__filesystem_spec-f88b82bddbd4": {
+    "f2p": [
+      "fsspec.implementations.tests.test_cached::test_clear_expired_cache_accepts_zero",
+      "fsspec.implementations.tests.test_cached::test_clear_expired_cache_honours_disabled_expiry"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_cached::test_simplecache_instance_cache"
+    ]
+  },
+  "fsspec__filesystem_spec-fe9cad0decd2": {
+    "f2p": [
+      "fsspec.implementations.tests.test_github_pagination::test_later_page_error_is_not_a_partial_listing[branches]",
+      "fsspec.implementations.tests.test_github_pagination::test_later_page_error_is_not_a_partial_listing[orgs]",
+      "fsspec.implementations.tests.test_github_pagination::test_later_page_error_is_not_a_partial_listing[tags]",
+      "fsspec.implementations.tests.test_github_pagination::test_later_page_error_is_not_a_partial_listing[users]",
+      "fsspec.implementations.tests.test_github_pagination::test_listing_follows_next_link[branches]",
+      "fsspec.implementations.tests.test_github_pagination::test_listing_follows_next_link[orgs]",
+      "fsspec.implementations.tests.test_github_pagination::test_listing_follows_next_link[tags]",
+      "fsspec.implementations.tests.test_github_pagination::test_listing_follows_next_link[users]",
+      "fsspec.implementations.tests.test_github_pagination::test_refs_includes_later_tags_and_branches"
+    ],
+    "p2p": [
+      "fsspec.implementations.tests.test_github_pagination::test_listing_without_next_link[names0-branches]",
+      "fsspec.implementations.tests.test_github_pagination::test_listing_without_next_link[names0-orgs]",
+      "fsspec.implementations.tests.test_github_pagination::test_listing_without_next_link[names0-tags]",
+      "fsspec.implementations.tests.test_github_pagination::test_listing_without_next_link[names0-users]",
+      "fsspec.implementations.tests.test_github_pagination::test_listing_without_next_link[names1-branches]",
+      "fsspec.implementations.tests.test_github_pagination::test_listing_without_next_link[names1-orgs]",
+      "fsspec.implementations.tests.test_github_pagination::test_listing_without_next_link[names1-tags]",
+      "fsspec.implementations.tests.test_github_pagination::test_listing_without_next_link[names1-users]"
+    ]
+  }
+}
