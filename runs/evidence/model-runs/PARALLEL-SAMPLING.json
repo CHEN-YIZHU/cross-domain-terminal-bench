@@ -37,5 +37,7 @@
     "agent-config/fsspec-mini-swe.source.json": "0aece90a6e0f112d6c528d79fc077fd23aa2506621ec2167f8a6be10b3c4de2f"
   },
   "status": "running",
-  "duplicate_prevention": "Stop original queued duplicate after original first result is written; preserve first trial regardless of reward."
+  "duplicate_prevention": "Stop original queued duplicate after original first result is written; preserve first trial regardless of reward.",
+  "original_first_result_observed_at": "2026-12-25T07:57:41.868320+00:00",
+  "original_queue_cancelled": true
 }

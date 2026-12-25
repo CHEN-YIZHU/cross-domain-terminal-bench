@@ -1,0 +1,14 @@
+{
+  "trial": "fsspec-repository-repair__9gEaTNK",
+  "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
+  "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__9gEaTNK",
+  "result_written": false,
+  "completed_valid": false,
+  "finish": null,
+  "commands": 0,
+  "exception": null,
+  "exception_message": null,
+  "reward": null,
+  "served_models": [],
+  "exclusion": "Original queued duplicate cancelled after parallel second repetition was launched; zero model requests observed; not a scored sample"
+}

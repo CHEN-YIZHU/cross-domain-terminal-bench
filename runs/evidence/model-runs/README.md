@@ -5,7 +5,7 @@
 | 任务 | 模型 | 第 1 次 | 第 2 次 |
 |---|---|---|---|
 | fsspec-repository-repair | GPT-6.2 Sol | [0.0303](fsspec-repository-repair/gpt-6.2-sol/run-1/README.md) | [0.0909](fsspec-repository-repair/gpt-6.2-sol/run-2/README.md) |
-| fsspec-repository-repair | deepseek-v4.1-flash-1017 | [判分中 · 93.08 分钟](fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1/README.md) | [已采样 43.00 分钟](fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) |
+| fsspec-repository-repair | deepseek-v4.1-flash-1017 | [0 · 93.08 分钟](fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1/README.md) | [已采样 70.08 分钟](fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) |
 | nicer-archive-timing | GPT-6.2 Sol | [1](nicer-archive-timing/gpt-6.2-sol/run-1/README.md) | [1](nicer-archive-timing/gpt-6.2-sol/run-2/README.md) |
 | nicer-archive-timing | deepseek-v4.1-flash-1017 | [1](nicer-archive-timing/deepseek-v4.1-flash-1017/run-1/README.md) | [0](nicer-archive-timing/deepseek-v4.1-flash-1017/run-2/README.md) |
 

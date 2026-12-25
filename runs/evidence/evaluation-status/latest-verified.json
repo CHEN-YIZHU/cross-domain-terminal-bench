@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-25T07:49:13.919905+00:00",
+  "checked_at_utc": "2026-12-25T08:16:23.929722+00:00",
   "cohorts": {
     "software_short_baseline": {
       "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/portable-repo/runs/software-fixed-models",
@@ -136,7 +136,7 @@
           "result_written": false,
           "completed_valid": false,
           "finish": null,
-          "commands": 457,
+          "commands": 732,
           "exception": null,
           "exception_message": null,
           "reward": null,
@@ -148,8 +148,8 @@
           "trial": "fsspec-repository-repair__5XehryG",
           "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
           "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__5XehryG",
-          "result_written": false,
-          "completed_valid": false,
+          "result_written": true,
+          "completed_valid": true,
           "finish": {
             "event": "finish",
             "utc": "2026-12-25T07:47:36.598538+00:00",
@@ -165,10 +165,47 @@
           "commands": 1047,
           "exception": null,
           "exception_message": null,
-          "reward": null,
+          "reward": 0.0,
           "served_models": [
             "deepseek-v4.1-flash-1017"
-          ]
+          ],
+          "started_at": "2026-12-25T06:12:08.933511Z",
+          "finished_at": "2026-12-25T07:57:41.433364Z",
+          "agent_result": {
+            "n_input_tokens": 76653273,
+            "n_cache_tokens": 25817984,
+            "n_output_tokens": 265882,
+            "cost_usd": null,
+            "model_usage": null,
+            "rollout_details": null,
+            "metadata": {
+              "turns": 1000,
+              "tool_calls": 1047,
+              "stop": "LimitsExceeded"
+            }
+          },
+          "software": {
+            "score": 0.0,
+            "n_subtasks": 99,
+            "n_resolved": 0,
+            "n_partial": 0,
+            "visible_ok": true,
+            "regressions": [],
+            "oracle": false
+          }
+        },
+        {
+          "trial": "fsspec-repository-repair__9gEaTNK",
+          "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
+          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__9gEaTNK",
+          "result_written": false,
+          "completed_valid": false,
+          "finish": null,
+          "commands": 0,
+          "exception": null,
+          "exception_message": null,
+          "reward": null,
+          "served_models": []
         },
         {
           "trial": "fsspec-repository-repair__4CiAZQC",

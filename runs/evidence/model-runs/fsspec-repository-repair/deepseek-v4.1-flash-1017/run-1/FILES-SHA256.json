@@ -8,5 +8,11 @@
   "artifacts/manifest.json": "da1d157123eeaf065f65d3cc0e4ebf410b99ffcf0b7012697100b9b4c31c9cff",
   "config.json": "65d0cf2270e5014b0db3040f68d900f04eae090459d7fccdffe5ba5760b704bd",
   "lock.json": "522326461653ba9632c612da93b411b585d0b6c0c9978cf08dd409f1e482127d",
-  "trial.log": "5b2b2e956eb743687d8da1b188d200dca25ca8595fb64d424cecc3fa9be1b524"
+  "result.json": "420440670afcce9a5cebc21e44cc5f531b09a5d262586a6e5e07ed5af637efe1",
+  "trial.log": "5b2b2e956eb743687d8da1b188d200dca25ca8595fb64d424cecc3fa9be1b524",
+  "verifier/eval.json": "45b2425dce6a839900322f67c3c3b725fe5bbe55cf3e362acf2d5474aa1d8bd5",
+  "verifier/eval_output.json": "4ba1f9011b4027b0918d4b61c5107fe49926e34d7ead9370731d52a2eda3ba39",
+  "verifier/reward.json": "2efa07316c171281220f98b5a499dea0d6dcb8bbdb71f58ba2b068c2422c7125",
+  "verifier/test-stdout.txt": "37ec6886385be024dfffa5210121b5a24dfbabbb38eb62c604e8953d8f25229f",
+  "verifier/verifier-inputs.json": "ed2a90b81a2745a4e34c1d5c53b33fb9c9d0feba0330734f35df648c02fe5969"
 }

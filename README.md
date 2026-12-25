@@ -17,10 +17,10 @@
 |---|---:|---:|---:|---:|---:|---:|---:|
 | GPT-6.2 Sol | [1](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-1/README.md) | 0.0303 | 3/99 | 4/434 | 1808/1808 | 601/601 | 12.80 分钟 |
 | GPT-6.2 Sol | [2](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-2/README.md) | 0.0909 | 9/99 | 35/434 | 1808/1808 | 601/601 | 8.93 分钟 |
-| deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1/README.md) | 判分中 | — | — | — | — | 93.08 分钟 |
-| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) | 采样中 | — | — | — | — | 已 43.00 分钟 |
+| deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1/README.md) | 0 | 0/99 | 0/434 | 1808/1808 | 601/601 | 93.08 分钟 |
+| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) | 采样中 | — | — | — | — | 已 70.08 分钟 |
 
-进行中时长截至 2026-12-25 07:48:48 UTC；判分中的 93.08 分钟为已结束的作答耗时。
+进行中时长截至 2026-12-25 08:15:52 UTC；已结束作答使用最终作答耗时。
 
 ### NICER 目录审查与多观测计时
 

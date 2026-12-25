@@ -1,6 +1,6 @@
 # deepseek-v4.1-flash-1017 · 第 2 次
 
-作答中；作答时长 43.00 分钟。快照与时长更新时间见 run.json。
+作答中；作答时长 70.08 分钟。快照与时长更新时间见 run.json。
 
 [运行元数据](run.json) · [配置](config.json) · [逐文件 SHA-256](FILES-SHA256.json)
 

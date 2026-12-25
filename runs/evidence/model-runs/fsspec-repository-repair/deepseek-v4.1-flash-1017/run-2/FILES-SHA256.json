@@ -1,8 +1,8 @@
 {
-  "agent/mini-swe-trajectory.json": "3a2949ceae66b91bad44bd320c282062adf319bdbf85b67915c7cb93b3c86fe5",
-  "agent/observable.jsonl": "4e5ef2c8e7f0485880da2823e3d3a61377e2ecd3e1a4736abf964ea06ebc3a7f",
+  "agent/mini-swe-trajectory.json": "0d4a445185cc981973261eb082f0e6a50d7a7ae20b350e40b5db15c89a81f68b",
+  "agent/observable.jsonl": "3b29b0102e05937a789a5f605880ba32a0fe1aaa220ca065e384b189b66f6d0d",
   "agent/preflight.json": "e95ce452af9b3403393a4349966696e349b48b47ed0fc3ea1c57602f61fec27c",
-  "agent/thought-signatures.jsonl": "23b344fc41302a91a190fbc43e8b9d0bbc11d0c934be6841f0f193c070831df8",
+  "agent/thought-signatures.jsonl": "bb5821c98287eb495cf35db72b61d155ab2e6ee77d68714a5a80c456466fbf8f",
   "config.json": "6a183a7a0107a8d07d510eb18937c3bf234125a8375c285beb5ef1a1ac33d61f",
   "lock.json": "522326461653ba9632c612da93b411b585d0b6c0c9978cf08dd409f1e482127d",
   "trial.log": "e02a8358b8b065ed7c4829d3e37570b6a4262762ca554afbbe31221144ffdf1e"
