@@ -9,3 +9,5 @@
 | fsspec-repository-repair__hhN7LbA | GPT-6.2 Sol | 0.0303 | 768.081 | 32 |
 
 API 异常单独保留，成绩汇总仅使用正常结束且判分有效的记录。进行中的作答见逐次状态，尚无最终成绩。
+
+最新运行状态见 [live-status.json](live-status.json)：GPT 第 2 次及 deepseek-v4.1-flash-1017 第 1 次仍在运行；DeepSeek 第 2 次按相同作业配置顺序启动。

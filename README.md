@@ -16,8 +16,8 @@
 | fsspec | GPT-6.2 Sol，完整 YAML | 1 | 0.0303 | 修复 3/99；F2P 4/434；原生 P2P 1808/1808；逐缺陷 P2P 601/601 | 12.80 分钟 |
 | NICER | GPT-6.2 Sol | 1 | 1 | 75/75 | 7.92 分钟 |
 | NICER | GPT-6.2 Sol | 2 | 1 | 75/75 | 5.84 分钟 |
-| NICER | ds1017 | 1 | 1 | 75/75 | 105.72 分钟 |
-| NICER | ds1017 | 2 | 0 | 67/75 | 127.06 分钟 |
+| NICER | deepseek-v4.1-flash-1017 | 1 | 1 | 75/75 | 105.72 分钟 |
+| NICER | deepseek-v4.1-flash-1017 | 2 | 0 | 67/75 | 127.06 分钟 |
 
 [一次完整的 ./run.sh 记录](runs/evidence/complete-run/README.md) 已展开保存：10 组控制、12 次执行，两题各两次 Oracle 均为 1、白卷均为 0。[完整审计](runs/evidence/current-controls/summary.json) 为 17 组、19 次执行。每次模型的配置、轨迹、候选产物、判分与 token 见 [证据索引](runs/evidence/README.md)。软件题其余完整 YAML 试做仍在运行，状态和 API 异常单独记录。
 

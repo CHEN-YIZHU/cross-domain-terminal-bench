@@ -1,6 +1,6 @@
 {
   "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models",
-  "checked_at_utc": "2026-12-25T06:50:56.023789+00:00",
+  "checked_at_utc": "2026-12-25T06:58:05.131511+00:00",
   "trials": [
     {
       "trial": "fsspec-repository-repair__5XehryG",
@@ -9,11 +9,12 @@
       "result_written": false,
       "completed_valid": false,
       "finish": null,
-      "commands": 442,
+      "commands": 517,
       "exception": null,
       "exception_message": null,
       "reward": null,
-      "served_models": []
+      "served_models": [],
+      "last_event_utc": "2026-12-25T06:58:03.424496+00:00"
     },
     {
       "trial": "fsspec-repository-repair__XCMJ6ru",
@@ -26,7 +27,8 @@
       "exception": null,
       "exception_message": null,
       "reward": null,
-      "served_models": []
+      "served_models": [],
+      "last_event_utc": "2026-12-25T06:48:44.669987+00:00"
     },
     {
       "trial": "fsspec-repository-repair__hhN7LbA",
@@ -74,7 +76,8 @@
         "visible_ok": true,
         "regressions": [],
         "oracle": false
-      }
+      },
+      "last_event_utc": "2026-12-25T06:27:18.988888+00:00"
     }
   ]
 }

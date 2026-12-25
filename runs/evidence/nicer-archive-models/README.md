@@ -6,8 +6,8 @@
 
 | Trial | 模型 | 任务得分 | 作答秒数 | 工具调用 |
 |---|---|---:|---:|---:|
-| task__FbpHJDY | ds1017 | 1.0 | 6343.147 | 493 |
-| task__o6iYoFJ | ds1017 | 0.0 | 7623.324 | 470 |
+| task__FbpHJDY | deepseek-v4.1-flash-1017 | 1.0 | 6343.147 | 493 |
+| task__o6iYoFJ | deepseek-v4.1-flash-1017 | 0.0 | 7623.324 | 470 |
 | task__nSzmPm9 | GPT-6.2 Sol | 1.0 | 474.962 | 16 |
 | task__zazwNJB | GPT-6.2 Sol | 1.0 | 350.646 | 12 |
 

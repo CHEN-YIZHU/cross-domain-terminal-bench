@@ -1,0 +1,39 @@
+{
+  "checked_at_utc": "2026-12-25T06:58:05.131511+00:00",
+  "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models",
+  "trials": [
+    {
+      "trial": "fsspec-repository-repair__5XehryG",
+      "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
+      "result_written": false,
+      "commands": 517,
+      "last_event_utc": "2026-12-25T06:58:03.424496+00:00"
+    },
+    {
+      "trial": "fsspec-repository-repair__XCMJ6ru",
+      "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
+      "result_written": false,
+      "commands": 25,
+      "last_event_utc": "2026-12-25T06:48:44.669987+00:00"
+    },
+    {
+      "trial": "fsspec-repository-repair__hhN7LbA",
+      "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
+      "result_written": true,
+      "commands": 32,
+      "last_event_utc": "2026-12-25T06:27:18.988888+00:00",
+      "rewards": {
+        "reward": 0.0303,
+        "n_subtasks": 99.0,
+        "n_resolved": 3.0,
+        "n_partial": 0.0,
+        "visible_ok": 1.0,
+        "n_regressions": 0.0,
+        "agent_patch_applied": 1.0,
+        "agent_build_ok": 1.0,
+        "grader_failed": 0.0
+      },
+      "exception": null
+    }
+  ]
+}
