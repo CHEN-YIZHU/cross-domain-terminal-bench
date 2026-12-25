@@ -164,7 +164,7 @@ def main():
             except Exception as e:summary['jobs'].append({'complete':False,'error_type':type(e).__name__,'message':str(e)})
             save(out/'summary.json',summary)
     summary['task_files_unchanged']=files=={t:fingerprint(t) for t in selected}
-    summary['runtime_files_unchanged']=all(p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==runtime[str(p.relative_to(ROOT))] for p in runtime_paths)
+    summary['runtime_files_unchanged']=runtime==runtime_fingerprint()
     summary['complete']=all(j['complete'] for j in summary['jobs']) and summary['task_files_unchanged'] and summary['runtime_files_unchanged']
     summary['finished_at']=datetime.now(timezone.utc).isoformat();save(out/'summary.json',summary)
     print('Summary',out/'summary.json','complete',summary['complete'],flush=True)

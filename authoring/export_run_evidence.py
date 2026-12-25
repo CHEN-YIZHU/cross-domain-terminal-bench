@@ -30,7 +30,10 @@ for kind,root in roots.items():
    row['started_at']=result.get('started_at');row['finished_at']=result.get('finished_at');row['agent_result']=result.get('agent_result')
   detail=trial/'verifier/details.json'
   if detail.exists():
-   d=json.loads(detail.read_text());row['science']={'passed':sum(bool(c['passed']) for c in d['checks']),'total':len(d['checks']),'groups':d['groups']}
+   d=json.loads(detail.read_text());groups={}
+   for c in d['checks']:
+    g=groups.setdefault(c['group'],{'passed':0,'total':0});g['passed']+=int(c['passed']);g['total']+=1
+   row['science']={'passed':sum(bool(c['passed']) for c in d['checks']),'total':len(d['checks']),'groups':groups}
   ev=trial/'verifier/eval.json'
   if ev.exists():
    d=json.loads(ev.read_text()); row['software']={k:d.get(k) for k in ['score','n_subtasks','n_resolved','n_partial','visible_ok','regressions','oracle']}

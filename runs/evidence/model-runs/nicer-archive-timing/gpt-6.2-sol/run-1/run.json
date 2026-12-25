@@ -29,16 +29,46 @@
     "passed": 75,
     "total": 75,
     "groups": {
-      "format": true,
-      "product_audit": true,
-      "parameters": true,
-      "selection": true,
-      "clock": true,
-      "phasors": true,
-      "phase_counts": true,
-      "phase_exposure": true,
-      "coherence": true,
-      "predictive_consistency": true
+      "format": {
+        "passed": 3,
+        "total": 3
+      },
+      "product_audit": {
+        "passed": 3,
+        "total": 3
+      },
+      "parameters": {
+        "passed": 3,
+        "total": 3
+      },
+      "selection": {
+        "passed": 12,
+        "total": 12
+      },
+      "clock": {
+        "passed": 12,
+        "total": 12
+      },
+      "phasors": {
+        "passed": 12,
+        "total": 12
+      },
+      "phase_counts": {
+        "passed": 12,
+        "total": 12
+      },
+      "phase_exposure": {
+        "passed": 12,
+        "total": 12
+      },
+      "coherence": {
+        "passed": 3,
+        "total": 3
+      },
+      "predictive_consistency": {
+        "passed": 3,
+        "total": 3
+      }
     }
   }
 }
