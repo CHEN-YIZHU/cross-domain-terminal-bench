@@ -1,0 +1,7 @@
+[
+  {
+    "file": "fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__XCMJ6ru/artifacts/logs/artifacts/model.patch",
+    "original_sha256": "f5b00127b7155b722d1ab414dddca866a6bdd8d4c0d63a311834a228a82e1896",
+    "reason": "Generated notebook runtime secret; source and grading remain unchanged"
+  }
+]

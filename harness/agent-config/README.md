@@ -17,6 +17,6 @@ export PYTHONPATH="$PWD:$PWD/vendor/mini-swe-runtime"
 
 源码归档、逐文件哈希和原包许可文件一并保留。`./run.sh` 的 matched-mini 模式会自动核对并选择这份运行时。
 
-[fsspec-mini-swe.yaml](fsspec-mini-swe.yaml) 是本轮正式重跑使用的完整 YAML，含 Agent、模型观察/格式错误模板和环境参数。来源与适配清单见 [fsspec-mini-swe.source.json](fsspec-mini-swe.source.json)。系统路径替换为 /filesystem_spec，并保留已公开的离线环境说明；1000 步、12 小时、Bash 120 秒预算保持固定。
+[fsspec-mini-swe.yaml](fsspec-mini-swe.yaml) 是本轮正式重跑使用的Agent 配置，含 Agent、模型观察/格式错误模板和环境参数。来源与适配清单见 [fsspec-mini-swe.source.json](fsspec-mini-swe.source.json)。系统路径替换为 /filesystem_spec，并保留已公开的离线环境说明；1000 步、12 小时、Bash 120 秒预算保持固定。
 
 [software-full-yaml-runtime-source.tgz](software-full-yaml-runtime-source.tgz) 固定本轮正式软件题试做实际使用的完整运行器源码；对应结果见 [正式试做记录](../../runs/evidence/full-yaml/README.md)。

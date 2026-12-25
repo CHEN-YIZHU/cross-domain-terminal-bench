@@ -1,0 +1,142 @@
+diff --git a/fsspec/asyn.py b/fsspec/asyn.py
+index 360758a..a4ece3d 100644
+--- a/fsspec/asyn.py
++++ b/fsspec/asyn.py
+@@ -231,6 +231,9 @@ async def _run_coros_in_chunks(
+         If yes, you normally expect smaller batches.
+     """
+ 
++    if not coros:
++        return []
++
+     if batch_size is None:
+         batch_size = _get_batch_size(nofiles=nofiles)
+ 
+@@ -458,6 +461,8 @@ class AsyncFileSystem(AbstractFileSystem):
+         self, path, recursive=False, on_error="raise", batch_size=None, **kwargs
+     ):
+         paths = await self._expand_path(path, recursive=recursive)
++        if not paths:
++            raise FileNotFoundError(path)
+         coros = [self._cat_file(path, **kwargs) for path in paths]
+         batch_size = batch_size or self.batch_size
+         out = await _run_coros_in_chunks(
+diff --git a/fsspec/caching.py b/fsspec/caching.py
+index 3499b4d..52a98d9 100644
+--- a/fsspec/caching.py
++++ b/fsspec/caching.py
+@@ -373,7 +373,7 @@ class BlockCache(BaseCache):
+         return self._fetch_block_cached.cache_info()
+ 
+     def __getstate__(self) -> dict[str, Any]:
+-        state = self.__dict__
++        state = self.__dict__.copy()
+         del state["_fetch_block_cached"]
+         return state
+ 
+@@ -399,7 +399,7 @@ class BlockCache(BaseCache):
+         """
+         Fetch the block of data for `block_number`.
+         """
+-        if block_number > self.nblocks:
++        if block_number >= self.nblocks:
+             raise ValueError(
+                 f"'block_number={block_number}' is greater than "
+                 f"the number of blocks ({self.nblocks})"
+@@ -493,7 +493,7 @@ class BytesCache(BaseCache):
+             self.start is not None
+             and start >= self.start
+             and self.end is not None
+-            and end < self.end
++            and end <= self.end
+         ):
+             # cache hit: we have all the required data
+             offset = start - self.start
+@@ -812,7 +812,7 @@ class BackgroundBlockCache(BaseCache):
+         return self._fetch_block_cached.cache_info()
+ 
+     def __getstate__(self) -> dict[str, Any]:
+-        state = self.__dict__
++        state = self.__dict__.copy()
+         del state["_fetch_block_cached"]
+         del state["_thread_executor"]
+         del state["_fetch_future_block_number"]
+diff --git a/fsspec/dircache.py b/fsspec/dircache.py
+index eca1956..ad291ea 100644
+--- a/fsspec/dircache.py
++++ b/fsspec/dircache.py
+@@ -48,7 +48,9 @@ class DirCache(MutableMapping):
+         self._cache = {}
+         self._times = {}
+         if max_paths:
+-            self._q = lru_cache(max_paths + 1)(lambda key: self._cache.pop(key, None))
++            self._q = lru_cache(max_paths + 1)(
++                lambda key: (self._cache.pop(key, None), self._times.pop(key, None))
++            )
+         self.use_listings_cache = use_listings_cache
+         self.listings_expiry_time = listings_expiry_time
+         self.max_paths = max_paths
+@@ -56,13 +58,16 @@ class DirCache(MutableMapping):
+     def __getitem__(self, item):
+         if self.listings_expiry_time is not None:
+             if self._times.get(item, 0) - time.time() < -self.listings_expiry_time:
+-                del self._cache[item]
++                del self[item]
+         if self.max_paths:
+             self._q(item)
+         return self._cache[item]  # maybe raises KeyError
+ 
+     def clear(self):
+         self._cache.clear()
++        self._times.clear()
++        if self.max_paths:
++            self._q.cache_clear()
+ 
+     def __len__(self):
+         return len(self._cache)
+@@ -85,6 +90,7 @@ class DirCache(MutableMapping):
+ 
+     def __delitem__(self, key):
+         del self._cache[key]
++        self._times.pop(key, None)
+ 
+     def __iter__(self):
+         entries = list(self._cache)
+diff --git a/fsspec/implementations/memory.py b/fsspec/implementations/memory.py
+index f6b67bb..1d896c5 100644
+--- a/fsspec/implementations/memory.py
++++ b/fsspec/implementations/memory.py
+@@ -289,9 +289,8 @@ class MemoryFile(BytesIO):
+         self.path = path
+         self.created = datetime.now(tz=timezone.utc)
+         self.modified = datetime.now(tz=timezone.utc)
+-        if data:
+-            super().__init__(data)
+-            self.seek(0)
++        super().__init__(data or b"")
++        self.seek(0)
+ 
+     @property
+     def size(self):
+diff --git a/fsspec/spec.py b/fsspec/spec.py
+index 237391e..dcb5ff8 100644
+--- a/fsspec/spec.py
++++ b/fsspec/spec.py
+@@ -901,6 +901,8 @@ class AbstractFileSystem(metaclass=_Cached):
+         or the path has been otherwise expanded
+         """
+         paths = self.expand_path(path, recursive=recursive, **kwargs)
++        if not paths:
++            raise FileNotFoundError(path)
+         if (
+             len(paths) > 1
+             or isinstance(path, list)
+@@ -1230,7 +1232,7 @@ class AbstractFileSystem(metaclass=_Cached):
+         else:
+             # explicitly raise exception to prevent data corruption
+             self.copy(
+-                path1, path2, recursive=recursive, maxdepth=maxdepth, onerror="raise"
++                path1, path2, recursive=recursive, maxdepth=maxdepth, on_error="raise"
+             )
+             self.rm(path1, recursive=recursive)
+ 

@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py", line 77, in _run_agent
+    await self._run_agent_phase(
+  File "/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 808, in _run_agent_phase
+    await wait_for_real_time(
+  File "/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/final-clean/.venv/lib/python3.12/site-packages/harbor/trial/deadline.py", line 56, in wait_for_real_time
+    result = await aw
+             ^^^^^^^^
+  File "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/harness/mini_agent.py", line 131, in run
+    result = await asyncio.to_thread(agent.run, instruction)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/python/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/vendor/mini-swe-runtime/minisweagent/agents/default.py", line 98, in run
+    self.step()
+  File "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/vendor/mini-swe-runtime/minisweagent/agents/default.py", line 128, in step
+    return self.execute_actions(self.query())
+                                ^^^^^^^^^^^^
+  File "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/vendor/mini-swe-runtime/minisweagent/agents/default.py", line 149, in query
+    message = self.model.query(self.messages)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/harness/model_gateway.py", line 152, in query
+    served, blocks, stop, usage = self.bridge(receive(self.client, self.url, self.headers, request))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/harness/mini_agent.py", line 104, in bridge
+    return asyncio.run_coroutine_threadsafe(until_deadline(operation), loop).result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/python/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/users/chenyizhu/benchmarks/tb-cross-domain.64bs2pWt/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/harness/mini_agent.py", line 100, in until_deadline
+    return await operation
+           ^^^^^^^^^^^^^^^
+  File "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/harness/model_gateway.py", line 88, in receive
+    block, arguments = active.pop(index)
+                       ^^^^^^^^^^^^^^^^^
+KeyError: 1

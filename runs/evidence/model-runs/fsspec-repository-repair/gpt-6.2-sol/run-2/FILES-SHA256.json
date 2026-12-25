@@ -1,0 +1,12 @@
+{
+  "agent/mini-swe-trajectory.json": "954355145fee3de48421ac1e545c7da5fa9a62b77f9386570b823c8b505fefa8",
+  "agent/observable.jsonl": "e6541fbb6cb5321134965d91a10c46a1d6afa40068a47da1c15aeb16cf69dd9d",
+  "agent/preflight.json": "2b612f3d70bc1994e429e2eb5445182b10ce0fff4fe66fc75a04ee812b0c222c",
+  "agent/thought-signatures.jsonl": "16214a8562217c92a4ba1c00fbc7e2362e123be9b8286d18a7af8fbdb294fe66",
+  "artifacts/logs/artifacts/model.patch": "11506e1d07d0f69db3976d86c7e365886a6ffe388bedd799723dbf94f322795c",
+  "artifacts/manifest.json": "da1d157123eeaf065f65d3cc0e4ebf410b99ffcf0b7012697100b9b4c31c9cff",
+  "config.json": "8a8673133c550606496b1b078c136d1dfca5753bf18183f0173f04fda1c7051a",
+  "exception.txt": "8d600d7c3e63757d6b8cc5a4e430975958b2f841faa57e74654aca5caea4e0db",
+  "lock.json": "6d691ee8d04e4763ba79c3cc53376820650507dde32333e189ab18495c84a70a",
+  "trial.log": "5b2b2e956eb743687d8da1b188d200dca25ca8595fb64d424cecc3fa9be1b524"
+}

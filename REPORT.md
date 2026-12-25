@@ -56,15 +56,25 @@ fsspec 为数据工作流统一文件系统接口。路径、缓存、异步读�
 
 ## 试做结果与交付
 
-当前任务目录为 `tasks/fsspec-repository-repair` 与 `tasks/nicer-archive-timing`。默认入口统一执行这两题的构建、验证和汇总。模型试做保留版本、工具动作、候选产物、token、耗时和独立判分。下表列出已完成的有效作答；[完整运行记录](runs/evidence/complete-run/README.md) 与 [逐次模型轨迹](runs/evidence/README.md) 保存在 runs 中。
+当前任务目录为 `tasks/fsspec-repository-repair` 与 `tasks/nicer-archive-timing`。默认入口统一执行这两题的构建、验证和汇总。模型试做保留版本、工具动作、候选产物、token、耗时和独立判分。下表分别列出两题每个模型的两次试做，次序链接对应原始记录；[完整运行记录](runs/evidence/complete-run/README.md) 与 [逐次模型轨迹](runs/evidence/README.md) 保存在 runs 中。
 
-| 当前任务 | 模型及次序 | 任务得分 | 分项结果 | 作答耗时 |
-|---|---|---:|---|---:|
-| fsspec 仓库级修复 | GPT-6.2 Sol · 第 1 次 | 0.0303 | 修复 3/99；F2P 4/434；原生 P2P 1808/1808；逐缺陷 P2P 601/601 | 12.80 分钟 |
-| NICER 目录审查与多观测计时 | GPT-6.2 Sol · 第 1 次 | 1 | 75/75，各分项满分 | 7.92 分钟 |
-| NICER 目录审查与多观测计时 | GPT-6.2 Sol · 第 2 次 | 1 | 75/75，各分项满分 | 5.84 分钟 |
-| NICER 目录审查与多观测计时 | deepseek-v4.1-flash-1017 · 第 1 次 | 1 | 75/75，各分项满分 | 105.72 分钟 |
-| NICER 目录审查与多观测计时 | deepseek-v4.1-flash-1017 · 第 2 次 | 0 | 67/75；筛选、时钟、计数、曝光各 10/12，其余满分 | 127.06 分钟 |
+### fsspec 仓库级缺陷修复
+
+| 模型 | 次序 | 得分 | 修复缺陷 | F2P | 原生 P2P | 逐缺陷 P2P | 作答耗时 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GPT-6.2 Sol | [1](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-1/README.md) | 0.0303 | 3/99 | 4/434 | 1808/1808 | 601/601 | 12.80 分钟 |
+| GPT-6.2 Sol | [2](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-2/README.md) | 运行中 | — | — | — | — | — |
+| deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1/README.md) | 运行中 | — | — | — | — | — |
+| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) | 运行中 | — | — | — | — | — |
+
+### NICER 目录审查与多观测计时
+
+| 模型 | 次序 | 得分 | 成果检查 | 分项结果 | 作答耗时 |
+|---|---:|---:|---:|---|---:|
+| GPT-6.2 Sol | [1](runs/evidence/model-runs/nicer-archive-timing/gpt-6.2-sol/run-1/README.md) | 1 | 75/75 | 各分项满分 | 7.92 分钟 |
+| GPT-6.2 Sol | [2](runs/evidence/model-runs/nicer-archive-timing/gpt-6.2-sol/run-2/README.md) | 1 | 75/75 | 各分项满分 | 5.84 分钟 |
+| deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/nicer-archive-timing/deepseek-v4.1-flash-1017/run-1/README.md) | 1 | 75/75 | 各分项满分 | 105.72 分钟 |
+| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/nicer-archive-timing/deepseek-v4.1-flash-1017/run-2/README.md) | 0 | 67/75 | 筛选、时钟、计数、曝光各 10/12，其余满分 | 127.06 分钟 |
 
 软件题完整加载 [Agent YAML](harness/agent-config/fsspec-mini-swe.yaml)，包含系统指令、实例模板、观察和格式错误模板及环境配置。两模型采用相同 Mini-SWE-agent、1,000 步和 12 小时预算。每次试做先在实际 Worker 中验证回环通信和完整公共回归基线，再调用模型。评分同时记录完全修复缺陷数、F2P、原生 P2P 和逐缺陷 P2P。
 
@@ -81,3 +91,7 @@ NICER 的 GPT 两次和 deepseek-v4.1-flash-1017 第一次通过全部 75 项。
 镜像固定 digest，依赖按哈希校验。软件题参考修复采用普通候选提交路径；verifier 显式部署当前测试包并校验文件哈希，候选测试进程使用独立低权限身份，判分控制器保留受保护目录。审计包含标记伪造、reward 伪造和测试框架篡改等对照。NICER 使用独立时钟和数值复算。RLE 禁止公网并保留软件题所需的本地通信；Docker 使用独立无网络命名空间。模型认证由宿主处理。README 提供环境准备、`./run.sh` 和评审 Agent 的接入命令。
 
 设计取舍包括放弃合成金融原料、短超时和重复断言。科学题以完整成果作为整题门槛，软件题以修复缺陷比例和回归门禁反映完成度。两题的 Oracle 均稳定得 1，白卷均为 0；完整审计覆盖 17 组、19 次执行，全新克隆默认入口完成 10 组、12 次执行。来源提交、任务哈希及日志在 runs 中逐项对应。
+
+### 总结
+
+NICER 的本批样本显示整题分和效率差异：GPT 两次均通过 75 项检查，deepseek-v4.1-flash-1017 一次通过、一次通过 67 项，后者耗时明显更长。fsspec 首条作答保留全部受保护回归，通过 3 个缺陷，体现了仓库发现与兼容修复的难度；跨模型结论以两家重复作答的最终成绩为依据。两题共同呈现修复覆盖、业务正确性与执行效率，差异分析建立在固定任务、相同预算和独立判分上。

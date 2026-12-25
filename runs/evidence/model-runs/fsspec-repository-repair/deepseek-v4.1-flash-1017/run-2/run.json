@@ -1,0 +1,15 @@
+{
+  "task": "fsspec-repository-repair",
+  "model": "deepseek-v4.1-flash-1017",
+  "repeat": 2,
+  "trial": "fsspec-repository-repair__67D8Fib",
+  "snapshot_at_utc": "2026-12-25T07:03:27.975245+00:00",
+  "status": "running",
+  "reward": null,
+  "completed_valid": false,
+  "served_models": [],
+  "commands": 0,
+  "finish": null,
+  "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2/fsspec-repository-repair__67D8Fib",
+  "record_files": 3
+}

@@ -1,39 +1,99 @@
 {
-  "checked_at_utc": "2026-12-25T06:58:05.131511+00:00",
   "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models",
+  "checked_at_utc": "2026-12-25T07:03:27.975245+00:00",
   "trials": [
+    {
+      "trial": "fsspec-repository-repair__67D8Fib",
+      "job": "fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2",
+      "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2/fsspec-repository-repair__67D8Fib",
+      "result_written": false,
+      "completed_valid": false,
+      "finish": null,
+      "commands": 0,
+      "exception": null,
+      "exception_message": null,
+      "reward": null,
+      "served_models": []
+    },
     {
       "trial": "fsspec-repository-repair__5XehryG",
       "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
+      "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__5XehryG",
       "result_written": false,
-      "commands": 517,
-      "last_event_utc": "2026-12-25T06:58:03.424496+00:00"
+      "completed_valid": false,
+      "finish": null,
+      "commands": 583,
+      "exception": null,
+      "exception_message": null,
+      "reward": null,
+      "served_models": [
+        "deepseek-v4.1-flash-1017"
+      ]
     },
     {
       "trial": "fsspec-repository-repair__XCMJ6ru",
       "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
+      "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__XCMJ6ru",
       "result_written": false,
+      "completed_valid": false,
+      "finish": null,
       "commands": 25,
-      "last_event_utc": "2026-12-25T06:48:44.669987+00:00"
+      "exception": null,
+      "exception_message": null,
+      "reward": null,
+      "served_models": [
+        "gpt-6.2-sol"
+      ]
     },
     {
       "trial": "fsspec-repository-repair__hhN7LbA",
       "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
+      "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__hhN7LbA",
       "result_written": true,
-      "commands": 32,
-      "last_event_utc": "2026-12-25T06:27:18.988888+00:00",
-      "rewards": {
-        "reward": 0.0303,
-        "n_subtasks": 99.0,
-        "n_resolved": 3.0,
-        "n_partial": 0.0,
-        "visible_ok": 1.0,
-        "n_regressions": 0.0,
-        "agent_patch_applied": 1.0,
-        "agent_build_ok": 1.0,
-        "grader_failed": 0.0
+      "completed_valid": true,
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T06:27:18.988888+00:00",
+        "seconds": 768.081,
+        "turns": 32,
+        "tool_calls": 32,
+        "stop": "Submitted",
+        "input_tokens": 1262172,
+        "output_tokens": 9018,
+        "cache_read": 31616,
+        "cost_usd": null
       },
-      "exception": null
+      "commands": 32,
+      "exception": null,
+      "exception_message": null,
+      "reward": 0.0303,
+      "served_models": [
+        "gpt-6.2-sol"
+      ],
+      "started_at": "2026-12-25T06:12:08.944848Z",
+      "finished_at": "2026-12-25T06:42:34.008075Z",
+      "agent_result": {
+        "n_input_tokens": 1262172,
+        "n_cache_tokens": 31616,
+        "n_output_tokens": 9018,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+          "turns": 32,
+          "tool_calls": 32,
+          "stop": "Submitted"
+        }
+      },
+      "software": {
+        "score": 0.0303,
+        "n_subtasks": 99,
+        "n_resolved": 3,
+        "n_partial": 0,
+        "visible_ok": true,
+        "regressions": [],
+        "oracle": false
+      }
     }
   ]
 }

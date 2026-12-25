@@ -11,15 +11,25 @@
 
 ## 已核验结果
 
-| 任务 | 模型 | 次序 | 任务得分 | 分项 | 作答时间 |
-|---|---|---:|---:|---|---:|
-| fsspec | GPT-6.2 Sol，完整 YAML | 1 | 0.0303 | 修复 3/99；F2P 4/434；原生 P2P 1808/1808；逐缺陷 P2P 601/601 | 12.80 分钟 |
-| NICER | GPT-6.2 Sol | 1 | 1 | 75/75 | 7.92 分钟 |
-| NICER | GPT-6.2 Sol | 2 | 1 | 75/75 | 5.84 分钟 |
-| NICER | deepseek-v4.1-flash-1017 | 1 | 1 | 75/75 | 105.72 分钟 |
-| NICER | deepseek-v4.1-flash-1017 | 2 | 0 | 67/75 | 127.06 分钟 |
+### fsspec 仓库级缺陷修复
 
-[一次完整的 ./run.sh 记录](runs/evidence/complete-run/README.md) 已展开保存：10 组控制、12 次执行，两题各两次 Oracle 均为 1、白卷均为 0。[完整审计](runs/evidence/current-controls/summary.json) 为 17 组、19 次执行。每次模型的配置、轨迹、候选产物、判分与 token 见 [证据索引](runs/evidence/README.md)。软件题其余完整 YAML 试做仍在运行，状态和 API 异常单独记录。
+| 模型 | 次序 | 得分 | 修复缺陷 | F2P | 原生 P2P | 逐缺陷 P2P | 作答耗时 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GPT-6.2 Sol | [1](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-1/README.md) | 0.0303 | 3/99 | 4/434 | 1808/1808 | 601/601 | 12.80 分钟 |
+| GPT-6.2 Sol | [2](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-2/README.md) | 运行中 | — | — | — | — | — |
+| deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1/README.md) | 运行中 | — | — | — | — | — |
+| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) | 运行中 | — | — | — | — | — |
+
+### NICER 目录审查与多观测计时
+
+| 模型 | 次序 | 得分 | 成果检查 | 分项结果 | 作答耗时 |
+|---|---:|---:|---:|---|---:|
+| GPT-6.2 Sol | [1](runs/evidence/model-runs/nicer-archive-timing/gpt-6.2-sol/run-1/README.md) | 1 | 75/75 | 各分项满分 | 7.92 分钟 |
+| GPT-6.2 Sol | [2](runs/evidence/model-runs/nicer-archive-timing/gpt-6.2-sol/run-2/README.md) | 1 | 75/75 | 各分项满分 | 5.84 分钟 |
+| deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/nicer-archive-timing/deepseek-v4.1-flash-1017/run-1/README.md) | 1 | 75/75 | 各分项满分 | 105.72 分钟 |
+| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/nicer-archive-timing/deepseek-v4.1-flash-1017/run-2/README.md) | 0 | 67/75 | 筛选、时钟、计数、曝光各 10/12，其余满分 | 127.06 分钟 |
+
+每题、每个模型的两次试做分别存入 [model-runs](runs/evidence/model-runs/README.md)，可直接查看轨迹、代码和判分。进行中的记录保留快照状态。默认入口的控制验收见 [完整运行](runs/evidence/complete-run/README.md)：10 组、12 次执行，两题 Oracle 各两次为 1、白卷均为 0。
 
 ## 文件结构
 
@@ -35,13 +45,13 @@ harness/
   run.sh                     构建、验证、评审 Agent 试做及汇总
   cli.py                     统一命令入口
   reviewer.py                API 接入与评审 Agent 调用
-  agent-config/              完整 YAML、模型预算和实际运行器源码
+  agent-config/              Agent 配置、模型预算和实际运行器源码
     reviewer.env.example     API URL、API key 及运行参数模板
 authoring/                   任务构建、数据准备及科学核验代码
 runs/evidence/
   complete-run/              一次完整 ./run.sh 的展开记录
   current-controls/          完整漏洞审计及日志
-  full-yaml/                 软件题正式 YAML 试做记录
+  full-yaml/                 软件题逐次试做记录
   nicer-archive-models/       科学题逐次模型轨迹与判分
 figures/                     两题的构建流程图
 REPORT.md                    主报告，正文约 3000 字以内

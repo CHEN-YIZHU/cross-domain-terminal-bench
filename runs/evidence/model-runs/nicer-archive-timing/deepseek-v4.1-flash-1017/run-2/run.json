@@ -1,0 +1,44 @@
+{
+  "task": "nicer-archive-timing",
+  "model": "deepseek-v4.1-flash-1017",
+  "repeat": 2,
+  "trial": "task__o6iYoFJ",
+  "snapshot_at_utc": "2026-12-25T07:03:26.239810+00:00",
+  "status": "completed",
+  "reward": 0.0,
+  "completed_valid": true,
+  "served_models": [
+    "deepseek-v4.1-flash-1017"
+  ],
+  "commands": 470,
+  "finish": {
+    "event": "finish",
+    "utc": "2026-12-25T06:16:45.993872+00:00",
+    "seconds": 7623.324,
+    "turns": 469,
+    "tool_calls": 470,
+    "stop": "Submitted",
+    "input_tokens": 40800467,
+    "output_tokens": 431386,
+    "cache_read": 18241536,
+    "cost_usd": null
+  },
+  "source_directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/deepseek-v4.1-flash-wave-0/task__o6iYoFJ",
+  "record_files": 20,
+  "science": {
+    "passed": 67,
+    "total": 75,
+    "groups": {
+      "format": true,
+      "product_audit": true,
+      "parameters": true,
+      "selection": false,
+      "clock": false,
+      "phasors": true,
+      "phase_counts": false,
+      "phase_exposure": false,
+      "coherence": true,
+      "predictive_consistency": true
+    }
+  }
+}

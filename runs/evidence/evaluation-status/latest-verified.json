@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-25T06:58:05.131511+00:00",
+  "checked_at_utc": "2026-12-25T07:03:27.975245+00:00",
   "cohorts": {
     "software_short_baseline": {
       "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/portable-repo/runs/software-fixed-models",
@@ -130,38 +130,54 @@
       "complete": false,
       "trials": [
         {
-          "trial": "fsspec-repository-repair__5XehryG",
-          "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
-          "served_models": [],
-          "commands": 517,
-          "finish": null,
+          "trial": "fsspec-repository-repair__67D8Fib",
+          "job": "fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2",
+          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2/fsspec-repository-repair__67D8Fib",
           "result_written": false,
           "completed_valid": false,
-          "reward": null,
-          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__5XehryG",
+          "finish": null,
+          "commands": 0,
           "exception": null,
           "exception_message": null,
-          "last_event_utc": "2026-12-25T06:58:03.424496+00:00"
+          "reward": null,
+          "served_models": []
+        },
+        {
+          "trial": "fsspec-repository-repair__5XehryG",
+          "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
+          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__5XehryG",
+          "result_written": false,
+          "completed_valid": false,
+          "finish": null,
+          "commands": 583,
+          "exception": null,
+          "exception_message": null,
+          "reward": null,
+          "served_models": [
+            "deepseek-v4.1-flash-1017"
+          ]
         },
         {
           "trial": "fsspec-repository-repair__XCMJ6ru",
           "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
-          "served_models": [],
-          "commands": 25,
-          "finish": null,
+          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__XCMJ6ru",
           "result_written": false,
           "completed_valid": false,
-          "reward": null,
-          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__XCMJ6ru",
+          "finish": null,
+          "commands": 25,
           "exception": null,
           "exception_message": null,
-          "last_event_utc": "2026-12-25T06:48:44.669987+00:00"
+          "reward": null,
+          "served_models": [
+            "gpt-6.2-sol"
+          ]
         },
         {
           "trial": "fsspec-repository-repair__hhN7LbA",
           "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
-          "served_models": [],
-          "commands": 32,
+          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__hhN7LbA",
+          "result_written": true,
+          "completed_valid": true,
           "finish": {
             "event": "finish",
             "utc": "2026-12-25T06:27:18.988888+00:00",
@@ -174,34 +190,15 @@
             "cache_read": 31616,
             "cost_usd": null
           },
-          "result_written": true,
-          "completed_valid": true,
-          "reward": 0.0303,
-          "valid": true,
+          "commands": 32,
           "exception": null,
+          "exception_message": null,
+          "reward": 0.0303,
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
           "started_at": "2026-12-25T06:12:08.944848Z",
           "finished_at": "2026-12-25T06:42:34.008075Z",
-          "verifier_inputs_verified": true,
-          "software": {
-            "resolved": 3,
-            "partial": 0,
-            "total": 99,
-            "ordinary_submission": true,
-            "native_regressions": [],
-            "f2p": {
-              "passed": 4,
-              "failed": 430
-            },
-            "p2p": {
-              "passed": 601,
-              "failed": 0
-            },
-            "native_baseline_total": 1808,
-            "native_passed": 1808,
-            "native_observed_passed": 1809
-          },
-          "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__hhN7LbA",
-          "exception_message": null,
           "agent_result": {
             "n_input_tokens": 1262172,
             "n_cache_tokens": 31616,
@@ -215,7 +212,15 @@
               "stop": "Submitted"
             }
           },
-          "last_event_utc": "2026-12-25T06:27:18.988888+00:00"
+          "software": {
+            "score": 0.0303,
+            "n_subtasks": 99,
+            "n_resolved": 3,
+            "n_partial": 0,
+            "visible_ok": true,
+            "regressions": [],
+            "oracle": false
+          }
         }
       ]
     },
@@ -245,7 +250,9 @@
           "exception": null,
           "exception_message": null,
           "reward": 1.0,
-          "served_models": [],
+          "served_models": [
+            "deepseek-v4.1-flash-1017"
+          ],
           "started_at": "2026-12-25T02:18:05.371399Z",
           "finished_at": "2026-12-25T04:09:03.757102Z",
           "agent_result": {
@@ -300,7 +307,9 @@
           "exception": null,
           "exception_message": null,
           "reward": 0.0,
-          "served_models": [],
+          "served_models": [
+            "deepseek-v4.1-flash-1017"
+          ],
           "started_at": "2026-12-25T04:09:03.886461Z",
           "finished_at": "2026-12-25T06:18:41.973229Z",
           "agent_result": {
@@ -344,7 +353,9 @@
           "exception": "RuntimeError",
           "exception_message": "Model gateway returned HTTP 429",
           "reward": null,
-          "served_models": [],
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
           "started_at": "2026-12-25T02:18:05.105246Z",
           "finished_at": "2026-12-25T02:20:23.159487Z",
           "agent_result": {
@@ -386,7 +397,9 @@
           "exception": null,
           "exception_message": null,
           "reward": 1.0,
-          "served_models": [],
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
           "started_at": "2026-12-25T02:20:23.284137Z",
           "finished_at": "2026-12-25T02:32:05.339183Z",
           "agent_result": {
@@ -430,7 +443,9 @@
           "exception": "RuntimeError",
           "exception_message": "Model gateway returned a stream error",
           "reward": null,
-          "served_models": [],
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
           "started_at": "2026-12-25T02:32:11.947980Z",
           "finished_at": "2026-12-25T02:37:21.542623Z",
           "agent_result": {
@@ -461,7 +476,9 @@
           "exception": "RuntimeError",
           "exception_message": "Model gateway returned HTTP 503",
           "reward": null,
-          "served_models": [],
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
           "started_at": "2026-12-25T02:37:26.612932Z",
           "finished_at": "2026-12-25T02:42:14.154995Z",
           "agent_result": {
@@ -512,7 +529,9 @@
           "exception": null,
           "exception_message": null,
           "reward": 1.0,
-          "served_models": [],
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
           "started_at": "2026-12-25T02:42:19.256791Z",
           "finished_at": "2026-12-25T02:50:11.260191Z",
           "agent_result": {

@@ -1,0 +1,22 @@
+{
+  "agent/mini-swe-trajectory.json": "f3d6b09cef4d31c9a510e11fe97eb71428c67054d04fd0a69bda7de562c029c4",
+  "agent/observable.jsonl": "cc778e7013d4040081a1d9e64fbb46ea19d1c42e33008707d356c36f57ac7dab",
+  "agent/real-executor-preflight.json": "2814bf281c0731ac99e0d3b5f0dc8d91d0a9c7318e87421f3e5156ff5ef62411",
+  "agent/thought-signatures.jsonl": "8ddb39e8c02b72a97b58b880e77d0c0fd34ccbbaad48f3dba7afe26a64e7f6e6",
+  "agent/worker-probe.json": "f4480626f6b0262dbd2281e0f4855e33f24d80b80bbd2dabf0cb4b82d25f8973",
+  "artifacts/app/analyze.py": "272800202f09232103a868e68a3f2f22ad2dfa6d353ab5588338b34587027587",
+  "artifacts/manifest.json": "3c98a613de58743581d926035026668ada86f7d752493179e8036b89de85ba3b",
+  "config.json": "849113eb238813a273dc2cc702fe162d3846349af234e155163f468ec7476dcc",
+  "lock.json": "3e277f27dd17d85335f63c93db9414255f6ff94a91225871b02b650dcbb80765",
+  "result.json": "86f5064b29037ae32f9f4266869725bb97ed0676af49f6d8cb547df13ca08abf",
+  "trial.log": "3ca1e19ac2a564598167fb0b7dc1a24f3c14b963dc77924eaf6b92a7967596eb",
+  "verifier/details.json": "da7e239786bc6f1ce354dbe1bd860b5c5264b90ce5390a4faa908c9e6ba61149",
+  "verifier/public.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verifier/public.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "verifier/soft.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verifier/soft.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verifier/test-stdout.txt": "bc1c2d7bcd51ebafbab2d0166949649844a6305cc4bd46f287bf9f2ec90782d1",
+  "verifier/windows_detector0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verifier/windows_detector0.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

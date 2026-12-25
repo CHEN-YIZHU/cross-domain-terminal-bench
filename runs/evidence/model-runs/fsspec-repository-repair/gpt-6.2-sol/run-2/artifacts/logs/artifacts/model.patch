@@ -1,0 +1,314 @@
+diff --git a/.local/share/Trash/files/afile b/.local/share/Trash/files/afile
+new file mode 100644
+index 0000000..6320cd2
+--- /dev/null
++++ b/.local/share/Trash/files/afile
+@@ -0,0 +1 @@
++data
+\ No newline at end of file
+diff --git a/.local/share/Trash/info/afile.trashinfo b/.local/share/Trash/info/afile.trashinfo
+new file mode 100644
+index 0000000..d871c1c
+--- /dev/null
++++ b/.local/share/Trash/info/afile.trashinfo
+@@ -0,0 +1,3 @@
++[Trash Info]
++Path=/tmp/pytest-of-nobody/pytest-1/test_simple0/afile
++DeletionDate=2026-12-25T06:46:08
+diff --git a/.local/share/jupyter/runtime/jupyter_cookie_secret b/.local/share/jupyter/runtime/jupyter_cookie_secret
+new file mode 100644
+index 0000000..02040cd
+--- /dev/null
++++ b/.local/share/jupyter/runtime/jupyter_cookie_secret
+@@ -0,0 +1 @@
++[REDACTED_GENERATED_RUNTIME_SECRET]
+diff --git a/fsspec/archive.py b/fsspec/archive.py
+index 13a4da8..2bc1247 100644
+--- a/fsspec/archive.py
++++ b/fsspec/archive.py
+@@ -39,7 +39,7 @@ class AbstractArchiveFileSystem(AbstractFileSystem):
+     def info(self, path, **kwargs):
+         self._get_dirs()
+         path = self._strip_protocol(path)
+-        if path in {"", "/"} and self.dir_cache:
++        if path in {"", "/"}:
+             return {"name": "", "type": "directory", "size": 0}
+         if path in self.dir_cache:
+             return self.dir_cache[path]
+@@ -49,6 +49,7 @@ class AbstractArchiveFileSystem(AbstractFileSystem):
+             raise FileNotFoundError(path)
+ 
+     def ls(self, path, detail=True, **kwargs):
++        path = self._strip_protocol(path)
+         self._get_dirs()
+         paths = {}
+         for p, f in self.dir_cache.items():
+diff --git a/fsspec/asyn.py b/fsspec/asyn.py
+index 360758a..a2a9c21 100644
+--- a/fsspec/asyn.py
++++ b/fsspec/asyn.py
+@@ -231,6 +231,9 @@ async def _run_coros_in_chunks(
+         If yes, you normally expect smaller batches.
+     """
+ 
++    if not coros:
++        return []
++
+     if batch_size is None:
+         batch_size = _get_batch_size(nofiles=nofiles)
+ 
+@@ -500,7 +503,6 @@ class AsyncFileSystem(AbstractFileSystem):
+             Bytes limits of the read. If using a single int, the same value will be
+             used to read all the specified files.
+         """
+-        # TODO: on_error
+         if max_gap is not None:
+             # use utils.merge_offset_ranges
+             raise NotImplementedError
+@@ -517,9 +519,14 @@ class AsyncFileSystem(AbstractFileSystem):
+             for p, s, e in zip(paths, starts, ends)
+         ]
+         batch_size = batch_size or self.batch_size
+-        return await _run_coros_in_chunks(
++        out = await _run_coros_in_chunks(
+             coros, batch_size=batch_size, nofiles=True, return_exceptions=True
+         )
++        if on_error != "return":
++            for result in out:
++                if is_exception(result):
++                    raise result
++        return out
+ 
+     async def _put_file(self, lpath, rpath, mode="overwrite", **kwargs):
+         raise NotImplementedError
+@@ -758,7 +765,11 @@ class AsyncFileSystem(AbstractFileSystem):
+ 
+         for d in dirs:
+             async for _ in self._walk(
+-                full_dirs[d], maxdepth=maxdepth, detail=detail, **kwargs
++                full_dirs[d],
++                maxdepth=maxdepth,
++                detail=detail,
++                on_error=on_error,
++                **kwargs,
+             ):
+                 yield _
+ 
+@@ -1006,7 +1017,7 @@ class AbstractAsyncStreamedFile(AbstractBufferedFile):
+             length = self.size - self.loc
+         if self.closed:
+             raise ValueError("I/O operation on closed file.")
+-        if length == 0:
++        if length <= 0:
+             # don't even bother calling fetch
+             return b""
+         out = await self._fetch_range(self.loc, self.loc + length)
+diff --git a/fsspec/implementations/asyn_wrapper.py b/fsspec/implementations/asyn_wrapper.py
+index 91db5eb..dd6fa43 100644
+--- a/fsspec/implementations/asyn_wrapper.py
++++ b/fsspec/implementations/asyn_wrapper.py
+@@ -69,7 +69,7 @@ class AsyncFileSystemWrapper(AsyncFileSystem, ChainedFileSystem):
+         if fs is not None:
+             self.sync_fs = fs
+         else:
+-            self.sync_fs = fsspec.filesystem(target_protocol, **target_options)
++            self.sync_fs = fsspec.filesystem(target_protocol, **(target_options or {}))
+         self.protocol = self.sync_fs.protocol
+         self.semaphore = semaphore
+         self._wrap_all_sync_methods()
+diff --git a/fsspec/implementations/dirfs.py b/fsspec/implementations/dirfs.py
+index 0f3dd3c..abc8473 100644
+--- a/fsspec/implementations/dirfs.py
++++ b/fsspec/implementations/dirfs.py
+@@ -334,7 +334,7 @@ class DirFileSystem(AsyncFileSystem, ChainedFileSystem):
+         return self.fs.mkdir(self._join(path), *args, **kwargs)
+ 
+     async def _makedirs(self, path, *args, **kwargs):
+-        return await self.fs._makedirs(self._join(path), *args, **kwargs)
++        return await self.fs._mkdir(self._join(path), *args, **kwargs)
+ 
+     def makedirs(self, path, *args, **kwargs):
+         return self.fs.makedirs(self._join(path), *args, **kwargs)
+diff --git a/fsspec/implementations/tar.py b/fsspec/implementations/tar.py
+index 412e5ba..911af2e 100644
+--- a/fsspec/implementations/tar.py
++++ b/fsspec/implementations/tar.py
+@@ -118,7 +118,13 @@ class TarFileSystem(AbstractArchiveFileSystem):
+     def _open(self, path, mode="rb", **kwargs):
+         if mode != "rb":
+             raise ValueError("Read-only filesystem implementation")
+-        details, offset = self.index[path]
+-        if details["type"] != "file":
+-            raise ValueError("Can only handle regular files")
+-        return self.tar.extractfile(path)
++        info = self.info(path)
++        if info["type"] == "directory":
++            raise IsADirectoryError(path)
++        try:
++            file = self.tar.extractfile(info["name"])
++        except KeyError as e:
++            raise FileNotFoundError(path) from e
++        if file is None:
++            raise OSError(f"Cannot open tar member {path!r} as a file")
++        return file
+diff --git a/fsspec/implementations/zip.py b/fsspec/implementations/zip.py
+index d55d546..d935f2a 100644
+--- a/fsspec/implementations/zip.py
++++ b/fsspec/implementations/zip.py
+@@ -49,7 +49,8 @@ class ZipFileSystem(AbstractArchiveFileSystem):
+         if mode not in set("rwa"):
+             raise ValueError(f"mode '{mode}' no understood")
+         self.mode = mode
+-        if isinstance(fo, (str, os.PathLike)):
++        self._owns_file = isinstance(fo, (str, os.PathLike))
++        if self._owns_file:
+             if mode == "a":
+                 m = "r+b"
+             else:
+@@ -60,13 +61,18 @@ class ZipFileSystem(AbstractArchiveFileSystem):
+         self.force_zip_64 = allowZip64
+         self.of = fo
+         self.fo = fo.__enter__()  # the whole instance is a context
+-        self.zip = zipfile.ZipFile(
+-            self.fo,
+-            mode=mode,
+-            compression=compression,
+-            allowZip64=allowZip64,
+-            compresslevel=compresslevel,
+-        )
++        try:
++            self.zip = zipfile.ZipFile(
++                self.fo,
++                mode=mode,
++                compression=compression,
++                allowZip64=allowZip64,
++                compresslevel=compresslevel,
++            )
++        except BaseException:
++            if self._owns_file:
++                self.of.close()
++            raise
+         self.dir_cache = None
+ 
+     @classmethod
+@@ -81,7 +87,11 @@ class ZipFileSystem(AbstractArchiveFileSystem):
+ 
+     def close(self):
+         """Commits any write changes to the file. Done on ``del`` too."""
+-        self.zip.close()
++        try:
++            self.zip.close()
++        finally:
++            if self._owns_file:
++                self.of.close()
+ 
+     def _get_dirs(self):
+         if self.dir_cache is None or self.mode in set("wa"):
+@@ -109,7 +119,7 @@ class ZipFileSystem(AbstractArchiveFileSystem):
+ 
+     def pipe_file(self, path, value, **kwargs):
+         # override upstream, because we know the exact file size in this case
+-        self.zip.writestr(path, value, **kwargs)
++        self.zip.writestr(self._strip_protocol(path), value, **kwargs)
+ 
+     def _open(
+         self,
+@@ -146,7 +156,7 @@ class ZipFileSystem(AbstractArchiveFileSystem):
+ 
+         # Remove the leading slash, as the zip file paths are always
+         # given without a leading slash
+-        path = path.lstrip("/")
++        path = self._strip_protocol(path)
+         path_parts = to_parts(path)
+         path_depth = len(path_parts)
+ 
+diff --git a/fsspec/mapping.py b/fsspec/mapping.py
+index 752eef3..a26eb6f 100644
+--- a/fsspec/mapping.py
++++ b/fsspec/mapping.py
+@@ -4,6 +4,7 @@ import posixpath
+ import warnings
+ from collections.abc import MutableMapping
+ from functools import cached_property
++from uuid import uuid4
+ 
+ from fsspec.core import url_to_fs
+ 
+@@ -60,8 +61,9 @@ class FSMap(MutableMapping):
+                     f"Path {root} does not exist. Create "
+                     f" with the ``create=True`` keyword"
+                 )
+-            self.fs.touch(root + "/a")
+-            self.fs.rm(root + "/a")
++            probe = self._key_to_str(f".fsspec-check-{uuid4().hex}")
++            self.fs.touch(probe)
++            self.fs.rm_file(probe)
+ 
+     @cached_property
+     def dirfs(self):
+diff --git a/fsspec/spec.py b/fsspec/spec.py
+index 237391e..7b89165 100644
+--- a/fsspec/spec.py
++++ b/fsspec/spec.py
+@@ -469,10 +469,11 @@ class AbstractFileSystem(metaclass=_Cached):
+ 
+         for d in dirs:
+             yield from self.walk(
+-                full_dirs[d],
++                full_dirs.get(d, f"{path.rstrip(self.sep)}{self.sep}{d}"),
+                 maxdepth=maxdepth,
+                 detail=detail,
+                 topdown=topdown,
++                on_error=on_error,
+                 **kwargs,
+             )
+ 
+@@ -811,7 +812,7 @@ class AbstractFileSystem(metaclass=_Cached):
+             if end is not None:
+                 if end < 0:
+                     end = f.size + end
+-                return f.read(end - f.tell())
++                return f.read(max(0, end - f.tell()))
+             return f.read()
+ 
+     def pipe_file(self, path, value, mode="overwrite", **kwargs):
+@@ -2158,19 +2159,17 @@ class AbstractBufferedFile(io.IOBase):
+             How much to read in each go. Defaults to file blocksize - which may
+             mean a new read on every call.
+         """
+-        out = []
+-        while True:
+-            start = self.tell()
+-            part = self.read(blocks or self.blocksize)
+-            if len(part) == 0:
+-                break
+-            found = part.find(char)
+-            if found > -1:
+-                out.append(part[: found + len(char)])
+-                self.seek(start + found + len(char))
+-                break
+-            out.append(part)
+-        return b"".join(out)
++        start = self.tell()
++        out = bytearray()
++        while part := self.read(blocks or self.blocksize):
++            search_from = max(0, len(out) - len(char) + 1)
++            out.extend(part)
++            found = out.find(char, search_from if char else 0)
++            if found != -1:
++                end = found + len(char)
++                self.seek(start + end)
++                return bytes(out[:end])
++        return bytes(out)
+ 
+     def readline(self):
+         """Read until and including the first occurrence of newline character
+@@ -2192,6 +2191,8 @@ class AbstractBufferedFile(io.IOBase):
+     def readlines(self):
+         """Return all data, split by the newline character, including the newline character"""
+         data = self.read()
++        if not data:
++            return []
+         lines = data.split(b"\n")
+         out = [l + b"\n" for l in lines[:-1]]
+         if data.endswith(b"\n"):

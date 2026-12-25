@@ -1,4 +1,4 @@
-# fsspec 完整 YAML 原始试做记录
+# fsspec 原始试做记录
 
 [逐次状态](status.json) · [完整日志与候选产物](completed-evidence.tgz) · [归档校验](archive.json)
 
@@ -10,4 +10,4 @@
 
 API 异常单独保留，成绩汇总仅使用正常结束且判分有效的记录。进行中的作答见逐次状态，尚无最终成绩。
 
-最新运行状态见 [live-status.json](live-status.json)：GPT 第 2 次及 deepseek-v4.1-flash-1017 第 1 次仍在运行；DeepSeek 第 2 次按相同作业配置顺序启动。
+按模型和次序展开的记录见 [model-runs](../model-runs/README.md)。GPT 第 2 次及 deepseek-v4.1-flash-1017 两次作答使用独立作业并行运行，调度回执随记录保留。

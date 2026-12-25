@@ -1,0 +1,16 @@
+[
+  {
+    "event": "command",
+    "number": 1,
+    "command": "python -I - <<'PY'\nimport json,os,pathlib,sys\nimport astropy,numpy,scipy,pint\nassert os.getuid()==65534 and os.getcwd()=='/app'\nassert sys.version_info[:2]==(3,12)\nassert not os.path.exists('/tests/holdout') and not os.path.exists('/solution/analyze.py')\ndata=pathlib.Path('/app/data')\nassert len(json.loads((data/'fit.json').read_text())['visits'])==4\np=pathlib.Path('/app/.owned-executor-probe')\np.write_text('real-terminal-ok');assert p.read_text()=='real-terminal-ok';p.unlink()\nprint('SCIENCE_REAL_EXECUTOR_READY',json.dumps({'python':sys.executable,'astropy':astropy.__version__,'numpy':numpy.__version__,'scipy':scipy.__version__,'pint':pint.__version__}))\nPY",
+    "timeout_seconds": 120
+  },
+  {
+    "event": "terminal",
+    "number": 1,
+    "returncode": 0,
+    "stdout": "SCIENCE_REAL_EXECUTOR_READY {\"python\": \"/opt/miniconda3/bin/python\", \"astropy\": \"7.0.2\", \"numpy\": \"2.2.6\", \"scipy\": \"1.15.3\", \"pint\": \"1.1.1\"}\n",
+    "stderr": "",
+    "seconds": 1.75
+  }
+]

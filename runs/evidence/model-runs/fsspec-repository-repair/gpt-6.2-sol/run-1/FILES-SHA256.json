@@ -1,0 +1,17 @@
+{
+  "agent/mini-swe-trajectory.json": "72bb15771990535965a384b3e93177caba24c984b4d69a9a750504dadfe09356",
+  "agent/observable.jsonl": "5450c8b031edd7ed381f39c5ddfc484282f4f4190ed1ac0d6825102b7ab7d7cf",
+  "agent/preflight.json": "3e774be9abbfd87b9d2faed6325247b16da15d8b0d1200a4fb2c5e8bb4e43422",
+  "agent/thought-signatures.jsonl": "8320de5fe945b485d30a604cec5b6da931c5f58470f67a411643f72aa2f5d7b7",
+  "artifacts/logs/artifacts/model.patch": "1d4b0f477a9af07a22b6b835397dc6ae3a63bc57d73b984202f3465f97eaec5a",
+  "artifacts/manifest.json": "da1d157123eeaf065f65d3cc0e4ebf410b99ffcf0b7012697100b9b4c31c9cff",
+  "config.json": "96aa77928313dc6feab02753be06ab48616d8f15aabbe158f274f56b5dc2dfd5",
+  "lock.json": "6d691ee8d04e4763ba79c3cc53376820650507dde32333e189ab18495c84a70a",
+  "result.json": "34faf906c733aa6752fe0571b8c3c81e5b380c0ed0e1f82d530edf12b4fdae4b",
+  "trial.log": "5b2b2e956eb743687d8da1b188d200dca25ca8595fb64d424cecc3fa9be1b524",
+  "verifier/eval.json": "ab8dc038d2907289eb6db163f7ec3548005b89d613c04ef686aaa002dc559caf",
+  "verifier/eval_output.json": "e25414e5cd8af8dd4edac33d6354869dc0dd8b885f9848c371d2d0636234c33f",
+  "verifier/reward.json": "ac49cedc54b78c9f5c3047d92422c757396189ae6c8a51eb81d32ea8a8beeeb2",
+  "verifier/test-stdout.txt": "dab4af1bb1c1dbcae729e49645e84e5695622c675ea84470cdd2aba5ade130b6",
+  "verifier/verifier-inputs.json": "ed2a90b81a2745a4e34c1d5c53b33fb9c9d0feba0330734f35df648c02fe5969"
+}

@@ -4,8 +4,9 @@
 
 | 位置 | 内容 |
 |---|---|
+| [两题逐模型、逐次记录](model-runs/README.md) | 每题两个模型各两次；已完成记录完整展开，进行中记录保留快照 |
 | [一次完整运行，展开记录](complete-run/README.md) | 全新 clone 中默认 ./run.sh 的 10 组、12 次执行及全部日志 |
-| [软件题完整 YAML 轨迹](full-yaml/README.md) | 正式配置、有效完成记录、候选补丁与独立判分 |
+| [软件题Agent 配置 轨迹](full-yaml/README.md) | 正式配置、有效完成记录、候选补丁与独立判分 |
 | [当前完整控制](current-controls/summary.json) | 两题完整审计 17 组、19 次执行的汇总与日志归档 |
 | [干净克隆验收](clean-clone/acceptance.json) | 全新 clone 的默认 ./run.sh 回执与完整记录 |
 | [逐次状态](evaluation-status/latest-verified.json) | 当前任务的模型标识、完整作答状态、得分、token、耗时及网关异常 |

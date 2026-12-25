@@ -1,0 +1,44 @@
+{
+  "task": "nicer-archive-timing",
+  "model": "gpt-6.2-sol",
+  "repeat": 2,
+  "trial": "task__zazwNJB",
+  "snapshot_at_utc": "2026-12-25T07:03:26.239810+00:00",
+  "status": "completed",
+  "reward": 1.0,
+  "completed_valid": true,
+  "served_models": [
+    "gpt-6.2-sol"
+  ],
+  "commands": 12,
+  "finish": {
+    "event": "finish",
+    "utc": "2026-12-25T02:48:54.393460+00:00",
+    "seconds": 350.646,
+    "turns": 12,
+    "tool_calls": 12,
+    "stop": "Submitted",
+    "input_tokens": 276612,
+    "output_tokens": 11674,
+    "cache_read": 94336,
+    "cost_usd": null
+  },
+  "source_directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/gpt-6.2-sol-wave-3/task__zazwNJB",
+  "record_files": 20,
+  "science": {
+    "passed": 75,
+    "total": 75,
+    "groups": {
+      "format": true,
+      "product_audit": true,
+      "parameters": true,
+      "selection": true,
+      "clock": true,
+      "phasors": true,
+      "phase_counts": true,
+      "phase_exposure": true,
+      "coherence": true,
+      "predictive_consistency": true
+    }
+  }
+}

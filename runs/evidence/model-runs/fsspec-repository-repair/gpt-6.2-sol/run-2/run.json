@@ -1,0 +1,17 @@
+{
+  "task": "fsspec-repository-repair",
+  "model": "gpt-6.2-sol",
+  "repeat": 2,
+  "trial": "fsspec-repository-repair__XCMJ6ru",
+  "snapshot_at_utc": "2026-12-25T07:03:27.975245+00:00",
+  "status": "running",
+  "reward": null,
+  "completed_valid": false,
+  "served_models": [
+    "gpt-6.2-sol"
+  ],
+  "commands": 25,
+  "finish": null,
+  "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__XCMJ6ru",
+  "record_files": 10
+}

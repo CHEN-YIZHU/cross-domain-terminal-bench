@@ -1,0 +1,134 @@
+{
+    "schema_version": 1,
+    "id": "3f15db4b-42c3-4379-9c9f-41bdd00ac3ff",
+    "task_name": "task",
+    "trial_name": "task__o6iYoFJ",
+    "trial_uri": "file:///dev/shm/nicer-archive-science-path-jgei5nwd/models/deepseek-v4.1-flash-wave-0/task__o6iYoFJ",
+    "task_id": {
+        "path": "/dev/shm/nicer-archive-science-path-jgei5nwd/task"
+    },
+    "source": null,
+    "task_checksum": "573fdcaaab3d31d84e0cc81f7b4ad80259453ecfcf193cbab5a1fb5df8d5bc8b",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/dev/shm/nicer-archive-science-path-jgei5nwd/task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task__o6iYoFJ",
+        "trials_dir": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/deepseek-v4.1-flash-wave-0",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 1.005,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.nicer_archive_eval:AuditedScienceMiniSWE",
+            "import_path": null,
+            "model_name": "deepseek-v4.1-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "harness.nicer_phase_eval:ExtendedScienceRLE",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "0a497000-7fbf-41c9-b416-7af7316f742c",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "offline-nicer-archive-mini-swe",
+        "version": "2.4.6",
+        "model_info": {
+            "name": "deepseek-v4.1-flash",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 40800467,
+        "n_cache_tokens": 18241536,
+        "n_output_tokens": 431386,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "turns": 469,
+            "tool_calls": 470,
+            "stop": "Submitted"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-25T04:09:03.886461Z",
+    "finished_at": "2026-12-25T06:18:41.973229Z",
+    "environment_setup": {
+        "started_at": "2026-12-25T04:09:03.996575Z",
+        "finished_at": "2026-12-25T04:09:37.941263Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-25T04:09:37.941304Z",
+        "finished_at": "2026-12-25T04:09:42.668266Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-25T04:09:42.669166Z",
+        "finished_at": "2026-12-25T06:16:45.997076Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-25T06:16:56.738260Z",
+        "finished_at": "2026-12-25T06:18:41.973195Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

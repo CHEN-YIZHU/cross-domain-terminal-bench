@@ -1,0 +1,284 @@
+{
+  "runs": [
+    {
+      "task": "fsspec-repository-repair",
+      "model": "gpt-6.2-sol",
+      "repeat": 1,
+      "trial": "fsspec-repository-repair__hhN7LbA",
+      "snapshot_at_utc": "2026-12-25T07:03:27.975245+00:00",
+      "status": "completed",
+      "reward": 0.0303,
+      "completed_valid": true,
+      "served_models": [
+        "gpt-6.2-sol"
+      ],
+      "commands": 32,
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T06:27:18.988888+00:00",
+        "seconds": 768.081,
+        "turns": 32,
+        "tool_calls": 32,
+        "stop": "Submitted",
+        "input_tokens": 1262172,
+        "output_tokens": 9018,
+        "cache_read": 31616,
+        "cost_usd": null
+      },
+      "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__hhN7LbA",
+      "record_files": 15,
+      "software": {
+        "resolved": 3,
+        "total": 99,
+        "f2p_passed": 4,
+        "f2p_total": 434,
+        "native_passed": 1808,
+        "native_total": 1808,
+        "targeted_p2p_passed": 601,
+        "targeted_p2p_total": 601
+      },
+      "path": "runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-1",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "model": "gpt-6.2-sol",
+      "repeat": 2,
+      "trial": "fsspec-repository-repair__XCMJ6ru",
+      "snapshot_at_utc": "2026-12-25T07:03:27.975245+00:00",
+      "status": "running",
+      "reward": null,
+      "completed_valid": false,
+      "served_models": [
+        "gpt-6.2-sol"
+      ],
+      "commands": 25,
+      "finish": null,
+      "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-wave-0/fsspec-repository-repair__XCMJ6ru",
+      "record_files": 10,
+      "path": "runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-2",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "model": "deepseek-v4.1-flash-1017",
+      "repeat": 1,
+      "trial": "fsspec-repository-repair__5XehryG",
+      "snapshot_at_utc": "2026-12-25T07:03:27.975245+00:00",
+      "status": "running",
+      "reward": null,
+      "completed_valid": false,
+      "served_models": [
+        "deepseek-v4.1-flash-1017"
+      ],
+      "commands": 583,
+      "finish": null,
+      "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__5XehryG",
+      "record_files": 7,
+      "path": "runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1",
+      "label": "deepseek-v4.1-flash-1017"
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "model": "deepseek-v4.1-flash-1017",
+      "repeat": 2,
+      "trial": "fsspec-repository-repair__67D8Fib",
+      "snapshot_at_utc": "2026-12-25T07:03:27.975245+00:00",
+      "status": "running",
+      "reward": null,
+      "completed_valid": false,
+      "served_models": [],
+      "commands": 0,
+      "finish": null,
+      "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2/fsspec-repository-repair__67D8Fib",
+      "record_files": 3,
+      "path": "runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2",
+      "label": "deepseek-v4.1-flash-1017"
+    },
+    {
+      "task": "nicer-archive-timing",
+      "model": "gpt-6.2-sol",
+      "repeat": 1,
+      "trial": "task__nSzmPm9",
+      "snapshot_at_utc": "2026-12-25T07:03:26.239810+00:00",
+      "status": "completed",
+      "reward": 1.0,
+      "completed_valid": true,
+      "served_models": [
+        "gpt-6.2-sol"
+      ],
+      "commands": 16,
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T02:28:56.480476+00:00",
+        "seconds": 474.962,
+        "turns": 16,
+        "tool_calls": 16,
+        "stop": "Submitted",
+        "input_tokens": 326670,
+        "output_tokens": 14201,
+        "cache_read": 41216,
+        "cost_usd": null
+      },
+      "source_directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/gpt-6.2-sol-wave-0/task__nSzmPm9",
+      "record_files": 20,
+      "science": {
+        "passed": 75,
+        "total": 75,
+        "groups": {
+          "format": true,
+          "product_audit": true,
+          "parameters": true,
+          "selection": true,
+          "clock": true,
+          "phasors": true,
+          "phase_counts": true,
+          "phase_exposure": true,
+          "coherence": true,
+          "predictive_consistency": true
+        }
+      },
+      "path": "runs/evidence/model-runs/nicer-archive-timing/gpt-6.2-sol/run-1",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "task": "nicer-archive-timing",
+      "model": "gpt-6.2-sol",
+      "repeat": 2,
+      "trial": "task__zazwNJB",
+      "snapshot_at_utc": "2026-12-25T07:03:26.239810+00:00",
+      "status": "completed",
+      "reward": 1.0,
+      "completed_valid": true,
+      "served_models": [
+        "gpt-6.2-sol"
+      ],
+      "commands": 12,
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T02:48:54.393460+00:00",
+        "seconds": 350.646,
+        "turns": 12,
+        "tool_calls": 12,
+        "stop": "Submitted",
+        "input_tokens": 276612,
+        "output_tokens": 11674,
+        "cache_read": 94336,
+        "cost_usd": null
+      },
+      "source_directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/gpt-6.2-sol-wave-3/task__zazwNJB",
+      "record_files": 20,
+      "science": {
+        "passed": 75,
+        "total": 75,
+        "groups": {
+          "format": true,
+          "product_audit": true,
+          "parameters": true,
+          "selection": true,
+          "clock": true,
+          "phasors": true,
+          "phase_counts": true,
+          "phase_exposure": true,
+          "coherence": true,
+          "predictive_consistency": true
+        }
+      },
+      "path": "runs/evidence/model-runs/nicer-archive-timing/gpt-6.2-sol/run-2",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "task": "nicer-archive-timing",
+      "model": "deepseek-v4.1-flash-1017",
+      "repeat": 1,
+      "trial": "task__FbpHJDY",
+      "snapshot_at_utc": "2026-12-25T07:03:26.239810+00:00",
+      "status": "completed",
+      "reward": 1.0,
+      "completed_valid": true,
+      "served_models": [
+        "deepseek-v4.1-flash-1017"
+      ],
+      "commands": 493,
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T04:04:34.401196+00:00",
+        "seconds": 6343.147,
+        "turns": 493,
+        "tool_calls": 493,
+        "stop": "Submitted",
+        "input_tokens": 43776073,
+        "output_tokens": 380058,
+        "cache_read": 20422016,
+        "cost_usd": null
+      },
+      "source_directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/deepseek-v4.1-flash-wave-0/task__FbpHJDY",
+      "record_files": 20,
+      "science": {
+        "passed": 75,
+        "total": 75,
+        "groups": {
+          "format": true,
+          "product_audit": true,
+          "parameters": true,
+          "selection": true,
+          "clock": true,
+          "phasors": true,
+          "phase_counts": true,
+          "phase_exposure": true,
+          "coherence": true,
+          "predictive_consistency": true
+        }
+      },
+      "path": "runs/evidence/model-runs/nicer-archive-timing/deepseek-v4.1-flash-1017/run-1",
+      "label": "deepseek-v4.1-flash-1017"
+    },
+    {
+      "task": "nicer-archive-timing",
+      "model": "deepseek-v4.1-flash-1017",
+      "repeat": 2,
+      "trial": "task__o6iYoFJ",
+      "snapshot_at_utc": "2026-12-25T07:03:26.239810+00:00",
+      "status": "completed",
+      "reward": 0.0,
+      "completed_valid": true,
+      "served_models": [
+        "deepseek-v4.1-flash-1017"
+      ],
+      "commands": 470,
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T06:16:45.993872+00:00",
+        "seconds": 7623.324,
+        "turns": 469,
+        "tool_calls": 470,
+        "stop": "Submitted",
+        "input_tokens": 40800467,
+        "output_tokens": 431386,
+        "cache_read": 18241536,
+        "cost_usd": null
+      },
+      "source_directory": "/dev/shm/nicer-archive-science-path-jgei5nwd/models/deepseek-v4.1-flash-wave-0/task__o6iYoFJ",
+      "record_files": 20,
+      "science": {
+        "passed": 67,
+        "total": 75,
+        "groups": {
+          "format": true,
+          "product_audit": true,
+          "parameters": true,
+          "selection": false,
+          "clock": false,
+          "phasors": true,
+          "phase_counts": false,
+          "phase_exposure": false,
+          "coherence": true,
+          "predictive_consistency": true
+        }
+      },
+      "path": "runs/evidence/model-runs/nicer-archive-timing/deepseek-v4.1-flash-1017/run-2",
+      "label": "deepseek-v4.1-flash-1017"
+    }
+  ],
+  "snapshot_at_utc": "2026-12-25T07:03:27.975245+00:00"
+}
