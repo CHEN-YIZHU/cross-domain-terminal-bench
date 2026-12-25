@@ -1,0 +1,12 @@
+{
+  "supplied_configuration_prefix": "BENCH_",
+  "model_requests": 0,
+  "trials": [
+    {
+      "trial": "fsspec-repository-repair__oLRN2wB",
+      "exit": 0,
+      "public_baseline_ready": true,
+      "exception": null
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 
 | 位置 | 内容 |
 |---|---|
+| [当前完整控制](current-controls/summary.json) | 两题完整审计 17 组、19 次执行的汇总与日志归档 |
+| [干净克隆验收](clean-clone/acceptance.json) | 全新 clone 的默认 ./run.sh 回执与完整记录 |
 | [逐次状态](evaluation-status/latest-verified.json) | 当前任务的模型标识、完整作答状态、得分、token、耗时及网关异常 |
 | [软件题当前 Oracle](software-current/oracle-evidence.tgz) | 普通联合参考补丁两次 99/99、F2P/P2P 与当前测试包哈希回执 |
 | [科学题控制](nicer-archive-controls/initial-gate.json) | Oracle、白卷、错误解与等价解的逐次判分 |

@@ -1,0 +1,49 @@
+{
+  "description": "Retain actual development commits from 2026-12-25; remove older branch ancestry. Trees, author identities and dates are retained; parent hashes are rewritten. The cleanup commit has a descriptive title. Original history is backed up outside this repository.",
+  "commits": [
+    {
+      "source": "dd4bdcb10f1bbeaf0a5ec1d0019985e3fc307d66",
+      "commit": "bfcf30ef993e8d2fe7905d2a48a675b1a4ae6e86"
+    },
+    {
+      "source": "ffea8e7ae2a994db498a79fe9777a07c379ddba7",
+      "commit": "39255f4967eda06a7d97cc8a31a88ac2fd38a83f"
+    },
+    {
+      "source": "ffe27b405842b90b5ff111466567b2174dba493b",
+      "commit": "018a43189323d2b19798644c8584ac5dd52eef1c"
+    },
+    {
+      "source": "b557aefdef9712d4d4bd4672af15b222c8f4cde5",
+      "commit": "5e1bbd974dd28a63314da04b41be846c6d7303ab"
+    },
+    {
+      "source": "c66efdde0cbc0e60ce95e142a82a9765e69662f5",
+      "commit": "2e622251968448537d8224b3176de9513141984f"
+    },
+    {
+      "source": "99baf5192da324c976c73ed307c270edcdaecd9d",
+      "commit": "bb3a81ef425d92cc977280a8004c7ff79783b850"
+    },
+    {
+      "source": "29feeec6f18578a134e77bc0bfcbd7cba924b427",
+      "commit": "88bc5100f475593acec340ff42f1ba6b3be0bb98"
+    },
+    {
+      "source": "0bb138141bbe47a352f05931dcecdc3e4df0caa6",
+      "commit": "7e7e35e6899a0bb65bb71b9b8a4d693f9a2b531f"
+    },
+    {
+      "source": "675f44c4d62940aa115196c1f4e36795b82c9f16",
+      "commit": "c75b60b614d15db343b82c3a16ca3911c819d22c"
+    },
+    {
+      "source": "0a3b766eefe6c6f24c8e6bd424e3ca69500fe35b",
+      "commit": "03fae5788633dd8e0053963b65c7c03eb49d1715"
+    },
+    {
+      "source": "6a4e0adf5739d49fbd8d5f738cfc87b5afa887b3",
+      "commit": "bb1df0f34668e49971fb57ff7fb0ebeb0919dc22"
+    }
+  ]
+}

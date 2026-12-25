@@ -4,7 +4,7 @@
 
 [harness/agents.py](../harness/agents.py) 提供当前任务适配器，[mini_agent.py](../harness/mini_agent.py) 保存循环与日志连接，[model_gateway.py](../harness/model_gateway.py) 保存请求格式、原始签名处理及用量统计。系统指令保留在源文件中。
 
-[evaluated-runtime-source.tgz](evaluated-runtime-source.tgz) 归档本批真实试做实际使用的作者侧运行器及判分源码，包含 SOURCE-SHA256.json。二进制数据通过固定哈希关联当前任务输入，认证信息位于宿主。
+[science-runtime-source.tgz](science-runtime-source.tgz) 归档 NICER 有效试做实际使用的运行器源码。[software-runtime-source.tgz](software-runtime-source.tgz) 归档本轮 fsspec 匹配试做的冻结运行器、任务与判分源码。两份均包含 SOURCE-SHA256.json；固定镜像和二进制科学数据按任务输入哈希关联。认证信息位于宿主。
 
 安装 `requirements-agent.txt` 后，使用 README 的 Harbor 命令并将 Agent 名称换为 `harness.agents:SoftwareMiniSWE` 或 `harness.agents:ScienceMiniSWE`。控制验收只需 requirements.txt。
 

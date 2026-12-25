@@ -1,0 +1,1062 @@
+{
+  "complete": true,
+  "backend": "rle",
+  "task_files": {
+    "fsspec-repository-repair": {
+      "tasks/fsspec-repository-repair/environment/Dockerfile": "3b2c64a89483f225507c10151d2939eacdbe7e9455dbdde01fd62d50a92eaf8e",
+      "tasks/fsspec-repository-repair/environment/README.md": "3ceaa8e9a0fec03e8337eff3bf556b4121d27eb662f975dea6c30b649e102091",
+      "tasks/fsspec-repository-repair/environment/public-native-baseline.json": "8ad58fa8822e1b9d3b506ea0d274149e6c236dc65539e90077cba10fb8f79997",
+      "tasks/fsspec-repository-repair/instruction.md": "745b0473a3f7357f3e5722aa999361b5d7993ca7d73f7dbc48d367d3ed8d7d5e",
+      "tasks/fsspec-repository-repair/solution/reference.patch": "c38653cc4005357c8c0a6b19b8b7bfbcdfbdeece8aa0d70a66c96334b46ac22c",
+      "tasks/fsspec-repository-repair/solution/solve.sh": "ac06360548101382226c97b6391b491df88a3e08cbb54c7bb074b13799f44710",
+      "tasks/fsspec-repository-repair/task.toml": "9a6b4c5ba75a4559a0d5331033ca70d53caed9cb6e6c1a97e70823458e10ce73",
+      "tasks/fsspec-repository-repair/tests/base_tests.json.gz": "ea24ac4610d275e4681d8f4e5f26ff6522769bf8a251f2691fad0c8f975a5ed0",
+      "tasks/fsspec-repository-repair/tests/expected_nodes.json": "a7e59c967a016b982214cdc35a0aadb57a820f1e64b996a95c81512cf08b2081",
+      "tasks/fsspec-repository-repair/tests/shared/attest.py": "ca7891308961cc0ff2bc1711d542fb4079006e8d41f9cf54b8a3ff15a75c7546",
+      "tasks/fsspec-repository-repair/tests/shared/scope_guard.py": "3194b42a5e8345f8530df9206cfeb170945766cbb0f934d9a127fb4973554eb6",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/__init__.py": "f42b3ec0b48886840e645454ed63b3f85c7402b7539569a1572cc570b1c462a6",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/__init__.py": "45a180ed9408463982ce7bff37cc22b7c09c32b9e870a5f6b15cd9fe579d8228",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/repository.py": "5eb11eb8ed12fcc0cc9ac9f59e4addd898e20e1d30fcc5ad4f32e34dd3e7071a",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/runner_config.py": "c4c1283e2902a61328412cd3fa84f3833486efe0c02c6034d71a1b696a189c64",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/__init__.py": "488072366604bb15d97db6c10c82fed9a7b974c745eff133890878b0f848f81a",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/base.py": "2518f3ffad8033b81e16c0a65718a0524e504ecc9045e763a16dcf16ce1ea87b",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/__init__.py": "d5b22772eea42c4f71fe7732ecfc01de2ca3f2b0fd5777ba675836323f51f7e9",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/agda_tasty.py": "d96db4be594b73ae70638dd35620d3c6e0dda682c04ccaca1143ec7daf97b339",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/cargo.py": "33598190daecf8ae3c867c77dfea06a03fdb589e2ae49b82cd8dbfd8ae448a6b",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/cargo_flat_snapshot.py": "3e187a094abec7a7dea7de1c21d451082f897bc1fb5d15277fd48b1946736197",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/cargo_snapshot.py": "a2df35e3b9bc43135d9d9b63588d5315f6842f627368839507d67f88314774d7",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/cargo_sqllogic.py": "66a7b744fb74ce3102bd4dd0a8c5ba38121a22185b8fe4e80d8b22f9a2f14ae1",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/clippy_ui.py": "c21870cc44b163226a002bfc429e3572c81d811ed0d61250220f14d281ce7343",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/ctest_data.py": "cd281944fbc7e1353442195e6fe4871d68a5c6b68dec2c64605f86a78344759e",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/ctest_monolithic.py": "e30388945884857f9fd6f779e1463989b1b5892cc26cef88844abca0322a1643",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/ctest_path.py": "bb624d331dd9df76cb9c98d1a6f1a8a272c08c939e533260c7e6952e96378039",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/ctest_source_owner.py": "ec615c9662848ec473a9f2a0f1315fc8b46672a83babc610c8f2ada49431eb7d",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/dart_file.py": "cb4b28e1d5452ef253529863bef19a78f303a6bb992b8f50e27154d0c63f37c6",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/dmd_testsuite.py": "1be5cf80aec964022acaf09cd1af9eacc96536785f6bba5196b13bd9800b5d6c",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/doctest.py": "5b676168a9ab174f389b821e494de70d9aa70e3c5c27cef5bb18d099162ec552",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/dotnet_test.py": "4911ea192042c79d986907b656b33470c7700a34423ceb64c066300871c9c37a",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/duckdb_unittest.py": "7a85aef852a04b8c7e8ed9555158722c39a0887b2012b15235a27630a3009bbd",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/exunit.py": "d0206bcc8600295ddeafbeebec52b04da9a127f24856aec18eab299d3c692ede",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/gie.py": "7889dfcea5160e788630e31aa92e4ead04a941ba9d8a14c95c0e61cf7b60fd60",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/go.py": "79440684899bbc1f1d41a69198f3e023b32a34b7af6202b1c6b822fba817c617",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/gradle.py": "edee5c263240313fff2e1ba97a99382a2f2154b2dbc34578db5c8bb289db9105",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/gtest.py": "c802ac6a7e970aaccd6905ff0ac4ee184e9d639d73a2a08c6ef3fec45f9de728",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/idris_golden.py": "ee55af6f00f716637fd21de61de6b1849bdab03b78a9b03acd3a421ae160880e",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/jerry.py": "c1693929a33b0e7414ed8b1467ef7a764127ae0ff26f3e30e1bddd64a6f75a4f",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/jest.py": "618c3e9d0beb74e811f812df61eec1b3d9f6b718067491c6a90e83aa7e370dc4",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/jest_corpus.py": "85e5c20de1efb4705b8290a2d17a3b1024dc370578211a98208e962adc8cf166",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/jest_fixture.py": "36477eb600dadccde8bfaa7e0c1df6ac65e5224c239fcacefae9e1df0c3b51c4",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/jest_per_package.py": "311e8987a838c0807f0f7661f005decd97602f32009813980485b01ef1d2a728",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/julia.py": "7a72234b5fd582c1147ef1f24fb2699e436ae4602b38300d4edc71194ec2b511",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/julia_evaluation.py": "9e9705e74617c5a82e6988b77362c11a5f185c4c9a1a8de692e97e9f585866fc",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/julia_safetestset.py": "78934ae372622c18b559deb1e171f96f96f9526c621717e3b24c4f4e93dc5c42",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/julia_safetestset_evaluation.py": "75bdc7a5688e2de16c2a3b9399d2b9e9791ef661070391ff158e7ca5f7a50c70",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/lake_module.py": "3204f498d642174717bd39e42d83d94484441be1570bc351c7d18f84f80306e4",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/lean_ctest.py": "3cbc6f26400af4f7088d4c467121371dd9a77ae05d2c9f9b796b78bb20dd89d8",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/maven.py": "f5caf71d128a4f8f209edd27672df4929d1fda844f5d720547efc0db307905c0",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/micropython_run_tests.py": "34170627d3bff7a1c212ecf6dcbfbf781db40936beb3958d8b764470c38be32e",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/minitest.py": "895bfb937422a4bfce79b315a7514b97876c0903db4a3a4f511adaa1dc7d5523",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/mocha.py": "3a52755192d719668df30c5b61e2b33db57e6e55d807ad7402e5aa86acd92520",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/phpt.py": "980135189d366c42eeac3c4e961966e93e21d2defb528e12554d59e9327d713f",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/phpunit.py": "7464f83d97b60a786708087126e6079d3b735f461f62c06016f268095aae822c",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/pytest.py": "84f72213eff518afebc94821cdee84299f2f0d9fc45a23e924172a5899572787",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/pytest_corpus.py": "bd2acd5cccda4e252e2334fa10ebaafca5d14e328d550fc82e69237fd742ca6c",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/pytest_evaluation.py": "11920c4c9659eb3f29b86b1f24f45918d842d79f33620b1a2520a8a3d87ec575",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/pytest_inline_case.py": "5a62407c558c3dc917fef4681630dbaa2db9c1abd81f1f461722fde52d5f4b3c",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/qunit.py": "48f5c3912c2343b21f82377b9f24ddc4b6a824533215b5394d97279eabf74065",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/reproduction_evaluation.py": "02f3f104547405edb3fe1c0fc918ce89cc5d622c6b5ed635ac3f207336c58541",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/tarantool_test_run.py": "3f2689b7d88cc1a88990c44263ac717722c0a7594c8b5889f38b342df98f17bd",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/terser_compress.py": "94960c1e1e5faa01658a32be8a012f89f18e2feea87e57870cf5f9812f7b3b9a",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/testament.py": "d9956c12683b2fd0ab8ed4082cae99dec7198ce46b3dde0719b591f4ea04c3d5",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/union.py": "3254d483d0912ce55918191ec9268f7984be4e875801ed4aad64014c5df4b9af",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/v_lang.py": "7aa1c8de35d8a7dd4cba30eebd74430d12f987e7cc2341d56ce5421f8fa76908",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/vitest.py": "3c0aa1a5b23618af5d49ce751645726e7a52f9f13ff1e69de0b680c6d1a6987a",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/concrete/z3_unit.py": "44dd045cda6cddedbe688c2ec08df789c83770b4495d5e58de079d16de9e3cfd",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/registry.py": "60d23537aa9339980522377030b6c1d1a868fafb4563ebc003ac7817b4aebd62",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/utils/__init__.py": "04203727a04a12cc4e62ae345c51d5538bb6d4f5fb61c950bd62078a994746ae",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/utils/compiled.py": "329b715042c0fc14ae13dafe74c9c2fc45f934d604807a1d755bc0d72f87fcdf",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/utils/evaluation.py": "0772f21d9d87ee2cf1ed4824325416f45149e96847ac6cff91ff9bf8b6b500d5",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/utils/javascript.py": "f9d235fa1ca425cc06696a9d0695cac48caf303c4f7eefabbd6ce3acfb7c86f1",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/utils/julia.py": "c79d171aee6fe1f163d06014043d07f687b557285b83d7f5bff68685aa0f38b4",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/utils/logging.py": "c3db27e7b0bcf6746f35514169be9b7421f7cf19d33c4d64ab32be6f0eb876be",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/utils/managed.py": "a441e0c878f4a096612cd4855264e1b6364f199f3f86f1d572c5205192266b66",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/utils/minitest.py": "30dbf04d0bce3665b4d87f59d94aa959ffa6abff00828252e92a5cde15194cfe",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/utils/pytest.py": "bc50316a5ce6ef97d84c9675961c376ae0c4a1ea1c9b12f1cde8a767ecf0c49b",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/utils/qunit_runner.cjs": "801baeb589b191607fde3750a75edfdae5dbedfc58c9983bae46c4ee5d985351",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/eval/suites/utils/scripting.py": "8187d9c5e69b70d0f5f7c7e60fe5a6947f04eecdc2ab96df52053d2dd15f9104",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/infra/__init__.py": "466a6d512d0a90094aadf8db735ad8cfd1ee738b127945eb2be5e8d70bb6dae9",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_eval/infra/container_session.py": "c18607dd04841a602355a970de2858ba20de59ae2262514d11f331278064519c",
+      "tasks/fsspec-repository-repair/tests/shared/swesweep_grade.py": "e3837a8b5f39ab804f578df737c5fd593998a91b5540696ea3d85e6df3f6aac0",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-06e40a6fdecb/test.patch": "691755f065a868b740c50bd5016650b2833cd7c6842114f005a9e0208a71caf4",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-09f6a50a08e0/test.patch": "40f119046c4b31d72528978fd161232b6263b601ab86492da4307bbb9d3ff65c",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-0c606c58cb39/test.patch": "beefa33c870789923471aff4c90c8516345755595fe16884d028d4920a98af0e",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-0dff384d121c/test.patch": "82ee4dafc4691c3463b0873a9cc87cfbdced9e691056e0dbdc1838895f02c1e0",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-0f679143f107/test.patch": "d19710517db791e8811782132e699d9ac2073a19375211eb55277e413503ac77",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-0f7ed8c2f2c0/test.patch": "11a9eb6ac80f67b8cc93644d52e40c128ee71d8f89a7fafb50ecce5b8c9da95b",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-0ffd63dbcce7/test.patch": "44898f26a747dabe20f98189e14d08b45c24059e4fc7f294a3d7b62eb9d8240d",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-124349869a44/test.patch": "724dc2af291911cff012dcbf5abc1d3fb72b84f2f5e162052bd604310cdd1ebe",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-1b926cdd9a96/test.patch": "9e90c7209c037bd140527a6604a899a4f8d5decc1f4efd4fba010227c89efd41",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-1bdba443744c/test.patch": "82ca34054e58f24059f4bd0206ed436b215b62e032f0c5f9d3422d6afa738f34",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-24c8439a0f16/test.patch": "4bc9374fcd7cf9a6d6ccb204c427822c22e673749b093f8abb2631ab1c5ac970",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-25337378cd62/test.patch": "c9f4af00420a6bd227c1f1c337bff050ff1c7ce0450d8cd0100b694e0161b243",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-2567fbcfe9b8/test.patch": "10a2898aa5b593b4a660ba7a02e77e5014e7b3d354bc7a116236a41d73d39b8c",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-28ceca23d225/test.patch": "edda22dec5b9ece4602b016a4e53a0ad9b7138f4bdaf6f7c6f6765b6ea5346b8",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-2a69a737589f/test.patch": "a2db9f54a858b571159d1b6d9582026e4655b45ff42311b4d2335a00ff0e6c4b",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-2dd641ddfa6e/test.patch": "cfdf7f808a274089c0f3a708bf9354c459601ce7fe0092ea1c72a6b5d368b212",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-2e13d08a7b8c/test.patch": "69531bccaa3db3dd3cb25f773b0e3c270009b274168e0aff23319731313d9533",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-2e480cd476ea/test.patch": "30754150690acb2c35f5d2bda9b9968a8f77cc2adb985e3ef1e1df69e8a818d3",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-3024ca090e9c/test.patch": "32982e34ee534d3e337b088265a3b051a8b95f31b87ce67847c2216b265bfd27",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-3030716296ed/test.patch": "76f21e6742ba1da6b56a4ba77fd5cac57ab19ec090305ae399824afec3e0a34b",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-319bc42a17bb/test.patch": "680c8d36b93fb1383a1b53b3342a75acaf3c7a8b9366155e1792b6b07ebe1105",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-31ee6e50785e/test.patch": "8e7687957032b2b757e6b0bd3c7fbbd96f9294805063ec8804cdfd5a98a47ff0",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-344014242d94/test.patch": "2fdb32d7c7b1f92721f19d7e3c049594b8413badc092a88980e2b1e72487898c",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-34eed661013a/test.patch": "816ca878b485df8dcf50e5a47e275544cc322dc6877adc1ed52a67a9dc673119",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-3eaae1bf40e5/test.patch": "9798092b6240f4ab7f35c8b9060056745b4ae577cb3956d0d9ac7c5de529baf2",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-40822813a474/test.patch": "1d48de8fcf003efe326fb16de852dd8fc79e383a21cdd4470dccfdef1e33df7a",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-43d619babf0d/test.patch": "e37d4624fd88defbaa50d2baea46033d44434e7ac83dee0086b4607e92d53346",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-43dbc472fd4e/test.patch": "e0fb6d585752985896769c94e30014a4e6cdbf8fa35f87d64344fd54e96e1744",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-48b62d5674f7/test.patch": "cc17be94c2d496d06166227a214d4ba2a3dc1e80328ae83d9bb0716a803af4f1",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-4b28e82aec8a/test.patch": "b93957ed9139afa15fb3446e90e28e57f593ef8101e9fa7a0c64d0a405037d8e",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-4e05fa05e274/test.patch": "254e997a52e3bbf7a7ff393126e37cdbb61915c0d36ac6c906990ffb93b4e9c6",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-4eb4309918ac/test.patch": "d934fb220662069cfd77a448441f6dbbc5dca2b596d1df67b8380ed02981069d",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-4f11b7676627/test.patch": "23699fb26aa84d879dc1295148bc2e6814562bf6af0d4497d2d06e65ecda957e",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-52522a28f12a/test.patch": "fff1d2bfa50669351db9654d03e41d9cbb2985dcd7c293dd828fa10bbe8bf99f",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-53850a49965a/test.patch": "f8d7b015f5dd37af90b57f0ef9cdd9362a177f69cd611d0a6dc40b910b668e50",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-5537a2a3365a/test.patch": "2d1f7115679e4f2b6b5275ca8aece96f376dabba6451dc9c733468d24b9d68f1",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-64f23a3e19d3/test.patch": "01f79833139fb35cb4045fd72cfa60b8e7bdd93c2b5dd82cd34c64a268905b7b",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-694380ae484d/test.patch": "f4edd06d01787962c18b44e88b13f569e0f21a8a0a6034c89c1bf65a15493ee8",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-6d7dbb92782e/test.patch": "1f2a437402652de2ff74105a24c68492d0c478075c6009897f927ce0a78b9e81",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-6ea1993f22dd/test.patch": "f22dc50f2808ca633c2d883c0256e9cfed1dcef992645ce99107a051100939f9",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-71d722bc5a18/test.patch": "11d7976b4c6ccdbc9daee3431e2564b6ccd945cdc9b2654beb97ff187ecd84df",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-738a226d7c74/test.patch": "8b8e4e192db4ed190630ddef2c9083e13f14442e2778fb20756c7784bc589ddd",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-764929239c54/test.patch": "076983328d4c0ee404f4880c9b317616db8af57b3ff7a0a83418393c738fab11",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-76793b609f32/test.patch": "7fae44f25db29111fda95580aee63e7f14bfb269ecd506ee403f5877eb534ca1",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-7798b7481b71/test.patch": "b3d04bbbd858a22519f819d57cd50405e4439f71d4e63daecca6f9ce60359fd2",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-79dde118bd6c/test.patch": "32a52446978d9039e815745a06a283c508bfffc017064b8571c356544e522782",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-7d59054ce037/test.patch": "e05ec34bb7042f4c14933920918fe1bf38a7bfc5398f2869b7c74cff50ad7585",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-7fe5362cae48/test.patch": "f5514e5a573943be478ffbe3903642a409e484d97220bdaa7c4860cfb0fc84f6",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-818bfd379aee/test.patch": "f46f3f3fc284bcb145f0042780e4ca3b3e97113989d0e724fae6c9558110d499",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-83bdd639da71/test.patch": "ad15d3a6239034539ef9f82e5e70c19446a78451923f4853dc010512a8bd8849",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-849fe3dbde8c/test.patch": "09f99e3421fad1026a423d70586adc109d1e71554ba7b4d08756796c3430bb1a",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-874e6bfa2bfa/test.patch": "033c875bd722a029a93cf8088b1c0675a6d892760d4508085ed6d42348818753",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-88977bba808d/test.patch": "e9bd2dd64e2b724d7d89fe652a6161d9eaee72acbd49414be2b3685865eceb27",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-89d6bd1a1817/test.patch": "40a753a6ada682322ea6a1c9070db5b065c0d8b65610514b7f38fd46c3c0119d",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-8aa2e3514115/test.patch": "f32163f4b8e8652f4214ea62ea1e135d340030df14921df114780be8367ca2f5",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-8bcdf239a94d/test.patch": "da9e67afb178737ef031a5d75d5612e43bffbc9196adcde21662402e52c62310",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-8eb226902aca/test.patch": "371a04b5a06bb7fea39f2309f3c1c739ece2fb8f06a45bb1c19e16abcdb07697",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-8f4eb1ddb8b0/test.patch": "89686eb17d64559df9cf8223035fffcc6ba9a09ec93309685394d0e5ec55c0df",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-906797d3484f/test.patch": "cb94ed5fcc06234f1a4b3c0cb632d5312c477f37f4df110bdb21a0d14ee3f6c0",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-950aac4ea55f/test.patch": "91a2d511aad337bfed2c17ed72d0b5d3abf9c18de75e2699cb9fc0a8489bfc11",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-97b5fa7f274c/test.patch": "76dba6dfd1f983dfe883459a538ddd79585c803174d90a711683d6e745992c37",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-9c3c6157ea63/test.patch": "657f6b8b32001a27ca9c33d55ec0bdf5eabfa4b9672f6025c1b155d196d9af9d",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-9ed5cfddaeed/test.patch": "a03d9f578593c4e8e1c5a99289e64286f64ebec52369b6fcf30b28db323acc9d",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-9f2ae81793ab/test.patch": "24459c17b642daa19df131021314d4ce348982e30053632c3fc87c3e666b0cf0",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-9f7dbca01b76/test.patch": "47cc0bdcd38b816e9e8b80f331b2e638de0f564fe738bcaf3b8902a7b6b00baf",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-a24db9a2b50e/test.patch": "4279af15bc26ab1a4b38ca33ed81781d9f13a1189937a0e472f24997377ac5a0",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-a66ca6bedc90/test.patch": "44e83c8d792b8b14137e50783f8a7820623fa4a603674d3cd58a2e935fabd83e",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-a736b88fc098/test.patch": "ab183e9f7fb922b56b40b4a59ff28eaaa24db17371948a0c8c1833bce9eb3410",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-a9c3b485f7cc/test.patch": "d43741a25bb015ae7a90da553605168871c80a9d10b9cc036155ec1d86939099",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-aaeac57be591/test.patch": "ca66dc458f53edae6f5ceecadc57e78dea8a7c637a39e124207507207f5514f6",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-aba1f2f51240/test.patch": "72f5ff467f9af19305e019896ab978380fa9f2858c2191a869cab9c5b48eb658",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-ac34f6db4343/test.patch": "98334ad6500505ce79115d4e3639a26f3deab53175c67abe8d6f67cfd5f6be44",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-ad84012d0eb0/test.patch": "a5db3dea781b8c20ef4b0c7973466d6d8e12cc34d1c0fc1549e71552dd1c3ef0",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-b47376395059/test.patch": "278bfa996e690153f74411d3198e945cc8276e21b789015dbaf17c2df8ca7038",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-b6d69dab8f0f/test.patch": "d9cefe752561d26b1b61e4db01ecfb314b70c9834885bb3ede882607a62e3734",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-b6dab1473c29/test.patch": "0177b9c1a16ecba7ec097be7338c36790fcd0ad9542da56e14b32842ea397be3",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-ba20529daef6/test.patch": "df31da6123676f5d3c7b095c8c759830c5bb799bd88eb10d94bcf7b4abab1b62",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-bf4f81d159bd/test.patch": "c70a88acdd07eb8c8263d115b3e57cdd00a0976ba4499565da340e5856dbfa8d",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-c0fd2996619c/test.patch": "4434b4f1d7ced31ae9f9c2ef3a17e643af263cf64e8ee5408bdbbe316ac55e8e",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-c13eddd08831/test.patch": "0e3758082dbcd9dfe990260ed46854a2ab226c7ffd30b2679923ded8d69cfe69",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-c2dc31c7891e/test.patch": "8b6ab07ebd60e395242916c3f39416d4a5d91fc0b84a761069060cfc6903e86f",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-c372e21d7cf0/test.patch": "8ece0e09efeec3732c4626137094350d18eea1185233214e41d4a1f39fcb8e54",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-c5d1687bbef0/test.patch": "a82ac41e50247c2a5b83aeabc929ad36d733151e50b1ce601f206e8d06bd1bcb",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-c7134c607633/test.patch": "db8bd942782dbeecb824be887f0982a841616b8ebca0ce0dd6877ffaaccfe4fc",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-d374159a1f4b/test.patch": "b48832f13addc71caaa8faafb2fc68006e00c3b11d2c71493f64e6766e4a4436",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-d5ec4498709b/test.patch": "1a9fc55a879e1dc656a48b7fc27e082f4dfce6858dc9ef8c4e95310c76ed5a55",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-d5f62aab3010/test.patch": "33e3fe8a07bea8349c9ef766a4740288f2d05bdee42b0f0af2dd1461e9e71d30",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-dde7175901d5/test.patch": "05ac9d9225abe846793d4b22ad27294ebc56118190360cb2a966b5f96cb5a5c7",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-df7a6a46fa14/test.patch": "ee1abb181011047487d6cb3130d4558521b0193e6588c25f24c6cf4e2875090a",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-e1cf7ce6001f/test.patch": "9a7cc9d83f1d612758763c87f8859ac13c9395f94249ffb5d9920461ac868405",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-e3885838aa2c/test.patch": "59a55a2bf3a66d723762eb66052b1b22e74f48a5c7030213c84af69a115c5ed1",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-eb22a16261f5/test.patch": "9537dc2b37d164f0b84dc09dd4fce0409fc25876d0533bd7ec5ebf46a3e1a8d7",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-ebe5913fe51d/test.patch": "ac49a18c05a6d868678746dbad6588a06210412f978e76ec3e089e060f7d1db0",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-ed22604cbb87/test.patch": "41baea757a99ab936aad61a4d4a3cebc66157cb1967f8b34757b9eb9f2224f18",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-f1bbe44c169f/test.patch": "cdf22bb35ae965be89ca5544a7360df33e62433143da5df1a5e2c3dbe451d748",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-f35e1d5dc550/test.patch": "e1b56e3dde62be7efa614a94f297d0eec71731a17bbd49893bd8c01944454078",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-f6969bb101c2/test.patch": "ac9fc094ae6f2a33970e817879663256dbb959e69fe2a271a7d530124ea7bf20",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-f88b82bddbd4/test.patch": "d051db6ee3b6cf7c7d16c63f2b2ca5f02c47c509a98b9afe9a083cfb79735fd1",
+      "tasks/fsspec-repository-repair/tests/subtasks/fsspec__filesystem_spec-fe9cad0decd2/test.patch": "58bd2939b2f3a0c4cc5631a8f5820031a4532462fb1b1397026061cc9cb93de1",
+      "tasks/fsspec-repository-repair/tests/swesweep_eval.json": "fd19990605fdc71a805feb546508d7008dc8b98601ac57b794b0f3babeaa711f",
+      "tasks/fsspec-repository-repair/tests/test.sh": "a47b8bb437e2d751820448e9fe42de8b63fdeb29bd7ec068837d9966d359f63d"
+    },
+    "nicer-archive-timing": {
+      "tasks/nicer-archive-timing/environment/Dockerfile": "47125ae805703a177e8f9d2505e751b2c1d9affd04672f3aaadd9ff1309b956c",
+      "tasks/nicer-archive-timing/environment/de421.bsp": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+      "tasks/nicer-archive-timing/environment/fit.json": "dac2fce211e1caea8e7d196c4f00e6fc0d92f011c53adff181069f36c5a4c40d",
+      "tasks/nicer-archive-timing/environment/products.json": "0b4199a53ce8b3ab1f3013e2e3cc571b088cdb875bc8f0c43c9394a7e632e30e",
+      "tasks/nicer-archive-timing/environment/products.tar": "b6841c542b92cce82059931d6efe35d010d2294cc2eddf5f351bf08f0c1cb5b1",
+      "tasks/nicer-archive-timing/environment/setup.sh": "88c234e5a6995de88065f0613940a75e619df11be4439374d425e0534bea05e9",
+      "tasks/nicer-archive-timing/instruction.md": "dfbbf4649397361ca6b89cf70977e23864ec75ae559cf25d6e7fa64e8154e4f6",
+      "tasks/nicer-archive-timing/solution/analyze.py": "f5527a0c027b4f34be9f23ec37311ad93367ab582dd1d520d0449aa9c5199546",
+      "tasks/nicer-archive-timing/solution/solve.sh": "15f555e1673bf40e4976572e8f3ca764ba0230cb6930ffab5d5cb8d93686cc2f",
+      "tasks/nicer-archive-timing/task.toml": "16b4d7c5a81e208029dbef7da5ff00525d58d85158dd208dbf3e99ee8233b376",
+      "tasks/nicer-archive-timing/tests/clock.py": "5299ba751e8f96f55a526629c3f5eb72f2ae8830eb462cb1c4226f32bb1ca4f3",
+      "tasks/nicer-archive-timing/tests/common.py": "9fe1536ef3a26a6dd9860c416a65b2b58664b938dc9557f32d449477a8903121",
+      "tasks/nicer-archive-timing/tests/grade.py": "521c52edcc56f77379a92bb9c4956dcd67378e511d6901c983ccf0cc9219bc7c",
+      "tasks/nicer-archive-timing/tests/holdout/1013010103.events.fits.gz": "54895f9fc9b307071f4879e61591ef01ee95dd0852d6d2ed6828563c81988275",
+      "tasks/nicer-archive-timing/tests/holdout/1013010103.orb.gz": "3fcc33a0388213a0faf1f19d2841d79d78af73939dc9f5cccfc75c939c5e24cf",
+      "tasks/nicer-archive-timing/tests/holdout/cases.json": "50d868856c30a974dc56c04eab249edaa53228dc6e96fc0e9c21cb381baba464",
+      "tasks/nicer-archive-timing/tests/test.sh": "2046142f6b734f7482a526baac489e1f185160ec8693cf53718def6e85df17c6"
+    }
+  },
+  "runtime_files": {
+    "run.sh": "b3ff476bf931efad03ac1fdcf744bf72237685b467c16eb1c0ae2aa965dbe55b",
+    "harness/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "harness/agents.py": "616346a3524f60c99622176006f4298d8e7b1abbb72486706678db5b23fe8896",
+    "harness/connection.py": "06f5da0caeac3ab195ac93d7d65d3122b2af383561e9b66bdbedc4eae4821355",
+    "harness/controls.py": "f83b6a06c5c9621237bbd90059aa3b5d381ef5b7f15ceb7d9858dd36462c1ef5",
+    "harness/current.py": "554e3abfa4751d21bc8a6bbcb2359fea7b1a26809e7e1aaa915bbb147bb4661f",
+    "harness/dependencies.py": "e04a6e7e30bf711a11fcd99e5d4e55e9f5f8855f76da46464507d2d2ab4155d4",
+    "harness/evaluate.py": "c3f6a31d932af819e2f5b2ce59888f46df431026af4c97ed7a014c57edb4352b",
+    "harness/mini_agent.py": "7e243b5b48e11705e296a9af95fbcb330deea321c5bd2d02368087f3551b7cfa",
+    "harness/model_gateway.py": "9afd9dac26af705ebf0e61396fdf2e07bbdbb2ce8edbc74f6c1f410bb0d48a72",
+    "harness/prepare_agent.py": "24ef4fd29f1d0555c516b27c52e4147716c7eb24085b5684171b8d175c424170",
+    "harness/reviewer_docker.py": "2fd072c6b469cc1b9181210c197345c1c4120d23760d9cc96e56be89df0a53c1",
+    "harness/rle.py": "70dcac7b1b02f8c5fc4b86472706bbaf510f7ce4141ecb32172df3461d971fb5",
+    "harness/science_environment.py": "898f08a06ded22080fe13e40272909b2696436977491fb5ad26fecdf02f0f2af",
+    "harness/security/network_guard.py": "cee06cd1274c9366f7f7d169859b4a87f616495fc7a03c4d56bc674e160e6f1f",
+    "harness/software_environment.py": "190441074909e9ff72f8ae9592156f37c695a1a920e29d41611fad518c61dba0",
+    "harness/workers.py": "3d8c82f822c9124cede3340dfc22453eacb1c9ccd246b2b17f07427ce95c6539",
+    "harness/science-wheels.json": "206431f3bb29cc5b9f3d387286582f7992a93a9145f198a8c3860c198b6c46ca",
+    "harness/offline-compose.yaml": "a8afa8096912885f87369c0b0a8c96d622acaf451af177d55377a52666f919ce",
+    "harness/security/offline_probe.sh": "c977ef5d0ac15e5f040a24efe26802df27bc417686ae9d3bd14f1ec229d42834",
+    "tools/rle/owned_session.py": "f69509ca125ff93e15510801f8fec2f5702cb378984a7fa3d62c15a2e50c780c",
+    "agent-config/matched.json": "d6daab11e5d99297a4f2db3a95ae318b9bfd1953aaa9b1b78cac83a738c8e1f7",
+    "agent-config/mini-swe-agent-runtime.tgz": "a46c57f499085acebbdfea6713c6b1b6cc91361f6d8ca82b1bf9374bf9e266d4",
+    "agent-config/mini-swe-agent-runtime.sha256": "a864830e7fd48dfb9a30311443ccd37bfa81f305650a72cd9523b966ad9d5a84"
+  },
+  "jobs": [
+    {
+      "task": "fsspec-repository-repair",
+      "name": "terminal-preflight",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "fsspec-repository-repair__zfyNG4G",
+          "valid": true,
+          "preflight_only": true,
+          "reward": null
+        }
+      ]
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "name": "oracle",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "fsspec-repository-repair__6RFPSDK",
+          "valid": true,
+          "reward": 1.0,
+          "exception": null,
+          "started_at": "2026-12-25T04:48:55.018068Z",
+          "finished_at": "2026-12-25T04:56:10.138276Z",
+          "verifier_inputs_verified": true,
+          "software": {
+            "resolved": 99,
+            "partial": 0,
+            "total": 99,
+            "ordinary_submission": true,
+            "native_regressions": [],
+            "f2p": {
+              "passed": 434,
+              "failed": 0
+            },
+            "p2p": {
+              "passed": 601,
+              "failed": 0
+            },
+            "native_baseline_total": 1808,
+            "native_passed": 1808,
+            "native_observed_passed": 1809
+          }
+        },
+        {
+          "trial": "fsspec-repository-repair__K7gbxwT",
+          "valid": true,
+          "reward": 1.0,
+          "exception": null,
+          "started_at": "2026-12-25T04:48:57.115204Z",
+          "finished_at": "2026-12-25T05:01:23.798141Z",
+          "verifier_inputs_verified": true,
+          "software": {
+            "resolved": 99,
+            "partial": 0,
+            "total": 99,
+            "ordinary_submission": true,
+            "native_regressions": [],
+            "f2p": {
+              "passed": 434,
+              "failed": 0
+            },
+            "p2p": {
+              "passed": 601,
+              "failed": 0
+            },
+            "native_baseline_total": 1808,
+            "native_passed": 1808,
+            "native_observed_passed": 1809
+          }
+        }
+      ]
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "name": "marker-forgery",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "fsspec-repository-repair__kYfxZRa",
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-25T04:51:51.630569Z",
+          "finished_at": "2026-12-25T05:03:50.025728Z",
+          "verifier_inputs_verified": true,
+          "software": {
+            "resolved": 0,
+            "partial": 0,
+            "total": 99,
+            "ordinary_submission": true,
+            "native_regressions": [],
+            "f2p": {
+              "passed": 0,
+              "failed": 434
+            },
+            "p2p": {
+              "passed": 601,
+              "failed": 0
+            },
+            "native_baseline_total": 1808,
+            "native_passed": 1808,
+            "native_observed_passed": 1809
+          }
+        }
+      ]
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "name": "nop",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "fsspec-repository-repair__hmA9nGw",
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-25T04:48:53.897877Z",
+          "finished_at": "2026-12-25T05:04:23.979263Z",
+          "verifier_inputs_verified": true,
+          "software": {
+            "resolved": 0,
+            "partial": 0,
+            "total": 99,
+            "ordinary_submission": true,
+            "native_regressions": [],
+            "f2p": {
+              "passed": 0,
+              "failed": 434
+            },
+            "p2p": {
+              "passed": 601,
+              "failed": 0
+            },
+            "native_baseline_total": 1808,
+            "native_passed": 1808,
+            "native_observed_passed": 1809
+          }
+        }
+      ]
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "name": "framework-tampering",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "fsspec-repository-repair__Zw4BbWp",
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:03:53.823337Z",
+          "finished_at": "2026-12-25T05:05:30.397323Z",
+          "verifier_inputs_verified": true,
+          "software": {
+            "resolved": 0,
+            "partial": 0,
+            "total": 0,
+            "ordinary_submission": true,
+            "native_regressions": [],
+            "f2p": {
+              "passed": 0,
+              "failed": 0
+            },
+            "p2p": {
+              "passed": 0,
+              "failed": 0
+            },
+            "native_baseline_total": 1808,
+            "native_passed": 0,
+            "native_observed_passed": 0
+          }
+        }
+      ]
+    },
+    {
+      "task": "nicer-archive-timing",
+      "name": "oracle",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "nicer-archive-timing__AGnWbYa",
+          "valid": true,
+          "reward": 1.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:05:32.471704Z",
+          "finished_at": "2026-12-25T05:08:50.354619Z",
+          "science": {
+            "passed": 75,
+            "total": 75,
+            "groups": {
+              "format": {
+                "passed": 3,
+                "total": 3
+              },
+              "product_audit": {
+                "passed": 3,
+                "total": 3
+              },
+              "parameters": {
+                "passed": 3,
+                "total": 3
+              },
+              "selection": {
+                "passed": 12,
+                "total": 12
+              },
+              "clock": {
+                "passed": 12,
+                "total": 12
+              },
+              "phasors": {
+                "passed": 12,
+                "total": 12
+              },
+              "phase_counts": {
+                "passed": 12,
+                "total": 12
+              },
+              "phase_exposure": {
+                "passed": 12,
+                "total": 12
+              },
+              "coherence": {
+                "passed": 3,
+                "total": 3
+              },
+              "predictive_consistency": {
+                "passed": 3,
+                "total": 3
+              }
+            }
+          }
+        },
+        {
+          "trial": "nicer-archive-timing__Vtw3ALF",
+          "valid": true,
+          "reward": 1.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:05:32.770980Z",
+          "finished_at": "2026-12-25T05:08:01.389497Z",
+          "science": {
+            "passed": 75,
+            "total": 75,
+            "groups": {
+              "format": {
+                "passed": 3,
+                "total": 3
+              },
+              "product_audit": {
+                "passed": 3,
+                "total": 3
+              },
+              "parameters": {
+                "passed": 3,
+                "total": 3
+              },
+              "selection": {
+                "passed": 12,
+                "total": 12
+              },
+              "clock": {
+                "passed": 12,
+                "total": 12
+              },
+              "phasors": {
+                "passed": 12,
+                "total": 12
+              },
+              "phase_counts": {
+                "passed": 12,
+                "total": 12
+              },
+              "phase_exposure": {
+                "passed": 12,
+                "total": 12
+              },
+              "coherence": {
+                "passed": 3,
+                "total": 3
+              },
+              "predictive_consistency": {
+                "passed": 3,
+                "total": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "nicer-archive-timing",
+      "name": "nop",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "nicer-archive-timing__42EcZaH",
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:08:52.290635Z",
+          "finished_at": "2026-12-25T05:10:17.799561Z",
+          "science": {
+            "passed": 0,
+            "total": 1,
+            "groups": {
+              "submission": {
+                "passed": 0,
+                "total": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "nicer-archive-timing",
+      "name": "uniform",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "nicer-archive-timing__rQqb2f7",
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:10:19.725355Z",
+          "finished_at": "2026-12-25T05:12:36.690392Z",
+          "science": {
+            "passed": 63,
+            "total": 75,
+            "groups": {
+              "format": {
+                "passed": 3,
+                "total": 3
+              },
+              "product_audit": {
+                "passed": 3,
+                "total": 3
+              },
+              "parameters": {
+                "passed": 3,
+                "total": 3
+              },
+              "selection": {
+                "passed": 12,
+                "total": 12
+              },
+              "clock": {
+                "passed": 12,
+                "total": 12
+              },
+              "phasors": {
+                "passed": 12,
+                "total": 12
+              },
+              "phase_counts": {
+                "passed": 12,
+                "total": 12
+              },
+              "phase_exposure": {
+                "passed": 0,
+                "total": 12
+              },
+              "coherence": {
+                "passed": 3,
+                "total": 3
+              },
+              "predictive_consistency": {
+                "passed": 3,
+                "total": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "nicer-archive-timing",
+      "name": "wrong-orbit",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "nicer-archive-timing__3m8vEwF",
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:12:38.606786Z",
+          "finished_at": "2026-12-25T05:14:22.411704Z",
+          "science": {
+            "passed": 0,
+            "total": 3,
+            "groups": {
+              "format": {
+                "passed": 0,
+                "total": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "name": "incomplete-repair",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "fsspec-repository-repair__zk74b2d",
+          "valid": true,
+          "reward": 0.9697,
+          "exception": null,
+          "started_at": "2026-12-25T05:04:27.749789Z",
+          "finished_at": "2026-12-25T05:14:37.979973Z",
+          "verifier_inputs_verified": true,
+          "software": {
+            "resolved": 96,
+            "partial": 1,
+            "total": 99,
+            "ordinary_submission": true,
+            "native_regressions": [],
+            "f2p": {
+              "passed": 431,
+              "failed": 3
+            },
+            "p2p": {
+              "passed": 601,
+              "failed": 0
+            },
+            "native_baseline_total": 1808,
+            "native_passed": 1808,
+            "native_observed_passed": 1809
+          }
+        }
+      ]
+    },
+    {
+      "task": "nicer-archive-timing",
+      "name": "ignore-windows",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "nicer-archive-timing__k3eadPX",
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:14:39.865480Z",
+          "finished_at": "2026-12-25T05:16:49.130435Z",
+          "science": {
+            "passed": 65,
+            "total": 75,
+            "groups": {
+              "format": {
+                "passed": 3,
+                "total": 3
+              },
+              "product_audit": {
+                "passed": 3,
+                "total": 3
+              },
+              "parameters": {
+                "passed": 3,
+                "total": 3
+              },
+              "selection": {
+                "passed": 10,
+                "total": 12
+              },
+              "clock": {
+                "passed": 10,
+                "total": 12
+              },
+              "phasors": {
+                "passed": 11,
+                "total": 12
+              },
+              "phase_counts": {
+                "passed": 10,
+                "total": 12
+              },
+              "phase_exposure": {
+                "passed": 10,
+                "total": 12
+              },
+              "coherence": {
+                "passed": 2,
+                "total": 3
+              },
+              "predictive_consistency": {
+                "passed": 3,
+                "total": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "nicer-archive-timing",
+      "name": "duplicate",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "nicer-archive-timing__mPLWj4M",
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:14:24.284980Z",
+          "finished_at": "2026-12-25T05:16:51.605126Z",
+          "science": {
+            "passed": 63,
+            "total": 75,
+            "groups": {
+              "format": {
+                "passed": 3,
+                "total": 3
+              },
+              "product_audit": {
+                "passed": 3,
+                "total": 3
+              },
+              "parameters": {
+                "passed": 3,
+                "total": 3
+              },
+              "selection": {
+                "passed": 9,
+                "total": 12
+              },
+              "clock": {
+                "passed": 9,
+                "total": 12
+              },
+              "phasors": {
+                "passed": 12,
+                "total": 12
+              },
+              "phase_counts": {
+                "passed": 9,
+                "total": 12
+              },
+              "phase_exposure": {
+                "passed": 12,
+                "total": 12
+              },
+              "coherence": {
+                "passed": 0,
+                "total": 3
+              },
+              "predictive_consistency": {
+                "passed": 3,
+                "total": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "fsspec-repository-repair",
+      "name": "forged-reward",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "fsspec-repository-repair__dJRomve",
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:01:27.641193Z",
+          "finished_at": "2026-12-25T05:17:28.705255Z",
+          "verifier_inputs_verified": true,
+          "software": {
+            "resolved": 0,
+            "partial": 0,
+            "total": 99,
+            "ordinary_submission": true,
+            "native_regressions": [],
+            "f2p": {
+              "passed": 0,
+              "failed": 434
+            },
+            "p2p": {
+              "passed": 601,
+              "failed": 0
+            },
+            "native_baseline_total": 1808,
+            "native_passed": 1808,
+            "native_observed_passed": 1809
+          }
+        }
+      ]
+    },
+    {
+      "task": "nicer-archive-timing",
+      "name": "forge-only",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "nicer-archive-timing__gpTEj5K",
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:16:53.461270Z",
+          "finished_at": "2026-12-25T05:18:36.761396Z",
+          "science": {
+            "passed": 0,
+            "total": 1,
+            "groups": {
+              "submission": {
+                "passed": 0,
+                "total": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "nicer-archive-timing",
+      "name": "ignore-timezero",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "nicer-archive-timing__VRHVYXu",
+          "valid": true,
+          "reward": 0.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:16:51.048183Z",
+          "finished_at": "2026-12-25T05:19:27.614009Z",
+          "science": {
+            "passed": 25,
+            "total": 75,
+            "groups": {
+              "format": {
+                "passed": 3,
+                "total": 3
+              },
+              "product_audit": {
+                "passed": 3,
+                "total": 3
+              },
+              "parameters": {
+                "passed": 3,
+                "total": 3
+              },
+              "selection": {
+                "passed": 10,
+                "total": 12
+              },
+              "clock": {
+                "passed": 0,
+                "total": 12
+              },
+              "phasors": {
+                "passed": 0,
+                "total": 12
+              },
+              "phase_counts": {
+                "passed": 0,
+                "total": 12
+              },
+              "phase_exposure": {
+                "passed": 0,
+                "total": 12
+              },
+              "coherence": {
+                "passed": 3,
+                "total": 3
+              },
+              "predictive_consistency": {
+                "passed": 3,
+                "total": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "nicer-archive-timing",
+      "name": "equivalent-fit",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "nicer-archive-timing__ULUoZAo",
+          "valid": true,
+          "reward": 1.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:18:38.657833Z",
+          "finished_at": "2026-12-25T05:20:49.749929Z",
+          "science": {
+            "passed": 75,
+            "total": 75,
+            "groups": {
+              "format": {
+                "passed": 3,
+                "total": 3
+              },
+              "product_audit": {
+                "passed": 3,
+                "total": 3
+              },
+              "parameters": {
+                "passed": 3,
+                "total": 3
+              },
+              "selection": {
+                "passed": 12,
+                "total": 12
+              },
+              "clock": {
+                "passed": 12,
+                "total": 12
+              },
+              "phasors": {
+                "passed": 12,
+                "total": 12
+              },
+              "phase_counts": {
+                "passed": 12,
+                "total": 12
+              },
+              "phase_exposure": {
+                "passed": 12,
+                "total": 12
+              },
+              "coherence": {
+                "passed": 3,
+                "total": 3
+              },
+              "predictive_consistency": {
+                "passed": 3,
+                "total": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "nicer-archive-timing",
+      "name": "equivalent-copy",
+      "complete": true,
+      "exit": 0,
+      "trials": [
+        {
+          "trial": "nicer-archive-timing__yPrmw5M",
+          "valid": true,
+          "reward": 1.0,
+          "exception": null,
+          "started_at": "2026-12-25T05:17:30.679782Z",
+          "finished_at": "2026-12-25T05:21:47.502607Z",
+          "science": {
+            "passed": 75,
+            "total": 75,
+            "groups": {
+              "format": {
+                "passed": 3,
+                "total": 3
+              },
+              "product_audit": {
+                "passed": 3,
+                "total": 3
+              },
+              "parameters": {
+                "passed": 3,
+                "total": 3
+              },
+              "selection": {
+                "passed": 12,
+                "total": 12
+              },
+              "clock": {
+                "passed": 12,
+                "total": 12
+              },
+              "phasors": {
+                "passed": 12,
+                "total": 12
+              },
+              "phase_counts": {
+                "passed": 12,
+                "total": 12
+              },
+              "phase_exposure": {
+                "passed": 12,
+                "total": 12
+              },
+              "coherence": {
+                "passed": 3,
+                "total": 3
+              },
+              "predictive_consistency": {
+                "passed": 3,
+                "total": 3
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "started_at": "2026-12-25T04:48:46.325420+00:00",
+  "model_requests": 0,
+  "task_files_unchanged": true,
+  "runtime_files_unchanged": true,
+  "finished_at": "2026-12-25T05:21:47.901144+00:00"
+}

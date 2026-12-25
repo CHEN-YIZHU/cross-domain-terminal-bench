@@ -1,0 +1,13 @@
+{
+  "source_commit": "0a3b766eefe6c6f24c8e6bd424e3ca69500fe35b",
+  "same_tree_after_history_cleanup": "03fae57",
+  "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/final-clone",
+  "complete": true,
+  "files": 206,
+  "jobs": 10,
+  "trials": 12,
+  "started_at": "2026-12-25T05:17:08.067998+00:00",
+  "finished_at": "2026-12-25T05:40:03.878268+00:00",
+  "sha256": "00924db69f83c5aef8761aaef1e493f8bde0f6bb621bedae39d84ca06c38aa36",
+  "bytes": 702037
+}

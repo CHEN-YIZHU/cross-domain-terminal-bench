@@ -1,6 +1,6 @@
 # 来源与版本记录
 
-本仓库从当前两道任务及其构建、运行和验证材料的快照初始化。新历史从该快照开始逐步记录；原开发历史单独保存在本地完整 Git bundle 中。
+本仓库保留 2026-12-25 的实际开发、修复和验收记录，清理此前的分支合并历史。提交的源码树、作者与日期保留，父提交哈希随历史整理变化，映射见 research/delivery-status/HISTORY.json。原始完整历史保存在本地 Git bundle 中。
 
 软件题固定真实仓库 fsspec/filesystem_spec 的来源 commit、生成快照和容器 digest。联合参考修复、组合兼容性补丁、当前测试包哈希及复跑回执分别归档。来源与审查范围见 research/peer-reference/SELECTION.md。
 

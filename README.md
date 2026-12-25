@@ -9,19 +9,44 @@
 
 每题提供题面、环境、参考解和隐藏测试。Agent 与 verifier 使用独立容器。任务执行仅使用 CPU；模型请求及认证由宿主处理。
 
+## 文件结构
+
+```text
+tasks/
+  fsspec-repository-repair/   软件工程题
+  nicer-archive-timing/       科学计算题
+    instruction.md           Agent 可见题面
+    environment/             公开数据、依赖与容器环境
+    solution/                参考解
+    tests/                   独立 verifier 使用的隐藏测试
+harness/                     Harbor/RLE 适配、隔离和判分汇总
+agent-config/                实际试做的 Agent 配置、源码和预算
+authoring/                   题目构建、数据准备及独立科学核验代码
+tools/                       评审接入和授权运行环境工具
+runs/evidence/               控制实验、有效试做和可复核日志
+figures/                     两题的构建流程图
+REPORT.md                    主报告
+run.sh                       构建、Oracle、白卷和判分审计
+evaluate.sh                  配置 API 并运行评审 Agent
+.env.example                 本地配置模板
+```
+
+两道题都遵循题面、环境、参考解和隐藏测试的目录结构。`tasks/` 提供可执行题包，`authoring/` 保留构建方法，`runs/` 提供结果证据。Agent 工作区只加载公开输入，隐藏测试由另一 RLE session 或容器执行。
+
 ## 准备运行环境
 
 宿主需要 Linux/amd64 和 Python 3.12。先在宿主联网准备依赖，再离线运行任务容器。
 
 ```sh
 python3.12 -m venv .venv
+. .venv/bin/activate
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m harness.dependencies --online
 ```
 
-科学依赖由 `harness/science-wheels.json` 固定文件名和 SHA-256。也可导入已准备好的离线依赖，设置 `V3_WHEELS` 指向含 `science/` 的目录。当前宿主和依赖准备状态在验收记录中单列。
+科学依赖由 `harness/science-wheels.json` 固定文件名和 SHA-256。也可导入已准备好的离线依赖，设置 `BENCH_WHEELS` 指向含 `science/` 的目录。当前宿主和依赖准备状态在验收记录中单列。
 
-RLE 路径使用已授权的公司 Harbor 环境，宿主设置 `V3_COMPANY_HARBOR` 和 `V3_RLE_CREDENTIALS`，分别指向适配库和私有认证文件。认证文件留在仓库之外。资源请求为 1 CPU、4096 MiB，上限为 4 CPU、16384 MiB。
+RLE 路径使用已授权的公司 Harbor 环境，宿主设置 `BENCH_COMPANY_HARBOR` 和 `BENCH_RLE_CREDENTIALS`，分别指向适配库和私有认证文件。认证文件留在仓库之外。资源请求为 1 CPU、4096 MiB，上限为 4 CPU、16384 MiB。
 
 Docker 路径需要 Docker Engine 与 Compose v2，并提前准备以下固定镜像。软件镜像需要相应仓库的授权拉取权限，也可通过 `docker save/load` 离线导入。
 
@@ -46,13 +71,46 @@ docker pull ccr-29e67cht-pub.cnc.bj.baidubce.com/swe-agent-dev/swe-sweep-paper-b
 
 `--full-audit` 增加科学题的错配轨道、重复计数、窗口、时间零点及等价解对照。所有控制使用已有代码和数据，模型 API 请求数为 0。运行异常会使验收退出码为非零并保留日志。
 
+## API 配置与评测入口
+
+完成 `./run.sh` 后，输入评审服务的 URL、模型名和 API key。`evaluate.sh` 会核对通过的控制记录与当前题目，再创建独立作答环境。API key 支持终端隐藏输入和 `BENCH_API_KEY` 环境变量；模型请求在宿主执行。
+
+```sh
+export BENCH_BASE_URL="https://api.example.com/v1"
+export BENCH_MODEL="openai/your-model"
+export BENCH_API_FORMAT=openai
+./evaluate.sh
+```
+
+默认采用 Harbor 的 `terminus-2`，每题独立试做两次。可用 `--agent` 接入自己的 Harbor Agent，用 `--task` 选择单题、`--repeats` 设置次数。OpenAI 兼容服务使用带 provider 前缀的模型名；Messages 兼容服务使用 `--api-format anthropic`。
+
+无人值守运行可复制 `.env.example` 为 `.env.local`，在本机填写配置后执行：
+
+```sh
+set -a
+. ./.env.local
+set +a
+./evaluate.sh
+```
+
+复用报告中的 Mini-SWE-Agent 运行配置，采用 Messages API：
+
+```sh
+export BENCH_API_FORMAT=anthropic
+export BENCH_AGENT=matched-mini
+export BENCH_MODEL=deepseek-v4.1-flash
+./evaluate.sh
+```
+
+该配置固定实际试做的两个模型标识，DeepSeek 服务返回值需为 `deepseek-v4.1-flash-1017`；GPT 使用 `gpt-6.2-sol`。其他模型可通过评审自己的 Harbor Agent 接入。用量、轨迹、分项成绩与异常写入 `runs/review-*/`；API key 留在宿主环境，命令参数和汇总文件使用模型标识及运行配置。
+
 ## 接入评审 Agent
 
 评审可换用自己的 Harbor Agent，按相同输入和隔离后端运行。模型认证保留在宿主。
 
 ```sh
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
-export V3_WHEELS="${V3_WHEELS:-$PWD/vendor/science-wheels}"
+export BENCH_WHEELS="${BENCH_WHEELS:-$PWD/vendor/science-wheels}"
 export NICER_OFFLINE_RECEIPTS="$PWD/runs/network-receipts"
 harbor run -p tasks/fsspec-repository-repair -e harness.software_environment:SoftwareRLE -a YOUR_AGENT -m YOUR_MODEL -k 2 -n 1 -r 0
 harbor run -p tasks/nicer-archive-timing -e harness.science_environment:ScienceRLE -a YOUR_AGENT -m YOUR_MODEL -k 2 -n 1 -r 0
@@ -62,4 +120,4 @@ Docker 环境将 `-e` 改为 `harness.reviewer_docker:OfflineDocker`。复用本
 
 软件题按完整修复缺陷比例计分，新增原生回归触发零分；科学题全部成果检查通过时得 1。API 和环境异常单列。当前两题的完整验收、逐次模型成绩及原始日志索引见 [runs/evidence](runs/evidence/README.md)。
 
-旧题和历史轨迹已清理。新仓库从当前任务快照开始记录 Git 历史。本轮按委托上传私有仓库；运行状态和验收回执见 STATUS.md。
+旧题和历史轨迹已清理。Git 保留本轮实际开发与验收的增量记录，旧分支合并记录已清理。本轮按委托上传私有仓库；运行状态和验收回执见 STATUS.md。

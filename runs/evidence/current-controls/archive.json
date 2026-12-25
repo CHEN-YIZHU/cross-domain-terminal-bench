@@ -1,0 +1,12 @@
+{
+  "run": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/portable-repo/runs/current-20261225T044846168340Z",
+  "files": 360,
+  "sha256": "06f7987980b4b7601367fe95eba11a01ae4106c1eaed27411d416dec6d9d112f",
+  "bytes": 752872,
+  "secret_scan": "passed",
+  "jobs": 17,
+  "trials": 19,
+  "complete": true,
+  "started_at": "2026-12-25T04:48:46.325420+00:00",
+  "finished_at": "2026-12-25T05:21:47.901144+00:00"
+}

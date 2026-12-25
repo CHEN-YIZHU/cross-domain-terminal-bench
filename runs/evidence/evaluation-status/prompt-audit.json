@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-12-25T05:44:51.589902+00:00",
+  "instruction_bytes": 5401,
+  "instruction_sha256": "745b0473a3f7357f3e5722aa999361b5d7993ca7d73f7dbc48d367d3ed8d7d5e",
+  "configuration": "Mini-SWE 2.4.6 with a custom short operational system prompt and the complete task as the user message; differs from the source YAML placing task rules in the system message",
+  "trials": [
+    {
+      "trial": "fsspec-repository-repair__MBwMBUD",
+      "model": "deepseek-v4.1-flash",
+      "system_template_sha256": "cdf625b876450b0f6bdd528c0082f4a67822860e71a4cddddfc57709d02ac4b7",
+      "system_chars": 469,
+      "full_instruction_in_first_user_message": true,
+      "first_user_sha256": "745b0473a3f7357f3e5722aa999361b5d7993ca7d73f7dbc48d367d3ed8d7d5e",
+      "step_limit": 1000,
+      "wall_seconds": 43200,
+      "max_tokens": 128000,
+      "sdk_retries": 0,
+      "first_request": {
+        "event": "request",
+        "utc": "2026-12-25T05:20:20.102479+00:00",
+        "seconds": 0.014,
+        "request": 1,
+        "max_tokens": 128000,
+        "sdk_retries": 0,
+        "signature_count": 0,
+        "history_messages_dropped": 0
+      },
+      "finish": null,
+      "final_command": null
+    },
+    {
+      "trial": "fsspec-repository-repair__aYk8NLv",
+      "model": "gpt-6.2-sol",
+      "system_template_sha256": "cdf625b876450b0f6bdd528c0082f4a67822860e71a4cddddfc57709d02ac4b7",
+      "system_chars": 469,
+      "full_instruction_in_first_user_message": true,
+      "first_user_sha256": "745b0473a3f7357f3e5722aa999361b5d7993ca7d73f7dbc48d367d3ed8d7d5e",
+      "step_limit": 1000,
+      "wall_seconds": 43200,
+      "max_tokens": 128000,
+      "sdk_retries": 0,
+      "first_request": {
+        "event": "request",
+        "utc": "2026-12-25T05:19:59.686958+00:00",
+        "seconds": 0.014,
+        "request": 1,
+        "max_tokens": 128000,
+        "sdk_retries": 0,
+        "signature_count": 0,
+        "history_messages_dropped": 0
+      },
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T05:33:36.009369+00:00",
+        "seconds": 816.336,
+        "turns": 79,
+        "tool_calls": 79,
+        "stop": "Submitted",
+        "input_tokens": 3934644,
+        "output_tokens": 19421,
+        "cache_read": 858112,
+        "cost_usd": null
+      },
+      "final_command": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
+    }
+  ]
+}

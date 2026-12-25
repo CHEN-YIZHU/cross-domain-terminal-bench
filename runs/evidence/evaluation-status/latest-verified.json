@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-25T04:45:30.152944+00:00",
+  "checked_at_utc": "2026-12-25T05:21:17.023966+00:00",
   "timing_definition": "finish.seconds is solver wall time including model/tool waits, excluding verifier; unfinished elapsed at checkpoint; exception durations use agent_execution if available",
   "cohorts": {
     "nicer_new": {
@@ -340,9 +340,39 @@
       ]
     },
     "software_fixed": {
+      "checked_at_utc": "2026-12-25T05:21:17.023966+00:00",
+      "directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/portable-repo/runs/software-fixed-models",
       "complete": false,
-      "trials": [],
-      "state": "Awaiting exact control gate and full public native-suite worker preflight"
+      "trials": [
+        {
+          "trial": "fsspec-repository-repair__MBwMBUD",
+          "job": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0",
+          "completed_valid": false,
+          "reward": null,
+          "served_models": [
+            "deepseek-v4.1-flash-1017"
+          ],
+          "requests": 3,
+          "responses": 3,
+          "commands": 4,
+          "preflight_passed": true,
+          "result_written": false
+        },
+        {
+          "trial": "fsspec-repository-repair__aYk8NLv",
+          "job": "fsspec-repository-repair-gpt-6.2-sol-wave-0",
+          "completed_valid": false,
+          "reward": null,
+          "served_models": [
+            "gpt-6.2-sol"
+          ],
+          "requests": 14,
+          "responses": 13,
+          "commands": 13,
+          "preflight_passed": true,
+          "result_written": false
+        }
+      ]
     }
   }
 }
