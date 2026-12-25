@@ -7,7 +7,8 @@
 | Trial | 模型 | 任务得分 | 作答秒数 | 工具调用 |
 |---|---|---:|---:|---:|
 | fsspec-repository-repair__hhN7LbA | GPT-6.2 Sol | 0.0303 | 768.081 | 32 |
+| fsspec-repository-repair__4CiAZQC | GPT-6.2 Sol | 0.0909 | 536.016 | 44 |
 
 API 异常单独保留，成绩汇总仅使用正常结束且判分有效的记录。进行中的作答见逐次状态，尚无最终成绩。
 
-按模型和次序展开的记录见 [model-runs](../model-runs/README.md)。GPT 第 2 次及 deepseek-v4.1-flash-1017 两次作答使用独立作业并行运行，调度回执随记录保留。
+按模型和次序展开的记录见 [model-runs](../model-runs/README.md)。GPT 两次有效结果已完结；DeepSeek 第一次作答 93.08 分钟，正在独立判分，第二次仍在采样。请求重试守护已确认 GPT 正常结束，未启动额外试做。

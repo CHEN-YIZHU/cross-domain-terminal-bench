@@ -1,0 +1,532 @@
+diff --git a/fsspec/asyn.py b/fsspec/asyn.py
+index 360758a..0c880f8 100644
+--- a/fsspec/asyn.py
++++ b/fsspec/asyn.py
+@@ -189,7 +189,7 @@ def _get_batch_size(nofiles=False):
+     if soft_limit == resource.RLIM_INFINITY:
+         return -1
+     else:
+-        return soft_limit // 8
++        return max(1, soft_limit // 8)
+ 
+ 
+ def running_async() -> bool:
+@@ -231,14 +231,15 @@ async def _run_coros_in_chunks(
+         If yes, you normally expect smaller batches.
+     """
+ 
++    if not coros:
++        return []
++
+     if batch_size is None:
+         batch_size = _get_batch_size(nofiles=nofiles)
+ 
+     if batch_size == -1:
+         batch_size = len(coros)
+ 
+-    assert batch_size > 0
+-
+     async def _run_coro(coro, i):
+         try:
+             return await asyncio.wait_for(coro, timeout=timeout), i
+@@ -253,19 +254,31 @@ async def _run_coros_in_chunks(
+     n = len(coros)
+     results = [None] * n
+     pending = set()
++    done = set()
+ 
+-    while pending or i < n:
+-        while len(pending) < batch_size and i < n:
+-            pending.add(asyncio.ensure_future(_run_coro(coros[i], i)))
+-            i += 1
+-
+-        if not pending:
+-            break
+-
+-        done, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+-        while done:
+-            result, k = await done.pop()
+-            results[k] = result
++    try:
++        assert batch_size > 0
++        while pending or i < n:
++            while len(pending) < batch_size and i < n:
++                pending.add(asyncio.ensure_future(_run_coro(coros[i], i)))
++                i += 1
++
++            done, pending = await asyncio.wait(
++                pending, return_when=asyncio.FIRST_COMPLETED
++            )
++            while done:
++                result, k = await done.pop()
++                results[k] = result
++    except BaseException:
++        for task in pending:
++            task.cancel()
++        try:
++            await asyncio.gather(*pending, *done, return_exceptions=True)
++        finally:
++            for coro in coros:
++                if inspect.iscoroutine(coro):
++                    coro.close()
++        raise
+ 
+     return results
+ 
+@@ -500,7 +513,6 @@ class AsyncFileSystem(AbstractFileSystem):
+             Bytes limits of the read. If using a single int, the same value will be
+             used to read all the specified files.
+         """
+-        # TODO: on_error
+         if max_gap is not None:
+             # use utils.merge_offset_ranges
+             raise NotImplementedError
+@@ -517,9 +529,14 @@ class AsyncFileSystem(AbstractFileSystem):
+             for p, s, e in zip(paths, starts, ends)
+         ]
+         batch_size = batch_size or self.batch_size
+-        return await _run_coros_in_chunks(
++        out = await _run_coros_in_chunks(
+             coros, batch_size=batch_size, nofiles=True, return_exceptions=True
+         )
++        if on_error != "return":
++            for result in out:
++                if isinstance(result, Exception):
++                    raise result
++        return out
+ 
+     async def _put_file(self, lpath, rpath, mode="overwrite", **kwargs):
+         raise NotImplementedError
+diff --git a/fsspec/caching.py b/fsspec/caching.py
+index 3499b4d..6247dfc 100644
+--- a/fsspec/caching.py
++++ b/fsspec/caching.py
+@@ -201,10 +201,7 @@ class MMapCache(BaseCache):
+             logger.debug(
+                 f"MMap get blocks {_blocks[0]}-{_blocks[-1]} ({sstart}-{send})"
+             )
+-            ranges.append((sstart, send))
+-
+-            # Update set of cached blocks
+-            self.blocks.update(_blocks)
++            ranges.append((sstart, send, _blocks))
+             # Update cache statistics with number of blocks we had to cache
+             self.miss_count += len(_blocks)
+ 
+@@ -212,15 +209,19 @@ class MMapCache(BaseCache):
+             return self.cache[start:end]
+ 
+         if self.multi_fetcher:
+-            logger.debug(f"MMap get blocks {ranges}")
+-            for idx, r in enumerate(self.multi_fetcher(ranges)):
+-                sstart, send = ranges[idx]
+-                logger.debug(f"MMap copy block ({sstart}-{send}")
+-                self.cache[sstart:send] = r
++            offsets = [(start, end) for start, end, _ in ranges]
++            logger.debug(f"MMap get blocks {offsets}")
++            for (sstart, send, blocks), data in zip(
++                ranges, self.multi_fetcher(offsets), strict=True
++            ):
++                logger.debug(f"MMap copy block ({sstart}-{send})")
++                self.cache[sstart:send] = data
++                self.blocks.update(blocks)
+         else:
+-            for sstart, send in ranges:
+-                logger.debug(f"MMap get block ({sstart}-{send}")
++            for sstart, send, blocks in ranges:
++                logger.debug(f"MMap get block ({sstart}-{send})")
+                 self.cache[sstart:send] = self.fetcher(sstart, send)
++                self.blocks.update(blocks)
+ 
+         return self.cache[start:end]
+ 
+diff --git a/fsspec/implementations/cached.py b/fsspec/implementations/cached.py
+index 3f4fc0f..c941194 100644
+--- a/fsspec/implementations/cached.py
++++ b/fsspec/implementations/cached.py
+@@ -7,6 +7,7 @@ import tempfile
+ import time
+ import weakref
+ from collections.abc import Callable
++from contextlib import suppress
+ from shutil import rmtree
+ from typing import TYPE_CHECKING, Any, ClassVar
+ 
+@@ -35,6 +36,9 @@ class WriteCachedTransaction(Transaction):
+         lpaths = [f.fn for f in self.files]
+         if commit:
+             self.fs.put(lpaths, rpaths)
++        else:
++            for f in self.files:
++                f.discard()
+         self.files.clear()
+         self.fs._intrans = False
+         self.fs._transaction = None
+@@ -1002,7 +1006,9 @@ class LocalTempFile:
+ 
+     def discard(self):
+         self.fh.close()
+-        os.remove(self.fn)
++        self.closed = True
++        with suppress(FileNotFoundError):
++            os.remove(self.fn)
+ 
+     def commit(self):
+         # calling put() with list arguments avoids path expansion and additional operations
+diff --git a/fsspec/implementations/dirfs.py b/fsspec/implementations/dirfs.py
+index 0f3dd3c..5010fc0 100644
+--- a/fsspec/implementations/dirfs.py
++++ b/fsspec/implementations/dirfs.py
+@@ -37,7 +37,8 @@ class DirFileSystem(AsyncFileSystem, ChainedFileSystem):
+         super().__init__(**storage_options)
+         if fs is None:
+             fs = filesystem(protocol=target_protocol, **(target_options or {}))
+-        path = path or fo
++        if path is None:
++            path = fo if fo is not None else ""
+ 
+         if self.asynchronous and not fs.async_impl:
+             raise ValueError("can't use asynchronous with non-async fs")
+diff --git a/fsspec/json.py b/fsspec/json.py
+index 5c53a24..46dc7d2 100644
+--- a/fsspec/json.py
++++ b/fsspec/json.py
+@@ -2,14 +2,14 @@ import json
+ from collections.abc import Callable, Mapping, Sequence
+ from contextlib import suppress
+ from pathlib import PurePath
+-from typing import Any, ClassVar
++from typing import Any
+ 
+ from .registry import _import_class, get_filesystem_class
+ from .spec import AbstractFileSystem
+ 
+ 
+ class FilesystemJSONEncoder(json.JSONEncoder):
+-    include_password: ClassVar[bool] = True
++    include_password: bool = True
+ 
+     def default(self, o: Any) -> Any:
+         if isinstance(o, AbstractFileSystem):
+@@ -26,7 +26,7 @@ class FilesystemJSONEncoder(json.JSONEncoder):
+         :func:`json.dumps` and :func:`json.dump`, without actually calling
+         said functions.
+         """
+-        if isinstance(obj, (str, int, float, bool)):
++        if obj is None or isinstance(obj, (str, int, float, bool)):
+             return obj
+         if isinstance(obj, Mapping):
+             return {k: self.make_serializable(v) for k, v in obj.items()}
+diff --git a/fsspec/mapping.py b/fsspec/mapping.py
+index 752eef3..ea03a2d 100644
+--- a/fsspec/mapping.py
++++ b/fsspec/mapping.py
+@@ -4,10 +4,13 @@ import posixpath
+ import warnings
+ from collections.abc import MutableMapping
+ from functools import cached_property
++from glob import has_magic
++from uuid import uuid4
+ 
+ from fsspec.core import url_to_fs
+ 
+ logger = logging.getLogger("fsspec.mapping")
++_NO_DEFAULT = object()
+ 
+ 
+ class FSMap(MutableMapping):
+@@ -60,8 +63,9 @@ class FSMap(MutableMapping):
+                     f"Path {root} does not exist. Create "
+                     f" with the ``create=True`` keyword"
+                 )
+-            self.fs.touch(root + "/a")
+-            self.fs.rm(root + "/a")
++            probe = self._key_to_str(f".fsspec-check-{uuid4().hex}")
++            self.fs.touch(probe, truncate=False)
++            self.fs.rm_file(probe)
+ 
+     @cached_property
+     def dirfs(self):
+@@ -99,12 +103,20 @@ class FSMap(MutableMapping):
+         -------
+         dict(key, bytes|exception)
+         """
++        keys = list(keys)
++        if not keys:
++            return {}
+         keys2 = [self._key_to_str(k) for k in keys]
+         oe = on_error if on_error == "raise" else "return"
+         try:
+-            out = self.fs.cat(keys2, on_error=oe)
+-            if isinstance(out, bytes):
+-                out = {keys2[0]: out}
++            # Read literal filenames directly when glob expansion would change them.
++            if any(has_magic(k) for k in keys2):
++                values = self.fs.cat_ranges(keys2, None, None, on_error=oe)
++                out = dict(zip(keys2, values))
++            else:
++                out = self.fs.cat(keys2, on_error=oe)
++                if isinstance(out, bytes):
++                    out = {keys2[0]: out}
+         except self.missing_exceptions as e:
+             raise KeyError from e
+         out = {
+@@ -114,7 +126,8 @@ class FSMap(MutableMapping):
+         return {
+             key: out[k2] if on_error == "raise" else out.get(k2, KeyError(k2))
+             for key, k2 in zip(keys, keys2)
+-            if on_error == "return" or not isinstance(out[k2], BaseException)
++            if on_error != "omit"
++            or (k2 in out and not isinstance(out[k2], BaseException))
+         }
+ 
+     def setitems(self, values_dict):
+@@ -129,7 +142,12 @@ class FSMap(MutableMapping):
+ 
+     def delitems(self, keys):
+         """Remove multiple keys from the store"""
+-        self.fs.rm([self._key_to_str(k) for k in keys])
++        paths = [self._key_to_str(k) for k in keys]
++        if any(has_magic(path) for path in paths):
++            for path in paths:
++                self.fs.rm_file(path)
++        elif paths:
++            self.fs.rm(paths)
+ 
+     def _key_to_str(self, key):
+         """Generate full path for the key"""
+@@ -152,20 +170,22 @@ class FSMap(MutableMapping):
+         """Retrieve data"""
+         k = self._key_to_str(key)
+         try:
+-            result = self.fs.cat(k)
++            result = self.fs.cat_file(k) if has_magic(k) else self.fs.cat(k)
+         except self.missing_exceptions as exc:
+             if default is not None:
+                 return default
+             raise KeyError(key) from exc
+         return result
+ 
+-    def pop(self, key, default=None):
++    def pop(self, key, default=_NO_DEFAULT):
+         """Pop data"""
+-        result = self.__getitem__(key, default)
+         try:
+-            del self[key]
++            result = self[key]
+         except KeyError:
+-            pass
++            if default is _NO_DEFAULT:
++                raise
++            return default
++        del self[key]
+         return result
+ 
+     def __setitem__(self, key, value):
+@@ -183,7 +203,11 @@ class FSMap(MutableMapping):
+     def __delitem__(self, key):
+         """Remove key"""
+         try:
+-            self.fs.rm(self._key_to_str(key))
++            path = self._key_to_str(key)
++            if has_magic(path):
++                self.fs.rm_file(path)
++            else:
++                self.fs.rm(path)
+         except Exception as exc:
+             raise KeyError from exc
+ 
+diff --git a/fsspec/spec.py b/fsspec/spec.py
+index 237391e..ff43dbf 100644
+--- a/fsspec/spec.py
++++ b/fsspec/spec.py
+@@ -258,12 +258,18 @@ class AbstractFileSystem(metaclass=_Cached):
+ 
+     def end_transaction(self):
+         """Finish write transaction, non-context version"""
+-        self.transaction.complete()
+-        self._transaction = None
+-        # The invalid cache must be cleared after the transaction is completed.
+-        for path in self._invalidated_caches_in_transaction:
++        try:
++            self.transaction.complete()
++        finally:
++            self._intrans = False
++            self._transaction = None
++        self._invalidate_transaction_caches()
++
++    def _invalidate_transaction_caches(self):
++        paths = self._invalidated_caches_in_transaction
++        self._invalidated_caches_in_transaction = []
++        for path in paths:
+             self.invalidate_cache(path)
+-        self._invalidated_caches_in_transaction.clear()
+ 
+     def invalidate_cache(self, path=None):
+         """
+@@ -811,7 +817,7 @@ class AbstractFileSystem(metaclass=_Cached):
+             if end is not None:
+                 if end < 0:
+                     end = f.size + end
+-                return f.read(end - f.tell())
++                return f.read(max(0, end - f.tell()))
+             return f.read()
+ 
+     def pipe_file(self, path, value, mode="overwrite", **kwargs):
+@@ -871,7 +877,7 @@ class AbstractFileSystem(metaclass=_Cached):
+         out = []
+         for p, s, e in zip(paths, starts, ends):
+             try:
+-                out.append(self.cat_file(p, s, e))
++                out.append(self.cat_file(p, s, e, **kwargs))
+             except Exception as e:
+                 if on_error == "return":
+                     out.append(e)
+@@ -1225,14 +1231,22 @@ class AbstractFileSystem(metaclass=_Cached):
+ 
+     def mv(self, path1, path2, recursive=False, maxdepth=None, **kwargs):
+         """Move file(s) from one location to another"""
+-        if path1 == path2:
++        same_path = path1 == path2 or (
++            isinstance(path1, (str, os.PathLike))
++            and isinstance(path2, (str, os.PathLike))
++            and self._strip_protocol(path1) == self._strip_protocol(path2)
++        )
++        if same_path:
+             logger.debug("%s mv: The paths are the same, so no files were moved.", self)
+         else:
+-            # explicitly raise exception to prevent data corruption
++            # Explicitly raise exceptions to prevent deleting uncopied files.
+             self.copy(
+-                path1, path2, recursive=recursive, maxdepth=maxdepth, onerror="raise"
++                path1, path2, recursive=recursive, maxdepth=maxdepth, on_error="raise"
+             )
+-            self.rm(path1, recursive=recursive)
++            if maxdepth is None:
++                self.rm(path1, recursive=recursive)
++            else:
++                self.rm(path1, recursive=recursive, maxdepth=maxdepth)
+ 
+     def rm_file(self, path):
+         """Delete a file"""
+@@ -1429,10 +1443,8 @@ class AbstractFileSystem(metaclass=_Cached):
+         """
+         with self.open(fn, "rb") as f:
+             size = f.size
+-            if length is None:
+-                length = size
+-            if size is not None and offset + length > size:
+-                length = size - offset
++            if size is not None and length is not None:
++                length = min(length, max(0, size - offset))
+             return read_block(f, offset, length, delimiter)
+ 
+     def to_json(self, *, include_password: bool = True) -> str:
+@@ -1518,6 +1530,7 @@ class AbstractFileSystem(metaclass=_Cached):
+         from .json import FilesystemJSONEncoder
+ 
+         json_encoder = FilesystemJSONEncoder()
++        json_encoder.include_password = include_password
+ 
+         cls = type(self)
+         proto = self.protocol
+diff --git a/fsspec/transaction.py b/fsspec/transaction.py
+index 77293f6..687f7f6 100644
+--- a/fsspec/transaction.py
++++ b/fsspec/transaction.py
+@@ -24,12 +24,14 @@ class Transaction:
+ 
+     def __exit__(self, exc_type, exc_val, exc_tb):
+         """End transaction and commit, if exit is not due to exception"""
+-        # only commit if there was no exception
+-        self.complete(commit=exc_type is None)
+-        if self.fs:
+-            self.fs._intrans = False
+-            self.fs._transaction = None
++        fs = self.fs
++        try:
++            self.complete(commit=exc_type is None)
++        finally:
++            fs._intrans = False
++            fs._transaction = None
+             self.fs = None
++        fs._invalidate_transaction_caches()
+ 
+     def start(self):
+         """Start a transaction on this FileSystem"""
+diff --git a/fsspec/utils.py b/fsspec/utils.py
+index 7b06dd5..1092883 100644
+--- a/fsspec/utils.py
++++ b/fsspec/utils.py
+@@ -268,32 +268,21 @@ def read_block(
+     if delimiter:
+         f.seek(offset)
+         found_start_delim = seek_delimiter(f, delimiter, 2**16)
+-        if length is None:
+-            return f.read()
+         start = f.tell()
+-        length -= start - offset
+-
+-        f.seek(start + length)
+-        found_end_delim = seek_delimiter(f, delimiter, 2**16)
+-        end = f.tell()
+-
+-        # Adjust split location to before delimiter if seek found the
+-        # delimiter sequence, not start or end of file.
+         if found_start_delim and split_before:
+             start -= len(delimiter)
+ 
+-        if found_end_delim and split_before:
+-            end -= len(delimiter)
+-
++        if length is not None:
++            f.seek(offset + length)
++            found_end_delim = seek_delimiter(f, delimiter, 2**16)
++            end = f.tell()
++            if found_end_delim and split_before:
++                end -= len(delimiter)
++            length = max(0, end - start)
+         offset = start
+-        length = end - start
+ 
+     f.seek(offset)
+-
+-    # TODO: allow length to be None and read to the end of the file?
+-    assert length is not None
+-    b = f.read(length)
+-    return b
++    return f.read() if length is None else f.read(length)
+ 
+ 
+ def tokenize(*args: Any, **kwargs: Any) -> str:
+@@ -563,13 +552,17 @@ def merge_offset_ranges(
+             for v in zip(
+                 *sorted(
+                     zip(paths, starts, ends),
++                    key=lambda r: (r[0], r[1], r[2] is None, r[2]),
+                 )
+             )
+         )
+     remove = []
+     for i, (path, start, end) in enumerate(zip(paths, starts, ends)):
+         if any(
+-            e is not None and p == path and start >= s and end <= e and i != i2
++            p == path
++            and start >= s
++            and (e is None or (end is not None and end <= e))
++            and (start != s or end != e or i2 < i)
+             for i2, (p, s, e) in enumerate(zip(paths, starts, ends))
+         ):
+             remove.append(i)
+@@ -589,7 +582,10 @@ def merge_offset_ranges(
+             elif (
+                 paths[i] != paths[i - 1]
+                 or ((starts[i] - new_ends[-1]) > max_gap)
+-                or (max_block is not None and (ends[i] - new_starts[-1]) > max_block)
++                or (
++                    max_block is not None
++                    and (ends[i] is None or ends[i] - new_starts[-1] > max_block)
++                )
+             ):
+                 # Cannot merge with previous block.
+                 # Add new `paths`, `starts`, and `ends` elements

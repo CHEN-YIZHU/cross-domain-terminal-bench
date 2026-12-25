@@ -3,17 +3,30 @@
   "model": "deepseek-v4.1-flash-1017",
   "repeat": 1,
   "trial": "fsspec-repository-repair__5XehryG",
-  "snapshot_at_utc": "2026-12-25T07:07:47.699306+00:00",
-  "status": "running",
+  "snapshot_at_utc": "2026-12-25T07:49:13.919905+00:00",
+  "status": "grading",
   "reward": null,
   "completed_valid": false,
   "served_models": [
     "deepseek-v4.1-flash-1017"
   ],
-  "commands": 637,
-  "finish": null,
+  "commands": 1047,
+  "finish": {
+    "event": "finish",
+    "utc": "2026-12-25T07:47:36.598538+00:00",
+    "seconds": 5584.922,
+    "turns": 1000,
+    "tool_calls": 1047,
+    "stop": "LimitsExceeded",
+    "input_tokens": 76653273,
+    "output_tokens": 265882,
+    "cache_read": 25817984,
+    "cost_usd": null
+  },
   "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__5XehryG",
-  "record_files": 7,
+  "record_files": 10,
   "path": "runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1",
-  "label": "deepseek-v4.1-flash-1017"
+  "label": "deepseek-v4.1-flash-1017",
+  "elapsed_seconds": 5584.922,
+  "elapsed_checked_at_utc": "2026-12-25T07:48:48.120118+00:00"
 }

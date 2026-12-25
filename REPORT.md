@@ -63,9 +63,11 @@ fsspec 为数据工作流统一文件系统接口。路径、缓存、异步读�
 | 模型 | 次序 | 得分 | 修复缺陷 | F2P | 原生 P2P | 逐缺陷 P2P | 作答耗时 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | GPT-6.2 Sol | [1](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-1/README.md) | 0.0303 | 3/99 | 4/434 | 1808/1808 | 601/601 | 12.80 分钟 |
-| GPT-6.2 Sol | [2](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-2/README.md) | 补采中 | — | — | — | — | — |
-| deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1/README.md) | 运行中 | — | — | — | — | — |
-| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) | 运行中 | — | — | — | — | — |
+| GPT-6.2 Sol | [2](runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-2/README.md) | 0.0909 | 9/99 | 35/434 | 1808/1808 | 601/601 | 8.93 分钟 |
+| deepseek-v4.1-flash-1017 | [1](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1/README.md) | 判分中 | — | — | — | — | 93.08 分钟 |
+| deepseek-v4.1-flash-1017 | [2](runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2/README.md) | 采样中 | — | — | — | — | 已 43.00 分钟 |
+
+进行中时长截至 2026-12-25 07:48:48 UTC；判分中的 93.08 分钟为已结束的作答耗时。
 
 ### NICER 目录审查与多观测计时
 
@@ -84,7 +86,7 @@ NICER 的 GPT 两次和 deepseek-v4.1-flash-1017 第一次通过全部 75 项。
 
 构建主要用 Codex 辅助，结合 Git、历史缺陷回放工具、Python、pytest、Astropy、PINT、Harbor 0.31.0 与 RLE。试做使用 mini-SWE-agent 2.4.6、GPT-6.2 Sol 与 `deepseek-v4.1-flash-1017`。同题预算为 1,000 步、12 小时，每次请求最多 128,000 输出 token，Bash 超时 120 秒，SDK 重试为 0。
 
-表内五条有效作答合计约 259.34 分钟，记录 86,441,994 输入、846,337 输出和 38,830,720 缓存 token。服务未返回美元费用，日志保留原始用量。控制与预检使用固定代码和数据，模型 API 请求数为 0。
+表内六条有效作答合计约 268.27 分钟，记录 88,152,041 输入、859,741 输出和 39,443,499 缓存 token。服务未返回美元费用，日志保留原始用量。控制与预检使用固定代码和数据，模型 API 请求数为 0。
 
 ### 评审复跑与设计取舍
 
@@ -94,4 +96,4 @@ NICER 的 GPT 两次和 deepseek-v4.1-flash-1017 第一次通过全部 75 项。
 
 ### 总结
 
-NICER 的本批样本显示整题分和效率差异：GPT 两次均通过 75 项检查，deepseek-v4.1-flash-1017 一次通过、一次通过 67 项，后者耗时明显更长。fsspec 首条作答保留全部受保护回归，通过 3 个缺陷，体现了仓库发现与兼容修复的难度；跨模型结论以两家重复作答的最终成绩为依据。两题共同呈现修复覆盖、业务正确性与执行效率，差异分析建立在固定任务、相同预算和独立判分上。
+NICER 的本批样本显示整题分和效率差异：GPT 两次均通过 75 项检查，deepseek-v4.1-flash-1017 一次通过、一次通过 67 项，后者耗时明显更长。fsspec 的 GPT 两次均保留全部受保护回归，分别修复 3、9 个缺陷，体现了仓库发现与兼容修复的难度；跨模型结论以两家重复作答的最终成绩为依据。两题共同呈现修复覆盖、业务正确性与执行效率，差异分析建立在固定任务、相同预算和独立判分上。

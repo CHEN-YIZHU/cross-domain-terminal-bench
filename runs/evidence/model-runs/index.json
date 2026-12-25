@@ -5,7 +5,7 @@
       "model": "gpt-6.2-sol",
       "repeat": 1,
       "trial": "fsspec-repository-repair__hhN7LbA",
-      "snapshot_at_utc": "2026-12-25T07:07:47.699306+00:00",
+      "snapshot_at_utc": "2026-12-25T07:49:13.919905+00:00",
       "status": "completed",
       "reward": 0.0303,
       "completed_valid": true,
@@ -38,22 +38,37 @@
         "targeted_p2p_total": 601
       },
       "path": "runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-1",
-      "label": "GPT-6.2 Sol"
+      "label": "GPT-6.2 Sol",
+      "preflight_passed": true,
+      "verifier_inputs_verified": true
     },
     {
       "task": "fsspec-repository-repair",
       "model": "gpt-6.2-sol",
       "repeat": 2,
       "trial": "fsspec-repository-repair__4CiAZQC",
-      "snapshot_at_utc": "2026-12-25T07:07:47.699306+00:00",
-      "status": "running",
-      "reward": null,
-      "completed_valid": false,
-      "served_models": [],
-      "commands": 0,
-      "finish": null,
+      "snapshot_at_utc": "2026-12-25T07:49:13.919905+00:00",
+      "status": "completed",
+      "reward": 0.0909,
+      "completed_valid": true,
+      "served_models": [
+        "gpt-6.2-sol"
+      ],
+      "commands": 44,
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T07:18:48.319922+00:00",
+        "seconds": 536.016,
+        "turns": 44,
+        "tool_calls": 44,
+        "stop": "Submitted",
+        "input_tokens": 1710047,
+        "output_tokens": 13404,
+        "cache_read": 612779,
+        "cost_usd": null
+      },
       "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-replacement-2/fsspec-repository-repair__4CiAZQC",
-      "record_files": 10,
+      "record_files": 34,
       "path": "runs/evidence/model-runs/fsspec-repository-repair/gpt-6.2-sol/run-2",
       "label": "GPT-6.2 Sol",
       "attempts": [
@@ -66,51 +81,78 @@
         },
         {
           "trial": "fsspec-repository-repair__4CiAZQC",
-          "status": "running",
+          "status": "completed",
           "exception": null,
-          "reward": null,
+          "reward": 0.0909,
           "path": "attempts/fsspec-repository-repair__4CiAZQC"
         }
       ],
-      "excluded_attempts": 1
+      "excluded_attempts": 1,
+      "software": {
+        "resolved": 9,
+        "total": 99,
+        "f2p_passed": 35,
+        "f2p_total": 434,
+        "native_passed": 1808,
+        "native_total": 1808,
+        "targeted_p2p_passed": 601,
+        "targeted_p2p_total": 601
+      },
+      "preflight_passed": true,
+      "verifier_inputs_verified": true
     },
     {
       "task": "fsspec-repository-repair",
       "model": "deepseek-v4.1-flash-1017",
       "repeat": 1,
       "trial": "fsspec-repository-repair__5XehryG",
-      "snapshot_at_utc": "2026-12-25T07:07:47.699306+00:00",
-      "status": "running",
+      "snapshot_at_utc": "2026-12-25T07:49:13.919905+00:00",
+      "status": "grading",
       "reward": null,
       "completed_valid": false,
       "served_models": [
         "deepseek-v4.1-flash-1017"
       ],
-      "commands": 637,
-      "finish": null,
+      "commands": 1047,
+      "finish": {
+        "event": "finish",
+        "utc": "2026-12-25T07:47:36.598538+00:00",
+        "seconds": 5584.922,
+        "turns": 1000,
+        "tool_calls": 1047,
+        "stop": "LimitsExceeded",
+        "input_tokens": 76653273,
+        "output_tokens": 265882,
+        "cache_read": 25817984,
+        "cost_usd": null
+      },
       "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__5XehryG",
-      "record_files": 7,
+      "record_files": 10,
       "path": "runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-1",
-      "label": "deepseek-v4.1-flash-1017"
+      "label": "deepseek-v4.1-flash-1017",
+      "elapsed_seconds": 5584.922,
+      "elapsed_checked_at_utc": "2026-12-25T07:48:48.120118+00:00"
     },
     {
       "task": "fsspec-repository-repair",
       "model": "deepseek-v4.1-flash-1017",
       "repeat": 2,
       "trial": "fsspec-repository-repair__67D8Fib",
-      "snapshot_at_utc": "2026-12-25T07:07:47.699306+00:00",
+      "snapshot_at_utc": "2026-12-25T07:49:13.919905+00:00",
       "status": "running",
       "reward": null,
       "completed_valid": false,
       "served_models": [
         "deepseek-v4.1-flash-1017"
       ],
-      "commands": 2,
+      "commands": 457,
       "finish": null,
       "source_directory": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-deepseek-v4.1-flash-parallel-repeat-2/fsspec-repository-repair__67D8Fib",
-      "record_files": 3,
+      "record_files": 7,
       "path": "runs/evidence/model-runs/fsspec-repository-repair/deepseek-v4.1-flash-1017/run-2",
-      "label": "deepseek-v4.1-flash-1017"
+      "label": "deepseek-v4.1-flash-1017",
+      "elapsed_seconds": 2580.289441,
+      "elapsed_checked_at_utc": "2026-12-25T07:48:48.120118+00:00"
     },
     {
       "task": "nicer-archive-timing",
@@ -297,5 +339,5 @@
       "label": "deepseek-v4.1-flash-1017"
     }
   ],
-  "snapshot_at_utc": "2026-12-25T07:07:47.699306+00:00"
+  "snapshot_at_utc": "2026-12-25T07:49:13.919905+00:00"
 }

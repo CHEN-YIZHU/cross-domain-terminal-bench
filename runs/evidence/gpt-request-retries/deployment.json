@@ -1,10 +1,12 @@
 {
   "started_at": "2026-12-25T07:17:38.565461+00:00",
-  "status": "waiting_for_existing_gpt",
+  "status": "original_finished_no_transport_fallback",
   "previous_result": "/home/disk3/chenyizhu/tb-current-acceptance-jZOm0c/official-yaml-repo/runs/official-matched-models/fsspec-repository-repair-gpt-6.2-sol-replacement-2/fsspec-repository-repair__4CiAZQC/result.json",
   "request_retries": 2,
   "sdk_retries": 0,
   "maximum_new_trials": 1,
   "scope": "Transport errors only; normal final score including zero never triggers another trial",
-  "source_gate_sha256": "bcfb865d67128af25c44711e6069658d54ad64207d90c23bc24d60b4c355840b"
+  "source_gate_sha256": "bcfb865d67128af25c44711e6069658d54ad64207d90c23bc24d60b4c355840b",
+  "previous_exception": null,
+  "previous_finished_at": "2026-12-25T07:28:54.228561Z"
 }

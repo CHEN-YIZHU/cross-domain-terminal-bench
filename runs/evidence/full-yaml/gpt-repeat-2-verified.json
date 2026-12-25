@@ -1,0 +1,28 @@
+{
+  "trial": "fsspec-repository-repair__4CiAZQC",
+  "valid": true,
+  "reward": 0.0909,
+  "exception": null,
+  "started_at": "2026-12-25T07:07:32.617399Z",
+  "finished_at": "2026-12-25T07:28:54.228561Z",
+  "verifier_inputs_verified": true,
+  "software": {
+    "resolved": 9,
+    "partial": 0,
+    "total": 99,
+    "ordinary_submission": true,
+    "native_regressions": [],
+    "f2p": {
+      "passed": 35,
+      "failed": 399
+    },
+    "p2p": {
+      "passed": 601,
+      "failed": 0
+    },
+    "native_baseline_total": 1808,
+    "native_passed": 1808,
+    "native_observed_passed": 1809
+  },
+  "preflight_passed": true
+}

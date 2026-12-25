@@ -1,0 +1,7 @@
+[
+  {
+    "file": "fsspec-repository-repair-deepseek-v4.1-flash-wave-0/fsspec-repository-repair__5XehryG/artifacts/logs/artifacts/model.patch",
+    "original_sha256": "443809f1b64b140d77e77183fe9d4900b5d03796b03a4f1a7d808620c2c2ed62",
+    "reason": "Generated notebook runtime secret; source and grading remain unchanged"
+  }
+]
