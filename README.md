@@ -62,4 +62,4 @@ Docker 环境将 `-e` 改为 `harness.reviewer_docker:OfflineDocker`。复用本
 
 软件题按完整修复缺陷比例计分，新增原生回归触发零分；科学题全部成果检查通过时得 1。API 和环境异常单列。当前两题的完整验收、逐次模型成绩及原始日志索引见 [runs/evidence](runs/evidence/README.md)。
 
-旧题和历史轨迹已清理，已有 Git 提交历史保留。本轮按委托上传私有仓库；运行状态和验收回执见 STATUS.md。
+旧题和历史轨迹已清理。新仓库从当前任务快照开始记录 Git 历史。本轮按委托上传私有仓库；运行状态和验收回执见 STATUS.md。
