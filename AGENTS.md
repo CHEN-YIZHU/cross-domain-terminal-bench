@@ -6,4 +6,4 @@ For each candidate, document upstream issue or observation provenance, scope of 
 
 Freeze task and runtime hashes before the matched comparisons. Use the same agent, system instruction, terminal tool, wall-clock limit, turn limit, and output-token settings for both models. Require the serving API to return deepseek-v4.1-flash-1017 for DeepSeek. Preserve normal failed attempts, model metadata, public actions and responses, artifacts, and verifier evidence. Trigger a new version and rerun if the evaluated contract changes.
 
-The current selected task directories are fsspec-repository-repair and nicer-archive-timing. The user has authorized publishing the current snapshot to a private repository. Keep factual runtime status in runs/ and record verified results in REPORT.md.
+The current selected task directories are fsspec-repository-repair and nicer-archive-timing. The user has authorized publishing the current snapshot to the public delivery repository. Keep factual runtime status in runs/ and record verified results in REPORT.md.
